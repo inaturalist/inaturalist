@@ -875,6 +875,16 @@ nl:
   blocking_description: Blokkeren voorkomt elke communicatie tussen jou en een andere gebruiker. Het is voor situaties waarin een andere gebruiker jouw veiligheid in gevaar kan brengen, zoals stalking of ander misbruik.
   block_removed: Blokkering opgeheven
   blocked_users: Geblokkeerde gebruikers
+  #Title of the admin page listing the categories that site blog posts can be filed under
+  blog_categories: Blogcategorieën
+  #Error shown when an admin tries to delete a blog category that posts are still filed under
+  blog_category_in_use: Deze categorie kan niet worden verwijderd omdat deze wordt gebruikt door %{count} post(en).
+  #Confirmation shown after an admin creates a blog category
+  blog_category_was_successfully_created: Categorie is succesvol aangemaakt.
+  #Confirmation shown after an admin deletes a blog category
+  blog_category_was_successfully_deleted: Categorie is succesvol verwijderd.
+  #Confirmation shown after an admin edits a blog category
+  blog_category_was_successfully_updated: Categorie is succesvol bijgewerkt.
   blog_widget: Blogwidget
   blue_butterfly_etc: "blauw, vlinder, enz."
   body: Lichaam
@@ -6182,6 +6192,8 @@ nl:
   uploading_num_of_count_photos:
     one: Foto uploaden...
     other: Uploading %{num} van %{count} fotos...
+  #Table heading for the short, URL-safe version of a name used in web addresses, e.g. "identifier-profiles"
+  url_slug: URL-slug
   url_for_your_app_outside_of_inaturalist: URL voor uw app buiten iNaturalist
   url_identifier_of_a_project_derived_from: "URL/identifier van een project dat is afgeleid van een externe bron"
   url_of_this_taxon_on_the_source_website: URL van dit taxon op de website van de bron
@@ -9706,6 +9718,13 @@ nl:
       blocked_user:
         #The user who has been blocked
         blocked_user: Geblokkeerde gebruiker
+      blog_category:
+        #Name of a blog category, as shown to readers
+        friendly_id: Label
+        #Name of a blog category, as shown to readers
+        label: Label
+        #Number that sets the order blog categories are listed in
+        position: Positie
       conservation_status:
         status: Status
         description: Beschrijving
