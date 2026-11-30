@@ -6,7 +6,10 @@ require "rake"
 describe "inaturalist:delete_orphaned_post_images" do
   before( :all ) do
     Rake.application = Rake::Application.new
-    Rake.application.rake_require( "tasks/inaturalist", ["#{Rails.root}/lib"] )
+    # Pass an empty loaded list: the default ($") is process-global, so if
+    # another spec already required tasks/inaturalist into its own
+    # Rake::Application, this one would skip the file and define no tasks
+    Rake.application.rake_require( "tasks/inaturalist", ["#{Rails.root}/lib"], [] )
     Rake::Task.define_task( :environment )
   end
 
