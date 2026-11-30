@@ -121,6 +121,7 @@ class PostsController < ApplicationController
         @responsive = true
         if @post.parent_type == "Site" && FeatureFlagging.enabled?( :blog_v2, current_user )
           @no_bootstrap = true
+          # TODO: Use ES to find other recommended posts
           @other_posts = @post.parent.posts.published.where.not( id: @post.id ).
             order( published_at: :desc ).limit( 3 ).includes( :blog_category, :cover_image )
           render :show_blog

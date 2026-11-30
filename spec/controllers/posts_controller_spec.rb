@@ -615,7 +615,7 @@ end
 
 describe PostsController, "show for a blog post" do
   render_views
-  let( :site ) { Site.make! }
+  let( :site ) { Site.default }
   let( :author ) { User.make! }
   let( :blog_post ) { Post.make!( parent: site, user: author, published_at: 1.hour.ago ) }
 
