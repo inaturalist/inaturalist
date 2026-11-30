@@ -14,8 +14,7 @@
   // About 1,500 older posts use Bootstrap's table classes; this makes them look like our tables
   .table {
     @extend .inat-table;
-    width: auto;
-    min-width: 100%;
+    width: max-content;
   }
 
   .table-condensed {

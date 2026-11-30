@@ -60,7 +60,7 @@ test.describe( "legacy blog post with a wide table", () => {
     await page.goto( legacyPostPath );
 
     const widths = ( el: Element ) => ( { scrollWidth: el.scrollWidth, clientWidth: el.clientWidth } );
-    const table = await page.locator( ".post-article__table-scroll" ).evaluate( widths );
+    const table = await page.locator( ".post-article__content table" ).evaluate( widths );
     const content = await page.locator( ".post-article__content" ).evaluate( widths );
     expect( table.scrollWidth ).toBeGreaterThan( table.clientWidth );
     expect( content.scrollWidth ).toBe( content.clientWidth );

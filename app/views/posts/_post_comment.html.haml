@@ -18,5 +18,7 @@
         = formatted_user_text( post_comment.body, tags: Observation::ALLOWED_DESCRIPTION_TAGS )
     - if hidden
       %p.post-comment__hidden= t( :content_hidden )
+    - if post_comment.flagged? && is_curator? && !is_me?( user )
+      %p.post-comment__flagged= link_to t( :flagged_ ), comment_flags_path( post_comment )
     - if actions.any?
       %p.post-comment__actions= safe_join( actions, " · " )

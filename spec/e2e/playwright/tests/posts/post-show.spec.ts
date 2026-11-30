@@ -13,6 +13,7 @@ let bareJournalPostPath: string;
 let blogPostPath: string;
 
 test.beforeAll( async () => {
+  await app( "enable_feature_flag", { key: "blog_v2" } );
   const user = await appMake( "create", "user", { password: TEST_PASSWORD } );
   testEmail = user.email as string;
   const observation = await appMake( "create", "observation", { user_id: user.id } );

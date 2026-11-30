@@ -1,4 +1,4 @@
-= link_to site_post_path( post ), class: "post-card" do
+= link_to "#{blog_root}#{site_post_path( post )}", class: "post-card" do
   - if post.cover_image
     = image_tag post.cover_image.file.url( :large ), alt: post.cover_image.alt.to_s, class: "post-card__img", loading: "lazy"
   - else

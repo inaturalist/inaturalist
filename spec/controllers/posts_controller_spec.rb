@@ -562,6 +562,14 @@ describe PostsController, "show" do
       html = Nokogiri::HTML( response.body )
       expect( html.css( ".post-nav-inline a[href='#observations']" ) ).not_to be_empty
     end
+
+    it "renders the post nav for a blog post when blog_v2 is off" do
+      site_post = Post.make!( parent: Site.make!, user: user )
+      Comment.make!( parent: site_post )
+      get :show, params: { id: site_post.id }
+      expect( response ).to be_successful
+      expect( Nokogiri::HTML( response.body ).css( ".post-nav-inline" ) ).not_to be_empty
+    end
   end
 
   describe "templates" do
@@ -683,6 +691,11 @@ describe PostsController, "show for a blog post" do
       expect( html.at_css( ".post-other-posts__archive" )["href"] ).to eq "#{other_site.url}#{archives_site_posts_path}"
     end
 
+    it "links its other post cards to that site" do
+      show( other_post )
+      expect( html.css( ".post-card" ).map {| a | a["href"] } ).to all( start_with( other_site.url ) )
+    end
+
     it "keeps relative links for the current site's posts" do
       show
       expect( html.at_css( ".post-article__back" )["href"] ).to eq site_posts_path
@@ -757,18 +770,10 @@ describe PostsController, "show for a blog post" do
       expect( content.text ).to include blog_post.body
     end
 
-    it "wraps each table in its own scroller" do
+    it "renders tables as written" do
       blog_post.update!( body: "<table><tr><td>a</td></tr></table><p>between</p><table><tr><td>b</td></tr></table>" )
       show
-      scrollers = html.css( ".post-article__content > .post-article__table-scroll" )
-      expect( scrollers.size ).to eq 2
-      expect( scrollers.map {| s | s.at_css( "> table" ).text } ).to eq %w(a b)
-    end
-
-    it "leaves tables nested in a table unwrapped" do
-      blog_post.update!( body: "<table><tr><td><table><tr><td>inner</td></tr></table></td></tr></table>" )
-      show
-      expect( html.css( ".post-article__table-scroll" ).size ).to eq 1
+      expect( html.css( ".post-article__content > table" ).map( &:text ) ).to eq %w(a b)
     end
   end
 
@@ -821,6 +826,21 @@ describe PostsController, "show for a blog post" do
       Flag.make!( flaggable: c, flag: Flag::INAPPROPRIATE )
       show
       expect( response.body ).not_to include c.body
+    end
+
+    it "marks flagged comments for curators" do
+      c = Comment.make!( parent: blog_post )
+      Flag.make!( flaggable: c, flag: Flag::INAPPROPRIATE )
+      sign_in make_curator
+      show
+      expect( html.at_css( "#activity_comment_#{c.uuid} a[href='#{comment_flags_path( c )}']" ) ).not_to be_nil
+    end
+
+    it "does not mark unflagged comments for curators" do
+      c = Comment.make!( parent: blog_post )
+      sign_in make_curator
+      show
+      expect( html.at_css( "a[href='#{comment_flags_path( c )}']" ) ).to be_nil
     end
   end
 

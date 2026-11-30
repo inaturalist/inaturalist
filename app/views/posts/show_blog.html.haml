@@ -20,9 +20,10 @@
       }
     } );
 = render "posts/meta"
-- blog_root = @post.parent == @site ? "" : @post.parent.url.chomp( "/" )
+- blog_root = @post.parent == @site ? "" : @post.parent.url.to_s.chomp( "/" )
 = render "posts/v2_post",
   post: @post,
+  blog_root: blog_root,
   observations: @observations,
   back_label: t( "views.posts.show_blog.site_blog", site: @post.parent.name ),
   back_path: "#{blog_root}#{site_posts_path}",

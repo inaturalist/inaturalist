@@ -35,7 +35,7 @@ $post-column: 720px;
 
   a:focus-visible,
   summary:focus-visible,
-  .post-article__table-scroll:focus-visible {
+  .post-article__content table:focus-visible {
     outline: 3px solid $inat-green-text;
     outline-offset: 2px;
   }
@@ -190,7 +190,8 @@ $post-column: 720px;
 
   p,
   ul,
-  ol {
+  ol,
+  table {
     margin: 0 0 1.5rem;
 
     @media ( max-width: $md-max ) {
@@ -226,6 +227,14 @@ $post-column: 720px;
 
   pre {
     overflow-x: auto;
+  }
+
+  table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
   }
 
   blockquote {
@@ -270,16 +279,6 @@ $post-column: 720px;
   }
 }
 
-.post-article__table-scroll {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  margin: 0 0 1.5rem;
-
-  @media ( max-width: $md-max ) {
-    margin-bottom: 1.25rem;
-  }
-}
-
 .post-article__tags {
   display: flex;
   flex-wrap: wrap;
@@ -315,6 +314,12 @@ $post-column: 720px;
 .post-article__actions {
   margin-top: 16px;
   font-size: 0.9375rem;
+  color: $text-muted;
+
+  .meta,
+  .description {
+    color: inherit;
+  }
 }
 
 .post-figure,
@@ -501,6 +506,7 @@ $post-column: 720px;
 }
 
 .post-comment__hidden,
+.post-comment__flagged,
 .post-comment__actions {
   margin: 0;
   font-size: 0.875rem;
