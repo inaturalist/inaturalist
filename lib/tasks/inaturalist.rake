@@ -266,16 +266,22 @@ namespace :inaturalist do
   end
 
   desc "Delete post images never claimed by a post, 24 hours after upload"
-  task delete_orphaned_post_images: :environment do
+  task :delete_orphaned_post_images, [:log_task_name] => :environment do | _, args |
+    # Unlike the other cleanup tasks this one always logs, since a failed
+    # delete is rescued below and would otherwise go unrecorded
+    task_logger = TaskLogger.new( args[:log_task_name] || "delete_orphaned_post_images", nil, "cleanup" )
+    task_logger.start
     deleted_count = 0
     PostImage.orphaned.find_each do | post_image |
       # destroy, not delete, so Paperclip removes the files
       post_image.destroy
       deleted_count += 1
     rescue StandardError => e
-      Rails.logger.error "[ERROR #{Time.now}] Rake task delete_orphaned_post_images: #{e}"
+      task_logger.error( "PostImage #{post_image.id}: #{e}" )
     end
-    puts "Deleted #{deleted_count} orphaned post images"
+    summary = "Deleted #{deleted_count} orphaned post images"
+    task_logger.info( summary )
+    task_logger.end
   end
 
   desc "Delete orphaned and expired photos"
