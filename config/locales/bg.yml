@@ -657,6 +657,9 @@ bg:
   back_to_your_observations: Обратно към Вашите наблюдения
   back_to_your_profile: Обратно към Вашия профил
   badges: Значки
+  #A Data Quality Assessment Metric question accepting yes/no votes
+  based_on_the_evidence_can_id_be_improved_2: |
+    Въз основа на свидетелствата, може ли консенсусното разпознаване да бъде подобрено?
   batch: Групово
   batch_edit: Групово редактиране
   #Where x is the title of a list of taxa
@@ -700,6 +703,11 @@ bg:
   card: Резюме
   casual: тривиално качество
   casual_: Тривиално качество
+  #Label for the Casual quality grade, but indicating it only includes observations that are marked
+  #casual because they have a quality assessment vote that they are non-wild
+  casual_non_wild_only_: Тривиално качество (само недиви)
+  casual_tooltip_html: 'Наблюденията с „Тривиално качество“ нямат медия, местоположение или дата, или не отговарят на изискванията за „Изследователско качество“ или „Нуждае се от разпознаване“ по други причини. <a href="https://www.inaturalist.org/pages/help#quality">Научете повече за оценката на качество</a>'
+  casual_tooltip_html2: 'Наблюденията с „Тривиално качество“ нямат медия, местоположение или дата, или не отговарят на изискванията за „Изследователско качество“ или „Нуждае се от разпознаване“ по други причини. <a href="https://help.inaturalist.org/support/solutions/articles/151000169936">Научете повече за оценката на качество</a>'
   categories: Категории
   cc_0_description: "Този лиценз прави творбата Ви обществено достояние и всеки ще може да я споделя, променя и използва, дори за комерсиални цели, без да иска разрешение и без да указва авторство. Това е най-свободният лиценз и способства за най-широка употреба и разпространение на творбите."
   cc_0_name: Без авторски права (CC0)
@@ -823,7 +831,7 @@ bg:
   community_id_is_precise: Консенсусното разпознаване е точно
   community_moderation_settings: Настройки на редактиране от общността
   community_supported_id: Консенсусно разпознаване от общността?
-  community_taxon_matches_observation_taxon: Таксонът на общността съвпада с таксон за наблюдение
+  community_taxon_matches_observation_taxon: Консенсусното разпознаване съвпада с таксона на наблюдението
   compare: Сравняване
   compare_with: Сравни с
   comparing_list_to_list: "Сравняване на %{list1} със %{list2}"
@@ -1086,7 +1094,7 @@ bg:
     наблюдения в проекти. Наблюдателите могат също да изберат да променят това за
     индивидуални наблюдения.
   #Text to inform the user what the current consensus is for a given specimen's identification (aka taxon)
-  current_community_id: "Текущ таксон на общността: %{taxon}"
+  current_community_id: "Текущо консенсусно разпознаване: %{taxon}"
   current_flags: Текущи маркери
   #Button to customize projects that appear in the header
   customize__projects: Персонализиране
@@ -1136,7 +1144,7 @@ bg:
     #label of link to explore species view
     gaps_obs_pilot_browse: "Преглед на видове"
     #instructions once people have participated if the list of observaitons is not ready
-    gaps_obs_pilot_check_back: "Проверете отново утре за персонализиран списък на видовете, които все още не са в модела за компютърно зрение, наблюдаван през този сезон. Персонализираният списък ще използва местоположението на последното ви наблюдение."
+    gaps_obs_pilot_check_back: "Проверете отново утре за персонализиран списък на видовете, които все още не са в модела за компютърно зрение, наблюдавани през този сезон. Персонализираният списък ще използва местоположението на последното ви наблюдение."
     #instructions once people have participated if the list of observaitons is not ready explaining why
     gaps_obs_pilot_check_back_body: "Ако не виждате връзка, може да няма видове, отговарящи на тези критерии близо до вас."
     #title for a pilot asking users to help onboard new users by identifying their obs
@@ -1531,6 +1539,8 @@ bg:
     ще се появи след опресняване на страницата.
   favorite_taxa: Любими таксони
   favorites: "Любими"
+  #Button on the admin feature flags page leading to the Flipper UI where flags are created and edited
+  feature_flags_manage: Управление на маркери
   featured: Препоръчани
   feedback: Обратна връзка
   #Button to show fewer places
@@ -1757,6 +1767,15 @@ bg:
   icon: Иконка
   icon_size: Размер на иконката
   iconic_taxon: Таксон за иконка
+  id_categories:
+    tooltips:
+      leading: |
+        Таксонът е по-конкретен от консенсусното разпознаване. Това разпознаване може да води към верния отговор
+      improving: |
+        Първо предложение за този таксон, с което общността се съгласява. Това подобрява консенсусното разпознаване.
+      maverick: |
+        Таксонът не съвпада с разпознаването на общността и не е негов наследник или прародител, т.е. общността не е съгласна с този таксон.
+  ids_by_taxon: Разпознавания по таксони
   identify: Разпознаване
   identify_observations: "Разпознай наблюдения"
   identify_observations_by_these_users: Разпознайте наблюдения от тези потребители
@@ -1806,6 +1825,7 @@ bg:
   import_photos: Импортирай снимки
   import_tags_from_csv: Импортирай етикети от CSV
   importing: "Импортиране..."
+  improving: Подобряващо
   in_n: "във %{n}"
   in_place_x: във %{place}
   #As in a reason to flag something
@@ -1830,6 +1850,7 @@ bg:
   #output taxon in a split that hasn't been committed
   inactive_taxon_status: Неактивен
   inactive_taxon_concepts_are: Неактивните таксони са или таксономично остарели, или са подготвяни за таксономична промяна. Остарелите таксони се съхраняват за да се поддържа история и съвместимост с някои партньорски сайтове.
+  provisional_taxa_are_not_published: 'Временните таксони не се публикуват и могат да бъдат подложени на значителни промени. В момента те са разрешени само за гъби и трябва да бъдат свързани с наблюдение с ДНК последователност. Моля, сподели препратка към това наблюдение в полето "Защо правите тази промяна?".'
   inappropriate_content: Неуместно съдържание?
   inat_believes_this_is_a_complete_listing: "%{site_name} смята, че това е пълен списък за този таксон на това място."
   inat_user_profile: "%{site_name}: Профил на %{user}"
@@ -1926,6 +1947,7 @@ bg:
     observations_in_year: Най-много наблюдения за %{year}
     identifications_in_month_year: Най-много разпознавания за %{month_year}
     identifications_in_year: Най-много разпознавания за %{year}
+  leading: Водещо
   #e.g. "With iNaturalist, you can learn from a global community of naturalists"
   learn: Научете
   learn_about_the_species_live_in: Научи за видовете живеещи в
@@ -2227,6 +2249,7 @@ bg:
   mark_as_reviewed: Отбелязване като проверено
   mark_all_as_reviewed: Отбелязване на всички като проверени
   mark_all_as_unreviewed: Отбелязване на всички като непроверени
+  maverick: Отклоняващо се
   media: Мултимедия
   #Used to join media types required by a project, e.g. photos *and* sounds.
   #If a single word won't work, a symbol like "+" would be fine.
@@ -2266,7 +2289,11 @@ bg:
     target="_blank">Условия за ползване</a> или не спазва нашите <a
     href="%{guidelines_url}" target="_blank">Правила на общността</a> – моля, маркирайте това съобщение по-долу.
   misleading_or_illegal_content_html: |
-    Подвеждащо или нелегално съдържание, расистки или етнически нападки и т.н. За по-подробна дефиниция на „неуместно“, погледнете <a href="/help#inappropriate">ЧЗВ</a>.
+    Подвеждащо или нелегално съдържание, расистки или етнически нападки и т.н. За по-подробна дефиниция на „уместно“, погледнете <a href="/help#inappropriate">ЧЗВ</a>.
+  misleading_or_illegal_content_html2: |
+    Подвеждащо или незаконно съдържание, расови или етнически обиди и т.н. За повече информация относно
+    нашата дефиниция на „подходящо“ вижте
+    <a href="https://help.inaturalist.org/en/support/solutions/articles/151000169915">Често задавани въпроси</a>.
   #Label shown when a date has not been entered
   missing_date: Липсва дата
   #Action a moderator can take to hide content; verb
@@ -2350,8 +2377,13 @@ bg:
   most_recent_observation_by_date_observed: Най-новите потвърдими наблюдения според дата на наблюдаване
   most_species: Най-много видове
   most_observed_species: Най-наблюдавани видове
+  most_observed_introduced_species: Най-наблюдавани интродуцирани видове
+  most_observed_threatened_species: Най-наблюдавани застрашени видове
   multiple_select_option: '-- множествен --'
   multiple_taxa_for_taxon_change: "Множество таксони (вход за размяна/обединяване, изход за разделяне)"
+  #Project rule for an umbrella project. %{project} is the title of the project
+  #the observation must be in
+  must_be_in_project: трябва да е в проект %{project}
   must_be_in_taxon: трябва да е от таксон %{taxon}
   must_be_not_in_taxon: не трябва да е от таксон %{taxon}
   must_be_not_observed_by_user: не трябва да е наблюдавано от %{user}
@@ -2393,6 +2425,7 @@ bg:
   needs_id_: Нуждае се от разпознаване
   needs_id_expandable_html: "<span class='full'>Нуждае се от </span>разпознаване"
   needs_id_tooltip_html: 'Наблюдения в категория „Нуждае се от разпознаване“ имат снимка или звук, местоположение и дата, но се нуждаят от точно консенсусно разпознаване от общността. <a href="https://www.inaturalist.org/pages/help#quality">Научете повече за категориите за качество</a>'
+  needs_id_tooltip_html2: 'Наблюдения в категория „Нуждае се от разпознаване“ имат снимка или звук, местоположение и дата, но се нуждаят от точно консенсусно разпознаване от общността. <a href="https://help.inaturalist.org/support/solutions/articles/151000169936">Научете повече за оценката на качество</a>'
   #@vow_or_con can be used here for the first letter of %{place}
   network_affiliation_prompt_from_inat_html: |
     <strong>%{site_name}</strong>, част от международната Мрежа на iNaturalist, се фокусира върху биоразнообразието и потребителите на %{place}. Желаете ли да промените членството си от <strong>%{inat_site_name}</strong> на <strong>%{site_name}</strong>?
@@ -2458,6 +2491,7 @@ bg:
     current_user: Не сте добавили разпознавания към наблюденията на никого.
     user: "Потребителят %{user} не е добавял разпознавания към чужди наблюдения."
   no_ids_have_been_suggested_yet: Все още не е предложено разпознаване
+  no_its_as_good_as_it_can_be: Не, това е възможно най-доброто
   no_favorites_added:
     current_user: Все още не сте добавили любими.
     user: "%{user} няма добавени любими."
@@ -2512,10 +2546,7 @@ bg:
   #and someone else adds an ID of Mammalia but does not make it a
   #disagreement.
   non_disagreeing_ancestor_ids_description: |
-    Ако изключите това, вече няма да получавате известия, когато някой добави
-    ИД на таксон, който е прародител на таксона от Вашия идентификационен номер и не
-    изрично не съм съгласен с таксона на Общността. Ще бъдете уведомени, ако
-    ID има допълнителни забележки.
+    Ако изключите това, вече няма да получавате известия, когато някой добави разпознаване на таксон, който е прародител на таксона от Вашето разпознаване и не противоречи изрично на консенсусното разпознаване. Ще бъдете уведомени, ако разпознаването има допълнителни забележки.
   #A user who does not admin any projects
   non_project_admin: Администратор, който не е на проект
   none: Нищо
@@ -2548,6 +2579,7 @@ bg:
   observation_: наблюдение
   observation_accuracy_experiment_continent: "Континент"
   observation_accuracy_experiment_year: "Година"
+  observation_accuracy_experiment_quality_grade: "Оценка на качество"
   observation_accuracy_experiment_correct: "Правилно"
   observation_accuracy_experiment_uncertain: "Несигурно"
   observation_accuracy_experiment_incorrect2: "Неправилно"
@@ -2729,6 +2761,8 @@ bg:
       <li><strong>Дискусии в които участвате:</strong> Коментирането или добавянето на разпознаване към нечие съдържание, автоматично ще Ви абонира за обновленията на това съдържание. Използвайте инструмента „Управление на абонаменти“, ако искате да се отпишете от някой абонамент.</li>
       </ul>
   one_by_one: "Един по един"
+  #Header for a list of project observation requirements
+  one_of_the_following_must_be_true: "едно от следните трябва да бъде вярно:"
   one_of_your_lists: "един от Вашите списъци..."
   only_a_project_manager_can_add: Само управител на проекта може да задава кураторски статут
   only_administrators_may_access_that_page: Само администраторите имат достъп до страницата
@@ -3636,6 +3670,8 @@ bg:
   research_: Изследователско
   research_grade: Изследователско качество
   research_grade_short_html: "И<span class='full'>зследователско </span>К<span class='full'>ачество</span>"
+  research_grade_tooltip_html: 'Наблюденията с „Изследователско качество“ имат медия, местоположение, дата и точно консенсусно разпознаване от общността (обикновено на ниво вид). <a href="https://www.inaturalist.org/pages/help#quality">Научете повече за оценката на качеството</a>'
+  research_grade_tooltip_html2: 'Наблюденията с „Изследователско качество“ съдържат медия, местоположение, дата и точно консенсусно разпознаване от общността (обикновено на ниво вид). <a href="https://help.inaturalist.org/support/solutions/articles/151000169936">Научете повече за оценката на качеството</a>'
   research_grade_observations_have: 'Наблюденията от "Изследователско качество" имат дата, снимка, координати и ID потвърдено от общността. Щракнете за да видите оценката на качеството на данните.'
   research_grade_qualification: Годност за Изследователско качество
   #Label for a button that re-sends the account confirmation email and signs
@@ -4268,6 +4304,7 @@ bg:
   total_members: Общо членове
   total_observations: Общо наблюдения
   total_observations_caps: ОБЩО НАБЛЮДЕНИЯ
+  total_species_observed_caps: ОБЩО НАБЛЮДАВАНИ ВИДОВЕ
   total_unique_observers: Общо различни наблюдатели
   #e.g. "With iNaturalist, you can track species you've seen worldwide"
   track: Писта
@@ -4415,7 +4452,7 @@ bg:
   user_muted: Потребителят е заглушен
   user_observed_on_on_date_in_place: |
     %{user} го наблюдава на %{date} във %{place}
-  user_suggested_an_id: "%{user} предложи ID"
+  user_suggested_an_id: "%{user} предложи разпознаване"
   user_trusts_this_project_for_none: Потребителят не доверява скритите си координати на проекта.
   user_trusts_this_project_for_any: |
     Потребителят доверява всичките си скрити координати на проекта.
@@ -5054,7 +5091,10 @@ bg:
         agreement: Съгласие
         algorithm_summary: Резюме на алгоритъма
         disagreement: Несъгласие
+      captive_help_html: |
+        Беше ли организмът <strong>култивиран</strong> или <strong>в плен</strong>? Например, беше ли в <strong>градина, зоопарк, аквариум</strong> или друга ситуация, при която организмът е там, <strong>само защото хората са го поставили там</strong>? Всички наблюдения на организми са добре дошли, но искаме да знаем, когато те не са диви или натурализирани.
       compare:
+        about_total_taxa: "Относно общото число таксони"
         #Label for a visualization that combines multiple series of data in a single chart
         combined: Комбинирано
         #Date field to use when grouping by date, e.g. date created or date added
@@ -5064,8 +5104,17 @@ bg:
         #Date range to aggregate by, e.g. observations per month vs. observations per week
         interval: Интервал
         interval_limit_warning_year: Показват се само 100 години
+        total_taxa: Общо таксони
+        total_taxa_desc: |
+          Това е общото число на таксоните „листа“ представени в заявката. Понякога ще видите повече редове от това число (при ненулев брой), защото има по-висши таксони добавени от други заявки. Например ако Заявка 1 има наблюдение на Homo sapiens, а Заявка 2 има наблюдение на род Homo, и двата таксона ще присъстват в таблицата, но това включва допълнителен ред за род Homo от Заявка 1, който не е включен в общото число, защото е включен само вида Homo sapiens от този род, понеже това е „листото“ на тази част от дървото.
         #Label for a visualization that compare multiple series of data in several charts stacked vertical
         vertical: Вертикално
+        #Count of how many taxa are present in an observation search
+        x_total:
+          #Count of how many taxa are present in an observation search
+          one: "%{count} общо"
+          #Count of how many taxa are present in an observation search
+          other: "%{count} общо"
       export:
         export_in_progress_notice_html: |
           В момента се извършва ваше <a href="%{url}">експортиране</a>. Трябва да изчакате да завърши, преди да започнете ново експортиране.
@@ -5075,11 +5124,19 @@ bg:
         taxon_geoprivacy: "Приложена е най-консервативната геоповерителност заради природозащитния статут на таксона от текущото разпознаване."
         coordinates_obscured: "Дали координатите са замаскирани (заради геоповерителност или застрашен таксон) или не"
         updated_at: Дата и час на последното обновяване на наблюдението
+        quality_grade: "Оценка на качество за това наблюдение. Виж секция Помощ, за по-подробно обяснение. Виж\nhttps://help.inaturalist.org/support/solutions/articles/151000169936"
         url: Уебадрес на наблюдението
         tag_list: Списък с етикети разделени със запетая
         place_admin2_name: Име на административната единица с два ранга под нивото на цялата страна
         positioning_method: Как са били определени координатите
         positioning_device: Устройство използвано за определяне на координатите
+        captive_cultivated: |
+          Наблюдението е на организъм, който присъства в това време и място, защото хора са поискали да е там и по това време. За подробности, виж 
+          https://help.inaturalist.org/support/solutions/articles/151000169932
+        taxon_species_name: |
+          Име на таксономичния вид, съдържащ наблюдавания таксон
+        taxon_subspecies_name: |
+          Има на таксономичния подвид, съдържащ наблюдавания таксон
       identify:
         review_all_tooltip: "Отбелязване на всички наблюдения на страницата като проверени"
         you_reviewed_message: "Рецензирахте %{reviewed} от %{pageTotal} наблюдения на тази страница от общо %{total} съвпадащи наблюдения."
@@ -5098,20 +5155,46 @@ bg:
           Брой разпознати таксони, които са сред надтаксоните на таксона, но не са съгласни с таксона (например „Мисля, че е от този род, но не и този вид“)
         curator_coordinate_access_disabled_desc_html: |
           Този проект не приема наблюдения, чиито координати не са видими за кураторите на проекта. Ако не искате да споделяте координатите на това наблюдение с кураторите на проекта, трябва да премахнете наблюдението от проекта.
+        data_quality_assessment_desc3_html: |
+          Оценката на качество обобщава точността, прецизността, пълнотата, значимостта и уместността на наблюдение в iNaturalist като източник на данни за биоразнообразието. Някои атрибути се определят автоматично, докато други могат да се гласуват от потребителите. iNaturalist споделя лицензираните наблюдения с „Изследователско качество“ с множество информационни партньори за употреба в науката и опазването на природата.
+        #Leads a list of requirements for an observation to be Needs ID
+        dqa_help_needs_id_lead_html: |
+          Оценката на качеството на данните дава представа за точността на наблюдението. В началото всички наблюдения са с <strong>„тривиално качество“</strong> и стават от клас <strong>„нуждае се от разпознаване“</strong> когато
+        #One of a list of requirements an observation must meet to be in the Needs ID category
+        dqa_help_needs_id_has_a_date_html: наблюдението <strong>има дата</strong>
+        #One of a list of requirements an observation must meet to be in the Needs ID category
+        dqa_help_needs_id_is_georeferenced_html: наблюдението <strong>има координати</strong>
+        #One of a list of requirements an observation must meet to be in the Needs ID category
+        dqa_help_needs_id_has_photos_or_sounds_html: наблюдението <strong>има снимки или звуци</strong>
+        #One of a list of requirements an observation must meet to be in the Needs ID category
+        dqa_help_needs_id_is_not_of_human_html: наблюдението <strong>не е на човек</strong>
+        #Leads a list of requirements for an observation to be Research Grade
+        dqa_help_research_grade_lead_html: Наблюденията стават с <strong>„Изследователско качество“</strong> когато
         #One of a list of requirements an observation must meet to be in the Research Grade category
         dqa_help_research_grade_community_observation_html: |
-          В <strong>Съвпадение на таксона на общността и таксона на наблюдението</strong>
-          (за онези редки случаи, когато таксонът на наблюдението може да бъде повече
-          специфичен за таксона на Общността)
+          <strong>Консенсусното разпознаване и таксонът на наблюдението съвпадат</strong>
+          (за онези редки случаи, когато таксонът на наблюдението може да бъде по-конкретен от консенсусното разпознаване)
+        #One of a list of requirements an observation must meet to be in the Research Grade category
+        dqa_help_research_grade_community_species_html: |
+          общността на %{site_name} <strong>постигне консенсус относно разпознаването до ниво вид или по-ниско</strong>, т.е. когато повече от 2/3 от разпознавачите са съгласни с дадения таксон (ако общността е гласувала, че Консенсусното разпознаване не може да бъде подобрено, това може да е до ниво подсемейство или по-ниско)
+        #Leads a list of ways an observation to revert to Casual status
+        dqa_help_casual_lead_html: |
+          Наблюденията ще се върнат към <strong>„Тривиално качество“</strong>, ако горните изисквания не са покрити или ако общността реши, че
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_day_year_not_accurate2_html: |
+          <strong>датата, месецът или годината не изглеждат точни</strong> (например: вижда се сняг, но датата е през лятото; часът не се взима под внимание)
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_not_wild_html: |
+          <strong>организмът не е див или натурализиран</strong> (т.е. е в плен или култивиран от човека)
         #One of a list of reasons for an observation to revert to Casual
         dqa_help_casual_not_recent_html: |
           наблюдението <strong>не предоставя скорошно (~100 години) свидетелство за организъм</strong> (напр. фосили; но следи, изпражнения или мъртви листа са наред)
         #One of a list of reasons for an observation to revert to Casual
         dqa_help_casual_not_accurate_evidence_html: |
-          Констатацията <strong>не представя точни доказателства за организма или
-          място</strong> (напр. изкуственият интелект е използван за добавяне, премахване или замяна
-          елементи в изображението или звука. Шум, подреждане на фокус или изработване
-          малки корекции като премахване на прах от сензора обикновено са ОК).
+          Наблюдението <strong>не предоставя точно свидетелство за организма или сцената</strong> (напр. изкуствен интелект е използван за добавяне, премахване или замяна на елементи в изображението или звука. Премахване на шум, фокусно наслагване или малки корекции, като премахване на прахови петна, обикновено са допустими).
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_opted_out_maverick_html: |
+          таксонът не е прародител или наследник на таксона от разпознаването на наблюдателя <em>и</em> наблюдателят се е отказал от консенсусното разпознаване
         flagged_photos_desc_html: |
           Някои от тези снимки са маркирани за неуместно съдържание или нарушение на авторски права. За подробности вижте %{links}
         observer_only_allows_curators_to_add_fields: Наблюдателят позволява само на кураторите на сайта да добавят полета за наблюдения.
@@ -5215,6 +5298,10 @@ bg:
         icon_desc: "Ще бъде изрязано до квадрат"
         it_looks_like_this_project_can_be_converted: |
           Изглежда, че проектът може да бъде конвертиран като <a href="%{url}">Събирателен проект</a>.
+        #description of the project Leaderboard panel, to be shown next to a
+        #form field option allowing the editor to toggle display of the panel
+        leaderboard_description: |
+          Панелът с класацията показва потребители с най-много наблюдения, потребители с най-много видове и най-наблюдавани видове. Може да бъде скрит по желание.
         no_curators: |
           Проектът няма куратори. Ако искате да зададете нов администратор – той трябва първо да се присъедини към проекта и да го направите куратор.
         project_list_desc_html: |
@@ -5270,6 +5357,15 @@ bg:
         do_you_need_features_from_traditional2: |
           Нуждаете ли се от свойствата на Традиционните проекти като собствени полета за наблюдения или добавяне на отделни наблюдения, които не могат да бъдат автоматично открити?
         duplicate_project: Дублирай проекта
+        #description for a form option that excludes from the project any observation that
+        #has quality_grade casual, unless the only reason it is casual is because it is marked
+        #captive
+        exclude_casual_except_captive: |
+          Изключи наблюдения, които са получили Тривиално качество, поради каквато и да е причина, освен заради маркиране като недив.
+        #label for a form field that excludes from the project any observation that
+        #has quality_grade casual, unless the only reason it is casual is because it is marked
+        #captive
+        exclude_all_casual_except_captive: Изключи всички с Тривиално качество освен недиви
         include_annotated_observations: |
           Включвай само наблюдения с определени анотации (напр. жизнен стадий) или определени стойности (напр. жизнен стадий = възрастен). Допуска се само един филтър за анотация на проект.
         leaderboards_among_individuals: Водачества за <strong>потребители</strong>
@@ -5381,11 +5477,15 @@ bg:
         obs_1_day_desc: "Наблюдения създадени за един ден"
         observers_desc: Добавили са наблюдение този ден
         other_desc_html: Създадено с други приложения <a href="%{url}">направени от разработчици</a>
+        observations_total_unknown_ratio: Съотношение на неизвестни наблюдения (30 дни)
+        observations_total_unknown_ratio_desc: Съотношение на неизвестните наблюдения към всички наблюдения
         TTCID_desc: Време за получаване на разпознаване от някой друг, съответстващо на консенсусното разпознаване от общността.
         website_desc_html: |
           Създадено чрез <a href="https://www.inaturalist.org">iNaturalist</a>
           или чрез сайтове от <a href="%{url}">Мрежата на iNaturalist</a>
       year:
+        broader_impacts_desc: |
+          Няколко външни партньори редовно импортират наблюдения на iNaturalist за целите на науката и опазването на природата. Вашите наблюдения, разпознавания и избор на отворени лицензи позволяват на тези организации да предоставят полезна информация за биоразнообразието на интересуващи се хора от целия свят.
         compare_desc: |
           Каква беше тази година в сравнение с предходните Ви години? При потребление от три или повече години, можем да направим сравнение на годишните показатели за активност.
         compare_site_desc: |
@@ -5405,6 +5505,9 @@ bg:
         #visualize. low_value is the value (usually a number), low_desc is
         #a description of what that value represents
         low_too_small: "Ниска стойност: %{low_value} (%{low_desc}), твърде ниска за да се изобрази"
+        new_species_desc: |
+          Видове, които са наблюдавани за първи път на %{site_name} тази година.
+          Показани %{x} от <a href="%{url}">%{y} вида</a>.
         new_species_desc_html: |
           Видове добавени за първи път тази година. Щракнете върху месец, за да видите някои от новодобавените видове през месеца. Можете да видите и нарастващия общ брой видове или да преместите плъзгача назад във времето за да видите предишни новодобавени видове. Диаграмата показва видовете от „проверими“ наблюдения, според месеца в който са били качени на %{site_name} (а не когато са били наблюдавани). Не се включват по-висши или по-нисши от вид таксони, така че наблюдение разпознато като „бозайник“, няма да се включи, а наблюдение на подвида <i>Canis lupus</i> ssp. <i>arctos</i> ще се отчете като наблюдение на вида <i>Canis lupus</i>.
         new_species_per_year: Нови видове / Година
@@ -5431,6 +5534,8 @@ bg:
         species_per_year_by_date_observed: По дата на наблюдаване
         stats_generated_datetime: Статистиката е генерирана на %{datetime}
         stats_generation_schedule: Статистиката ще бъде генериране всяка неделя на декември, както и на първи януари
+        sunburst_desc_html: |
+          Наблюдавани таксони, подредени в йерархична радиална диаграма. В центъра е основата на йерархията (Живот), която се разклонява към периферията до по-нисши таксони. Размерът на арките е пропорционален на броя наблюдения на съответния таксон. Цветовете приблизително отговарят на обичайните ни цветни кодове за различните таксони (зелено за растения, оранжево за насекоми, синьо за повечето останали животни и т.н.), така че ако виждате много зелено, значи сте наблюдавали много растения. <strong>Щракнете върху арка, за да поставите таксона ѝ в центъра</strong>, заобиколен от подтаксоните му или <strong>щракнете в центъра, за да се върнете едно ниво нагоре в йерархията</strong>.
         translators_title: Преводачи
         translators_desc: |
           Знаете ли, че iNaturalist е преведен на %{x_languages}, основно благодарение на %{x_people}, някои от които дори не използват iNat? Ето ги невероятните преводачи добавяли преводи тази година, заедно с броя думи, които са превели за %{website_link_tag}уебсайта%{link_tag_end}, нашите приложения за %{iphone_link_tag}iPhone%{link_tag_end} и %{android_link_tag}Android%{link_tag_end}, както и приложението %{seek_link_tag}Seek%{link_tag_end}. Можете да видите всички хора, които са допринесли с преводи – включително през изминалите години и хората от Translatewiki – на хранилищата ни за код за %{view_all_web_link_tag}уебсайта%{link_tag_end} и %{view_all_mobile_link_tag}приложенията%{link_tag_end}.
@@ -5696,6 +5801,9 @@ bg:
       index:
         connect_with_nature: Сближете се с Природата
         explore_and_share: Изследвай и споделяй своите наблюдения на природата.
+        species_observed:
+          one: "Наблюдаван вид"
+          other: "Наблюдавани видове"
         how_it_works: Как работи
         record_your_observations: Запиши своите наблюдения
         share_with_fellow_naturalists: Сподели с останалите
@@ -6354,6 +6462,12 @@ bg:
                 да е наблюдавано след %{time}
               must_be_observed_before: |
                 да е наблюдавано преди %{time}
+        project_observation_rule:
+          attributes:
+            ruler_id:
+              #The ruler (instance against which rules are being applied), must
+              #be an instance of a project
+              must_be_a_project: трябва да е проект
         taxon:
           attributes:
             complete:
