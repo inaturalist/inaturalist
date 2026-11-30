@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
-# Uploads images for posts before the post is saved. Uploads start unclaimed
-# (post_id NULL); Post#sync_post_images claims them when a post that uses
-# them is saved, and inaturalist:delete_orphaned_post_images deletes the rest.
+# Uploads start with post_id NULL
+# Post#sync_post_images sets post_id, naturalist:delete_orphaned_post_images deletes the rest.
 class PostImagesController < ApplicationController
   before_action :authenticate_user!
   before_action :load_post_image, only: [:update]
