@@ -60,6 +60,10 @@ $post-column: 720px;
 .post-article__body {
   max-width: $post-column;
   margin: 0 auto;
+
+  a {
+    text-decoration: underline;
+  }
 }
 
 .post-article__header {
@@ -583,7 +587,7 @@ $post-column: 720px;
   padding: 0;
   list-style: none;
 
-  @media ( max-width: $md-max ) {
+  @media ( max-width: $sm-max ) {
     grid-template-columns: minmax( 0, 1fr );
   }
 }
