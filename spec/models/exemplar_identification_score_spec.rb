@@ -22,13 +22,11 @@ describe ExemplarIdentificationScore do
     score.update!(
       status: ExemplarIdentificationScore::SCORED,
       self_contained_score: 3,
-      self_contained_vote_sum: 9,
       flags: ["field_mark"],
-      raw_votes: { "SC" => [3, 3, 3] },
       score_model: "model-a",
       scored_at: 1.day.ago,
       attempts: 1,
-      last_error: "incomplete: 2 of 3 runs returned"
+      last_error: "missing from the scoring output"
     )
   end
 

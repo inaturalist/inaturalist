@@ -21,7 +21,7 @@ describe ExemplarIdentificationScoreBackfill do
 
   let( :headers ) do
     %w(id body status) + ExemplarIdentificationScoringRun::SCORE_COLUMNS +
-      %w(flags raw_votes error filter_model score_model prompt_version scored_at)
+      %w(flags error filter_model score_model prompt_version scored_at)
   end
 
   # An exemplar identification created before the scores existed: no row
@@ -46,15 +46,10 @@ describe ExemplarIdentificationScoreBackfill do
       "body" => exemplar.identification.body,
       "status" => ExemplarIdentificationScore::SCORED,
       "self_contained_score" => 3,
-      "self_contained_vote_sum" => 9,
       "readability_score" => 2,
-      "readability_vote_sum" => 6,
       "id_help_score" => 1,
-      "id_help_vote_sum" => 4,
       "cool_fact_score" => 0,
-      "cool_fact_vote_sum" => 0,
       "flags" => "field_mark",
-      "raw_votes" => { "SC" => [3, 3, 3], "F" => { "FM" => 3 } }.to_json,
       "filter_model" => "filter-a",
       "score_model" => "model-a",
       "prompt_version" => "abc123",
@@ -87,9 +82,8 @@ describe ExemplarIdentificationScoreBackfill do
       expect( rejects ).to eq []
       score = score_of( exemplar )
       expect( score.status ).to eq ExemplarIdentificationScore::SCORED
-      expect( score.self_contained_vote_sum ).to eq 9
+      expect( score.self_contained_score ).to eq 3
       expect( score.flags ).to eq %w(field_mark)
-      expect( score.raw_votes ).to eq( { "SC" => [3, 3, 3], "F" => { "FM" => 3 } } )
       expect( score.score_model ).to eq "model-a"
       expect( score.prompt_version ).to eq "abc123"
       expect( score.scored_at ).to eq Time.utc( 2026, 7, 27 )
