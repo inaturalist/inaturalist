@@ -45,13 +45,9 @@ class ExemplarIdentificationScoringRun
 
   SCORE_COLUMNS = %w(
     self_contained_score
-    self_contained_vote_sum
     readability_score
-    readability_vote_sum
     id_help_score
-    id_help_vote_sum
     cool_fact_score
-    cool_fact_vote_sum
   ).freeze
 
   RESULT_STATUSES = [
@@ -201,7 +197,6 @@ class ExemplarIdentificationScoringRun
     attributes.merge(
       status: line["status"],
       flags: line["flags"].to_s.split( FLAG_SEPARATOR ),
-      raw_votes: line["raw_votes"].presence && JSON.parse( line["raw_votes"] ),
       filter_model: line["filter_model"].presence,
       score_model: line["score_model"].presence,
       prompt_version: line["prompt_version"].presence,
