@@ -3,15 +3,6 @@
 # Scores of an exemplar identification's body, and where it stands in the
 # scoring run. One row per exemplar identification.
 class ExemplarIdentificationScore < ApplicationRecord
-  # To be dropped by a later migration
-  self.ignored_columns = %w(
-    self_contained_vote_sum
-    readability_vote_sum
-    id_help_vote_sum
-    cool_fact_vote_sum
-    raw_votes
-  )
-
   belongs_to :exemplar_identification
 
   PENDING = "pending"
