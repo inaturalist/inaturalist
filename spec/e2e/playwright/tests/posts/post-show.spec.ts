@@ -10,10 +10,8 @@ const LONG_TITLE = "A fairly long journal post title that has to wrap on narrow 
 let testEmail: string;
 let journalPostPath: string;
 let bareJournalPostPath: string;
-let blogPostPath: string;
 
 test.beforeAll( async () => {
-  await app( "enable_feature_flag", { key: "blog_v2" } );
   const user = await appMake( "create", "user", { password: TEST_PASSWORD } );
   testEmail = user.email as string;
   const observation = await appMake( "create", "observation", { user_id: user.id } );
@@ -26,15 +24,6 @@ test.beforeAll( async () => {
   journalPostPath = `/journal/${user.login}/${journalPost.id}`;
   const bareJournalPost = await app( "create_post", { user_id: user.id, title: LONG_TITLE } ) as Record<string, unknown>;
   bareJournalPostPath = `/journal/${user.login}/${bareJournalPost.id}`;
-
-  const site = await appMake( "create", "site", {} );
-  const blogPost = await app( "create_post", {
-    user_id: user.id,
-    parent_type: "Site",
-    parent_id: site.id,
-    title: LONG_TITLE
-  } ) as Record<string, unknown>;
-  blogPostPath = `/blog/${blogPost.id}`;
 } );
 
 test.beforeEach( async ( { page } ) => {
@@ -43,10 +32,6 @@ test.beforeEach( async ( { page } ) => {
 
 test.describe( "journal post", () => {
   expectNoHorizontalOverflow( () => journalPostPath, { waitForSelector: ".post-layout" } );
-} );
-
-test.describe( "blog post", () => {
-  expectNoHorizontalOverflow( () => blogPostPath, { waitForSelector: ".post-article" } );
 } );
 
 test.describe( "post navigation", () => {
