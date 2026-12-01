@@ -998,3 +998,19 @@ describe PostsController, "search" do
     expect( assigns( :posts ) ).to eq []
   end
 end
+
+describe PostsController, "archives" do
+  render_views
+  let( :user ) { User.make! }
+  before { sign_in user }
+
+  it "renders an empty site blog month for a logged in user" do
+    get :archives, params: { year: 2000, month: 1 }
+    expect( response ).to be_successful
+  end
+
+  it "offers to add a post on the user's own empty journal month" do
+    get :archives, params: { login: user.login, year: 2000, month: 1 }
+    expect( response.body ).to include new_post_path( user.login )
+  end
+end
