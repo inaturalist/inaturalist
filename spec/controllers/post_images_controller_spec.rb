@@ -31,7 +31,7 @@ describe PostImagesController do
         post :create, format: :json, params: { file: file }
         json = JSON.parse( response.body )
         expect( json.keys ).to include(
-          "id", "original_url", "large_url", "medium_url", "small_url", "width", "height"
+          "id", "original_url", "large_url", "medium_url", "small_url", "width", "height", "dimensions"
         )
         expect( json["id"] ).to eq PostImage.last.id
         %w(original_url large_url medium_url small_url).each do | key |

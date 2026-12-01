@@ -81,32 +81,62 @@ describe PostImage do
 
   describe "upload_json" do
     it "has the id, URLs, dimensions and metadata" do
-      post_image = PostImage.make!( width: 1024, height: 768, alt: "A heron" )
+      post_image = PostImage.make!( width: 2048, height: 1536, alt: "A heron" )
       json = post_image.upload_json
       expect( json.keys ).to contain_exactly(
-        :id, :original_url, :large_url, :medium_url, :small_url, :width, :height,
+        :id, :original_url, :large_url, :medium_url, :small_url, :width, :height, :dimensions,
         :caption, :attribution, :alt
       )
       expect( json[:id] ).to eq post_image.id
       expect( json[:large_url] ).to eq post_image.absolute_url( :large )
-      expect( json[:width] ).to eq 1024
-      expect( json[:height] ).to eq 768
+      expect( json[:width] ).to eq 2048
+      expect( json[:height] ).to eq 1536
+      expect( json[:dimensions][:large] ).to eq( { width: 1024, height: 768 } )
       expect( json[:alt] ).to eq "A heron"
     end
   end
 
-  describe "dimensions", :paperclip_processing do
-    it "are set from the large style" do
-      post_image = PostImage.create!(
-        user: User.make!,
-        file: File.open( Rails.root.join( "spec/fixtures/files/cuthona_abronia-tagged.jpg" ) )
+  describe "dimensions" do
+    it "is empty when the original's size is unknown" do
+      expect( PostImage.make.dimensions ).to eq( {} )
+    end
+
+    it "works out every style's size from the original's" do
+      expect( PostImage.make( width: 2048, height: 1365 ).dimensions ).to eq(
+        original: { width: 2048, height: 1365 },
+        large: { width: 1024, height: 683 },
+        medium: { width: 500, height: 333 },
+        small: { width: 240, height: 160 }
       )
-      original_width, original_height = FastImage.size(
-        Rails.root.join( "spec/fixtures/files/cuthona_abronia-tagged.jpg" ).to_s
+    end
+
+    it "keeps the original's size for styles it already fits in" do
+      expect( PostImage.make( width: 300, height: 200 ).dimensions ).to eq(
+        original: { width: 300, height: 200 },
+        large: { width: 300, height: 200 },
+        medium: { width: 300, height: 200 },
+        small: { width: 240, height: 160 }
       )
-      expect( post_image.width ).to be <= 1024
-      expect( post_image.height ).to be <= 1024
-      expect( [post_image.width, post_image.height].max ).to eq [1024, original_width, original_height].min
+    end
+
+    # ImageMagick never writes a 0 px edge
+    it "is at least 1 px on the short edge" do
+      expect( PostImage.make( width: 2048, height: 3 ).dimensions[:small] ).to eq( { width: 240, height: 1 } )
+    end
+
+    # Generated because every fixture image is smaller than the small style,
+    # so all four styles would come out the same size
+    it "matches the files written for every style", :paperclip_processing do
+      Dir.mktmpdir do | dir |
+        path = File.join( dir, "big.jpg" )
+        system( "convert", "-size", "3001x2000", "xc:blue", path, exception: true )
+        post_image = PostImage.create!( user: User.make!, file: File.open( path ) )
+        expect( [post_image.width, post_image.height] ).to eq [2048, 1365]
+        PostImage::STYLES.each do | style |
+          expect( post_image.dimensions[style].values_at( :width, :height ) ).
+            to eq FastImage.size( post_image.file.path( style ) )
+        end
+      end
     end
   end
 

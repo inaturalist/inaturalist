@@ -7,7 +7,15 @@ class PostImage < ApplicationRecord
   # Finds PostImage ids in post bodies. Every storage path below contains
   # post_images/:id/, so this matches S3 and local URLs alike.
   BODY_URL_ID = %r{/post_images/(\d+)/}
-  STYLES = %i[original large medium small].freeze
+  # Every style only shrinks to fit, so each one's size follows from the
+  # original's (see dimensions)
+  STYLE_GEOMETRIES = {
+    original: "2048x2048>",
+    large: "1024x1024>",
+    medium: "500x500>",
+    small: "240x240>"
+  }.freeze
+  STYLES = STYLE_GEOMETRIES.keys.freeze
 
   # Uploads start unclaimed (post_id NULL) until a post that uses them is
   # saved; ones never claimed are deleted by
@@ -18,12 +26,10 @@ class PostImage < ApplicationRecord
     styles: proc {| attachment |
       fmt = { "image/gif" => :gif, "image/png" => :png, "image/webp" => :webp }.
         fetch( attachment.instance.file_content_type, :jpg )
-      {
-        original: { geometry: "2048x2048>", format: fmt, processors: [:thumbnail, :metadata_filter] },
-        large: { geometry: "1024x1024>", format: fmt, processors: [:thumbnail, :metadata_filter] },
-        medium: { geometry: "500x500>", format: fmt, processors: [:thumbnail, :metadata_filter] },
-        small: { geometry: "240x240>", format: fmt, processors: [:deanimator, :metadata_filter] }
-      }
+      STYLE_GEOMETRIES.to_h do | style, geometry |
+        resizer = ( style == :small ) ? :deanimator : :thumbnail
+        [style, { geometry: geometry, format: fmt, processors: [resizer, :metadata_filter] }]
+      end
     }
   }.freeze
 
@@ -62,11 +68,26 @@ class PostImage < ApplicationRecord
     UrlHelper.uri_join( UrlHelper.root_url, url )
   end
 
+  # { style => { width:, height: } }, worked out from width and height (the
+  # original style's size) with the same shrink-to-fit math Paperclip uses.
+  # Empty when the original's size is unknown.
+  def dimensions
+    return {} unless width && height
+
+    original = Paperclip::Geometry.new( width, height )
+    STYLE_GEOMETRIES.transform_values do | geometry |
+      resized = original.resize_to( geometry )
+      # ImageMagick never writes a 0 px edge
+      { width: [resized.width.to_i, 1].max, height: [resized.height.to_i, 1].max }
+    end
+  end
+
   def upload_json
     {
       id: id,
       width: width,
       height: height,
+      dimensions: dimensions,
       caption: caption,
       attribution: attribution,
       alt: alt
@@ -75,12 +96,12 @@ class PostImage < ApplicationRecord
 
   private
 
-  # Stores the large style's dimensions, since that's the src of body images
+  # width and height are the original style's size; the other styles are
+  # resized from it (see dimensions)
   def set_dimensions
-    large = file.queued_for_write[:large]
-    return unless large
+    return unless ( staged = file.queued_for_write[:original] )
 
-    self.width, self.height = FastImage.size( large.path )
+    self.width, self.height = FastImage.size( staged.path )
   end
 
   # Publishing requires alt text on the cover, so clearing it here would make
