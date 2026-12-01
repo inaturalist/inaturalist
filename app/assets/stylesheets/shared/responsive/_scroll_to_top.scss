@@ -26,9 +26,8 @@ a.scroll-to-top {
     visibility: visible;
   }
 
-  .glyphicon {
-    top: 0;
-    left: 1px;
-    line-height: 1;
+  // Optical centering: the chevron reads low when mathematically centered.
+  .fa {
+    transform: translateY( -1px );
   }
 }
