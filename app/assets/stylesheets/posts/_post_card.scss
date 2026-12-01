@@ -1,5 +1,6 @@
 @import "breakpoints";
 @import "colors";
+@import "post_card_row";
 
 .post-card {
   display: flex;
@@ -56,4 +57,8 @@
   @media ( max-width: $md-max ) {
     font-size: 0.8125rem;
   }
+}
+
+.post-card--list {
+  @include post-card-row;
 }

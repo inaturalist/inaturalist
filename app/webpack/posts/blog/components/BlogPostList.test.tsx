@@ -1,0 +1,221 @@
+import React from "react";
+import {
+  act, fireEvent, render, screen, waitFor
+} from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import BlogPostList from "./BlogPostList";
+import { BlogPost, BlogPostListProps } from "../types";
+
+const makePosts = ( count: number, start = 1 ): BlogPost[] => Array.from(
+  { length: count },
+  ( _v, i ) => ( {
+    id: start + i,
+    title: `Post ${start + i}`,
+    path: `/blog/${start + i}-post`,
+    published_at: "2026-05-04T12:00:00Z"
+  } )
+);
+
+const categories = [
+  { id: 1, label: "Stories", slug: "stories" },
+  { id: 2, label: "Science", slug: "science" }
+];
+
+const mockFetch = ( posts: BlogPost[], total: number ) => {
+  global.fetch = jest.fn( ( ) => Promise.resolve( {
+    json: ( ) => Promise.resolve( posts ),
+    headers: { get: ( ) => String( total ) }
+  } ) ) as unknown as typeof fetch;
+};
+
+const fetchedParams = ( call = 0 ) => new URLSearchParams(
+  ( global.fetch as jest.Mock ).mock.calls[call][0].split( "?" )[1]
+);
+
+const renderList = ( props: Partial<BlogPostListProps> = {} ) => render(
+  <BlogPostList
+    initialPosts={makePosts( 9 )}
+    totalEntries={9}
+    categories={categories}
+    {...props}
+  />
+);
+
+const cardTitles = ( ) => Array.from( document.querySelectorAll( ".post-card__title" ) )
+  .map( el => el.textContent );
+
+describe( "BlogPostList", ( ) => {
+  beforeEach( ( ) => {
+    window.history.replaceState( null, "", "/blog" );
+    ( global as unknown as { I18n: { t: unknown } } ).I18n.t = (
+      key: string,
+      opts?: Record<string, unknown>
+    ) => ( opts ? `${key} ${JSON.stringify( opts )}` : key );
+  } );
+
+  it( "renders the seeded posts without fetching", ( ) => {
+    mockFetch( [], 0 );
+    renderList( );
+    expect( cardTitles( ) ).toHaveLength( 9 );
+    expect( global.fetch ).not.toHaveBeenCalled( );
+  } );
+
+  describe( "category chips", ( ) => {
+    it( "filters in place when a chip is picked", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( );
+      const all = screen.getByRole( "button", { name: "views.posts.blog_list.all" } );
+      const stories = screen.getByRole( "button", { name: "Stories" } );
+      expect( all ).toHaveAttribute( "aria-pressed", "true" );
+      await userEvent.click( stories );
+      await waitFor( ( ) => expect( cardTitles( ) ).toEqual( ["Post 50", "Post 51"] ) );
+      expect( stories ).toHaveAttribute( "aria-pressed", "true" );
+      expect( all ).toHaveAttribute( "aria-pressed", "false" );
+      expect( fetchedParams( ).get( "category" ) ).toEqual( "stories" );
+      expect( fetchedParams( ).get( "page" ) ).toEqual( "1" );
+      expect( fetchedParams( ).get( "per_page" ) ).toEqual( "9" );
+      expect( fetchedParams( ).get( "skip_body" ) ).toEqual( "true" );
+      expect( window.location.pathname ).toEqual( "/blog" );
+    } );
+
+    it( "keeps the category in the URL on category pages", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( { syncUrl: "category", category: "science" } );
+      expect( screen.getByRole( "button", { name: "Science" } ) ).toHaveAttribute( "aria-pressed", "true" );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      expect( window.location.pathname ).toEqual( "/blog/category/stories" );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.all" } ) );
+      expect( window.location.pathname ).toEqual( "/blog/category/all" );
+      await waitFor( ( ) => expect( fetchedParams( 1 ).has( "category" ) ).toBe( false ) );
+    } );
+
+    it( "hides the chips when there are no categories", ( ) => {
+      renderList( { categories: [] } );
+      expect( screen.queryByRole( "button", { name: "views.posts.blog_list.all" } ) ).toBeNull( );
+    } );
+  } );
+
+  describe( "load more", ( ) => {
+    it( "appends the next page, moves focus to it and hides at the end", async ( ) => {
+      mockFetch( makePosts( 3, 10 ), 12 );
+      renderList( { totalEntries: 12, category: "stories" } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( cardTitles( ) ).toHaveLength( 12 ) );
+      expect( fetchedParams( ).get( "page" ) ).toEqual( "2" );
+      expect( fetchedParams( ).get( "category" ) ).toEqual( "stories" );
+      expect( screen.getByRole( "link", { name: /Post 10/ } ) ).toHaveFocus( );
+      expect( screen.queryByRole( "button", { name: "views.posts.blog_list.load_more" } ) ).toBeNull( );
+    } );
+
+    it( "isn't shown when every post is loaded", ( ) => {
+      renderList( );
+      expect( screen.queryByRole( "button", { name: "views.posts.blog_list.load_more" } ) ).toBeNull( );
+    } );
+  } );
+
+  describe( "grid/list toggle", ( ) => {
+    it( "switches the layout", async ( ) => {
+      renderList( { showLayoutToggle: true } );
+      const grid = screen.getByRole( "button", { name: "views.posts.blog_list.grid_view" } );
+      const list = screen.getByRole( "button", { name: "views.posts.blog_list.list_view" } );
+      expect( grid ).toHaveAttribute( "aria-pressed", "true" );
+      expect( document.querySelector( ".post-list" ) ).toHaveClass( "post-list--grid" );
+      await userEvent.click( list );
+      expect( list ).toHaveAttribute( "aria-pressed", "true" );
+      expect( grid ).toHaveAttribute( "aria-pressed", "false" );
+      expect( document.querySelector( ".post-list" ) ).toHaveClass( "post-list--list" );
+      expect( document.querySelectorAll( ".post-card--list" ) ).toHaveLength( 9 );
+    } );
+
+    it( "starts from the default layout", ( ) => {
+      renderList( { showLayoutToggle: true, defaultLayout: "list" } );
+      expect( screen.getByRole( "button", { name: "views.posts.blog_list.list_view" } ) )
+        .toHaveAttribute( "aria-pressed", "true" );
+    } );
+
+    it( "isn't shown unless asked for", ( ) => {
+      renderList( );
+      expect( screen.queryByRole( "button", { name: "views.posts.blog_list.grid_view" } ) ).toBeNull( );
+    } );
+
+    it( "sits in the title row with the page heading", ( ) => {
+      renderList( { showLayoutToggle: true, title: "Identifier Profiles" } );
+      const heading = screen.getByRole( "heading", { level: 1, name: "Identifier Profiles" } );
+      const toggle = screen.getByRole( "group", { name: "views.posts.blog_list.view" } );
+      expect( heading.parentElement ).toBe( toggle.parentElement );
+    } );
+  } );
+
+  it( "groups the chips as a category filter", ( ) => {
+    renderList( );
+    expect( screen.getByRole( "group", { name: "views.posts.blog_list.filter_by_category" } ) )
+      .toContainElement( screen.getByRole( "button", { name: "Stories" } ) );
+  } );
+
+  it( "renders no heading without a title", ( ) => {
+    renderList( { showLayoutToggle: true } );
+    expect( screen.queryByRole( "heading" ) ).toBeNull( );
+  } );
+
+  describe( "search", ( ) => {
+    beforeEach( ( ) => jest.useFakeTimers( ) );
+    afterEach( ( ) => jest.useRealTimers( ) );
+
+    const type = ( text: string ) => fireEvent.change( screen.getByRole( "searchbox" ), {
+      target: { value: text }
+    } );
+    const wait = ( ms: number ) => act( ( ) => { jest.advanceTimersByTime( ms ); } );
+
+    it( "fetches once typing pauses and syncs ?q=", async ( ) => {
+      mockFetch( makePosts( 1, 70 ), 1 );
+      renderList( { showSearch: true, syncUrl: "search", categories: [] } );
+      expect( screen.getByRole( "search" ) ).toBeInTheDocument( );
+      type( "her" );
+      wait( 100 );
+      type( "heron" );
+      wait( 299 );
+      expect( global.fetch ).not.toHaveBeenCalled( );
+      wait( 1 );
+      expect( global.fetch ).toHaveBeenCalledTimes( 1 );
+      expect( fetchedParams( ).get( "q" ) ).toEqual( "heron" );
+      expect( window.location.search ).toEqual( "?q=heron" );
+      await waitFor( ( ) => expect( cardTitles( ) ).toEqual( ["Post 70"] ) );
+    } );
+
+    it( "keeps ?tag= alongside the query", async ( ) => {
+      mockFetch( [], 0 );
+      renderList( {
+        showSearch: true, syncUrl: "search", categories: [], tag: "rivers"
+      } );
+      type( "weed" );
+      wait( 300 );
+      expect( fetchedParams( ).get( "tag" ) ).toEqual( "rivers" );
+      expect( window.location.search ).toEqual( "?q=weed&tag=rivers" );
+    } );
+
+    it( "shows an empty state when nothing matches", async ( ) => {
+      mockFetch( [], 0 );
+      renderList( { showSearch: true, categories: [] } );
+      type( "zzz" );
+      wait( 300 );
+      await waitFor( ( ) => expect(
+        screen.getByText( /views\.posts\.blog_list\.no_results/ )
+      ).toHaveTextContent( "zzz" ) );
+    } );
+  } );
+
+  describe( "count", ( ) => {
+    it( "announces the total", ( ) => {
+      renderList( { showCount: true, totalEntries: 42 } );
+      const status = screen.getByRole( "status" );
+      expect( status ).toHaveAttribute( "aria-live", "polite" );
+      expect( status ).toHaveTextContent( "views.posts.blog_list.count {\"count\":42}" );
+    } );
+
+    it( "names the tag", ( ) => {
+      renderList( { showCount: true, totalEntries: 3, tag: "rivers" } );
+      expect( screen.getByRole( "status" ) )
+        .toHaveTextContent( "views.posts.blog_list.count_tagged {\"count\":3,\"tag\":\"rivers\"}" );
+    } );
+  } );
+} );
