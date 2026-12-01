@@ -54,9 +54,10 @@ class Post < ApplicationRecord
   belongs_to :cover_image, class_name: "PostImage", optional: true
   belongs_to :blog_category, optional: true
 
-  # The user saving the post, set by the controller. Only their unclaimed
-  # PostImages can be claimed by the post (see sync_post_images).
-  attr_accessor :editor
+  # The user saving the post, set by the controller; the author when nothing
+  # sets it (console, scripts). Only their unclaimed PostImages can be claimed
+  # by the post (see sync_post_images).
+  attr_writer :editor
 
   validates_length_of :title, in: 1..2000
   validates_length_of :body, in: 1..1_000_000
@@ -202,6 +203,10 @@ class Post < ApplicationRecord
     return unless parent_type == "Site" && blog_category && blog_category.site_id != parent_id
 
     errors.add( :blog_category, :must_belong_to_post_site )
+  end
+
+  def editor
+    @editor || user
   end
 
   def cover_image_belongs_to_post

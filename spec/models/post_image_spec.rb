@@ -47,13 +47,13 @@ describe PostImage do
   end
 
   describe "orphaned" do
-    it "includes images never claimed by a post after 24 hours" do
-      orphan = PostImage.make!( post: nil, created_at: 25.hours.ago )
+    it "includes images never claimed by a post after 7 days" do
+      orphan = PostImage.make!( post: nil, created_at: 8.days.ago )
       expect( PostImage.orphaned ).to include orphan
     end
 
-    it "excludes unclaimed images younger than 24 hours" do
-      recent = PostImage.make!( post: nil, created_at: 23.hours.ago )
+    it "excludes unclaimed images younger than 7 days" do
+      recent = PostImage.make!( post: nil, created_at: 6.days.ago )
       expect( PostImage.orphaned ).not_to include recent
     end
 

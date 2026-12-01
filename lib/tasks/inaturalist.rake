@@ -265,7 +265,7 @@ namespace :inaturalist do
     end
   end
 
-  desc "Delete post images never claimed by a post, 24 hours after upload"
+  desc "Delete post images never claimed by a post, 7 days after upload"
   task :delete_orphaned_post_images, [:log_task_name] => :environment do | _, args |
     # Unlike the other cleanup tasks this one always logs, since a failed
     # delete is rescued below and would otherwise go unrecorded

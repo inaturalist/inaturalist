@@ -16,21 +16,21 @@ describe "inaturalist:delete_orphaned_post_images" do
     task.reenable
   end
 
-  it "deletes images never claimed by a post 24 hours after upload" do
-    orphan = PostImage.make!( post: nil, created_at: 25.hours.ago )
+  it "deletes images never claimed by a post 7 days after upload" do
+    orphan = PostImage.make!( post: nil, created_at: 8.days.ago )
     task.invoke
     expect( PostImage.find_by_id( orphan.id ) ).to be_nil
   end
 
   it "deletes the orphan's files" do
-    orphan = PostImage.make!( post: nil, created_at: 25.hours.ago )
+    orphan = PostImage.make!( post: nil, created_at: 8.days.ago )
     expect_any_instance_of( Paperclip::Attachment ).to receive( :queue_all_for_delete ).and_call_original
     task.invoke
     expect( PostImage.find_by_id( orphan.id ) ).to be_nil
   end
 
-  it "keeps unclaimed images younger than 24 hours" do
-    recent = PostImage.make!( post: nil, created_at: 23.hours.ago )
+  it "keeps unclaimed images younger than 7 days" do
+    recent = PostImage.make!( post: nil, created_at: 6.days.ago )
     task.invoke
     expect( PostImage.find_by_id( recent.id ) ).not_to be_nil
   end
@@ -46,7 +46,7 @@ describe "inaturalist:delete_orphaned_post_images" do
 
     it "logs how many images were deleted" do
       allow( TaskLogger ).to receive( :new ).and_return( task_logger )
-      PostImage.make!( post: nil, created_at: 25.hours.ago )
+      PostImage.make!( post: nil, created_at: 8.days.ago )
       expect( task_logger ).to receive( :info ).with( "Deleted 1 orphaned post images" )
       task.invoke
     end
@@ -67,7 +67,7 @@ describe "inaturalist:delete_orphaned_post_images" do
 
     it "logs each failed delete as an error and carries on" do
       allow( TaskLogger ).to receive( :new ).and_return( task_logger )
-      orphans = [26, 25].map {| hours | PostImage.make!( post: nil, created_at: hours.hours.ago ) }
+      orphans = [9, 8].map {| days | PostImage.make!( post: nil, created_at: days.days.ago ) }
       allow_any_instance_of( PostImage ).to receive( :destroy ).and_raise( "storage is down" )
       expect( Rails.logger ).not_to receive( :error )
       orphans.each do | orphan |

@@ -19,8 +19,9 @@ class PostImage < ApplicationRecord
 
   # Uploads start unclaimed (post_id NULL) until a post that uses them is
   # saved; ones never claimed are deleted by
-  # inaturalist:delete_orphaned_post_images
-  scope :orphaned, -> { where( post_id: nil ).where( "created_at < ?", 24.hours.ago ) }
+  # inaturalist:delete_orphaned_post_images. A week, so a post left open
+  # unsaved for a few days doesn't lose its images.
+  scope :orphaned, -> { where( post_id: nil ).where( "created_at < ?", 7.days.ago ) }
 
   FILE_OPTIONS = {
     styles: proc {| attachment |

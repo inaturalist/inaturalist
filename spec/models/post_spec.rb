@@ -399,9 +399,23 @@ describe Post do
       expect( post.errors.added?( :cover_image, :must_be_one_of_the_post_images ) ).to be true
     end
 
-    it "can't be an unclaimed image without an editor" do
+    it "can be an unclaimed image uploaded by the author when no editor is set" do
       post.cover_image = PostImage.make!( user: post.user, post: nil )
-      expect( post ).not_to be_valid
+      expect( post ).to be_valid
+    end
+  end
+
+  describe "editor" do
+    let( :post ) { Post.make!( :draft, parent: Site.make! ) }
+
+    it "is the post's author by default" do
+      expect( post.editor ).to eq post.user
+    end
+
+    it "is the user it was set to" do
+      other_user = User.make!
+      post.editor = other_user
+      expect( post.editor ).to eq other_user
     end
   end
 
@@ -472,9 +486,15 @@ describe Post do
       expect( image.reload.post ).to eq other_post
     end
 
-    it "doesn't claim anything without an editor" do
-      image = PostImage.make!( user: editor )
+    it "claims the author's unclaimed images when no editor is set" do
+      image = PostImage.make!( user: post.user )
       post.update!( body: body_with( image ) )
+      expect( image.reload.post ).to eq post
+    end
+
+    it "doesn't claim the author's unclaimed images when someone else is the editor" do
+      image = PostImage.make!( user: post.user )
+      save_as( User.make!, post, body: body_with( image ) )
       expect( image.reload.post ).to be_nil
     end
 
