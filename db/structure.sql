@@ -1520,10 +1520,15 @@ CREATE TABLE public.exemplar_identification_scores (
     exemplar_identification_id bigint NOT NULL,
     status character varying NOT NULL,
     self_contained_score smallint,
+    self_contained_vote_sum smallint,
     readability_score smallint,
+    readability_vote_sum smallint,
     id_help_score smallint,
+    id_help_vote_sum smallint,
     cool_fact_score smallint,
+    cool_fact_vote_sum smallint,
     flags text[] DEFAULT '{}'::text[] NOT NULL,
+    raw_votes json,
     filter_model character varying,
     score_model character varying,
     prompt_version character varying,
@@ -12632,7 +12637,6 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20261103180000'),
 ('20261111160000'),
 ('20261111160100'),
-('20261113120000'),
-('20261130120000');
+('20261113120000');
 
 
