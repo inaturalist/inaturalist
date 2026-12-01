@@ -379,7 +379,7 @@ $post-column: 720px;
   flex: 1 1 auto;
   min-width: 0;
 
-  &[open] summary svg {
+  &[open] summary .fa {
     transform: rotate( 180deg );
   }
 
@@ -582,6 +582,17 @@ $post-column: 720px;
   min-height: 44px;
   font-size: 1rem;
   font-weight: 700;
+}
+
+.post-article__back .fa,
+.post-comments__details summary .fa,
+.post-other-posts__archive .fa {
+  font-size: 0.75em;
+
+  // Underlines don't propagate into inline-blocks; keeps the link underline off the glyph.
+  &::before {
+    display: inline-block;
+  }
 }
 
 .post-other-posts__cards {

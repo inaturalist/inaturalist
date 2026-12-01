@@ -12,7 +12,7 @@
   %article.post-article{ "aria-labelledby": "post-title" }
     .post-article__header
       = link_to back_path, class: "post-article__back" do
-        = icon_svg( "arrow-left" )
+        %i.fa.fa-arrow-left{ "aria-hidden": true }
         = back_label
       - if category.present?
         %p.post-article__category= category
@@ -51,7 +51,7 @@
             %summary
               %span.post-comments__read= t( "views.posts.show_blog.read_all_comments", count: comments.size )
               %span.post-comments__hide= t( "views.posts.show_blog.hide_comments" )
-              = icon_svg( "chevron-down" )
+              %i.fa.fa-chevron-down{ "aria-hidden": true }
             %ol.post-comments__list
               = render partial: "posts/post_comment", collection: comments
             = comment_form
@@ -72,7 +72,7 @@
       %h2#post-other-posts-heading= other_heading
       = link_to archive_path, class: "post-other-posts__archive" do
         = archive_label
-        = icon_svg( "arrow-right" )
+        %i.fa.fa-arrow-right{ "aria-hidden": true }
       %ul.post-other-posts__cards
         - other_posts.each do | other |
           %li= render "posts/post_card", post: other, blog_root: blog_root
