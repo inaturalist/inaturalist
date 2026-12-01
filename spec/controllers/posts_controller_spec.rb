@@ -709,6 +709,19 @@ describe PostsController, "show for a blog post" do
       expect( assigns( :shareable_image_url ) ).to include cover.file.url( :large ).split( "?" ).first
     end
 
+    it "includes the cover's dimensions" do
+      add_cover( blog_post, width: 1024, height: 538 )
+      show
+      expect( html.at_css( "meta[property='og:image:width']" )["content"] ).to eq "1024"
+      expect( html.at_css( "meta[property='og:image:height']" )["content"] ).to eq "538"
+    end
+
+    it "omits dimensions the cover doesn't have" do
+      add_cover( blog_post, width: nil, height: nil )
+      show
+      expect( html.at_css( "meta[property^='og:image:']" ) ).to be_nil
+    end
+
     it "falls back to the first body image without a cover" do
       post = Post.make!( parent: site, user: author, body: "<img src='https://example.org/a.png'>" )
       show( post )
