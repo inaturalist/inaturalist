@@ -706,7 +706,7 @@ describe PostsController, "show for a blog post" do
     it "uses the cover image for og:image" do
       cover = add_cover( blog_post )
       show
-      expect( assigns( :shareable_image_url ) ).to include cover.file.url( :original ).split( "?" ).first
+      expect( assigns( :shareable_image_url ) ).to include cover.file.url( :large ).split( "?" ).first
     end
 
     it "falls back to the first body image without a cover" do

@@ -107,7 +107,7 @@ class PostsController < ApplicationController
       format.html do
         user_viewed_updates_for( @post ) if logged_in?
         @observations = @post.observations.order_by( "observed_on" )
-        @shareable_image_url = helpers.image_url( @post.cover_image.file.url( :original ) ) if @post.cover_image
+        @shareable_image_url = helpers.image_url( @post.cover_image.file.url( :large ) ) if @post.cover_image
         @shareable_image_url ||= @post.body[/img.+?src=["'](.+?)["']/, 1] if @post.body
         @shareable_image_url ||= case @post.parent_type
         when "Project"
