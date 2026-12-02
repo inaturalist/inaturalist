@@ -82,6 +82,17 @@ $post-list-divider: #e6e6e6;
   }
 }
 
+@property --post-list-chips-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes post-list-chips-fade {
+  from { --post-list-chips-fade: 96px; }
+  to { --post-list-chips-fade: 0px; }
+}
+
 .post-list-chips {
   display: flex;
   flex-wrap: wrap;
@@ -90,8 +101,13 @@ $post-list-divider: #e6e6e6;
   @media ( max-width: $md-max ) and ( pointer: coarse ) {
     flex-wrap: nowrap;
     gap: 8px;
+    margin: 0 -16px;
+    padding: 0 16px;
     overflow-x: auto;
     scrollbar-width: none;
+    mask-image: linear-gradient( to right, black calc( 100% - var( --post-list-chips-fade ) ), transparent calc( 100% - var( --post-list-chips-fade ) / 4 ) );
+    animation: post-list-chips-fade linear both;
+    animation-timeline: scroll( self inline );
   }
 }
 
