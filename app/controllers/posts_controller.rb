@@ -241,8 +241,8 @@ class PostsController < ApplicationController
   end
 
   def search
-    if FeatureFlagging.enabled?( :blog_V2_search, current_user )
-      @posts = PostSearch.new(
+    @posts = if FeatureFlagging.enabled?( :blog_v2_search, current_user )
+      PostSearch.new(
         q: params[:q],
         parent_type: @parent.class.polymorphic_name,
         parent_id: @parent.id,
@@ -250,9 +250,9 @@ class PostsController < ApplicationController
         per_page: limited_per_page
       ).results
     else
-      @posts = Post.not_flagged_as_spam.
-       published.dbsearch( @parent, params[:q] ).
-       page( params[:page] ).per_page( limited_per_page )
+      Post.not_flagged_as_spam.
+        published.dbsearch( @parent, params[:q] ).
+        page( params[:page] ).per_page( limited_per_page )
     end
     pagination_headers_for @posts
     respond_to do | format |

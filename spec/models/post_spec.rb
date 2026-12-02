@@ -228,6 +228,18 @@ describe Post do
     end
   end
 
+  describe "dbsearch" do
+    it "matches the title or body within the parent" do
+      user = User.make!
+      post1 = Post.make!( title: "nonsense title", body: "this is a test", parent: user )
+      post2 = Post.make!( title: "this is a test", body: "nonsense body", parent: user )
+      Post.make!( title: "this is a test", body: "elsewhere", parent: User.make! )
+      expect( Post.dbsearch( user, "test" ) ).to contain_exactly( post1, post2 )
+      expect( Post.dbsearch( user, "title" ) ).to eq [post1]
+      expect( Post.dbsearch( user, "body" ) ).to eq [post2]
+    end
+  end
+
   def journal_post( attrs = {} )
     author = User.make!
     Post.make( { user: author, parent: author }.merge( attrs ) )

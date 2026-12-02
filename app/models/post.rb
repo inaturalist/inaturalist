@@ -69,6 +69,10 @@ class Post < ApplicationRecord
 
   scope :published, -> { where( "published_at IS NOT NULL" ) }
   scope :unpublished, -> { where( "published_at IS NULL" ) }
+  # SQL search for PostsController#search while blog_v2_search is off
+  scope :dbsearch, lambda {| parent, q |
+    where( parent: parent ).where( "posts.title ILIKE ? OR posts.body ILIKE ?", "%#{q}%", "%#{q}%" )
+  }
   scope :featured, -> { where( parent_type: "Site" ).where.not( featured_at: nil ).order( featured_at: :desc ) }
   scope :mobile_featured, lambda {
     where( parent_type: "Site" ).where.not( mobile_featured_at: nil ).order( mobile_featured_at: :desc )
