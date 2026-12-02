@@ -30,7 +30,7 @@ describe ExemplarIdentificationScoringRun do
 
   def write_results( *lines )
     headers = %w(id status) + ExemplarIdentificationScoringRun::SCORE_COLUMNS +
-      %w(flags raw_votes error filter_model score_model prompt_version)
+      %w(flags error filter_model score_model prompt_version)
     CSV.open( run.results_path, "wb" ) do | csv |
       csv << headers
       lines.each {| line | csv << headers.map {| header | line[header] } }
@@ -52,15 +52,10 @@ describe ExemplarIdentificationScoringRun do
       "id" => identification_id( score ),
       "status" => ExemplarIdentificationScore::SCORED,
       "self_contained_score" => 3,
-      "self_contained_vote_sum" => 9,
       "readability_score" => 2,
-      "readability_vote_sum" => 6,
       "id_help_score" => 1,
-      "id_help_vote_sum" => 4,
       "cool_fact_score" => 0,
-      "cool_fact_vote_sum" => 0,
       "flags" => "field_mark;similar_species",
-      "raw_votes" => { "SC" => [3, 3, 3] }.to_json,
       "filter_model" => "filter-a",
       "score_model" => "model-a",
       "prompt_version" => "v1"
@@ -71,7 +66,7 @@ describe ExemplarIdentificationScoringRun do
     {
       "id" => identification_id( score ),
       "status" => ExemplarIdentificationScore::FAILED,
-      "error" => "incomplete: 2 of 3 runs returned"
+      "error" => "missing from the scoring output"
     }
   end
 
@@ -160,10 +155,8 @@ describe ExemplarIdentificationScoringRun do
       score.reload
       expect( score.status ).to eq ExemplarIdentificationScore::SCORED
       expect( score.self_contained_score ).to eq 3
-      expect( score.self_contained_vote_sum ).to eq 9
       expect( score.cool_fact_score ).to eq 0
       expect( score.flags ).to eq %w(field_mark similar_species)
-      expect( score.raw_votes ).to eq( { "SC" => [3, 3, 3] } )
       expect( score.score_model ).to eq "model-a"
       expect( score.scored_at ).not_to be_nil
       expect( score.last_error ).to be_nil
@@ -205,9 +198,9 @@ describe ExemplarIdentificationScoringRun do
       score.reload
       expect( score.status ).to eq ExemplarIdentificationScore::PENDING
       expect( score.attempts ).to eq 1
-      expect( score.last_error ).to eq "incomplete: 2 of 3 runs returned"
+      expect( score.last_error ).to eq "missing from the scoring output"
       expect( rejects( run.import_rejects_path ) ).to eq [
-        [identification_id( score ).to_s, "retried", "attempt 1 of 3: incomplete: 2 of 3 runs returned"]
+        [identification_id( score ).to_s, "retried", "attempt 1 of 3: missing from the scoring output"]
       ]
     end
 
@@ -220,7 +213,7 @@ describe ExemplarIdentificationScoringRun do
       expect( score.status ).to eq ExemplarIdentificationScore::FAILED
       expect( score.attempts ).to eq ExemplarIdentificationScoringRun::MAX_ATTEMPTS
       expect( rejects( run.import_rejects_path ) ).to eq [
-        [identification_id( score ).to_s, "failed", "attempt 3 of 3: incomplete: 2 of 3 runs returned"]
+        [identification_id( score ).to_s, "failed", "attempt 3 of 3: missing from the scoring output"]
       ]
     end
 

@@ -225,7 +225,6 @@ class ExemplarIdentificationScoreBackfill
     attributes.merge(
       "status" => line["status"],
       "flags" => line["flags"].to_s.split( ExemplarIdentificationScoringRun::FLAG_SEPARATOR ),
-      "raw_votes" => line["raw_votes"].presence && JSON.parse( line["raw_votes"] ),
       "filter_model" => line["filter_model"].presence,
       "score_model" => line["score_model"].presence,
       "prompt_version" => line["prompt_version"].presence,

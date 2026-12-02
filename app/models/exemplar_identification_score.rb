@@ -30,14 +30,9 @@ class ExemplarIdentificationScore < ApplicationRecord
 
   RESULT_ATTRIBUTES = %w(
     self_contained_score
-    self_contained_vote_sum
     readability_score
-    readability_vote_sum
     id_help_score
-    id_help_vote_sum
     cool_fact_score
-    cool_fact_vote_sum
-    raw_votes
     filter_model
     score_model
     prompt_version
