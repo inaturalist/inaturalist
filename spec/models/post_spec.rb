@@ -270,20 +270,83 @@ describe Post do
     it "is invalid on a non-Site post" do
       post = journal_post( blog_category: category )
       expect( post ).not_to be_valid
-      expect( post.errors.added?( :blog_category_id, :only_allowed_on_site_posts ) ).to be true
+      expect( post.errors.added?( :blog_category_id, :not_available_on_this_post ) ).to be true
+    end
+
+    it "is invalid on a post for a site other than the default" do
+      other_site = Site.make!
+      post = Post.make( parent: other_site, blog_category: BlogCategory.make!( site: other_site ) )
+      expect( post ).not_to be_valid
+      expect( post.errors.added?( :blog_category_id, :not_available_on_this_post ) ).to be true
     end
   end
 
   describe "featured flags" do
-    it "are valid on a Site post" do
-      expect( Post.make( parent: Site.make!, featured_at: Time.now, mobile_featured_at: Time.now ) ).to be_valid
+    it "are valid on a default site post" do
+      expect( Post.make( parent: Site.default, featured_at: Time.now, mobile_featured_at: Time.now ) ).to be_valid
     end
 
     it "are invalid on a non-Site post" do
       %i[featured_at mobile_featured_at].each do | attr |
         post = journal_post( attr => Time.now )
         expect( post ).not_to be_valid
-        expect( post.errors.added?( attr, :only_allowed_on_site_posts ) ).to be true
+        expect( post.errors.added?( attr, :not_available_on_this_post ) ).to be true
+      end
+    end
+
+    it "are invalid on a post for a site other than the default" do
+      %i[featured_at mobile_featured_at].each do | attr |
+        post = Post.make( parent: Site.make!, attr => Time.now )
+        expect( post ).not_to be_valid
+        expect( post.errors.added?( attr, :not_available_on_this_post ) ).to be true
+      end
+    end
+
+    describe "featured=" do
+      let( :post ) { Post.make( parent: Site.make! ) }
+
+      it "sets featured_at to now when checked" do
+        post.featured = "1"
+        expect( post.featured_at ).to be_within( 5.seconds ).of( Time.now )
+        expect( post.featured ).to be true
+      end
+
+      it "keeps an existing featured_at when checked again" do
+        original = 3.days.ago.change( usec: 0 )
+        post.featured_at = original
+        post.featured = "1"
+        expect( post.featured_at ).to eq original
+      end
+
+      it "clears featured_at when unchecked" do
+        post.featured_at = Time.now
+        post.featured = "0"
+        expect( post.featured_at ).to be_nil
+        expect( post.featured ).to be false
+      end
+    end
+
+    describe "mobile_featured=" do
+      let( :post ) { Post.make( parent: Site.make! ) }
+
+      it "sets mobile_featured_at to now when checked" do
+        post.mobile_featured = "1"
+        expect( post.mobile_featured_at ).to be_within( 5.seconds ).of( Time.now )
+        expect( post.mobile_featured ).to be true
+      end
+
+      it "keeps an existing mobile_featured_at when checked again" do
+        original = 3.days.ago.change( usec: 0 )
+        post.mobile_featured_at = original
+        post.mobile_featured = "1"
+        expect( post.mobile_featured_at ).to eq original
+      end
+
+      it "clears mobile_featured_at when unchecked" do
+        post.mobile_featured_at = Time.now
+        post.mobile_featured = "0"
+        expect( post.mobile_featured_at ).to be_nil
+        expect( post.mobile_featured ).to be false
       end
     end
   end
@@ -346,7 +409,7 @@ describe Post do
   end
 
   describe "featured scopes" do
-    let( :site ) { Site.make! }
+    let( :site ) { Site.default }
 
     it "returns featured Site posts, newest featured first" do
       older = Post.make!( parent: site, featured_at: 2.days.ago )
@@ -373,6 +436,175 @@ describe Post do
 
       it "uses the partial index for mobile_featured" do
         expect( site.posts.mobile_featured.limit( 5 ).explain ).to include "index_posts_on_site_mobile_featured"
+      end
+    end
+  end
+
+  describe "as_indexed_json" do
+    it "indexes the post's fields" do
+      author = User.make!( login: "indexedauthor", name: "Indexed Author" )
+      post = Post.make!( user: author, parent: author, title: "A title", locale: "es", tag_list: ["Fungi"] )
+      Comment.make!( parent: post )
+      json = post.as_indexed_json
+      expect( json ).to include(
+        id: post.id,
+        uuid: post.uuid,
+        parent_type: "User",
+        parent_id: author.id,
+        title: "A title",
+        tags: ["fungi"],
+        published: true,
+        spam: false,
+        locale: "es",
+        comments_count: 1,
+        published_at: post.published_at
+      )
+      expect( json[:user] ).to eq( id: author.id, login: "indexedauthor", name: "Indexed Author", spammer: false )
+      expect( json ).not_to have_key( :blog_category_id )
+    end
+
+    describe "site_id" do
+      it "is the site for a Site post" do
+        site = Site.make!
+        post = Post.make!( parent: site )
+        expect( post.as_indexed_json[:site_id] ).to eq site.id
+      end
+
+      it "is the author's site for a User post" do
+        site = Site.make!
+        author = User.make!( site: site )
+        post = Post.make!( user: author, parent: author )
+        expect( post.as_indexed_json[:site_id] ).to eq site.id
+      end
+
+      it "is nil for a Project post" do
+        project = Project.make!
+        post = Post.make!( user: project.user, parent: project )
+        expect( post.as_indexed_json[:site_id] ).to be_nil
+      end
+    end
+
+    describe "body" do
+      it "strips HTML and script content, keeping words apart" do
+        html = "<p>First<br>line</p><script>alert('x')</script><p>Second <b>line</b></p>"
+        post = journal_post( body: html ).tap( &:save! )
+        expect( post.as_indexed_json[:body] ).to eq "First line Second line"
+      end
+
+      it "indexes a nil body as empty" do
+        post = journal_post.tap( &:save! )
+        post.update_column( :body, nil )
+        json = post.as_indexed_json
+        expect( json[:body] ).to eq ""
+        expect( json[:body_excerpt] ).to eq ""
+      end
+
+      it "caps the indexed text and keeps a short excerpt" do
+        post = journal_post( body: "word " * 30_000 ).tap( &:save! )
+        json = post.as_indexed_json
+        expect( json[:body].length ).to eq Post::INDEXED_BODY_MAX_LENGTH
+        expect( json[:body_excerpt].length ).to be <= Post::BODY_EXCERPT_LENGTH
+      end
+    end
+
+    it "marks drafts unpublished" do
+      post = journal_post( published_at: nil ).tap( &:save! )
+      expect( post.as_indexed_json[:published] ).to be false
+    end
+
+    it "marks posts flagged as spam" do
+      post = journal_post.tap( &:save! )
+      Flag.make!( flaggable: post, flag: Flag::SPAM )
+      expect( post.as_indexed_json[:spam] ).to be true
+    end
+
+    it "marks posts by spammers" do
+      post = journal_post.tap( &:save! )
+      post.user.update_column( :spammer, true )
+      json = post.as_indexed_json
+      expect( json[:user][:spammer] ).to be true
+      expect( json[:spam] ).to be false
+    end
+
+    it "counts comments for a batch in one query" do
+      with_comments = journal_post.tap( &:save! )
+      2.times { Comment.make!( parent: with_comments ) }
+      without_comments = journal_post.tap( &:save! )
+      batch = Post.where( id: [with_comments.id, without_comments.id] ).to_a
+      Post.prepare_batch_for_index( batch )
+      counts = batch.to_h {| post | [post.id, post.as_indexed_json[:comments_count]] }
+      expect( counts ).to eq( with_comments.id => 2, without_comments.id => 0 )
+    end
+  end
+
+  describe "posts index" do
+    it "does not use dynamic mappings" do
+      expect( Post.mappings.to_hash[:dynamic] ).to be false
+    end
+
+    it "keeps the body in _source without storing it separately" do
+      mapping = Post.mappings.to_hash
+      expect( mapping ).not_to have_key( :_source )
+      expect( mapping[:properties][:body] ).not_to have_key( :store )
+    end
+
+    describe "documents" do
+      before { enable_elastic_indexing( Post, use_transactional_fixtures: false ) }
+
+      it "have the body in _source" do
+        post = journal_post( body: "<p>A pangolin crossed the road.</p>" ).tap( &:save! )
+        Post.elastic_index!( ids: [post.id] )
+        expect( Post.elastic_get( post.id )["_source"]["body"] ).to eq "A pangolin crossed the road."
+      end
+    end
+  end
+
+  describe "prune_batch_for_index" do
+    it "drops trips" do
+      post = journal_post.tap( &:save! )
+      trip = Trip.make!
+      expect( Post.prune_batch_for_index( [post, trip] ) ).to eq [post]
+    end
+  end
+
+  describe "elastic_index!" do
+    it "does not index a trip" do
+      trip = Trip.make!
+      expect( trip.__elasticsearch__ ).not_to receive( :index_document )
+      expect { trip.elastic_index! }.not_to raise_error
+    end
+  end
+
+  describe "with Elasticsearch callbacks off" do
+    # Run this file with E2E_EAGER_LOAD=true to check the eager load order
+    it "installs no Elasticsearch commit callbacks" do
+      elastic_callbacks = Post._commit_callbacks.select do | callback |
+        callback.raw_filter.is_a?( Proc ) &&
+          callback.raw_filter.source_location.first.end_with?( "elastic_model/acts_as_elastic_model.rb" )
+      end
+      expect( elastic_callbacks ).to be_empty
+    end
+
+    describe "comments" do
+      before { enable_elastic_indexing( Post, use_transactional_fixtures: false ) }
+
+      def posts_index_count
+        Post.__elasticsearch__.refresh_index!
+        Post.__elasticsearch__.client.count( index: Post.index_name )["count"]
+      end
+
+      it "do not index the post" do
+        post = journal_post.tap( &:save! )
+        expect( post ).not_to receive( :elastic_index! )
+        Comment.make!( parent: post )
+        expect( posts_index_count ).to eq 0
+      end
+
+      it "do not index a trip" do
+        trip = Trip.make!
+        expect( trip ).not_to receive( :elastic_index! )
+        Comment.make!( parent: trip )
+        expect( posts_index_count ).to eq 0
       end
     end
   end
