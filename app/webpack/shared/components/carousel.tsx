@@ -33,7 +33,6 @@ const Carousel = ( {
   const [activeIndex, setActiveIndex] = useState( 0 );
   const [trackWidth, setTrackWidth] = useState( 0 );
   const [itemWidth, setItemWidth] = useState( 0 );
-  const [scrollEdges, setScrollEdges] = useState( { atStart: true, atEnd: false } );
   const trackRef = useRef<HTMLDivElement>( null );
   const allItems = finalItem ? [...items, finalItem] : items;
 
@@ -52,18 +51,16 @@ const Carousel = ( {
     if ( !track ) return;
     const item = track.children[idx] as HTMLElement;
     if ( !item ) return;
-    const { left, width } = item.getBoundingClientRect();
-    const itemLeft = left - track.getBoundingClientRect().left;
-    const inset = parseFloat( getComputedStyle( track ).paddingLeft );
-    const target = idx === 0 ? 0 : track.scrollLeft + itemLeft - inset + width / 2;
-    track.scrollTo( { left: target, behavior: "smooth" } );
+    const itemLeft = item.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    const offset = track.scrollLeft + itemLeft;
+    track.scrollTo( { left: offset, behavior: "smooth" } );
   }, [] );
 
   useEffect( () => {
     const track = trackRef.current;
     if ( !track ) return () => {};
-    const resizeObserver = new ResizeObserver( ( [entry] ) => {
-      const currentTrackWidth = entry.contentRect.width;
+    const resizeObserver = new ResizeObserver( () => {
+      const currentTrackWidth = track.getBoundingClientRect().width;
       if ( currentTrackWidth > 0 ) {
         setTrackWidth( prev => ( prev !== currentTrackWidth ? currentTrackWidth : prev ) );
       }
@@ -84,14 +81,10 @@ const Carousel = ( {
     const handleScroll = () => {
       cancelAnimationFrame( raf );
       raf = requestAnimationFrame( () => {
-        if ( !track ) return;
-        const atStart = track.scrollLeft <= 1;
-        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-        setScrollEdges( prev => (
-          prev.atStart === atStart && prev.atEnd === atEnd ? prev : { atStart, atEnd }
-        ) );
-        if ( !stride ) return;
-        const idx = Math.round( ( track.scrollLeft - itemWidth / 2 ) / stride );
+        if ( !track || !stride ) return;
+        // items are uniform width + gap, so the item nearest the left edge is
+        // just scrollLeft / stride — one cheap read instead of measuring each child.
+        const idx = Math.round( track.scrollLeft / stride );
         setActiveIndex( Math.min( Math.max( idx, 0 ), allItems.length - 1 ) );
       } );
     };
@@ -151,7 +144,7 @@ const Carousel = ( {
         { allItems.length > 0 && !allItemsVisible && (
           <button
             type="button"
-            className={`btn ${css.navbtn} ${css.prev}`}
+            className={`btn ${css.navbtn}`}
             disabled={activeIndex === 0}
             onClick={( ) => scrollToIndex( activeIndex - 1 )}
             title={I18n.t( "previous_taxon_short" )}
@@ -159,21 +152,13 @@ const Carousel = ( {
             ❮
           </button>
         ) }
-        <div
-          className={allItemsVisible ? css.statictrack : [
-            css.track,
-            !scrollEdges.atStart && css.fadeStart,
-            !scrollEdges.atEnd && css.fadeEnd
-          ].filter( Boolean ).join( " " )}
-          style={{ "--item-half": `${itemWidth / 2}px` } as React.CSSProperties}
-          ref={trackRef}
-        >
+        <div className={allItemsVisible ? css.statictrack : css.track} ref={trackRef}>
           { renderedItems }
         </div>
         { allItems.length > 0 && !allItemsVisible && (
           <button
             type="button"
-            className={`btn ${css.navbtn} ${css.next}`}
+            className={`btn ${css.navbtn}`}
             disabled={activeIndex >= allItems.length - 1}
             onClick={( ) => scrollToIndex( activeIndex + 1 )}
             title={I18n.t( "next_taxon_short" )}

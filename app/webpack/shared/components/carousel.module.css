@@ -23,8 +23,9 @@
 }
 
 .body {
-  position: relative;
   display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .track {
@@ -35,29 +36,6 @@
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  --nav-width: 40px;
-  --nav-inset: calc(var(--nav-width) + 5px);
-  --fade-start: 0px;
-  --fade-end: 0px;
-  padding-inline: var(--nav-inset);
-  scroll-padding-inline: var(--nav-inset);
-  -webkit-mask-image: var(--fade-mask);
-  mask-image: var(--fade-mask);
-  --fade-mask: linear-gradient(
-    to right,
-    rgb(0 0 0 / 10%) var(--nav-width),
-    #000 calc(var(--nav-width) + var(--fade-start)),
-    #000 calc(100% - var(--nav-width) - var(--fade-end)),
-    rgb(0 0 0 / 10%) calc(100% - var(--nav-width))
-  );
-}
-
-.fadeStart {
-  --fade-start: 40px;
-}
-
-.fadeEnd {
-  --fade-end: 40px;
 }
 
 .track::-webkit-scrollbar {
@@ -66,7 +44,7 @@
 
 .statictrack {
   display: flex;
-  gap: 5px;
+  justify-content: space-between;
   overflow: hidden;
   width: 100%;
 }
@@ -78,16 +56,9 @@
   flex-direction: column;
 }
 
-.track .item:not(:first-child) {
-  scroll-margin-left: calc(var(--item-half, 0px) * -1);
-}
-
 .navbtn {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 40px; /* matches --nav-width on .track */
+  width: 40px;
+  align-self: stretch;
   border: none;
   background-color: #74ac00;
   color: white;
@@ -96,14 +67,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.prev {
-  left: 0;
-}
-
-.next {
-  right: 0;
 }
 
 .navbtn:hover,
