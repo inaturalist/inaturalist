@@ -587,7 +587,8 @@ $post-column: 720px;
 
 .post-article__back .fa,
 .post-comments__details summary .fa,
-.post-other-posts__archive .fa {
+.post-other-posts__archive .fa,
+.post-list-page__archive .fa {
   font-size: 0.75em;
 
   // Underlines don't propagate into inline-blocks; keeps the link underline off the glyph.

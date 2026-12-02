@@ -16,4 +16,4 @@
           %li= render "posts/post_card", post: post, blog_root: ""
   = link_to archives_site_posts_path, class: "post-list-page__archive" do
     = t( "views.posts.show_blog.view_blog_archive" )
-    = icon_svg( "arrow-right" )
+    %i.fa.fa-arrow-right{ "aria-hidden": true }
