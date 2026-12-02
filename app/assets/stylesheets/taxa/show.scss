@@ -258,11 +258,30 @@ body.responsive {
     }
   }
 
-  .TaxonPhoto {
+  .TaxonPhoto,
+  .viewall {
     width: 150px;
 
     @media ( max-width: $md-max ) {
       width: 85px;
+    }
+  }
+
+  .viewall {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    background-color: #333;
+    color: white;
+    font-size: 16px;
+    text-align: center;
+
+    &:hover,
+    &:focus {
+      color: white;
+      text-decoration: none;
+      background-color: #555;
     }
   }
 }
