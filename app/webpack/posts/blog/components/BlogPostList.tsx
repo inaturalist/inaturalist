@@ -14,7 +14,7 @@ interface LayoutOption {
 const layoutOptions = ( ): LayoutOption[] => [
   {
     value: "grid",
-    label: I18n.t( "views.posts.blog_list.grid" ),
+    label: I18n.t( "grid" ),
     name: I18n.t( "views.posts.blog_list.grid_view" ),
     icon: (
       <>
@@ -27,7 +27,7 @@ const layoutOptions = ( ): LayoutOption[] => [
   },
   {
     value: "list",
-    label: I18n.t( "views.posts.blog_list.list" ),
+    label: I18n.t( "list" ),
     name: I18n.t( "views.posts.blog_list.list_view" ),
     icon: (
       <>
@@ -124,12 +124,12 @@ const BlogPostList = ( {
   };
 
   const chips = [
-    { slug: "all", label: I18n.t( "views.posts.blog_list.all" ) },
+    { slug: "all", label: I18n.t( "all" ) },
     ...categories
   ];
 
   const toggle = showLayoutToggle && (
-    <div role="group" aria-label={I18n.t( "views.posts.blog_list.view" )} className="post-list-toggle">
+    <div role="group" aria-label={I18n.t( "view" )} className="post-list-toggle">
       { layoutOptions( ).map( option => (
         <button
           key={option.value}

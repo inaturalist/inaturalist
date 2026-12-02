@@ -64,7 +64,7 @@ describe( "BlogPostList", ( ) => {
     it( "filters in place when a chip is picked", async ( ) => {
       mockFetch( makePosts( 2, 50 ), 2 );
       renderList( );
-      const all = screen.getByRole( "button", { name: "views.posts.blog_list.all" } );
+      const all = screen.getByRole( "button", { name: "all" } );
       const stories = screen.getByRole( "button", { name: "Stories" } );
       expect( all ).toHaveAttribute( "aria-pressed", "true" );
       await userEvent.click( stories );
@@ -84,14 +84,14 @@ describe( "BlogPostList", ( ) => {
       expect( screen.getByRole( "button", { name: "Science" } ) ).toHaveAttribute( "aria-pressed", "true" );
       await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
       expect( window.location.pathname ).toEqual( "/blog/category/stories" );
-      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.all" } ) );
+      await userEvent.click( screen.getByRole( "button", { name: "all" } ) );
       expect( window.location.pathname ).toEqual( "/blog/category/all" );
       await waitFor( ( ) => expect( fetchedParams( 1 ).has( "category" ) ).toBe( false ) );
     } );
 
     it( "hides the chips when there are no categories", ( ) => {
       renderList( { categories: [] } );
-      expect( screen.queryByRole( "button", { name: "views.posts.blog_list.all" } ) ).toBeNull( );
+      expect( screen.queryByRole( "button", { name: "all" } ) ).toBeNull( );
     } );
   } );
 
@@ -141,7 +141,7 @@ describe( "BlogPostList", ( ) => {
     it( "sits in the title row with the page heading", ( ) => {
       renderList( { showLayoutToggle: true, title: "Identifier Profiles" } );
       const heading = screen.getByRole( "heading", { level: 1, name: "Identifier Profiles" } );
-      const toggle = screen.getByRole( "group", { name: "views.posts.blog_list.view" } );
+      const toggle = screen.getByRole( "group", { name: "view" } );
       expect( heading.parentElement ).toBe( toggle.parentElement );
     } );
   } );

@@ -35,12 +35,13 @@ $post-list-divider: #e6e6e6;
 
 .post-list-page__archive {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 8px;
+  width: fit-content;
   min-height: 44px;
-  margin-top: 8px;
+  margin: 8px auto 0;
+  font-size: 1rem;
   font-weight: 700;
+  text-decoration: underline;
 }
 
 .post-list-island {

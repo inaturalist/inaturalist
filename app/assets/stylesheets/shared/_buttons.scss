@@ -1,3 +1,4 @@
+@import "../colors";
 @import "tokens";
 
 @mixin inat-button-colors( $color, $background, $border: $background ) {
@@ -43,7 +44,7 @@
   }
 
   &:focus-visible {
-    outline: 3px solid var(--inat-green);
+    outline: 3px solid $inat-green-accessible;
     outline-offset: 2px;
   }
 
@@ -78,7 +79,7 @@
   }
 
   &.inat-button--focus {
-    @include inat-button-colors( white, var(--inat-green) );
+    @include inat-button-colors( white, $inat-green-accessible );
 
     &:disabled,
     &[aria-disabled="true"] {

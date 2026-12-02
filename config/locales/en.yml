@@ -2345,7 +2345,7 @@ en:
   # Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
   feature_in_the_app: Feature in the app
   # Checkbox label on the site blog post form; checked posts are featured on the website blog
-  feature_on_the_blog: Feature on the blog
+  feature_on_the_website: Feature on the website
   feature_this_project_: "Feature This Project"
   featured: Featured
   # Title for a button or section describing the "featured" status of a project
@@ -8923,8 +8923,6 @@ en:
         map_instruction: Use the polygon tool to draw the place boundary.
     posts:
       blog_list:
-        # Category filter button that shows blog posts from every category
-        all: All
         # Number of blog posts in a list, e.g. on a blog category or search page
         count:
           one: "%{count} post"
@@ -8935,12 +8933,8 @@ en:
           other: "%{count} posts tagged %{tag}"
         # Label for the group of category buttons that filter a list of blog posts
         filter_by_category: Filter by category
-        # Button that shows blog posts as a grid of cards
-        grid: Grid
         # Accessible name of the button that shows blog posts as a grid; on phones it shows only an icon
         grid_view: Grid view
-        # Button that shows blog posts as a list of rows
-        list: List
         # Accessible name of the button that shows blog posts as a list; on phones it shows only an icon
         list_view: List view
         # Button under a list of blog posts that loads the next page of posts
@@ -8953,8 +8947,6 @@ en:
         search_label: Search posts
         # Placeholder in the blog search input
         search_placeholder: Search by species, place or topic
-        # Label for the pair of buttons that switch a list of blog posts between grid and list
-        view: View
       formatting_none_help: "No HTML inserted, just uses the tags you enter."
       formatting_simple_help: "Automatically link URLs and insert line breaks."
       show_blog:
