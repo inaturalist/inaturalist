@@ -21,6 +21,9 @@ bg:
   x_identifications_:
     one: '1 Разпознаване'
     other: '%{count} Разпознавания'
+  x_identifications_caps_html:
+    one: '<span class="count">%{count}</span>РАЗПОЗНАВАНЕ'
+    other: '<span class="count">%{count}</span>РАЗПОЗНАВАНИЯ'
   #Number of people who have added identifications
   x_identifiers_caps_html:
     #Number of people who have added identifications
@@ -45,6 +48,9 @@ bg:
   x_misidentifications_of_this_species:
     one: "%{count} погрешно разпознаване на този вид"
     other: "%{count} погрешни разпознавания на този вид"
+  x_misidentifications_of_species_in_this_genus:
+    one: "%{count} грешно разпознаване на вид от този род"
+    other: "%{count} грешни разпознавания на видове от този род"
   #This is a fallback. Most of the time we'll use
   #x_misidentifications_of_species_in_this_genus
   x_misidentifications_of_species_in_this_rank:
@@ -646,6 +652,7 @@ bg:
   back_to_suggestions: Назад към предложенията
   back_to_taxon: "Обратно към %{defaulttaxon}"
   back_to_taxon_changes: "Обратно към таксономични промени"
+  back_to_users_lists: "Обратно към списъците на %{user}"
   back_to_viewing: "Обратно към разглеждане на <i>%{taxon}</i>"
   back_to_x: "Обратно към %{noun}"
   back_to_x_history: "Обратно към историята на %{x}"
@@ -847,6 +854,8 @@ bg:
     Текущият Модел на компютърното зрение познава този таксон, така че таксона може да бъде включен в автоматичните предложения с обозначението „Визуално подобен“.
   #Status of a taxon that the Computer Vision Model cannot yet recognize
   computer_vision_model_pending: Предстои
+  computer_vision_model_pending_desc2: |
+    Текущият Модел на компютърното зрение не познава този таксон. Затова, въпреки че може да бъде включен в автоматичните предложения с обозначението „Очакван наоколо“, няма да има обозначението „Визуално подобен“. Конкретните изисквания за включването в модела се променят с генерирането на всеки нов модел, но включването зависи най-вече от броя наблюдения. Ще увеличите вероятността за включването на този таксон в следващия модел, ако добавите или разпознаете повече наблюдения на таксона.
   configure: Конфигуриране
   configure_a_widget_to_show: Конфигурирайте приставка, която да показва наблюдения от %{site_name} на Вашия уебсайт или блог. Може да се наложи да включите вградения CSS в <code>&lt;head&gt;</code> етикета на Вашия HTML код. Ако желаете - можете да промените CSS стила по Ваше усмотрение.
   confirm: Потвърди
@@ -1054,6 +1063,7 @@ bg:
   csv: CSV
   csv_file: CSV файл
   csv_should_not_contain_a_header_row: CSV не трябва да съдържа заглавен ред
+  cumulative_ids: "Натрупани разпознавания: %{count} от %{total}"
   curate_observations: Курирай наблюдения
   curate_taxa: Курирай таксони
   curate_user: Курирай потребител
@@ -1508,6 +1518,7 @@ bg:
   exclusion_filters: Изключващи филтри
   existing_flags: Съществуващи маркери
   exit_full_screen: "Излез от цял екран"
+  expected_nearby: Очакван наоколо
   explore: Изследвайте
   export: Експортирай
   export_observations: Експортирай наблюдения
@@ -1837,6 +1848,7 @@ bg:
   include_places: Включвай места
   include_projects: Включи проекти
   include_suggestions_not_seen_nearby: Включи и предложения, които не са наблюдавани наоколо
+  include_suggestions_not_expected_nearby: Включи и предложения, които не са очаквани наоколо
   include_taxa: Включвай таксони
   include_users: Включвай потребители
   increase_brightness: Увеличи яркостта
@@ -2094,10 +2106,14 @@ bg:
     taxonomic: таксономично
     photo: снимка
   list_was_successfully_created: Списъкът е създаден успешно.
+  #Template for a comma-separated list of items. We'll use this to generate
+  #lists of this form for an arbitrary number of items, not just three.
+  list_with_n_items: "%{one}, %{two} и %{three}"
   #Adjective describing addition of a taxon to a list
   listed_taxon_alteration_action_listed: Изброени
   #Adjective describing removal of a taxon from a list
   listed_taxon_alteration_action_unlisted: Скрит
+  listing_lists: Списък на списъци
   lists: Списъци
   lists_by_login:
     title:
@@ -2288,6 +2304,7 @@ bg:
     Ако смятате, че този човек нарушава нашите <a href="%{tos_url}"
     target="_blank">Условия за ползване</a> или не спазва нашите <a
     href="%{guidelines_url}" target="_blank">Правила на общността</a> – моля, маркирайте това съобщение по-долу.
+  misidentifications: Грешни разпознавания
   misleading_or_illegal_content_html: |
     Подвеждащо или нелегално съдържание, расистки или етнически нападки и т.н. За по-подробна дефиниция на „уместно“, погледнете <a href="/help#inappropriate">ЧЗВ</a>.
   misleading_or_illegal_content_html2: |
@@ -2553,6 +2570,9 @@ bg:
   none_found: Няма намерени
   normal: нормален
   not_confident: Не сме достатъчно уверени за да препоръчаме нещо.
+  #label for a checkbox to limit search results to observations where iNaturalist
+  #Geo Model does not expect the observation taxon to be nearby the observation location
+  not_expected_nearby: Не е очакван наоколо
   not_evaluated: неоценен
   not_finding_place_you_want?: Не намирате нужното място?
   #Filter for observations not in a particular place
@@ -4484,8 +4504,12 @@ bg:
     <pre class="text-center text-large">%{email}</pre>
     <h4>Ако сте се отписали от всички писма...</h4>
     <p>Ако сте се отписали от <em>всички</em> писма от нас, не можем да Ви изпратим писмо за потвърждение. За да се запишете отново, трябва да намерите предишно писмо от нас, да щракнете на препратката за отписване и да включите обратно получаването на писма. Ако не можете да направите това, моля изпратете имейл на <a href="mailto:help+confirmation@inaturalist.org">help@inaturalist.org</a> използвайки адреса, който сте въвели тук, за да можем да ви помогнем.</p>
+  users_favorites: "Любимите на %{user}"
   users_id: "ID на %{user}"
+  users_identifications: "Разпознавания на %{user}"
+  users_lists: "Списъци на %{user}"
   users_profile: "Профила на %{user}"
+  users_projects: "Проекти на %{user}"
   #@vow_or_con should work with %{site}
   users_site_year_in_review: "Обзор на %{year} година в %{site} на %{user}"
   value: Стойност
@@ -4523,6 +4547,7 @@ bg:
   view_leaderboard_from_last_month: Виж водачеството от миналия месец
   view_leaderboard_from_last_year: Виж водачеството от миналата година
   view_license: Виж лиценза
+  view_lists: Виж списъците
   view_moderation_history: Виж историята на модерирането
   view_moderation_history_for_this_comment: Виж историята на модерирането на този коментар
   view_more: Виж още
@@ -4745,6 +4770,7 @@ bg:
   your_content: Вашето съдържание
   your_contributions_to_project: "Вашите приноси към %{project_title}"
   your_email_address: Вашият имейл адрес
+  your_favorites: Вашите любими
   your_flickr_account: Вашият акаунт на Flickr
   your_flickr_photos_have_been_tagged: Вашите снимки на Flickr бяха тагнати!
   your_hard_drive: Вашият твърд диск
@@ -5184,17 +5210,35 @@ bg:
         dqa_help_casual_day_year_not_accurate2_html: |
           <strong>датата, месецът или годината не изглеждат точни</strong> (например: вижда се сняг, но датата е през лятото; часът не се взима под внимание)
         #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_location_not_accurate_html: |
+          <strong>местоположението не изглежда точно</strong> (например маймуни в океана, хипопотами в сгради и т.н.)
+        #One of a list of reasons for an observation to revert to Casual
         dqa_help_casual_not_wild_html: |
           <strong>организмът не е див или натурализиран</strong> (т.е. е в плен или култивиран от човека)
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_not_organism_html: |
+          наблюдението <strong>не предоставя свидетелство за организъм</strong>, например снимки на водна повърхност, скали, сцени които не съдържат организми и т.н.
         #One of a list of reasons for an observation to revert to Casual
         dqa_help_casual_not_recent_html: |
           наблюдението <strong>не предоставя скорошно (~100 години) свидетелство за организъм</strong> (напр. фосили; но следи, изпражнения или мъртви листа са наред)
         #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_not_one_subject_html: |
+          наблюдението <strong>не предоставя свидетелства за един-единствен организъм</strong> (например четири снимки на различни организми; снимка на местообитанието на наблюдавания организъм е приемливо)
+        #One of a list of reasons for an observation to revert to Casual
         dqa_help_casual_not_accurate_evidence_html: |
-          Наблюдението <strong>не предоставя точно свидетелство за организма или сцената</strong> (напр. изкуствен интелект е използван за добавяне, премахване или замяна на елементи в изображението или звука. Премахване на шум, фокусно наслагване или малки корекции, като премахване на прахови петна, обикновено са допустими).
+          наблюдението <strong>не предоставя точно свидетелство за организма или сцената</strong> (напр. изкуствен интелект е използван за добавяне, премахване или замяна на елементи в изображението или звука. Премахване на шум, фокусно наслагване или малки корекции, като премахване на прахови петна, обикновено са допустими).
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_voted_out_html: |
+          наблюдението вече не се нуждае от разпознаване <em>и</em> консенсусното разпознаване е на ниво семейство или по-високо
         #One of a list of reasons for an observation to revert to Casual
         dqa_help_casual_opted_out_maverick_html: |
           таксонът не е прародител или наследник на таксона от разпознаването на наблюдателя <em>и</em> наблюдателят се е отказал от консенсусното разпознаване
+        #Leads a list of ways that iNat itself can vote in the DQA
+        dqa_help_system_lead: |
+          И сякаш това не е достатъчно сложно, но в някои ситуации и системата също получава право на вот:
+        #One of a list of wasy iNat itself can vote in the DQA
+        dqa_help_system_captive_vote: |
+          Системата ще гласува автоматично, че наблюдението не е диво или натурализирано, ако има поне 10 други наблюдения на рода (или по-нисък таксон) в най-малкото обхващащо място с ранг държава, щат или подобно и 80% или повече от тези наблюдения са маркирани като недиви и ненатурализирани.
         flagged_photos_desc_html: |
           Някои от тези снимки са маркирани за неуместно съдържание или нарушение на авторски права. За подробности вижте %{links}
         observer_only_allows_curators_to_add_fields: Наблюдателят позволява само на кураторите на сайта да добавят полета за наблюдения.
@@ -6227,6 +6271,9 @@ bg:
       BlockedUser: Блокиран потребител
       #Noun
       Flag: Маркер
+      #Software application that operates iNat on a user's behalf, e.g. the
+      #iNaturalist Android app or an app made by a third party
+      OauthApplication: Приложение
     attributes:
       announcement:
         created_at: Създадено на
