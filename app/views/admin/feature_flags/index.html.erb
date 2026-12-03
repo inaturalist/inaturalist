@@ -26,21 +26,37 @@
 <% if @installation_id && !@installation_id_valid %>
   <div class="alert alert-warning"><%= t :feature_flags_invalid_installation_id %></div>
 <% end %>
+<% targeting_options = [
+  [t( :feature_flags_targeting_account ), "user"],
+  [t( :feature_flags_targeting_installation ), "installation"]
+] %>
 <% if @feature_keys.empty? %>
   <p class="text-muted">
     <%= t( :feature_flags_none_html, url: admin_feature_flags_flipper_path ) %>
   </p>
 <% else %>
+  <p class="help-block"><%= t :feature_flags_targeting_help %></p>
   <table class="table">
     <tbody>
-      <% @feature_keys.each do |key| %>
+      <% @feature_keys.each_with_index do |key, index| %>
         <% kind = FeatureFlagging.kind_of( key ) %>
-        <tr>
+        <% bucket_by = FeatureFlagging.bucket_by( key, @bucket_settings ) unless kind == :server %>
+        <tr id="<%= key %>">
           <td><code><%= key %></code></td>
           <td class="text-muted">
             <%= kind_labels[kind] %>
-            <% if FeatureFlagging.bucket_by( key, @bucket_settings ) == :installation %>
-              <br><%= t :feature_flags_by_installation %>
+            <% if bucket_by %>
+              <% locked = FeatureFlagging.bucket_by_locked?( key ) %>
+              <%= form_tag targeting_admin_feature_flags_path, method: :patch, class: "form-inline" do %>
+                <%= hidden_field_tag :key, key, id: nil %>
+                <%= label_tag "bucket_by_#{index}", t( :feature_flags_targeting_label ) %>
+                <%= select_tag :bucket_by, options_for_select( targeting_options, bucket_by.to_s ),
+                  id: "bucket_by_#{index}", class: "form-control input-sm", disabled: locked %>
+                <%= submit_tag t( :save ), class: "btn btn-default btn-sm", name: nil, disabled: locked %>
+              <% end %>
+              <% if locked %>
+                <p class="help-block"><%= t :feature_flags_targeting_locked %></p>
+              <% end %>
             <% end %>
           </td>
           <td>

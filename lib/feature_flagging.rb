@@ -37,6 +37,9 @@ module FeatureFlagging
   # Cache TTL bounds staleness for raw SQL writes or lagging replica reads.
   CACHE_TTL = 10
 
+  # Where admins set bucket_by; Flipper::UI is mounted below it.
+  ADMIN_PATH = "/admin/feature_flags"
+
   # Per process; an unknown key warns once instead of on every check.
   UNKNOWN_KEY_WARNINGS = Concurrent::Map.new
 
@@ -73,6 +76,14 @@ module FeatureFlagging
       return nil if settings.nil?
 
       ( settings[key.to_s] == "installation" ) ? :installation : :user
+    end
+
+    # bucket_by may change only while a flag has no gate: afterwards it would move everyone to a new
+    # percentage bucket and variant. Disabling the flag in Flipper::UI clears its gates.
+    def bucket_by_locked?( key )
+      !Flipper[key].off?
+    rescue StandardError
+      true
     end
 
     # { "client_x" => "installation", … } for flags with a FeatureFlagSetting, or nil when it can't be
@@ -139,11 +150,12 @@ module FeatureFlagging
       end
       return description if kind == :server
 
-      case bucket_by( key, settings )
-      when :installation then "#{description}; buckets by app installation, logged out or in"
-      when :user then "#{description}; buckets by account"
-      else description
-      end
+      bucket = { installation: "app installation, logged out or in", user: "account" }[bucket_by( key, settings )]
+      return description unless bucket
+
+      # Flipper::UI drops the link in its list and keeps it on the flag's own page.
+      link = %(<a href="#{ADMIN_PATH}##{ERB::Util.url_encode( key.to_s )}">Feature flags page</a>)
+      "#{description}; buckets by #{bucket} (set on the #{link})"
     end
 
     # actor: a User, nil, or anything else responding to #flipper_id
@@ -229,7 +241,7 @@ module FeatureFlagging
       return unless UNKNOWN_KEY_WARNINGS.put_if_absent( key.to_sym, true ).nil?
 
       Rails.logger.warn "[FeatureFlagging] unknown feature flag #{key}, treating as off; " \
-        "create it at /admin/feature_flags/flipper"
+        "create it at #{ADMIN_PATH}/flipper"
     end
 
     # Off when the settings couldn't be read: assuming :user would move every flag that buckets by

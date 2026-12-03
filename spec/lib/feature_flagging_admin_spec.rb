@@ -99,8 +99,8 @@ describe "the admin feature flag readout", type: :request do
 
     it "marks installation-targeted flags" do
       get path
-      expect( response.body ).
-        to match( %r{<code>client_smoke_test_by_install</code>.*#{I18n.t( :feature_flags_by_installation )}}m )
+      row = Nokogiri::HTML( response.body ).at_css( "tr[id='client_smoke_test_by_install']" )
+      expect( row.at_css( "select[name='bucket_by'] option[selected]" )["value"] ).to eq "installation"
     end
 
     it "shows nothing for an installation until one is entered" do
@@ -152,6 +152,100 @@ describe "the admin feature flag readout", type: :request do
     end
   end
 
+  describe "the targeting form" do
+    let( :key ) { "client_smoke_test" }
+    let( :row ) { Nokogiri::HTML( response.body ).at_css( "tr[id='#{key}']" ) }
+
+    it "offers account or app installation for client flags and experiments, account by default" do
+      get path
+      expect( row.at_css( "form" )["action"] ).to eq "#{path}/targeting"
+      expect( row.at_css( "input[name='key']" )["value"] ).to eq key
+      expect( row.css( "select[name='bucket_by'] option" ).map {| option | option["value"] } ).
+        to eq %w(user installation)
+      expect( row.at_css( "select[name='bucket_by'] option[selected]" )["value"] ).to eq "user"
+      expect( response.body ).to match( /<tr id="exp_hello_world">.*?name="bucket_by"/m )
+    end
+
+    it "offers nothing for a server-only flag" do
+      get path
+      expect( Nokogiri::HTML( response.body ).at_css( "tr[id='server_smoke_test'] form" ) ).to be_nil
+    end
+
+    it "is open while the flag has no gate" do
+      get path
+      expect( row.at_css( "select[name='bucket_by']" )["disabled"] ).to be_nil
+      expect( response.body ).not_to include I18n.t( :feature_flags_targeting_locked )
+    end
+
+    it "is disabled, with the reason, once the flag has a gate" do
+      Flipper.enable_percentage_of_actors( key, 10 )
+      get path
+      expect( row.at_css( "select[name='bucket_by']" )["disabled"] ).to be_present
+      expect( row.at_css( "input[type='submit']" )["disabled"] ).to be_present
+      expect( row.text ).to include I18n.t( :feature_flags_targeting_locked )
+    end
+  end
+
+  describe "setting a flag's targeting" do
+    let( :key ) { "client_smoke_test" }
+    let( :targeting_path ) { "#{path}/targeting" }
+
+    # The setting references a flipper_features row, which the suite's in-memory Flipper never writes.
+    before { Flipper::Adapters::ActiveRecord::Feature.create!( key: key ) }
+
+    it "saves app installation targeting and who chose it, then returns to the flag's row" do
+      patch targeting_path, params: { key: key, bucket_by: "installation" }
+      setting = FeatureFlagSetting.find_by( feature_key: key )
+      expect( setting.bucket_by ).to eq "installation"
+      expect( setting.user ).to eq admin
+      expect( response ).to redirect_to "#{path}##{key}"
+      expect( FeatureFlagging.bucket_by( key ) ).to eq :installation
+    end
+
+    it "changes an existing setting" do
+      FeatureFlagSetting.create!( feature_key: key, bucket_by: "installation" )
+      patch targeting_path, params: { key: key, bucket_by: "user" }
+      expect( FeatureFlagSetting.where( feature_key: key ).pluck( :bucket_by ) ).to eq %w(user)
+      expect( FeatureFlagging.bucket_by( key ) ).to eq :user
+    end
+
+    it "confirms the change" do
+      patch targeting_path, params: { key: key, bucket_by: "installation" }
+      follow_redirect!
+      expect( response.body ).to include I18n.t( :feature_flags_targeting_saved )
+    end
+
+    # Changing it later would move everyone to a new percentage bucket and variant.
+    it "refuses once the flag has a gate" do
+      Flipper.enable_percentage_of_actors( key, 10 )
+      patch targeting_path, params: { key: key, bucket_by: "installation" }
+      expect( FeatureFlagSetting.where( feature_key: key ) ).not_to exist
+      follow_redirect!
+      expect( response.body ).to include I18n.t( :feature_flags_targeting_locked )
+    end
+
+    it "allows it again once the flag is disabled" do
+      Flipper.enable_percentage_of_actors( key, 10 )
+      Flipper.disable( key )
+      patch targeting_path, params: { key: key, bucket_by: "installation" }
+      expect( FeatureFlagging.bucket_by( key ) ).to eq :installation
+    end
+
+    it "refuses a server-only flag, a flag that does not exist, and an unknown value" do
+      Flipper::Adapters::ActiveRecord::Feature.create!( key: "server_smoke_test" )
+      [
+        { key: "server_smoke_test", bucket_by: "installation" },
+        { key: "client_missing", bucket_by: "installation" },
+        { key: key, bucket_by: "device" },
+        { bucket_by: "installation" }
+      ].each do | params |
+        patch targeting_path, params: params
+        expect( flash[:error] ).to eq( I18n.t( :feature_flags_targeting_invalid ) ), params.inspect
+      end
+      expect( FeatureFlagSetting.count ).to eq 0
+    end
+  end
+
   it "renders an empty state when no flags exist" do
     Flipper.instance = Flipper.new( Flipper::Adapters::Memory.new )
     get path
@@ -180,6 +274,17 @@ describe Admin::FeatureFlagsController, type: :controller do
     catch( :abort ) { get :index }
     expect( response ).to be_redirect
     expect( response.body ).not_to include "client_smoke_test"
+  end
+
+  it "does not let non-admins set a flag's targeting" do
+    add_test_flags
+    Flipper::Adapters::ActiveRecord::Feature.create!( key: "client_smoke_test" )
+    [User.make!, make_curator].each do | user |
+      sign_in user
+      catch( :abort ) { patch :targeting, params: { key: "client_smoke_test", bucket_by: "installation" } }
+      expect( response ).to be_redirect
+    end
+    expect( FeatureFlagSetting.count ).to eq 0
   end
 
   it "shows the flag readout to admins" do

@@ -384,10 +384,31 @@ describe FeatureFlagging do
         expect( FeatureFlagging.description_for( :server_smoke_test ) ).not_to include "buckets by"
       end
 
+      it "links the description to the flag's row on the admin page" do
+        expect( FeatureFlagging.description_for( flag ) ).to include %(href="/admin/feature_flags#client_smoke_test")
+        expect( FeatureFlagging.description_for( "client_a b" ) ).to include %(href="/admin/feature_flags#client_a%20b")
+        expect( FeatureFlagging.description_for( :server_smoke_test ) ).not_to include "href"
+      end
+
       it "reads the settings once for a whole flag or experiment map" do
         expect( FeatureFlagSetting ).to receive( :bucket_by_map ).twice.and_call_original
         FeatureFlagging.flags_for( actor, installation_id: installation_id )
         FeatureFlagging.experiments_for( actor, installation_id: installation_id )
+      end
+    end
+
+    describe "bucket_by_locked?" do
+      it "is false until the flag has a gate, and again once it is disabled" do
+        expect( FeatureFlagging.bucket_by_locked?( flag ) ).to be false
+        Flipper.enable_actor( flag, actor )
+        expect( FeatureFlagging.bucket_by_locked?( flag ) ).to be true
+        Flipper.disable( flag )
+        expect( FeatureFlagging.bucket_by_locked?( flag ) ).to be false
+      end
+
+      it "is true when the gates can't be read" do
+        Flipper.instance = Flipper.new( raising_adapter )
+        expect( FeatureFlagging.bucket_by_locked?( flag ) ).to be true
       end
     end
 
