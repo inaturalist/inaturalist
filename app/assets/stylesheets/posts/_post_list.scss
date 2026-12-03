@@ -274,6 +274,42 @@ $post-list-divider: #e6e6e6;
   }
 }
 
+.post-list-results {
+  position: relative;
+}
+
+.post-list-results--loading .post-list {
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.post-list-loading {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  display: flex;
+  padding: 12px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba( 0, 0, 0, 0.15 );
+  transform: translateX( -50% );
+
+  .loading_spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border-width: 6px;
+  }
+}
+
+.post-list-error {
+  margin: 24px 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $fail-red;
+  text-align: center;
+}
+
 .post-list-more {
   align-self: center;
   min-height: 48px;

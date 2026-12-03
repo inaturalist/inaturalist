@@ -20,18 +20,21 @@ const blogUrl = ( filters: BlogFilters, page: number, perPage: number ) => {
 
 const useBlogPosts = ( initial: BlogPostsState, perPage: number ) => {
   const [state, setState] = useState( initial );
-  const [loading, setLoading] = useState( false );
+  const [loading, setLoading] = useState<"filter" | "more" | null>( null );
+  const [error, setError] = useState( false );
   const latestRequest = useRef( 0 );
 
   const fetchPage = async ( filters: BlogFilters, page: number ) => {
     latestRequest.current += 1;
     const request = latestRequest.current;
-    setLoading( true );
+    setLoading( page === 1 ? "filter" : "more" );
+    setError( false );
     try {
       const response = await fetch( blogUrl( filters, page, perPage ), {
         headers: { Accept: "application/json" },
         credentials: "same-origin"
       } );
+      if ( !response.ok ) throw new Error( `Blog request failed: ${response.status}` );
       const posts: BlogPost[] = await response.json( );
       if ( request !== latestRequest.current ) return;
       setState( prev => ( {
@@ -40,14 +43,17 @@ const useBlogPosts = ( initial: BlogPostsState, perPage: number ) => {
         page,
         filters
       } ) );
+    } catch {
+      if ( request === latestRequest.current ) setError( true );
     } finally {
-      if ( request === latestRequest.current ) setLoading( false );
+      if ( request === latestRequest.current ) setLoading( null );
     }
   };
 
   return {
     ...state,
     loading,
+    error,
     filter: ( filters: BlogFilters ) => fetchPage( filters, 1 ),
     loadMore: ( ) => fetchPage( state.filters, state.page + 1 )
   };

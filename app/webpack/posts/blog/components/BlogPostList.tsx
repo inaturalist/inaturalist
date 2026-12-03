@@ -88,7 +88,7 @@ const BlogPostList = ( {
   const focusIndex = useRef<number | null>( null );
   const listRef = useRef<HTMLUListElement>( null );
   const {
-    posts, total, loading, filter, loadMore
+    posts, total, loading, error, filter, loadMore
   } = useBlogPosts( {
     posts: initialPosts,
     total: totalEntries,
@@ -101,6 +101,10 @@ const BlogPostList = ( {
     listRef.current?.querySelectorAll<HTMLAnchorElement>( ".post-card" )[focusIndex.current]?.focus( );
     focusIndex.current = null;
   }, [posts] );
+
+  useEffect( ( ) => {
+    if ( error ) focusIndex.current = null;
+  }, [error] );
 
   useEffect( ( ) => {
     const timer = setTimeout( ( ) => {
@@ -206,14 +210,27 @@ const BlogPostList = ( {
           { I18n.t( "views.posts.blog_list.no_results", { query: searchedQuery.current } ) }
         </p>
       ) }
-      <ul ref={listRef} className={`post-list post-list--${layout}`} aria-busy={loading}>
-        { posts.map( post => (
-          <li key={post.id}><PostCard post={post} variant={layout} /></li>
-        ) ) }
-      </ul>
+      <div className={loading === "filter" ? "post-list-results post-list-results--loading" : "post-list-results"}>
+        <ul ref={listRef} className={`post-list post-list--${layout}`} aria-busy={loading !== null}>
+          { posts.map( post => (
+            <li key={post.id}><PostCard post={post} variant={layout} /></li>
+          ) ) }
+        </ul>
+        { loading === "filter" && (
+          <div className="post-list-loading" aria-hidden="true">
+            <span className="loading_spinner" />
+          </div>
+        ) }
+      </div>
+      { error && (
+        <p className="post-list-error" role="alert">
+          { I18n.t( "doh_something_went_wrong" ) }
+        </p>
+      ) }
       { posts.length < total && (
-        <button type="button" className="post-list-more" disabled={loading} onClick={onLoadMore}>
+        <button type="button" className="post-list-more" disabled={loading !== null} onClick={onLoadMore}>
           { I18n.t( "views.posts.blog_list.load_more" ) }
+          { loading === "more" && <span className="loading_spinner" aria-hidden="true" /> }
         </button>
       ) }
     </div>

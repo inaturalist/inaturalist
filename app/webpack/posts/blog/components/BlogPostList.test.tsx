@@ -23,9 +23,23 @@ const categories = [
 
 const mockFetch = ( posts: BlogPost[], total: number ) => {
   global.fetch = jest.fn( ( ) => Promise.resolve( {
+    ok: true,
     json: ( ) => Promise.resolve( posts ),
     headers: { get: ( ) => String( total ) }
   } ) ) as unknown as typeof fetch;
+};
+
+const mockFailedFetch = ( ) => {
+  global.fetch = jest.fn( ( ) => Promise.resolve( {
+    ok: false,
+    status: 500,
+    json: ( ) => Promise.reject( new SyntaxError( "Unexpected token <" ) ),
+    headers: { get: ( ) => null }
+  } ) ) as unknown as typeof fetch;
+};
+
+const mockPendingFetch = ( ) => {
+  global.fetch = jest.fn( ( ) => new Promise( ( ) => {} ) ) as unknown as typeof fetch;
 };
 
 const fetchedParams = ( call = 0 ) => new URLSearchParams(
@@ -95,6 +109,28 @@ describe( "BlogPostList", ( ) => {
     } );
   } );
 
+  describe( "loading", ( ) => {
+    it( "dims the list behind a spinner while a category loads", async ( ) => {
+      mockPendingFetch( );
+      renderList( { totalEntries: 12 } );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      expect( document.querySelector( ".post-list" ) ).toHaveAttribute( "aria-busy", "true" );
+      expect( document.querySelector( ".post-list-loading .loading_spinner" ) ).not.toBeNull( );
+      expect( document.querySelector( ".post-list-results--loading" ) ).not.toBeNull( );
+      expect( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } )
+        .querySelector( ".loading_spinner" ) ).toBeNull( );
+    } );
+
+    it( "removes the spinner once the category has loaded", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      await waitFor( ( ) => expect( cardTitles( ) ).toEqual( ["Post 50", "Post 51"] ) );
+      expect( document.querySelector( ".post-list-loading" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list" ) ).toHaveAttribute( "aria-busy", "false" );
+    } );
+  } );
+
   describe( "load more", ( ) => {
     it( "appends the next page, moves focus to it and hides at the end", async ( ) => {
       mockFetch( makePosts( 3, 10 ), 12 );
@@ -105,6 +141,40 @@ describe( "BlogPostList", ( ) => {
       expect( fetchedParams( ).get( "category" ) ).toEqual( "stories" );
       expect( screen.getByRole( "link", { name: /Post 10/ } ) ).toHaveFocus( );
       expect( screen.queryByRole( "button", { name: "views.posts.blog_list.load_more" } ) ).toBeNull( );
+    } );
+
+    it( "shows a spinner in the button while the next page loads", async ( ) => {
+      mockPendingFetch( );
+      renderList( { totalEntries: 12 } );
+      const loadMore = screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } );
+      await userEvent.click( loadMore );
+      expect( loadMore ).toBeDisabled( );
+      expect( loadMore.querySelector( ".loading_spinner" ) ).not.toBeNull( );
+      expect( document.querySelector( ".post-list-loading" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list-results--loading" ) ).toBeNull( );
+    } );
+
+    it( "shows an error and keeps the posts when the request fails", async ( ) => {
+      mockFailedFetch( );
+      renderList( { totalEntries: 12 } );
+      const loadMore = screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } );
+      await userEvent.click( loadMore );
+      expect( await screen.findByRole( "alert" ) ).toHaveTextContent( "doh_something_went_wrong" );
+      expect( cardTitles( ) ).toHaveLength( 9 );
+      expect( loadMore ).toBeEnabled( );
+    } );
+
+    it( "clears the error and leaves focus alone when a later request succeeds", async ( ) => {
+      mockFailedFetch( );
+      renderList( { totalEntries: 12 } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await screen.findByRole( "alert" );
+      mockFetch( makePosts( 2, 50 ), 2 );
+      const stories = screen.getByRole( "button", { name: "Stories" } );
+      await userEvent.click( stories );
+      await waitFor( ( ) => expect( cardTitles( ) ).toEqual( ["Post 50", "Post 51"] ) );
+      expect( screen.queryByRole( "alert" ) ).toBeNull( );
+      expect( stories ).toHaveFocus( );
     } );
 
     it( "isn't shown when every post is loaded", ( ) => {
