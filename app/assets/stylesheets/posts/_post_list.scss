@@ -10,17 +10,6 @@ $post-list-divider: #e6e6e6;
   margin: 0 auto;
 }
 
-.post-list-page__title {
-  margin: 0 0 32px;
-  font-size: 2.75rem;
-  line-height: 1.1;
-  font-weight: 700;
-
-  @media ( max-width: $md-max ) {
-    font-size: 2rem;
-  }
-}
-
 .post-list-page__heading {
   margin: 0 0 24px;
   font-size: 1.875rem;

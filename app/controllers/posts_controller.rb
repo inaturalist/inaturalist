@@ -47,9 +47,12 @@ class PostsController < ApplicationController
       @posts = @posts.where( "posts.published_at < ?", older_than_post.published_at )
     end
     if @parent.is_a?( Site )
-      @posts = @posts.includes( :blog_category, :cover_image )
+      @posts = @posts.includes( :blog_category, :cover_image ).preload( :parent )
       if request.format.json? && params[:category].present? && params[:category] != "all"
         @posts = @posts.in_category( params[:category] )
+      end
+      if request.format.json? && params[:exclude].present?
+        @posts = @posts.where.not( id: params[:exclude].to_s.split( "," ) )
       end
     end
 
@@ -314,13 +317,18 @@ class PostsController < ApplicationController
   def render_blog_index
     @responsive = true
     @no_bootstrap = true
-    @posts = @posts.page( 1 ).per_page( BLOG_PER_PAGE )
+    blog_posts = @parent.posts.not_flagged_as_spam.published.includes( :blog_category, :cover_image ).preload( :parent )
+    @hero = blog_posts.featured.first || blog_posts.order( published_at: :desc ).first
+    @side_posts = blog_posts.where.not( id: @hero ).order( published_at: :desc ).limit( 2 )
+    exclude = [@hero, *@side_posts].compact.map( &:id )
+    @posts = @posts.where.not( id: exclude ).page( 1 ).per_page( BLOG_PER_PAGE )
     @blog_categories = @parent.blog_categories.where( id: @parent.posts.published.select( :blog_category_id ) ).
       order( :position, :label )
     @blog_payload = {
       posts: posts_json( @posts, skip_body: true ),
       categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
       totalEntries: @posts.total_entries,
+      exclude: exclude.join( "," ),
       perPage: @posts.per_page
     }
     render :blog_index
@@ -341,6 +349,7 @@ class PostsController < ApplicationController
     json.each_with_index do | post, i |
       ar_post = posts.detect {| p | p.id == post["id"].to_i }
       json[i]["cover_image_url"] = ar_post.cover_image&.file&.url( :large )
+      json[i]["fallback_image_url"] = ar_post.fallback_cover_url
       json[i]["cover_image_alt"] = ar_post.cover_image&.alt
       json[i]["path"] = site_post_path( ar_post ) if ar_post.parent_type == "Site"
       next if skip_body

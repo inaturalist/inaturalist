@@ -1,9 +1,12 @@
 - variant = local_assigns.fetch( :variant, "grid" )
-= link_to "#{blog_root}#{site_post_path( post )}", class: ["post-card", ( "post-card--list" if variant == "list" )] do
+= link_to "#{blog_root}#{site_post_path( post )}", class: ["post-card", ( "post-card--#{variant}" unless variant == "grid" )] do
   - if post.cover_image
-    = image_tag post.cover_image.file.url( :large ), alt: post.cover_image.alt.to_s, class: "post-card__img", loading: "lazy"
+    = image_tag post.cover_image.file.url( :large ), alt: post.cover_image.alt.to_s, class: "post-card__img",
+      loading: variant == "hero" ? "eager" : "lazy"
   - else
-    .post-card__img.post-card__img--empty{ "aria-hidden": "true" }
+    - fallback_url = post.fallback_cover_url
+    .post-card__img.post-card__img--empty{ style: ( "background-image: url('#{fallback_url}')" if fallback_url ),
+      "aria-hidden": "true" }
   - if post.blog_category
     %span.post-card__category= post.blog_category.label
   %span.post-card__title= post.title

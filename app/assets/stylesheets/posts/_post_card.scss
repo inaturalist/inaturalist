@@ -23,7 +23,8 @@
 }
 
 .post-card__img--empty {
-  background: $placeholder-grey-green;
+  background: $placeholder-grey-green no-repeat center / 64% auto;
+  background-blend-mode: multiply;
 }
 
 .post-card__category {

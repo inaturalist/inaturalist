@@ -530,6 +530,25 @@ describe Post do
     end
   end
 
+  describe "fallback_cover_url" do
+    let( :site ) { Site.make! }
+    let( :post ) { Post.make!( :draft, parent: site ) }
+
+    it "is the site's shareable image" do
+      site.update_columns( shareable_image_file_name: "share.jpg" )
+      expect( post.fallback_cover_url ).to eq site.shareable_image.url
+    end
+
+    it "is nil without a shareable image" do
+      expect( post.fallback_cover_url ).to be_nil
+    end
+
+    it "is nil for a journal post" do
+      user = User.make!
+      expect( Post.make!( user: user, parent: user ).fallback_cover_url ).to be_nil
+    end
+  end
+
   describe "locale" do
     it "can be blank or a supported locale" do
       expect( journal_post( locale: nil ) ).to be_valid

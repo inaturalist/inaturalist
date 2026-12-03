@@ -6,12 +6,33 @@
   :javascript
     var SERVER_PAYLOAD = #{ @blog_payload.to_json.html_safe };
   = javascript_include_tag "webpack/posts-blog-webpack"
-.post-page.post-list-page
-  %h1.post-list-page__title= @title
-  %h2.post-list-page__heading= t( "views.posts.blog_list.recent_posts" )
-  #BlogPostList
-    .post-list-island
-      %ul.post-list.post-list--grid
-        - @posts.each do | post |
-          %li= render "posts/post_card", post: post, blog_root: ""
-  = link_to t( "views.posts.show_blog.view_blog_archive" ), archives_site_posts_path, class: "post-list-page__archive"
+.post-page.post-list-page.blog-landing
+  .blog-landing__header
+    %h1.blog-landing__title
+      - if @site.logo_blog?
+        = image_tag @site.logo_blog.url, alt: @title, class: "blog-landing__wordmark"
+      - else
+        = @title
+    = link_to "/blog/search", class: "inat-button inat-button--neutral" do
+      %i.fa.fa-search{ "aria-hidden": "true" }
+      = t( :search )
+  - if @hero
+    %section.blog-landing__featured{ "aria-label": t( "views.posts.blog_index.featured_stories" ) }
+      = render "posts/post_card", post: @hero, variant: "hero", blog_root: ""
+      - if @side_posts.any?
+        %ul.blog-landing__side{ "aria-label": t( "views.posts.blog_index.latest_stories" ) }
+          - @side_posts.each do | post |
+            %li= render "posts/post_card", post: post, blog_root: ""
+  %section.blog-landing__recent{ "aria-labelledby": "blog-landing-recent" }
+    %h2#blog-landing-recent.post-list-page__heading= t( "views.posts.blog_list.recent_posts" )
+    #BlogPostList
+      .post-list-island
+        %ul.post-list.post-list--grid
+          - @posts.each do | post |
+            %li= render "posts/post_card", post: post, blog_root: ""
+    = link_to t( "views.posts.show_blog.view_blog_archive" ), archives_site_posts_path, class: "post-list-page__archive"
+  %section.blog-newsletter{ "aria-labelledby": "blog-newsletter-heading" }
+    %h2#blog-newsletter-heading= t( "views.posts.blog_index.newsletter_heading" )
+    %p= t( "views.posts.blog_index.newsletter_body" )
+    = link_to t( :sign_up_sentence_case ), "/pages/newsletter#subscribe",
+      class: "inat-button inat-button--focus blog-newsletter__sign-up"
