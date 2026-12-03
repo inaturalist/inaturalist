@@ -4509,6 +4509,8 @@ it:
   #Post is a noun
   post_from_your_journal_html: Post dal <a href="%{url}">tuo diario</a>
   post_published: Post pubblicato!
+  #Shown when someone uploads more than 60 blog post images in an hour
+  post_image_upload_limit_reached: Hai caricato troppe immagini di recente. Per favore, riprova più tardi.
   posted_by: Postato da
   #Shows the date a journal post was published
   posted_on_date_html: Pubblicato il %{date}
@@ -7888,6 +7890,27 @@ it:
     posts:
       formatting_none_help: "No HTML inserito, utilizza solo i tag che hai inserito."
       formatting_simple_help: "Collega automaticamente URL e inserisci interruzioni di riga."
+      show_blog:
+        #Label above the comment box under a blog post
+        add_a_comment: Aggiungi un commento
+        #Button that collapses the open list of comments under a blog post
+        hide_comments: Nascondi commenti
+        #Shown in place of the comments button when a blog post has no comments
+        no_comments_yet: Ancora nessun commento
+        #Heading above cards linking to the newest other blog posts, under a blog post
+        other_posts: Altri post
+        #Submit button for the comment form under a blog post
+        post_comment: Pubblica un commento
+        #Button that expands the list of comments under a blog post
+        read_all_comments:
+          one: Leggi %{count} commento
+          other: Leggi tutti i %{count} commenti
+        #Link for logged-out readers under a blog post's comments
+        sign_in_to_comment: Effettua l'accesso per commentare
+        #Link back to the blog home from a blog post; %{site} is the site name, e.g. iNaturalist
+        site_blog: "Blog %{site}"
+        #Link from a blog post to the list of all blog posts by year and month
+        view_blog_archive: Visualizza archivio del blog
     projects:
       project_type: Tipo di progetto
       collection: Raccolta
@@ -9909,6 +9932,11 @@ it:
             user:
               must_be_on_site_long_enough: |
                 devi essere registrato da più di 24 ore per pubblicare. Abbiamo un sacco di spammer, e questo è un modo per contrastarli. Tu puoi comunque salvare una bozza, e se tra un giorno userai ancora il sito, potrai pubblicare.
+        post_image:
+          attributes:
+            alt:
+              #Shown when clearing the alt text (screen reader description) of a published blog post's cover image
+              required_for_published_cover: non può essere rimosso dalla copertina di un post pubblicato
         project:
           attributes:
             base:
