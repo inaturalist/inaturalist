@@ -73,6 +73,16 @@ describe "the Flipper admin UI mount", type: :request do
       expect( response.body ).to include "Experiment"
     end
 
+    it "says who each flag is assigned by, in the list and on its detail page" do
+      Flipper.add( :client_smoke_test )
+      add_install_test_flags
+      get "#{path}/features"
+      expect( response.body ).to include "buckets by account"
+      expect( response.body ).to include "buckets by app installation"
+      get "#{path}/features/client_smoke_test_by_install"
+      expect( response.body ).to include "buckets by app installation"
+    end
+
     it "serves its own assets" do
       get "#{path}/css/application.css"
       expect( response.response_code ).to eq 200

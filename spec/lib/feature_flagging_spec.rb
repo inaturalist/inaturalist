@@ -329,11 +329,12 @@ describe FeatureFlagging do
     end
   end
 
-  # Logged-out apps send X-Installation-ID; install_ flags bucket on it so logging in changes nothing.
-  describe "installation-scoped flags" do
+  # Logged-out apps send X-Installation-ID; flags set to bucket by installation use it, so logging in
+  # changes nothing.
+  describe "installation-targeted flags" do
     let( :installation_id ) { SecureRandom.uuid }
-    let( :install_flag ) { :client_install_smoke_test }
-    let( :install_experiment ) { :install_hello_world }
+    let( :install_flag ) { :client_smoke_test_by_install }
+    let( :install_experiment ) { :hello_world_by_install }
     let( :anonymous_user ) do
       User.new( id: Devise::Strategies::ApplicationJsonWebToken::ANONYMOUS_USER_ID, login: "anonymous" )
     end
@@ -351,29 +352,87 @@ describe FeatureFlagging do
       Flipper::Actor.new( "Installation;#{id}" )
     end
 
-    describe "classification" do
-      it "recognizes the install_ marker after the client_ or exp_ prefix" do
-        expect( FeatureFlagging.install_scoped?( "client_install_thing" ) ).to be true
-        expect( FeatureFlagging.install_scoped?( :exp_install_thing ) ).to be true
+    describe "bucket_by" do
+      it "is :installation for a flag whose setting says so" do
+        expect( FeatureFlagging.bucket_by( install_flag ) ).to eq :installation
+        expect( FeatureFlagging.bucket_by( "exp_hello_world_by_install" ) ).to eq :installation
       end
 
-      it "keeps the prefix kind" do
-        expect( FeatureFlagging.kind_of( "client_install_thing" ) ).to eq :client
-        expect( FeatureFlagging.kind_of( "exp_install_thing" ) ).to eq :experiment
+      it "is :user for a flag with no setting" do
+        expect( FeatureFlagging.bucket_by( flag ) ).to eq :user
+        expect( FeatureFlagging.bucket_by( :exp_hello_world ) ).to eq :user
       end
 
-      it "ignores a bare marker, a server key, a mis-cased key, and a longer word" do
-        %w(client_install_ exp_install_ install_thing server_install_thing
-           Client_install_thing exp_Install_thing exp_installer_thing client_thing).each do | key |
-          expect( FeatureFlagging.install_scoped?( key ) ).to be( false ), key
+      it "is :user for a server-only key, without reading the settings" do
+        expect( FeatureFlagSetting ).not_to receive( :bucket_by_map )
+        expect( FeatureFlagging.bucket_by( :server_smoke_test ) ).to eq :user
+      end
+
+      # The retired naming rule: install_ after the prefix used to mean "bucket by installation".
+      it "gives install_ in a key no meaning" do
+        Flipper.add( :client_install_thing )
+        Flipper.enable_percentage_of_actors( :client_install_thing, 100 )
+        expect( FeatureFlagging.bucket_by( :client_install_thing ) ).to eq :user
+        expect( FeatureFlagging.enabled?( :client_install_thing, actor ) ).to be true
+        expect( FeatureFlagging.enabled?( :client_install_thing, nil, installation_id: installation_id ) ).
+          to be false
+      end
+
+      it "describes the targeting for the admin UI" do
+        expect( FeatureFlagging.description_for( install_flag ) ).to include "buckets by app installation"
+        expect( FeatureFlagging.description_for( flag ) ).to include "buckets by account"
+        expect( FeatureFlagging.description_for( :server_smoke_test ) ).not_to include "buckets by"
+      end
+
+      it "reads the settings once for a whole flag or experiment map" do
+        expect( FeatureFlagSetting ).to receive( :bucket_by_map ).twice.and_call_original
+        FeatureFlagging.flags_for( actor, installation_id: installation_id )
+        FeatureFlagging.experiments_for( actor, installation_id: installation_id )
+      end
+    end
+
+    describe "when the settings can't be read" do
+      before do
+        allow( Rails.logger ).to receive( :error )
+        allow( FeatureFlagSetting ).to receive( :bucket_by_map ).and_raise( IOError, "cache exploded" )
+        [flag, install_flag, :server_smoke_test, :exp_hello_world].each {| key | Flipper.enable( key ) }
+      end
+
+      # Guessing "user" would move installation-targeted flags to user buckets for the outage.
+      it "reads every client flag as off and every experiment as not enrolled" do
+        expect( FeatureFlagging.flags_for( actor, installation_id: installation_id ).values ).to eq [false, false]
+        expect( FeatureFlagging.experiments_for( actor, installation_id: installation_id ).values ).to eq [nil, nil]
+        expect( FeatureFlagging.enabled?( flag, actor ) ).to be false
+        expect( FeatureFlagging.variant( experiment, actor ) ).to be_nil
+      end
+
+      it "still evaluates server-only flags" do
+        expect( FeatureFlagging.enabled?( :server_smoke_test, actor ) ).to be true
+      end
+
+      it "logs the failure" do
+        FeatureFlagging.enabled?( flag, actor )
+        expect( Rails.logger ).to have_received( :error ).with( /feature flag settings/ )
+      end
+    end
+
+    # The deploy → migrate window: with no table, no flag can bucket by installation yet.
+    describe "before the feature_flag_settings table exists" do
+      before do
+        allow( FeatureFlagSetting ).to receive( :bucket_by_map ) do
+          raise PG::UndefinedTable, 'relation "feature_flag_settings" does not exist'
+        rescue PG::UndefinedTable
+          raise ActiveRecord::StatementInvalid, "PG::UndefinedTable"
         end
       end
 
-      it "describes installation bucketing for the admin UI" do
-        expect( FeatureFlagging.description_for( "exp_install_b" ) ).
-          not_to eq FeatureFlagging.description_for( "exp_b" )
-        expect( FeatureFlagging.description_for( "client_install_a" ) ).
-          not_to eq FeatureFlagging.description_for( "client_a" )
+      it "keeps evaluating every flag by account, without logging an error" do
+        expect( Rails.logger ).not_to receive( :error )
+        Flipper.enable_percentage_of_actors( flag, 100 )
+        Flipper.enable( :exp_hello_world )
+        expect( FeatureFlagging.flags_for( actor )[flag] ).to be true
+        expect( FeatureFlagging.variant( experiment, actor ) ).not_to be_nil
+        expect( FeatureFlagging.bucket_by( install_flag ) ).to eq :user
       end
     end
 
@@ -427,10 +486,12 @@ describe FeatureFlagging do
         expect( FeatureFlagging.enabled?( install_flag, nil, installation_id: SecureRandom.uuid ) ).to be false
       end
 
-      it "is assigned a variant" do
+      # Pinned: changing the seed "<experiment>:<flipper_id>" would reshuffle every installation.
+      it "is assigned a variant from the experiment name and its installation id" do
         Flipper.enable( FeatureFlagging.experiment_flag( install_experiment ) )
-        expect( FeatureFlagging::VARIANTS ).
-          to include FeatureFlagging.variant( install_experiment, nil, installation_id: installation_id )
+        bucket = Digest::MD5.hexdigest( "#{install_experiment}:Installation;#{installation_id}" )[0, 8].to_i( 16 )
+        expect( FeatureFlagging.variant( install_experiment, nil, installation_id: installation_id ) ).
+          to eq FeatureFlagging::VARIANTS[bucket % FeatureFlagging::VARIANTS.size]
       end
 
       it "is still not bucketed for a user-scoped flag" do
@@ -442,7 +503,7 @@ describe FeatureFlagging do
     end
 
     describe "without a valid installation id" do
-      it "has no actor for an install-scoped flag, signed in or not" do
+      it "has no actor for an installation-targeted flag, signed in or not" do
         Flipper.enable_percentage_of_actors( install_flag, 100 )
         expect( FeatureFlagging.enabled?( install_flag ) ).to be false
         expect( FeatureFlagging.enabled?( install_flag, actor ) ).to be false
@@ -513,14 +574,14 @@ describe FeatureFlagging do
         expect( FeatureFlagging.enabled?( flag, actor ) ).to be false
       end
 
-      it "enables an install-scoped flag for a targeted user without the app header" do
+      it "enables an installation-targeted flag for a targeted user without the app header" do
         Flipper.enable_actor( install_flag, actor )
         expect( FeatureFlagging.enabled?( install_flag, actor ) ).to be true
         expect( FeatureFlagging.flags_for( actor )[install_flag] ).to be true
         expect( FeatureFlagging.enabled?( install_flag, User.make! ) ).to be false
       end
 
-      it "enables an install-scoped flag for admins without the app header" do
+      it "enables an installation-targeted flag for admins without the app header" do
         Flipper.enable_group( install_flag, :admins )
         expect( FeatureFlagging.enabled?( install_flag, make_admin ) ).to be true
         expect( FeatureFlagging.enabled?( install_flag, actor ) ).to be false
@@ -585,7 +646,7 @@ describe FeatureFlagging do
       Flipper.enable( FeatureFlagging.experiment_flag( experiment ) )
       flags = FeatureFlagging.flags_for( nil, installation_id: installation_id )
       experiments = FeatureFlagging.experiments_for( nil, installation_id: installation_id )
-      expect( flags ).to eq( client_install_smoke_test: true, client_smoke_test: false )
+      expect( flags ).to eq( client_smoke_test_by_install: true, client_smoke_test: false )
       expect( experiments[experiment] ).to be_nil
       expect( FeatureFlagging::VARIANTS ).to include experiments[install_experiment]
     end
@@ -593,8 +654,8 @@ describe FeatureFlagging do
 
   describe "locale groups" do
     let( :installation_id ) { SecureRandom.uuid }
-    let( :install_flag ) { :client_install_smoke_test }
-    let( :install_experiment ) { :install_hello_world }
+    let( :install_flag ) { :client_smoke_test_by_install }
+    let( :install_experiment ) { :hello_world_by_install }
 
     before { add_install_test_flags }
 
@@ -670,7 +731,7 @@ describe FeatureFlagging do
         expect( enabled_in?( "fr", flag, anonymous ) ).to be false
       end
 
-      it "enables an install-scoped flag with or without the app header" do
+      it "enables an installation-targeted flag with or without the app header" do
         Flipper.enable_group( install_flag, :locale_en )
         expect( enabled_in?( "en", install_flag, nil, installation_id: installation_id ) ).to be true
         expect( enabled_in?( "en", install_flag, actor ) ).to be true

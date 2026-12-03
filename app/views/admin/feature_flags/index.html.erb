@@ -39,7 +39,7 @@
           <td><code><%= key %></code></td>
           <td class="text-muted">
             <%= kind_labels[kind] %>
-            <% if FeatureFlagging.install_scoped?( key ) %>
+            <% if FeatureFlagging.bucket_by( key, @bucket_settings ) == :installation %>
               <br><%= t :feature_flags_by_installation %>
             <% end %>
           </td>
