@@ -284,6 +284,51 @@ shared_examples_for "a PostsController" do
       expect( json_for( :show, post )["body"] ).to include "<p>"
     end
   end
+
+  describe "index with mobile_featured=true" do
+    let( :site ) { Site.default }
+
+    def site_post( mobile_featured_at, published_at: 1.day.ago )
+      Post.make!( parent: site, mobile_featured_at: mobile_featured_at, published_at: published_at )
+    end
+
+    def index_ids( params )
+      get :index, format: :json, params: params
+      JSON.parse( response.body ).map {| p | p["id"] }
+    end
+
+    it "returns only the site's published, non-spam, app-featured posts" do
+      featured = site_post( 1.hour.ago )
+      site_post( nil )
+      site_post( 1.hour.ago, published_at: nil )
+      spam = site_post( 1.hour.ago )
+      Flag.make!( flaggable: spam, flag: Flag::SPAM )
+      # Blog V2 fields only validate on the default site
+      other_site_post = Post.make!( parent: Site.make! )
+      other_site_post.update_column( :mobile_featured_at, 1.hour.ago )
+      expect( index_ids( inat_site_id: site.id, mobile_featured: true ) ).to eq [featured.id]
+    end
+
+    it "orders by newest featured, not newest published" do
+      featured_first = site_post( 1.hour.ago, published_at: 3.days.ago )
+      featured_later = site_post( 2.days.ago, published_at: 1.hour.ago )
+      expect( index_ids( inat_site_id: site.id, mobile_featured: true ) ).
+        to eq [featured_first.id, featured_later.id]
+    end
+
+    it "returns every published post when mobile_featured is false" do
+      featured = site_post( 1.hour.ago )
+      unfeatured = site_post( nil )
+      expect( index_ids( inat_site_id: site.id, mobile_featured: false ) ).
+        to include( featured.id, unfeatured.id )
+    end
+
+    it "returns nothing for a project journal" do
+      project = Project.make!
+      Post.make!( parent: project, user: project.user )
+      expect( index_ids( project_id: project.id, mobile_featured: true ) ).to eq []
+    end
+  end
 end
 
 describe PostsController, "oauth authentication" do
