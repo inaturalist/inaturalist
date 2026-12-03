@@ -23,16 +23,21 @@
         %ul.blog-landing__side{ "aria-label": t( "views.posts.blog_index.latest_stories" ) }
           - @side_posts.each do | post |
             %li= render "posts/post_card", post: post, blog_root: ""
-  %section.blog-landing__recent{ "aria-labelledby": "blog-landing-recent" }
-    %h2#blog-landing-recent.post-list-page__heading= t( "views.posts.blog_list.recent_posts" )
-    #BlogPostList
-      .post-list-island
-        %ul.post-list.post-list--grid
-          - @posts.each do | post |
-            %li= render "posts/post_card", post: post, blog_root: ""
-    = link_to t( "views.posts.show_blog.view_blog_archive" ), archives_site_posts_path, class: "post-list-page__archive"
-  %section.blog-newsletter{ "aria-labelledby": "blog-newsletter-heading" }
-    %h2#blog-newsletter-heading= t( "views.posts.blog_index.newsletter_heading" )
-    %p= t( "views.posts.blog_index.newsletter_body" )
-    = link_to t( :sign_up_sentence_case ), "/pages/newsletter#subscribe",
-      class: "inat-button inat-button--focus blog-newsletter__sign-up"
+  - else
+    %p.blog-landing__empty= t( :no_post_yet )
+  - if @posts.any?
+    %section.blog-landing__recent{ "aria-labelledby": "blog-landing-recent" }
+      %h2#blog-landing-recent.post-list-page__heading= t( "views.posts.blog_list.recent_posts" )
+      #BlogPostList
+        .post-list-island
+          %ul.post-list.post-list--grid
+            - @posts.each do | post |
+              %li= render "posts/post_card", post: post, blog_root: ""
+      = link_to t( "views.posts.show_blog.view_blog_archive" ), archives_site_posts_path,
+        class: "post-list-page__archive"
+  - if @site == Site.default
+    %section.blog-newsletter{ "aria-labelledby": "blog-newsletter-heading" }
+      %h2#blog-newsletter-heading= t( "views.posts.blog_index.newsletter_heading" )
+      %p= t( "views.posts.blog_index.newsletter_body" )
+      = link_to t( :sign_up_sentence_case ), "/pages/newsletter#subscribe",
+        class: "inat-button inat-button--focus blog-newsletter__sign-up"
