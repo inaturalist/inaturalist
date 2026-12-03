@@ -35,8 +35,13 @@ class PostsController < ApplicationController
     per_page = params[:per_page].to_i
     per_page = 10 if per_page <= 0
     per_page = 200 if per_page > 200
-    @posts = scope.not_flagged_as_spam.published.page( params[:page] ).
-      per_page( per_page ).order( "published_at DESC" )
+    @posts = scope.not_flagged_as_spam.published
+    # The app's home screen: newest featured first. Only Site posts can be
+    # featured, so journals and projects return none.
+    if ActiveModel::Type::Boolean.new.cast( params[:mobile_featured] )
+      @posts = @posts.mobile_featured
+    end
+    @posts = @posts.order( "published_at DESC" ).page( params[:page] ).per_page( per_page )
 
     if !params[:newer_than].blank? && ( newer_than_post = Post.find_by_id( params[:newer_than] ) )
       @posts = @posts.where( "posts.published_at > ?", newer_than_post.published_at )
