@@ -764,6 +764,13 @@ describe PostsController, "show for a blog post" do
       expect( html.at_css( "meta[property='og:image:height']" )["content"] ).to eq "538"
     end
 
+    it "gives the large style's dimensions, not the original's" do
+      add_cover( blog_post, width: 2048, height: 1076 )
+      show
+      expect( html.at_css( "meta[property='og:image:width']" )["content"] ).to eq "1024"
+      expect( html.at_css( "meta[property='og:image:height']" )["content"] ).to eq "538"
+    end
+
     it "omits dimensions the cover doesn't have" do
       add_cover( blog_post, width: nil, height: nil )
       show
