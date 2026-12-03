@@ -69,23 +69,35 @@ describe PostsController, "site blog index" do
   render_views
   let( :site ) { Site.default }
 
-  it "links site admins to the blog category management page" do
-    sign_in SiteAdmin.make!( site: site ).user
-    get :index, params: { inat_site_id: site.id }
-    expect( Nokogiri::HTML( response.body ).at_css( "a[href='#{blog_categories_path}']" ) ).not_to be_nil
-  end
+  [false, true].each do | blog_v2 |
+    context( blog_v2 ? "with blog_v2" : "without blog_v2" ) do
+      before { Flipper.enable( :blog_v2 ) if blog_v2 }
 
-  it "doesn't link admins of other sites to the blog category management page" do
-    other_site = Site.make!
-    sign_in SiteAdmin.make!( site: other_site ).user
-    get :index, params: { inat_site_id: other_site.id }
-    expect( Nokogiri::HTML( response.body ).at_css( "a[href='#{blog_categories_path}']" ) ).to be_nil
-  end
+      def link?( path )
+        !Nokogiri::HTML( response.body ).at_css( "a[href='#{path}']" ).nil?
+      end
 
-  it "doesn't link normal users to the blog category management page" do
-    sign_in User.make!
-    get :index, params: { inat_site_id: site.id }
-    expect( Nokogiri::HTML( response.body ).at_css( "a[href='#{blog_categories_path}']" ) ).to be_nil
+      it "links site admins to new posts and blog category management" do
+        sign_in SiteAdmin.make!( site: site ).user
+        get :index, params: { inat_site_id: site.id }
+        expect( link?( new_site_post_path ) ).to be true
+        expect( link?( blog_categories_path ) ).to be true
+      end
+
+      it "doesn't link admins of other sites to blog category management" do
+        other_site = Site.make!
+        sign_in SiteAdmin.make!( site: other_site ).user
+        get :index, params: { inat_site_id: other_site.id }
+        expect( link?( blog_categories_path ) ).to be false
+      end
+
+      it "doesn't link normal users to new posts or blog category management" do
+        sign_in User.make!
+        get :index, params: { inat_site_id: site.id }
+        expect( link?( new_site_post_path ) ).to be false
+        expect( link?( blog_categories_path ) ).to be false
+      end
+    end
   end
 end
 
