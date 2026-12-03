@@ -2,7 +2,15 @@
 
 class Post < ApplicationRecord
   BLOG_V2_ATTRIBUTES = %w(cover_image_id featured_at mobile_featured_at locale blog_category_id).freeze
-  POSTS_JSON_PRELOADS = [{ user: :site }, :stored_preferences, :parent].freeze
+  # What posts_json reads, so a page of posts costs a fixed number of queries
+  POSTS_JSON_PRELOADS = [
+    { user: :site },
+    :stored_preferences,
+    :parent,
+    :tags,
+    :cover_image,
+    :blog_category
+  ].freeze
 
   # No lifecycle callbacks until the posts index exists in production. Must
   # match the call in app/es_indices/post_index.rb, which loads first when

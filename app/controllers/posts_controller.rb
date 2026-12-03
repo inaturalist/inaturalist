@@ -54,22 +54,13 @@ class PostsController < ApplicationController
 
     pagination_headers_for( @posts )
 
-    # TODO: Rails 5 - pleary 06/30/21: I removed :site_name_short from methods as Rails 5 throws
-    # an error for missing methods. We should only use methods shared by all post parent classes
     respond_to do | format |
       format.html
       format.atom
       format.json do
-        render json: @posts, include: {
-          user: {
-            only: [:id, :login],
-            methods: [:user_icon_url, :medium_user_icon_url]
-          },
-          parent: {
-            only: [:id, :title, :name],
-            methods: [:icon_url]
-          }
-        }
+        Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
+        # v1 /posts passes this body through, so it stays the stored text
+        render json: posts_json( @posts, render_body: false )
       end
     end
   end
@@ -303,8 +294,11 @@ class PostsController < ApplicationController
 
   private
 
-  def posts_json( posts )
-    json = posts.as_json( include: {
+  # The JSON for every post endpoint. Lists should preload
+  # Post::POSTS_JSON_PRELOADS first. render_body: false leaves body as stored.
+  def posts_json( posts, render_body: true )
+    posts_by_id = posts.index_by( &:id )
+    posts.as_json( include: {
       user: {
         only: [:id, :login],
         methods: [:user_icon_url, :medium_user_icon_url]
@@ -313,19 +307,31 @@ class PostsController < ApplicationController
         only: [:id, :title, :name],
         methods: [:icon_url]
       }
-    } )
-    json.each_with_index do | post, i |
-      ar_post = posts.detect {| p | p.id == post["id"].to_i }
-      json[i]["body"] = helpers.formatted_user_text(
-        json[i]["body"],
-        scrubber: PostScrubber.new(
-          tags: Post::ALLOWED_TAGS,
-          attributes: Post::ALLOWED_ATTRIBUTES
-        ),
-        skip_simple_format: ( ar_post.preferred_formatting == Post::FORMATTING_NONE )
-      )
+    } ).each do | post_json |
+      ar_post = posts_by_id[post_json["id"].to_i]
+      if render_body
+        post_json["body"] = helpers.formatted_user_text(
+          post_json["body"],
+          scrubber: PostScrubber.new(
+            tags: Post::ALLOWED_TAGS,
+            attributes: Post::ALLOWED_ATTRIBUTES
+          ),
+          skip_simple_format: ( ar_post.preferred_formatting == Post::FORMATTING_NONE )
+        )
+      end
+      post_json["cover_image"] = ar_post.cover_image&.cover_json
+      # tags, not tag_list, so the preloaded tags are used
+      post_json["tags"] = ar_post.tags.map( &:name )
+      post_json["category"] = ar_post.blog_category&.slice( :id, :slug, :label )
+      post_json["link"] = post_link( ar_post )
     end
-    json
+  end
+
+  # Absolute URL of the post's page: a Site post's on its own site, so partner
+  # site posts fetched through the API link to that site
+  def post_link( post )
+    base = post.parent.is_a?( Site ) ? post.parent.url : request.base_url
+    UrlHelper.uri_join( base, path_for_post( post ) )
   end
 
   def get_archives( _options = {} )
