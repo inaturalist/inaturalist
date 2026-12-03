@@ -303,7 +303,9 @@ class PostsController < ApplicationController
   # Post::POSTS_JSON_PRELOADS first. render_body: false leaves body as stored.
   def posts_json( posts, render_body: true )
     posts_by_id = posts.index_by( &:id )
-    posts.as_json( include: {
+    # acts-as-taggable-on makes tag_list an attribute, which as_json would load
+    # with 2 queries per post; tags replaces it
+    posts.as_json( except: [:tag_list], include: {
       user: {
         only: [:id, :login],
         methods: [:user_icon_url, :medium_user_icon_url]

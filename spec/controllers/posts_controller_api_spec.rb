@@ -246,6 +246,7 @@ shared_examples_for "a PostsController" do
         it "includes tags, category, locale and mobile_featured_at" do
           json = json_for( action, blog_post )
           expect( json["tags"] ).to match_array %w(frogs toads)
+          expect( json ).not_to have_key "tag_list"
           expect( json["category"] ).to eq( { "id" => category.id, "slug" => category.slug, "label" => "Frogs" } )
           expect( json["locale"] ).to eq "es"
           expect( Time.parse( json["mobile_featured_at"] ).to_i ).to eq blog_post.mobile_featured_at.to_i
@@ -282,6 +283,44 @@ shared_examples_for "a PostsController" do
       post = Post.make!( parent: site, user: author, body: "foo\n\nbar" )
       expect( json_for( :index, post )["body"] ).to eq "foo\n\nbar"
       expect( json_for( :show, post )["body"] ).to include "<p>"
+    end
+  end
+
+  describe "query count" do
+    def make_blog_post
+      author = User.make!
+      Post.make!(
+        parent: Site.default,
+        user: author,
+        cover_image: PostImage.make!( user: author, alt: "Alt" ),
+        blog_category: BlogCategory.make!,
+        tag_list: "frogs, #{author.login}"
+      )
+    end
+
+    def queries_for( action )
+      count = 0
+      counter = lambda do | *, payload |
+        count += 1 unless payload[:name] == "SCHEMA" || payload[:cached]
+      end
+      ActiveSupport::Notifications.subscribed( counter, "sql.active_record" ) do
+        get action, format: :json, params: { inat_site_id: Site.default.id, per_page: 200 }
+      end
+      expect( response ).to be_successful
+      count
+    end
+
+    %i[index for_user].each do | action |
+      it "doesn't grow with page size for #{action}" do
+        2.times { make_blog_post }
+        # The first request warms caches every later request reuses
+        queries_for( action )
+        small_page = queries_for( action )
+        4.times { make_blog_post }
+        large_page = queries_for( action )
+        expect( JSON.parse( response.body ).size ).to eq 6
+        expect( large_page ).to eq small_page
+      end
     end
   end
 
