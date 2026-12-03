@@ -26,10 +26,15 @@ Flipper::UI.configure do | config |
   config.banner_text = "#{Rails.env} — flag changes take effect on the next request. " \
     "Name a flag <code>client_…</code> to send it to web and mobile, <code>exp_…</code> to run a " \
     "control/treatment experiment; any other name is read by server code only. " \
+    "Before enabling a <code>client_…</code> or <code>exp_…</code> flag, choose on the " \
+    "<a href=\"/admin/feature_flags\">Feature flags page</a> whether it targets accounts or app " \
+    "installations: the choice locks once the flag has a gate, and Import does not carry it. " \
     "Groups <code>locale_en</code> / <code>locale_not_en</code> enable a flag for everyone using the site " \
     "or app in English / any other language, logged in or out. Like every gate they add to the others, " \
     "so a percentage does not narrow them."
   config.banner_class = "danger"
+  # Literal path: naming FeatureFlagging here would autoload it mid-initializer.
+  config.nav_items << { title: "Targeting", href: "/admin/feature_flags" }
 
   config.descriptions_source = lambda do | keys |
     settings = FeatureFlagging.bucket_settings

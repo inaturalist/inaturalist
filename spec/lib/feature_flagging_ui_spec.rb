@@ -57,6 +57,21 @@ describe "the Flipper admin UI mount", type: :request do
       expect( response.body ).to include "exp_"
     end
 
+    it "points to the page where targeting is set, in the banner and the nav" do
+      get "#{path}/features"
+      page = Nokogiri::HTML( response.body )
+      expect( page.at_css( "a[href='/admin/feature_flags']" ).text ).to eq "Feature flags page"
+      # Flipper::UI renders nav links as full URLs.
+      nav_link = page.css( "a.nav-link" ).find {| link | link.text.strip == "Targeting" }
+      expect( URI( nav_link["href"] ).path ).to eq "/admin/feature_flags"
+    end
+
+    it "links a flag's description to its row on that page" do
+      Flipper.add( :client_smoke_test )
+      get "#{path}/features/client_smoke_test"
+      expect( response.body ).to include %(href="/admin/feature_flags#client_smoke_test")
+    end
+
     it "describes each flag from its prefix in the list" do
       Flipper.add( :client_smoke_test )
       Flipper.add( :exp_hello_world )
