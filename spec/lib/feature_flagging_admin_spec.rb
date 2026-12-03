@@ -97,10 +97,10 @@ describe "the admin feature flag readout", type: :request do
       expect( response.body ).to match( %r{<a[^>]*href="#{path}"[^>]*>#{I18n.t( :feature_flags_clear )}</a>} )
     end
 
-    it "marks install-scoped flags" do
+    it "marks installation-targeted flags" do
       get path
       expect( response.body ).
-        to match( %r{<code>client_install_smoke_test</code>.*#{I18n.t( :feature_flags_by_installation )}}m )
+        to match( %r{<code>client_smoke_test_by_install</code>.*#{I18n.t( :feature_flags_by_installation )}}m )
     end
 
     it "shows nothing for an installation until one is entered" do
@@ -109,20 +109,20 @@ describe "the admin feature flag readout", type: :request do
     end
 
     it "shows an installation's percentage result" do
-      Flipper.enable_percentage_of_actors( :client_install_smoke_test, 100 )
+      Flipper.enable_percentage_of_actors( :client_smoke_test_by_install, 100 )
       get path, params: { installation_id: installation_id }
       expect( response.body ).to include I18n.t( :feature_flags_for_installation )
       expect( response.body ).to match(
-        %r{<code>client_install_smoke_test</code>.*#{label}\s*<strong>true</strong>}m
+        %r{<code>client_smoke_test_by_install</code>.*#{label}\s*<strong>true</strong>}m
       )
     end
 
     it "shows the installation's variant, matching the endpoint" do
-      Flipper.enable( :exp_install_hello_world )
-      expected = FeatureFlagging.variant( :install_hello_world, nil, installation_id: installation_id )
+      Flipper.enable( :exp_hello_world_by_install )
+      expected = FeatureFlagging.variant( :hello_world_by_install, nil, installation_id: installation_id )
       get path, params: { installation_id: installation_id }
       expect( response.body ).to match(
-        %r{<code>exp_install_hello_world</code>.*#{label}\s*<strong>#{expected}</strong>}m
+        %r{<code>exp_hello_world_by_install</code>.*#{label}\s*<strong>#{expected}</strong>}m
       )
     end
 
@@ -133,14 +133,14 @@ describe "the admin feature flag readout", type: :request do
     end
 
     it "previews both columns in the entered locale without translating the page" do
-      Flipper.enable_group( :client_install_smoke_test, :locale_en )
+      Flipper.enable_group( :client_smoke_test_by_install, :locale_en )
       you = Regexp.escape( I18n.t( :feature_flags_enabled_for_you ) )
       install = Regexp.escape( label )
       { "fr" => false, "en-GB" => true }.each do | locale, expected |
         get path, params: { installation_id: installation_id, preview_locale: locale }
         result = "\\s*<strong>#{expected}</strong>"
         expect( response.body ).to match(
-          %r{<code>client_install_smoke_test</code>.*#{you}#{result}.*#{install}#{result}}m
+          %r{<code>client_smoke_test_by_install</code>.*#{you}#{result}.*#{install}#{result}}m
         ), locale
       end
     end

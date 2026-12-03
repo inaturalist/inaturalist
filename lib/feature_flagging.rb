@@ -8,15 +8,14 @@ require "digest"
 #   FeatureFlagging.variant( :some_experiment, current_user )  # => "treatment"
 #   FeatureFlagging.flags_for( current_user, installation_id: request.headers["X-Installation-ID"] )
 #   FeatureFlagging.enabled?( :some_flag, nil, locale: "fr" )  # locale defaults to I18n.locale
-# Flags are created at runtime in Flipper::UI; the key prefix decides exposure (see kind_of)
-# and install_ after it buckets by app installation instead of user (see install_scoped?).
+# Flags are created at runtime in Flipper::UI; the key prefix decides exposure (see kind_of).
+# A client_ or exp_ flag buckets by account unless its FeatureFlagSetting says app installation
+# (see bucket_by), so the key stays the same whichever is chosen.
 module FeatureFlagging
   # client_* flags are exposed through GET /feature_flags; other names stay server-side.
   CLIENT_PREFIX = "client_"
   # exp_<name> gates enrollment in experiment <name>.
   EXPERIMENT_PREFIX = "exp_"
-  # client_install_* / exp_install_* bucket by installation, so logging in keeps the assignment.
-  INSTALL_MARKER = "install_"
   # Apps send a uuid; anything else is ignored rather than becoming an actor.
   INSTALLATION_ID_PATTERN = /\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/
   # Fixed equal split; changing order or length reshuffles every actor.
@@ -66,13 +65,27 @@ module FeatureFlagging
       end
     end
 
-    # True for client_install_<name> and exp_install_<name>; case-sensitive like kind_of.
-    def install_scoped?( key )
-      prefix = { client: CLIENT_PREFIX, experiment: EXPERIMENT_PREFIX }[kind_of( key )]
-      return false unless prefix
+    # The identity a flag's percentages and variants follow: :user, or :installation so that logging
+    # in keeps the assignment. nil when the settings can't be read. Server-only flags always follow
+    # the user and never read the settings.
+    def bucket_by( key, settings = bucket_settings_for( key ) )
+      return :user if kind_of( key ) == :server
+      return nil if settings.nil?
 
-      rest = key.to_s.delete_prefix( prefix )
-      rest.start_with?( INSTALL_MARKER ) && rest.length > INSTALL_MARKER.length
+      ( settings[key.to_s] == "installation" ) ? :installation : :user
+    end
+
+    # { "client_x" => "installation", … } for flags with a FeatureFlagSetting, or nil when it can't be
+    # read. Read it once and pass it to flags_for and experiments_for when calling both.
+    def bucket_settings
+      ::FeatureFlagSetting.bucket_by_map
+    rescue StandardError => e
+      # Deploy → migrate window: with no table no flag buckets by installation, so nothing is guessed.
+      return {} if e.is_a?( ActiveRecord::StatementInvalid ) && e.cause.is_a?( PG::UndefinedTable )
+
+      Rails.logger.error "[FeatureFlagging] reading feature flag settings failed, " \
+        "treating client flags and experiments as off: #{e.message}"
+      nil
     end
 
     def valid_installation_id?( installation_id )
@@ -112,9 +125,10 @@ module FeatureFlagging
       []
     end
 
-    # Shown in Flipper::UI so admins can see what a prefix does.
-    def description_for( key )
-      description = case kind_of( key )
+    # Shown in Flipper::UI so admins can see what a prefix does and who the flag is assigned by.
+    def description_for( key, settings = bucket_settings_for( key ) )
+      kind = kind_of( key )
+      description = case kind
       when :client
         "Client-visible flag: sent to web and apps as flags.#{key}"
       when :experiment
@@ -123,11 +137,17 @@ module FeatureFlagging
       else
         "Server-only flag: read by Rails code only"
       end
-      install_scoped?( key ) ? "#{description}; buckets by app installation, logged out or in" : description
+      return description if kind == :server
+
+      case bucket_by( key, settings )
+      when :installation then "#{description}; buckets by app installation, logged out or in"
+      when :user then "#{description}; buckets by account"
+      else description
+      end
     end
 
     # actor: a User, nil, or anything else responding to #flipper_id
-    # installation_id: the app's X-Installation-ID; only install_ flags use it
+    # installation_id: the app's X-Installation-ID; flags that bucket by installation use it
     # locale: matched by the locale_ groups; the app's language on GET /feature_flags
     def enabled?( key, actor = nil, installation_id: nil, locale: I18n.locale )
       key = key.to_sym
@@ -136,13 +156,13 @@ module FeatureFlagging
         return false
       end
 
-      evaluate( key, resolve_request( actor, installation_id, locale ) )
+      evaluate( key, resolve_request( actor, installation_id, locale ), bucket_settings_for( key ) )
     end
 
     # Client flag map for GET /feature_flags.
-    def flags_for( actor = nil, installation_id: nil, locale: I18n.locale )
+    def flags_for( actor = nil, installation_id: nil, locale: I18n.locale, settings: bucket_settings )
       request = resolve_request( actor, installation_id, locale )
-      client_keys.to_h {| key | [key.to_sym, evaluate( key.to_sym, request )] }
+      client_keys.to_h {| key | [key.to_sym, evaluate( key.to_sym, request, settings )] }
     end
 
     # MD5 bucketing ensures independent experiment assignments; CRC32 linearity fails.
@@ -154,15 +174,15 @@ module FeatureFlagging
         return nil
       end
 
-      variant_for( experiment, resolve_request( actor, installation_id, locale ) )
+      variant_for( experiment, resolve_request( actor, installation_id, locale ), bucket_settings )
     end
 
     # Variant map keyed by experiment name for GET /feature_flags.
-    def experiments_for( actor = nil, installation_id: nil, locale: I18n.locale )
+    def experiments_for( actor = nil, installation_id: nil, locale: I18n.locale, settings: bucket_settings )
       request = resolve_request( actor, installation_id, locale )
       experiment_keys.to_h do | key |
         name = experiment_name( key )
-        [name, variant_for( name, request )]
+        [name, variant_for( name, request, settings )]
       end
     end
 
@@ -184,11 +204,11 @@ module FeatureFlagging
       feature_keys.select {| key | kind_of( key ) == :experiment }
     end
 
-    def variant_for( experiment, request )
+    def variant_for( experiment, request, settings )
       flag = experiment_flag( experiment )
-      actor = actor_for_key( flag, request )
+      actor = actor_for_key( flag, request, settings )
       return nil if actor.nil?
-      return nil unless evaluate( flag, request )
+      return nil unless evaluate( flag, request, settings )
 
       VARIANTS[bucket( "#{experiment}:#{actor.flipper_id}" ) % VARIANTS.size]
     end
@@ -212,8 +232,12 @@ module FeatureFlagging
         "create it at /admin/feature_flags/flipper"
     end
 
-    def evaluate( key, request )
-      actor = actor_for_key( key, request )
+    # Off when the settings couldn't be read: assuming :user would move every flag that buckets by
+    # installation to user buckets until the read works again.
+    def evaluate( key, request, settings )
+      return false if bucket_by( key, settings ).nil?
+
+      actor = actor_for_key( key, request, settings )
       return true if actor ? Flipper.enabled?( key, actor ) : Flipper.enabled?( key )
 
       targeted?( key, request )
@@ -246,8 +270,13 @@ module FeatureFlagging
       FeatureFlagging::RequestActor.new( resolve_actor( actor ), installation_id, locale: locale )
     end
 
-    def actor_for_key( key, request )
-      request.bucketed_by( install_scoped?( key ) ? :installation : :user )
+    # Server-only flags can't bucket by installation, so they skip the read and its failure mode.
+    def bucket_settings_for( key )
+      ( kind_of( key ) == :server ) ? {} : bucket_settings
+    end
+
+    def actor_for_key( key, request, settings )
+      request.bucketed_by( bucket_by( key, settings ) )
     end
 
     # Logged-out mobile shares User(id: -1); guard prevents percentage gates misfire.

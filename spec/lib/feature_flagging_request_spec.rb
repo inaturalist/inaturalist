@@ -54,6 +54,11 @@ describe "flag reads during a request", type: :request do
       expect( base.count( :get_multi ) ).to eq 0
     end
 
+    it "reads the targeting settings once per request, not once per map" do
+      expect( FeatureFlagSetting ).to receive( :bucket_by_map ).once.and_call_original
+      get "/feature_flags"
+    end
+
     it "does not read gates for a server-only flag" do
       get "/feature_flags"
       read_keys = base.type( :get ).map {| operation | operation.args.first.key }
@@ -80,7 +85,7 @@ describe "flag reads during a request", type: :request do
         sign_out :user
         get "/feature_flags", headers: headers
         read_keys = base.type( :get ).map {| operation | operation.args.first.key }
-        expect( read_keys ).to match_array %w(client_install_smoke_test client_smoke_test exp_install_hello_world)
+        expect( read_keys ).to match_array %w(client_smoke_test_by_install client_smoke_test exp_hello_world_by_install)
       end
 
       # The signed-in user's actor gate check reuses the memoized gate values.
