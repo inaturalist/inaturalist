@@ -72,6 +72,26 @@ $blog-newsletter-green: #f1f5e8;
   }
 }
 
+.blog-landing__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  margin: 0;
+  padding: 64px 24px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  color: $text-muted;
+  background: $pill-grey-green;
+  border-radius: 16px;
+
+  @media ( max-width: $md-max ) {
+    padding: 48px 16px;
+    font-size: 1.125rem;
+  }
+}
+
 .blog-landing__side {
   display: flex;
   flex-direction: column;

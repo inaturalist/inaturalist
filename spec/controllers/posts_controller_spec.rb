@@ -239,10 +239,21 @@ describe PostsController, "blog index html" do
     end
   end
 
-  it "skips the featured stories without posts" do
+  it "says there are no posts instead of listing them" do
     Flipper.enable( :blog_v2 )
     get :index
+    expect( html.at_css( ".blog-landing__empty" ).text ).to eq I18n.t( :no_post_yet )
     expect( html.at_css( ".blog-landing__featured" ) ).to be_nil
+    expect( html.at_css( "#BlogPostList" ) ).to be_nil
+  end
+
+  it "leaves out recent posts when every post is a featured story" do
+    Flipper.enable( :blog_v2 )
+    3.times { Post.make!( parent: site, published_at: 1.hour.ago ) }
+    get :index
+    expect( html.at_css( ".blog-landing__featured" ) ).not_to be_nil
+    expect( html.at_css( ".blog-landing__empty" ) ).to be_nil
+    expect( html.at_css( "#BlogPostList" ) ).to be_nil
   end
 
   describe "covers" do
@@ -289,6 +300,15 @@ describe PostsController, "blog index html" do
     Flipper.enable( :blog_v2 )
     get :index
     expect( html.at_css( ".blog-newsletter a[href='/pages/newsletter#subscribe']" ) ).not_to be_nil
+  end
+
+  it "leaves the newsletter off other sites' blogs" do
+    Flipper.enable( :blog_v2 )
+    other_site = Site.make!( url: "http://network.example.org" )
+    controller.request.host = URI.parse( other_site.url ).host
+    get :index
+    expect( response ).to render_template( :blog_index )
+    expect( html.at_css( ".blog-newsletter" ) ).to be_nil
   end
 
   it "leaves the body out of the page payload" do
