@@ -62,14 +62,16 @@ class PostsController < ApplicationController
 
     pagination_headers_for( @posts )
 
-    # TODO: Rails 5 - pleary 06/30/21: I removed :site_name_short from methods as Rails 5 throws
-    # an error for missing methods. We should only use methods shared by all post parent classes
     respond_to do | format |
       format.html do
         render_blog_index if @parent.is_a?( Site ) && FeatureFlagging.enabled?( :blog_v2, current_user )
       end
       format.atom
-      format.json { render json: posts_json( @posts, skip_body: params[:skip_body].yesish? ) }
+      format.json do
+        Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
+        # v1 /posts passes this body through, so it stays the stored text
+        render json: posts_json( @posts, render_body: false )
+      end
     end
   end
 
@@ -321,24 +323,11 @@ class PostsController < ApplicationController
 
   private
 
-  def render_blog_index
-    @responsive = true
-    @no_bootstrap = true
-    @posts = @posts.page( 1 ).per_page( BLOG_PER_PAGE )
-    @blog_categories = @parent.blog_categories.
-      where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
-      order( :position, :label )
-    @blog_payload = {
-      posts: posts_json( @posts, skip_body: true ),
-      categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
-      totalEntries: @posts.total_entries,
-      perPage: @posts.per_page
-    }
-    render :blog_index
-  end
-
-  def posts_json( posts, skip_body: false )
-    json = posts.as_json( except: skip_body ? [:body] : [], include: {
+  # The JSON for every post endpoint. Lists should preload
+  # Post::POSTS_JSON_PRELOADS first. render_body: false leaves body as stored.
+  def posts_json( posts, render_body: true )
+    posts_by_id = posts.index_by( &:id )
+    posts.as_json( include: {
       user: {
         only: [:id, :login],
         methods: [:user_icon_url, :medium_user_icon_url]
@@ -346,26 +335,32 @@ class PostsController < ApplicationController
       parent: {
         only: [:id, :title, :name],
         methods: [:icon_url]
-      },
-      blog_category: { only: [:id, :label, :slug] }
-    } )
-    json.each_with_index do | post, i |
-      ar_post = posts.detect {| p | p.id == post["id"].to_i }
-      json[i]["cover_image_url"] = ar_post.cover_image&.file&.url( :large )
-      json[i]["cover_image_alt"] = ar_post.cover_image&.alt
-      json[i]["path"] = site_post_path( ar_post ) if ar_post.parent_type == "Site"
-      next if skip_body
-
-      json[i]["body"] = helpers.formatted_user_text(
-        json[i]["body"],
-        scrubber: PostScrubber.new(
-          tags: Post::ALLOWED_TAGS,
-          attributes: Post::ALLOWED_ATTRIBUTES
-        ),
-        skip_simple_format: ( ar_post.preferred_formatting == Post::FORMATTING_NONE )
-      )
+      }
+    } ).each do | post_json |
+      ar_post = posts_by_id[post_json["id"].to_i]
+      if render_body
+        post_json["body"] = helpers.formatted_user_text(
+          post_json["body"],
+          scrubber: PostScrubber.new(
+            tags: Post::ALLOWED_TAGS,
+            attributes: Post::ALLOWED_ATTRIBUTES
+          ),
+          skip_simple_format: ( ar_post.preferred_formatting == Post::FORMATTING_NONE )
+        )
+      end
+      post_json["cover_image"] = ar_post.cover_image&.cover_json
+      # tags, not tag_list, so the preloaded tags are used
+      post_json["tags"] = ar_post.tags.map( &:name )
+      post_json["category"] = ar_post.blog_category&.slice( :id, :slug, :label )
+      post_json["link"] = post_link( ar_post )
     end
-    json
+  end
+
+  # Absolute URL of the post's page: a Site post's on its own site, so partner
+  # site posts fetched through the API link to that site
+  def post_link( post )
+    base = post.parent.is_a?( Site ) ? post.parent.url : request.base_url
+    UrlHelper.uri_join( base, path_for_post( post ) )
   end
 
   def get_archives( _options = {} )

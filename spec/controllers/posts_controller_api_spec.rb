@@ -201,6 +201,89 @@ shared_examples_for "a PostsController" do
       end
     end
   end
+
+  describe "Blog V2 fields" do
+    let( :site ) { Site.default }
+    let( :author ) { User.make! }
+    let( :category ) { BlogCategory.make!( site: site, label: "Frogs" ) }
+    let( :cover ) do
+      PostImage.make!( user: author, width: 2048, height: 1536, caption: "Cap", attribution: "Photo by A", alt: "Alt" )
+    end
+    let( :blog_post ) do
+      Post.make!(
+        parent: site,
+        user: author,
+        cover_image: cover,
+        blog_category: category,
+        tag_list: "frogs, toads",
+        locale: "es",
+        mobile_featured_at: 1.day.ago
+      )
+    end
+    let( :plain_post ) { Post.make!( parent: site, user: author ) }
+
+    def json_for( action, post, params = {} )
+      params = params.merge( id: post.id ) if action == :show
+      get action, format: :json, params: params
+      json = JSON.parse( response.body )
+      json.is_a?( Array ) ? json.detect {| p | p["id"] == post.id } : json
+    end
+
+    %i[index show for_user].each do | action |
+      describe action.to_s do
+        it "includes the cover image" do
+          json = json_for( action, blog_post )["cover_image"]
+          expect( json.keys ).to contain_exactly(
+            *%w(original_url large_url medium_url small_url width height caption attribution alt)
+          )
+          %w(original large medium small).each do | style |
+            expect( json["#{style}_url"] ).to match %r{\Ahttps?://[^/]+/.*post_images/#{cover.id}/#{style}\.jpg\z}
+          end
+          expect( json.values_at( *%w(width height caption attribution alt) ) ).
+            to eq [2048, 1536, "Cap", "Photo by A", "Alt"]
+        end
+
+        it "includes tags, category, locale and mobile_featured_at" do
+          json = json_for( action, blog_post )
+          expect( json["tags"] ).to match_array %w(frogs toads)
+          expect( json["category"] ).to eq( { "id" => category.id, "slug" => category.slug, "label" => "Frogs" } )
+          expect( json["locale"] ).to eq "es"
+          expect( Time.parse( json["mobile_featured_at"] ).to_i ).to eq blog_post.mobile_featured_at.to_i
+        end
+
+        it "has nil cover and category and no tags when the post has none" do
+          json = json_for( action, plain_post )
+          expect( json["cover_image"] ).to be_nil
+          expect( json["category"] ).to be_nil
+          expect( json["tags"] ).to eq []
+        end
+
+        it "links a site post to its blog page on the site's URL" do
+          json = json_for( action, plain_post )
+          expect( json["link"] ).to eq "#{site.url.chomp( '/' )}/blog/#{plain_post.to_param}"
+        end
+      end
+    end
+
+    it "links a journal post on the request's host" do
+      post = Post.make!( parent: author, user: author )
+      expect( json_for( :show, post )["link"] ).
+        to eq "http://test.host#{journal_post_path( author.login, post )}"
+    end
+
+    it "links a project post on the request's host" do
+      project = Project.make!
+      post = Post.make!( parent: project, user: project.user )
+      expect( json_for( :index, post, project_id: project.id )["link"] ).
+        to eq "http://test.host#{project_journal_post_path( project.slug, post )}"
+    end
+
+    it "returns the stored body from index and the rendered body from show" do
+      post = Post.make!( parent: site, user: author, body: "foo\n\nbar" )
+      expect( json_for( :index, post )["body"] ).to eq "foo\n\nbar"
+      expect( json_for( :show, post )["body"] ).to include "<p>"
+    end
+  end
 end
 
 describe PostsController, "oauth authentication" do
