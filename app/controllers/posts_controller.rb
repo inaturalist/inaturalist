@@ -36,8 +36,6 @@ class PostsController < ApplicationController
     per_page = 10 if per_page <= 0
     per_page = 200 if per_page > 200
     @posts = scope.not_flagged_as_spam.published
-    # The app's home screen: newest featured first. Only Site posts can be
-    # featured, so journals and projects return none.
     if ActiveModel::Type::Boolean.new.cast( params[:mobile_featured] )
       @posts = @posts.mobile_featured
     end
@@ -299,8 +297,7 @@ class PostsController < ApplicationController
 
   private
 
-  # The JSON for every post endpoint. Lists should preload
-  # Post::POSTS_JSON_PRELOADS first. render_body: false leaves body as stored.
+  # Lists should preload Post::POSTS_JSON_PRELOADS first
   def posts_json( posts, render_body: true )
     posts_by_id = posts.index_by( &:id )
     # acts-as-taggable-on makes tag_list an attribute, which as_json would load
@@ -327,15 +324,12 @@ class PostsController < ApplicationController
         )
       end
       post_json["cover_image"] = ar_post.cover_image&.cover_json
-      # tags, not tag_list, so the preloaded tags are used
       post_json["tags"] = ar_post.tags.map( &:name )
       post_json["category"] = ar_post.blog_category&.slice( :id, :slug, :label )
       post_json["link"] = post_link( ar_post )
     end
   end
 
-  # Absolute URL of the post's page: a Site post's on its own site, so partner
-  # site posts fetched through the API link to that site
   def post_link( post )
     base = post.parent.is_a?( Site ) ? post.parent.url : request.base_url
     UrlHelper.uri_join( base, path_for_post( post ) )

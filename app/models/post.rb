@@ -2,7 +2,6 @@
 
 class Post < ApplicationRecord
   BLOG_V2_ATTRIBUTES = %w(cover_image_id featured_at mobile_featured_at locale blog_category_id).freeze
-  # What posts_json reads, so a page of posts costs a fixed number of queries
   POSTS_JSON_PRELOADS = [
     { user: :site },
     :stored_preferences,
