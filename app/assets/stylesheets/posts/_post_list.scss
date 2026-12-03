@@ -8,11 +8,6 @@
   margin: 0 auto;
 }
 
-.post-list-page__title {
-  @include post-page-title;
-  margin: 0 0 32px;
-}
-
 .post-list-page__heading {
   @include post-section-heading;
   margin: 0 0 24px;
