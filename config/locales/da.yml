@@ -4614,6 +4614,8 @@ da:
   #Post is a noun
   post_from_your_journal_html: Indlæg af <a href="%{url}">din journal</a>
   post_published: Indlæg publiceret!
+  #Shown when someone uploads more than 60 blog post images in an hour
+  post_image_upload_limit_reached: For mange billeder uploadet uploadet for nylig. Forsøg igen senere.
   posted_by: Indsendt af
   #Shows the date a journal post was published
   posted_on_date_html: Postet d. %{date}
@@ -8297,6 +8299,27 @@ da:
     posts:
       formatting_none_help: "Ingen HTML indsat, bruger blot de tags, du indtaster."
       formatting_simple_help: "Link automatisk webadresser og indsæt linjeskift."
+      show_blog:
+        #Label above the comment box under a blog post
+        add_a_comment: Tilføj en kommentar
+        #Button that collapses the open list of comments under a blog post
+        hide_comments: Skjul kommentarer
+        #Shown in place of the comments button when a blog post has no comments
+        no_comments_yet: Ingen kommentarer endnu
+        #Heading above cards linking to the newest other blog posts, under a blog post
+        other_posts: Andre indlæg
+        #Submit button for the comment form under a blog post
+        post_comment: Kommentér
+        #Button that expands the list of comments under a blog post
+        read_all_comments:
+          one: Læs %{count} kommentar
+          other: Læs alt %{count} kommentarer
+        #Link for logged-out readers under a blog post's comments
+        sign_in_to_comment: Log ind for at kommentere
+        #Link back to the blog home from a blog post; %{site} is the site name, e.g. iNaturalist
+        site_blog: "%{site} Blog"
+        #Link from a blog post to the list of all blog posts by year and month
+        view_blog_archive: Se blogarkiv
     projects:
       project_type: Projekttype
       collection: Samling
@@ -10570,6 +10593,11 @@ da:
               must_be_on_site_long_enough: |
                 skal være registreret i mere end 24 timer for at kunne publicere. Vi får
                 en masse spammere, og dette er vores måde at håndtere dem på. Du kan stadig gemme som kladde og publicere det på et senere tidspunkt.
+        post_image:
+          attributes:
+            alt:
+              #Shown when clearing the alt text (screen reader description) of a published blog post's cover image
+              required_for_published_cover: kan ikke fjernes fra omslaget på et offentliggjort indlæg
         project:
           attributes:
             base:
