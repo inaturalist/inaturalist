@@ -26,6 +26,8 @@ class PostsController < ApplicationController
 
   layout "bootstrap"
 
+  BLOG_PER_PAGE = 9
+
   def index
     scope = @parent.is_a?( User ) ? @parent.journal_posts : @parent.posts
     return if @parent.is_a?( User ) && block_if_spammer( @parent )
@@ -44,6 +46,12 @@ class PostsController < ApplicationController
     if !params[:older_than].blank? && ( older_than_post = Post.find_by_id( params[:older_than] ) )
       @posts = @posts.where( "posts.published_at < ?", older_than_post.published_at )
     end
+    if @parent.is_a?( Site )
+      @posts = @posts.includes( :blog_category, :cover_image )
+      if request.format.json? && params[:category].present? && params[:category] != "all"
+        @posts = @posts.in_category( params[:category] )
+      end
+    end
 
     # Grab the monthly counts of all posts to show archives
     get_archives
@@ -57,20 +65,11 @@ class PostsController < ApplicationController
     # TODO: Rails 5 - pleary 06/30/21: I removed :site_name_short from methods as Rails 5 throws
     # an error for missing methods. We should only use methods shared by all post parent classes
     respond_to do | format |
-      format.html
-      format.atom
-      format.json do
-        render json: @posts, include: {
-          user: {
-            only: [:id, :login],
-            methods: [:user_icon_url, :medium_user_icon_url]
-          },
-          parent: {
-            only: [:id, :title, :name],
-            methods: [:icon_url]
-          }
-        }
+      format.html do
+        render_blog_index if @parent.is_a?( Site ) && FeatureFlagging.enabled?( :blog_v2, current_user )
       end
+      format.atom
+      format.json { render json: posts_json( @posts, skip_body: params[:skip_body].yesish? ) }
     end
   end
 
@@ -322,8 +321,23 @@ class PostsController < ApplicationController
 
   private
 
-  def posts_json( posts )
-    json = posts.as_json( include: {
+  def render_blog_index
+    @responsive = true
+    @no_bootstrap = true
+    @posts = @posts.page( 1 ).per_page( BLOG_PER_PAGE )
+    @blog_categories = @parent.blog_categories.where( id: @parent.posts.published.select( :blog_category_id ) ).
+      order( :position, :label )
+    @blog_payload = {
+      posts: posts_json( @posts, skip_body: true ),
+      categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
+      totalEntries: @posts.total_entries,
+      perPage: @posts.per_page
+    }
+    render :blog_index
+  end
+
+  def posts_json( posts, skip_body: false )
+    json = posts.as_json( except: skip_body ? [:body] : [], include: {
       user: {
         only: [:id, :login],
         methods: [:user_icon_url, :medium_user_icon_url]
@@ -331,10 +345,16 @@ class PostsController < ApplicationController
       parent: {
         only: [:id, :title, :name],
         methods: [:icon_url]
-      }
+      },
+      blog_category: { only: [:id, :label, :slug] }
     } )
     json.each_with_index do | post, i |
       ar_post = posts.detect {| p | p.id == post["id"].to_i }
+      json[i]["cover_image_url"] = ar_post.cover_image&.file&.url( :large )
+      json[i]["cover_image_alt"] = ar_post.cover_image&.alt
+      json[i]["path"] = site_post_path( ar_post ) if ar_post.parent_type == "Site"
+      next if skip_body
+
       json[i]["body"] = helpers.formatted_user_text(
         json[i]["body"],
         scrubber: PostScrubber.new(

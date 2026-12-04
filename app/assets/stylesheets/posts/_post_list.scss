@@ -1,0 +1,336 @@
+@import "breakpoints";
+@import "colors";
+@import "post_card_row";
+
+$post-list-border: #d0d0d0;
+$post-list-divider: #e6e6e6;
+
+.post-list-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.post-list-page__title {
+  margin: 0 0 32px;
+  font-size: 2.75rem;
+  line-height: 1.1;
+  font-weight: 700;
+
+  @media ( max-width: $md-max ) {
+    font-size: 2rem;
+  }
+}
+
+.post-list-page__heading {
+  margin: 0 0 24px;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 700;
+
+  @media ( max-width: $md-max ) {
+    margin-bottom: 16px;
+    font-size: 1.625rem;
+  }
+}
+
+.post-list-page__archive {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: 8px auto 0;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.post-list-island {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media ( max-width: $md-max ) {
+    gap: 16px;
+  }
+}
+
+.post-list-island--page {
+  gap: 32px;
+
+  .post-list {
+    padding-top: 32px;
+    border-top: 1px solid $post-list-divider;
+  }
+}
+
+.post-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.post-list-header__title {
+  margin: 0;
+  font-size: 2.75rem;
+  line-height: 1.1;
+  font-weight: 700;
+
+  @media ( max-width: $md-max ) {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+}
+
+@property --post-list-chips-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes post-list-chips-fade {
+  from { --post-list-chips-fade: 96px; }
+  to { --post-list-chips-fade: 0px; }
+}
+
+.post-list-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  @media ( max-width: $md-max ) and ( pointer: coarse ) {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient( to right, black calc( 100% - var( --post-list-chips-fade ) ), transparent calc( 100% - var( --post-list-chips-fade ) / 4 ) );
+    animation: post-list-chips-fade linear both;
+    animation-timeline: scroll( self inline );
+  }
+}
+
+.post-list-chips__chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $text-black;
+  white-space: nowrap;
+  cursor: pointer;
+  background: white;
+  border: 1px solid $post-list-border;
+  border-radius: 999px;
+
+  &[aria-pressed="true"] {
+    color: white;
+    background: $inat-green-text;
+    border-color: $inat-green-text;
+  }
+
+  @media ( max-width: $md-max ) {
+    min-height: 44px;
+    padding: 0 16px;
+  }
+}
+
+.post-list-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid $post-list-border;
+  border-radius: 8px;
+}
+
+.post-list-toggle__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: $text-black;
+  cursor: pointer;
+  background: white;
+  border: 0;
+
+  &[aria-pressed="true"] {
+    color: white;
+    background: #767676;
+  }
+
+  @media ( max-width: $md-max ) {
+    width: 44px;
+    padding: 0;
+  }
+}
+
+.post-list-toggle__text {
+  @media ( max-width: $md-max ) {
+    display: none;
+  }
+}
+
+.post-list-search {
+  position: relative;
+  display: flex;
+}
+
+.post-list-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect( 0 0 0 0 );
+  white-space: nowrap;
+}
+
+.post-list-search__icon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  color: $text-muted;
+}
+
+.post-list-search__input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px 0 48px;
+  font: inherit;
+  font-size: 1.125rem;
+  color: $text-black;
+  background: white;
+  border: 2px solid $post-list-border;
+  border-radius: 8px;
+}
+
+.post-list-count {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $text-muted;
+  background: #f2f2f2;
+  border-radius: 6px;
+}
+
+.post-list-empty {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list--grid {
+  display: grid;
+  grid-template-columns: repeat( 3, minmax( 0, 1fr ) );
+  gap: 44px 32px;
+
+  @media ( max-width: $lg-max ) {
+    grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+  }
+
+  @media ( max-width: $sm-max ) {
+    grid-template-columns: minmax( 0, 1fr );
+    gap: 32px;
+  }
+}
+
+.post-list--list > li {
+  border-bottom: 1px solid $post-list-divider;
+}
+
+.post-list-island:not( .post-list-island--page ) .post-list--grid {
+  @media ( max-width: $md-max ) {
+    display: block;
+
+    > li {
+      border-bottom: 1px solid $post-list-divider;
+    }
+
+    .post-card {
+      @include post-card-row;
+    }
+  }
+}
+
+.post-list-results {
+  position: relative;
+}
+
+.post-list-results--loading .post-list {
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+
+.post-list-loading {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  display: flex;
+  padding: 12px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba( 0, 0, 0, 0.15 );
+  transform: translateX( -50% );
+
+  .loading_spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border-width: 6px;
+  }
+}
+
+.post-list-error {
+  margin: 24px 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $fail-red;
+  text-align: center;
+}
+
+.post-list-more {
+  align-self: center;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 28px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $text-black;
+  cursor: pointer;
+  background: white;
+  border: 1px solid $post-list-border;
+  border-radius: 8px;
+
+  &:disabled {
+    cursor: wait;
+  }
+
+  @media ( max-width: $md-max ) {
+    align-self: stretch;
+    margin-top: 8px;
+  }
+}

@@ -4,8 +4,10 @@
 @import "../shared/tokens";
 @import "../shared/form_fields";
 @import "../shared/notice";
+@import "../shared/loading_spinner";
 @import "post_legacy_shim";
 @import "post_card";
+@import "post_list";
 
 $post-column: 720px;
 

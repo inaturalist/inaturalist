@@ -1,0 +1,17 @@
+- content_for :title do
+  = @title = t( "views.posts.show_blog.site_blog", site: @site.name )
+- content_for :extracss do
+  = stylesheet_link_tag "posts/post"
+- content_for :extrajs do
+  :javascript
+    var SERVER_PAYLOAD = #{ @blog_payload.to_json.html_safe };
+  = javascript_include_tag "webpack/posts-blog-webpack"
+.post-page.post-list-page
+  %h1.post-list-page__title= @title
+  %h2.post-list-page__heading= t( "views.posts.blog_list.recent_posts" )
+  #BlogPostList
+    .post-list-island
+      %ul.post-list.post-list--grid
+        - @posts.each do | post |
+          %li= render "posts/post_card", post: post, blog_root: ""
+  = link_to t( "views.posts.show_blog.view_blog_archive" ), archives_site_posts_path, class: "post-list-page__archive"
