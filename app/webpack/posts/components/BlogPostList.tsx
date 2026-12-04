@@ -8,54 +8,17 @@ interface LayoutOption {
   value: Layout;
   label: string;
   name: string;
-  icon: React.ReactNode;
+  icon: string;
 }
 
 const layoutOptions = ( ): LayoutOption[] => [
   {
-    value: "grid",
-    label: I18n.t( "grid" ),
-    name: I18n.t( "grid_tooltip" ),
-    icon: (
-      <>
-        <rect x="4" y="4" width="7" height="7" rx="1.5" />
-        <rect x="13" y="4" width="7" height="7" rx="1.5" />
-        <rect x="4" y="13" width="7" height="7" rx="1.5" />
-        <rect x="13" y="13" width="7" height="7" rx="1.5" />
-      </>
-    )
+    value: "grid", label: I18n.t( "grid" ), name: I18n.t( "grid_tooltip" ), icon: "fa-th-large"
   },
   {
-    value: "list",
-    label: I18n.t( "list" ),
-    name: I18n.t( "list_tooltip" ),
-    icon: (
-      <>
-        <path d="M9 6h11M9 12h11M9 18h11" />
-        <rect x="3.5" y="4.5" width="3" height="3" rx="0.5" />
-        <rect x="3.5" y="10.5" width="3" height="3" rx="0.5" />
-        <rect x="3.5" y="16.5" width="3" height="3" rx="0.5" />
-      </>
-    )
+    value: "list", label: I18n.t( "list" ), name: I18n.t( "list_tooltip" ), icon: "fa-list"
   }
 ];
-
-const Icon = ( { children }: { children: React.ReactNode } ) => (
-  <svg
-    viewBox="0 0 24 24"
-    width="18"
-    height="18"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    focusable="false"
-  >
-    { children }
-  </svg>
-);
 
 const replaceUrl = ( path: string ) => window.history.replaceState( window.history.state, "", path );
 
@@ -143,7 +106,7 @@ const BlogPostList = ( {
           aria-label={option.name}
           onClick={( ) => setLayout( option.value )}
         >
-          <Icon>{ option.icon }</Icon>
+          <i className={`fa ${option.icon}`} aria-hidden="true" />
           <span className="post-list-toggle__text" aria-hidden="true">{ option.label }</span>
         </button>
       ) ) }
@@ -163,12 +126,7 @@ const BlogPostList = ( {
           <label htmlFor="post-list-search-input" className="post-list-search__label">
             { I18n.t( "views.posts.blog_list.search_label" ) }
           </label>
-          <span className="post-list-search__icon">
-            <Icon>
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-4-4" />
-            </Icon>
-          </span>
+          <i className="fa fa-search post-list-search__icon" aria-hidden="true" />
           <input
             id="post-list-search-input"
             type="search"
