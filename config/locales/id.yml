@@ -4463,6 +4463,8 @@ id:
   #Post is a noun
   post_from_your_journal_html: Postingan dari <a href="%{url}">jurnal Anda</a>
   post_published: Postingan diterbitkan!
+  #Shown when someone uploads more than 60 blog post images in an hour
+  post_image_upload_limit_reached: Anda telah mengunggah terlalu banyak gambar belakangan ini. Silakan coba lagi nanti.
   posted_by: Diunggah oleh
   #Shows the date a journal post was published
   posted_on_date_html: Diunggah pada %{date}
@@ -7802,6 +7804,26 @@ id:
     posts:
       formatting_none_help: "Tidak ada HTML yang dimasukkan, hanya menggunakan label yang Anda masukkan."
       formatting_simple_help: "Menghubungkan URL dan memasukkan jeda baris secara otomatis."
+      show_blog:
+        #Label above the comment box under a blog post
+        add_a_comment: Tambahkan komentar
+        #Button that collapses the open list of comments under a blog post
+        hide_comments: Sembunyikan komentar
+        #Shown in place of the comments button when a blog post has no comments
+        no_comments_yet: Belum ada komentar
+        #Heading above cards linking to the newest other blog posts, under a blog post
+        other_posts: Postingan lain
+        #Submit button for the comment form under a blog post
+        post_comment: Posting komentar
+        #Button that expands the list of comments under a blog post
+        read_all_comments:
+          other: Baca semua %{count} komentar
+        #Link for logged-out readers under a blog post's comments
+        sign_in_to_comment: Masuk untuk berkomentar
+        #Link back to the blog home from a blog post; %{site} is the site name, e.g. iNaturalist
+        site_blog: "Blog %{site}"
+        #Link from a blog post to the list of all blog posts by year and month
+        view_blog_archive: Lihat arsip blog
     projects:
       project_type: Jenis Proyek
       collection: Koleksi
@@ -9758,6 +9780,11 @@ id:
             user:
               must_be_on_site_long_enough: |
                 harus terdaftar lebih dari 24 jam yang lalu untuk menerbitkan. Kami mendapatkan banyak spammer, dan ini adalah semacam cara yang kurang baik untuk berurusan dengan mereka. Anda masih dapat menyimpan draf, dan jika Anda masih menggunakan situs ini dalam satu hari, Anda bisa menerbitkan.
+        post_image:
+          attributes:
+            alt:
+              #Shown when clearing the alt text (screen reader description) of a published blog post's cover image
+              required_for_published_cover: tidak dapat dihapus dari sampul postingan yang sudah dipublikasikan
         project:
           attributes:
             base:
