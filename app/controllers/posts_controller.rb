@@ -324,7 +324,7 @@ class PostsController < ApplicationController
         )
       end
       post_json["cover_image"] = ar_post.cover_image&.cover_json
-      post_json["tags"] = ar_post.tags.map( &:name )
+      post_json["tag_list"] = ar_post.tags.map( &:name )
       post_json["category"] = ar_post.blog_category&.slice( :id, :slug, :label )
       post_json["link"] = post_link( ar_post )
     end
