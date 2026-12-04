@@ -243,10 +243,9 @@ shared_examples_for "a PostsController" do
             to eq [2048, 1536, "Cap", "Photo by A", "Alt"]
         end
 
-        it "includes tags, category, locale and mobile_featured_at" do
+        it "includes tag_list, category, locale and mobile_featured_at" do
           json = json_for( action, blog_post )
-          expect( json["tags"] ).to match_array %w(frogs toads)
-          expect( json ).not_to have_key "tag_list"
+          expect( json["tag_list"] ).to match_array %w(frogs toads)
           expect( json["category"] ).to eq( { "id" => category.id, "slug" => category.slug, "label" => "Frogs" } )
           expect( json["locale"] ).to eq "es"
           expect( Time.parse( json["mobile_featured_at"] ).to_i ).to eq blog_post.mobile_featured_at.to_i
@@ -256,7 +255,7 @@ shared_examples_for "a PostsController" do
           json = json_for( action, plain_post )
           expect( json["cover_image"] ).to be_nil
           expect( json["category"] ).to be_nil
-          expect( json["tags"] ).to eq []
+          expect( json["tag_list"] ).to eq []
         end
 
         it "links a site post to its blog page on the site's URL" do
