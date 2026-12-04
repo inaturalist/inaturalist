@@ -113,7 +113,7 @@ const config = {
       dependOn: ["react-main"]
     },
     "posts-blog": {
-      import: "./posts/blog/webpack-entry",
+      import: "./posts/webpack-entry",
       dependOn: ["react-main"]
     },
     "users-confirmation-banner": {
