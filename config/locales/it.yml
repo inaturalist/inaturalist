@@ -86,6 +86,12 @@ it:
   x_observers_caps_html:
     one: '<span class="count">%{count}</span> OSSERVATORE'
     other: '<span class="count">%{count}</span> OSSERVATORI'
+  #Footer below the scrolling list of flagged taxa on taxonomy details pages.
+  #count is the number of unresolved flags on taxa covered by the taxon
+  #framework; the list itself only shows the most-flagged taxa
+  x_open_flags_scroll_for_more:
+    one: "%{count} contrassegno aperto · Scorri per saperne di più"
+    other: "%{count} contrassegni aperti · Scorri per saperne di più"
   x_others:
     one: "un altro"
     other: "%{count} altri"
@@ -563,6 +569,8 @@ it:
   alphabetical: Alfabetico
   alphabetical_order: Ordine Alfabetico
   already_have_an_account_log_in_html: Hai già un'utenza? <strong>Accedi.</strong>
+  #Badge on the profile describing when a user became an iNaturalist ambassador, e.g. "Ambassador since January 2020"
+  ambassador_since_date: Ambasciatore dal %{date}
   amphibians: anfibi
   #This is used to launch a tool that analayzes unintended disagreements caused when the taxonomy is changed
   #in suych a way that a branch is thinned so that existing IDs of the root of the branch become interpreted
@@ -873,6 +881,16 @@ it:
   blocking_description: Il blocco impedisce qualsiasi comunicazione tra te e un altro utente. E 'per le situazioni in cui un altro utente può mettere a rischio la tua sicurezza come stalking o altri comportamenti abusivi.
   block_removed: Blocco rimosso
   blocked_users: Utenti bloccati
+  #Title of the admin page listing the categories that site blog posts can be filed under
+  blog_categories: Categorie blog
+  #Error shown when an admin tries to delete a blog category that posts are still filed under
+  blog_category_in_use: Questa categoria non può essere eliminata perché è utilizzata da %{count} post.
+  #Confirmation shown after an admin creates a blog category
+  blog_category_was_successfully_created: La categoria è stata creata con successo.
+  #Confirmation shown after an admin deletes a blog category
+  blog_category_was_successfully_deleted: La categoria è stata eliminata con successo.
+  #Confirmation shown after an admin edits a blog category
+  blog_category_was_successfully_updated: La categoria è stata aggiornata con successo.
   blog_widget: Widget del Blog
   blue_butterfly_etc: "blu, farfalla, etc."
   body: Corpo del messaggio
@@ -918,6 +936,8 @@ it:
   casual_tooltip_html: 'Le osservazioni di livello "Casuale" mancano di contenuto multimediale, posizione o data, o non soddisfano i requisiti dei livelli di qualità "Ricerca" o "Serve ID" per altri motivi. <a href="https://www.inaturalist.org/pages/help#quality">Scopri di più sui livelli di qualità</a>'
   casual_tooltip_html2: 'Le osservazioni "casuali" indicano la mancanza di contenuti multimediali, luogo o data, oppure non soddisfano i requisiti dei gradi di qualità "Ricerca" o "Serve di ID" per altri motivi. <a href="https://help.inaturalist.org/support/solutions/articles/151000169936">Scopri di più sui gradi di qualità</a>'
   categories: Categorie
+  #Label for the dropdown that files a site blog post under one of the site's blog categories
+  category: Categoria
   cc_0_description: "Questa licenza rilascia il tuo lavoro nel pubblico dominio, in modo che altri possano copiare, modificare, distribuire ed eseguire il tuo lavoro, anche a fini commerciali, il tutto senza chiedere il permesso o concedendoti crediti. Questo è il tipo di licenza più permissiva. Raccomandato per la massima diffusione e utilizzo dei materiali concessi in licenza."
   cc_0_name: Nessun copyright (CC0)
   cc_attribution_license: Licenza di attribuzione dei Creative Commons
@@ -1908,6 +1928,8 @@ it:
   editing: Modifica in corso
   #Title for a page to edit an announcement
   editing_announcement_x: Modifica annuncio %{id} in corso
+  #Title of the page for editing a blog category; label is the category's name
+  editing_blog_category_x: Modifica categoria %{label}
   editing_custom_project_fields_for: Modifica in corso dei campi del progetto personalizzato per
   editing_observation_field: Modifica del campo dell'osservazione in corso
   editing_observation_id: "Modifica in corso dell'osservazione %{obs_id}"
@@ -2046,10 +2068,26 @@ it:
   favorites: "Preferiti"
   #Heading of the admin feature flags page and the admin nav link to it
   feature_flags: Contrassegni di funzionalità
+  #Note under a flag's kind on the admin feature flags page when the flag assigns app users by their app installation rather than their account, so logging in does not change it
+  feature_flags_by_installation: Assegnato tramite installazione app
+  #Button on the admin feature flags page that empties the app installation ID field and its preview column
+  feature_flags_clear: Cancella
   #Label shown before the current admin's on/off value for a flag on the admin feature flags page
   feature_flags_enabled_for_you: "Abilitato per te:"
+  #Label before the on/off value or variant a logged-out mobile app installation would get, in a column of the admin feature flags page
+  feature_flags_for_installation: "Questa installazione, disconnessa:"
+  #Help text under the app installation ID field on the admin feature flags page
+  feature_flags_installation_id_help: Incolla un ID di installazione dell'app (l'intestazione X-Installazione-ID) per vedere cosa riceverebbe quell'installazione mentre si è disconnessi.
+  #Label for a text field on the admin feature flags page where an admin enters a mobile app installation ID
+  feature_flags_installation_id_label: ID installazione app
+  #Warning on the admin feature flags page when the entered app installation ID is not a UUID
+  feature_flags_invalid_installation_id: Quello non è un ID di installazione valido. Gli ID di installazione sono UUID.
   #Kind label on the admin feature flags page for a flag that is sent to web and mobile clients
   feature_flags_kind_client: Contrassegno visibile per il client
+  #Help text under the locale field on the admin feature flags page; locale_en is a code name, do not translate
+  feature_flags_locale_help: Un codice linguistico come en o pt-BR, usato da gruppi linguistici come locale_en. Riporta di default la lingua di questa pagina.
+  #Label for a text field on the admin feature flags page where an admin enters a language code to preview flags in
+  feature_flags_locale_label: Locale
   #Kind label on the admin feature flags page for a flag that gates enrollment in an A/B experiment
   feature_flags_kind_experiment: Esperimento
   #Kind label on the admin feature flags page for a flag that only server code reads
@@ -2062,8 +2100,14 @@ it:
   feature_flags_not_enrolled: Non iscritto
   #Intro text on the admin feature flags page, above a table listing every flag with the current admin's own value
   feature_flags_page_description: Ogni contrassegno di funzionalità ed esperimenti, risolto per il tuo profilo. Crea, abilita e distribuisci contrassegni nell'interfaccia di gestione.
+  #Button on the admin feature flags page that shows flag values for the entered app installation ID
+  feature_flags_preview: Anteprima
   #Label shown before the current admin's assigned variant on the admin feature flags page; %{experiment} is the experiment name
   feature_flags_your_variant: "La tua variante in %{experiment}:"
+  #Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
+  feature_in_the_app: Messi in evidenza nell'app
+  #Checkbox label on the site blog post form; checked posts are featured on the website blog
+  feature_on_the_blog: Messi in evidenza sul blog
   feature_this_project_: "Evidenzia questo progetto"
   featured: In evidenza
   #Title for a button or section describing the "featured" status of a project
@@ -2179,6 +2223,12 @@ it:
   flag_this_sound: Segnala questo suono
   flagged_: Contrassegnato
   flagged_for_curation: Contrassegnato per il controllo
+  #Note below a list of flagged taxa explaining the difference between the
+  #count column and the links in each row. open_flags is the translated
+  #column header "Open flags" and view_all_flags is the translated link text
+  #"View All Flags". Taxa below a taxon are its descendants, e.g. the species
+  #within a genus
+  flagged_taxa_counts_explanation: "“%{open_flags}\" conta solo i contrassegni aperti su quel taxon. \"%{view_all_flags}\" mostra anche i contrassegni per i taxa discendenti."
   flagged_taxon: Taxon segnato
   flagged_thing_explanation: "Gli utenti hanno contrassegnato questa %{thing} perché"
   flagging_desc: |
@@ -3004,6 +3054,8 @@ it:
   make_your_app_confidential: Rendi la tua app confidenziale se puoi memorizzare la tua app segreta in modo sicuro, cioè non in un binario pubblicamente disponibile che può essere decompilato. Deseleziona questa casella se questo non è il caso e hai intenzione di utilizzare il flusso PKCE
   mammals: mammiferi
   manage_all_your_subscriptions: Gestisci tutte le tue sottoscrizioni
+  #Button on the site blog that takes admins to the page for managing blog categories
+  manage_categories: Gestisci le categorie
   manage_names: Gestisci i nomi
   manage_your_projects: Gestisci i Tuoi Progetti
   manage_your_relationships: Organizza le tue relazioni
@@ -3290,6 +3342,8 @@ it:
   new_announcement: Nuovo annuncio
   new_application: Nuova applicazione
   new_assessment: Nuova valutazione
+  #Button and page title for creating a new blog category
+  new_blog_category: Nuova categoria
   new_check_list: Nuova cheklist
   new_check_list_for: "Crea una nuova checklist per %{place} &raquo;"
   new_check_list_record: "Se desideri contrassegnare la lista come esaustiva, creala, aggiungi i taxa e poi editala: troverai qui l'opzione per contrassegnarla come esaustiva."
@@ -3344,6 +3398,8 @@ it:
   #Shown when a list of 3rd party applications has no applications
   no_applications_yet: Ancora nessuna applicazione
   no_assessments_have_been_added_to_this_project_yet: Nessuna valutazione è stata ancora aggiunta al progetto.
+  #Shown on the blog categories admin page when no categories exist
+  no_blog_categories_yet: Ancora nessuna categoria.
   no_but_it_is_a_member_of_taxon: "No, ma questo è un membro di %{taxon}"
   no_comments_yet: Ancora nessun commento.
   no_creative_commons_flickr_photos_tagged_x: 'Nessuna Foto Creative Commons di Flickr è stata contrassegnata "%{x}"'
@@ -3812,6 +3868,18 @@ it:
   #Geoprivacy status in which no privacy has been applied
   open_: Aperta
   open_description: "Tutti possono vedere le coordinate, a meno che il taxon non sia minacciato."
+  #Column header for the number of unresolved flags on each taxon in a list
+  #of flagged taxa. The count only includes flags on that exact taxon, not
+  #flags on its descendants (lower-ranked taxa within it)
+  open_flags: Contrassegni aperti
+  #Label for the number of unresolved flags on taxa covered by a taxon
+  #framework, i.e. the taxa whose classification the framework tracks against
+  #an external source. count is a link that shows a list of the flagged taxa
+  open_flags_on_covered_taxa_count_html: "Segnalazioni aperte sui taxa coperti: %{count}"
+  #Label for the number of unresolved flags on taxa within this taxon that are
+  #covered by a taxon framework attached to one of its ancestors. count is a
+  #link that shows a list of the flagged taxa
+  open_flags_on_downstream_taxa_count_html: "Contrassegni aperti per i taxa a valle: %{count}"
   open_street_map: OpenStreetMap
   optional: opzionale
   options: Opzioni
@@ -4441,6 +4509,8 @@ it:
   #Post is a noun
   post_from_your_journal_html: Post dal <a href="%{url}">tuo diario</a>
   post_published: Post pubblicato!
+  #Shown when someone uploads more than 60 blog post images in an hour
+  post_image_upload_limit_reached: Hai caricato troppe immagini di recente. Per favore, riprova più tardi.
   posted_by: Postato da
   #Shows the date a journal post was published
   posted_on_date_html: Pubblicato il %{date}
@@ -6014,6 +6084,8 @@ it:
   uploading_num_of_count_photos:
     one: Caricamento foto...
     other: Caricamento foto %{num} di %{count}...
+  #Table heading for the short, URL-safe version of a name used in web addresses, e.g. "identifier-profiles"
+  url_slug: Slug dell'URL
   url_for_your_app_outside_of_inaturalist: URL per la tua app al di fuori di iNaturalist
   url_identifier_of_a_project_derived_from: "URL / identificatore di un progetto derivato da qualche risorsa esterna"
   url_of_this_taxon_on_the_source_website: URL di questo taxon sul sito web sorgente
@@ -6185,6 +6257,9 @@ it:
   view_all_caps: VISUALIZZA TUTTO
   view_all_fields: Visualizza Tutti I Campi
   view_all_flags: Mostra tutti i contrassegni
+  #Link that opens a search of unresolved flags on a taxon and all of its
+  #descendants (lower-ranked taxa within it)
+  view_all_flags_including_descendants: Visualizza tutti i contrassegni (inclusi i discendenti)
   view_all_members: Visualizza tutti i membri
   #As in "View all 5" to view all 5 observations, comments, or other
   view_all_number:
@@ -6629,6 +6704,30 @@ it:
         Fare clic con il tasto CMD o MAIUSC per selezionarne più di uno. Selezionando "Tutto" o non effettuando una selezione mostrerà l'annuncio a tutti gli utenti indipendentemente dal settaggio locale. La scelta di una lingua senza una regione *non* avrà come taget le impostazioni locali con regioni, ad esempio se hai scelto l'inglese non apparirà per le persone che hanno scelto l'Inglese (Regno Unito).
       clients_desc: |
         Fare clic con il tasto CMD o MAIUSC per selezionarne più di uno. Selezionando "Tutto" o non effettuando alcuna selezione mostrerà l'annuncio a tutti gli utenti indipendentemente dal cliente.
+      #Heading of the donation shortcodes help panel on the announcement form
+      donation_shortcodes: Codici-brevi delle donazioni
+      #Introduction to the donation shortcodes help panel
+      donation_shortcodes_desc: |
+        I codici-brevi nel corpo sono sostituiti con importi di donazione nella valuta e lingua del visualizzatore. Salva l'annuncio, poi vedi l'anteprima per altri paesi e lingue nella sua pagina.
+      #%{example} is button text, e.g. "Donate $5 (USD)"
+      donation_label_shortcode_desc: Testo del pulsante di donazione con l'importo, ad esempio %{example}
+      #FundraiseUp is a service name; href is an HTML attribute, don't translate
+      donation_url_shortcode_desc: |
+        Link al checkout di FundraiseUp con importo, valuta, frequenza,
+        e il lingua compilati. Usalo come href di un link.
+      #Heading for the optional settings of donation shortcodes
+      donation_shortcode_attributes: Attributi opzionali
+      #%{tiers} is e.g. "min, mid, max"; %{default_tier} is e.g. "min"
+      donation_shortcode_tier_desc: "Quale quantità da mostrare: %{tiers}. Predefinito: %{default_tier}."
+      #%{frequencies} is e.g. "once, monthly"; %{default_frequency} is e.g. "once"
+      donation_shortcode_frequency_desc: "Donazione una tantum o mensile: %{frequencies}. Predefinito: %{default_frequency}."
+      #%{shortcode} is "[donation-url]"; %{default_url} is a web address
+      donation_shortcode_url_desc: "Unicamente %{shortcode}. La pagina FundraiseUp a cui collegarsi. Predefinito: %{default_url}"
+      #%{shortcode} is "[donation-url]"; %{utm_term} is a setting name
+      donation_shortcode_query_params_desc: |
+        Unicamente %{shortcode}. Aggiunto al link così com'è. %{utm_term} Predefinito per l'ID dell'annuncio.
+      #Heading above example donation shortcodes
+      donation_shortcode_examples: Esempi
       end_desc: |
         Ora nel fuso orario del tuo profilo in cui questo annuncio smetterà di comparire. Si applica a tutti i fusi orari, quindi tutti smetteranno di vedere nello stesso momento, non in relazione alla loro ora locale.
       excludes_non_site_desc: |
@@ -6650,6 +6749,17 @@ it:
       parent_announcement_disabled_desc: Questo annuncio ha varianti mirate e non può essere assegnato a un annuncio globale.
       #Tooltip for the global announcement select field on the announcement form
       parent_announcement_desc: Seleziona un annuncio che questo annuncio dovrebbe sostituire per gli utenti che rispettano le regole di targeting.
+      #Label for a menu choosing the country for a donation preview
+      preview_as_country: Anteprima come paese
+      #Label for a menu choosing the language for a donation preview
+      preview_in_locale: Anteprima nella lingua
+      #%{country} is a country name; %{currency} is a code, e.g. "USD"
+      preview_default_country: Predefinito (%{country}, %{currency})
+      #Language menu option meaning the viewer's current site language
+      preview_your_locale: La tua lingua
+      #Help text under the donation preview menus
+      preview_donation_shortcodes_desc: |
+        Mostra gli importi delle donazioni nella valuta del paese scelto, e il pulsante di donazione e pagamento nella lingua scelta. le persone in paesi non elencati vedono gli importi predefiniti del paese.
       site_ids_desc: |
         Fare clic con il tasto CMD o MAIUSC per selezionarne più di uno. Selezionando "Tutto" o non effettuando alcuna selezione mostrerà l'annuncio a tutti gli utenti indipendentemente dall'affiliazione al sito.
       start_desc: |
@@ -7780,6 +7890,27 @@ it:
     posts:
       formatting_none_help: "No HTML inserito, utilizza solo i tag che hai inserito."
       formatting_simple_help: "Collega automaticamente URL e inserisci interruzioni di riga."
+      show_blog:
+        #Label above the comment box under a blog post
+        add_a_comment: Aggiungi un commento
+        #Button that collapses the open list of comments under a blog post
+        hide_comments: Nascondi commenti
+        #Shown in place of the comments button when a blog post has no comments
+        no_comments_yet: Ancora nessun commento
+        #Heading above cards linking to the newest other blog posts, under a blog post
+        other_posts: Altri post
+        #Submit button for the comment form under a blog post
+        post_comment: Pubblica un commento
+        #Button that expands the list of comments under a blog post
+        read_all_comments:
+          one: Leggi %{count} commento
+          other: Leggi tutti i %{count} commenti
+        #Link for logged-out readers under a blog post's comments
+        sign_in_to_comment: Effettua l'accesso per commentare
+        #Link back to the blog home from a blog post; %{site} is the site name, e.g. iNaturalist
+        site_blog: "Blog %{site}"
+        #Link from a blog post to the list of all blog posts by year and month
+        view_blog_archive: Visualizza archivio del blog
     projects:
       project_type: Tipo di progetto
       collection: Raccolta
@@ -9364,6 +9495,13 @@ it:
       blocked_user:
         #The user who has been blocked
         blocked_user: Utente bloccato
+      blog_category:
+        #Name of a blog category, as shown to readers
+        friendly_id: Etichetta
+        #Name of a blog category, as shown to readers
+        label: Etichetta
+        #Number that sets the order blog categories are listed in
+        position: Posizione
       conservation_status:
         status: Stato
         description: Descrizione
@@ -9609,6 +9747,41 @@ it:
               cannot_reference_variant: non può fare riferimento a un annuncio che sia essa stesso una variante (è consentito un solo livello di annidamento)
               #Error shown when trying to set an global announcement on an announcement that already has variants
               cannot_have_variants: Non può essere impostato su un annuncio che ha già varianti (consentito solo un livello di annidamento)
+            body:
+              #Error shown to site admins when an announcement body contains a
+              #donation shortcode whose name isn't [donation-label] or
+              #[donation-url]. %{shortcode} is the shortcode text as written,
+              #e.g. [donation-amount tier="min"]. Leave the bracketed shortcode
+              #names untranslated. Shown after the field name, e.g. "Body has
+              #an unknown donation shortcode..."
+              unknown_donation_shortcode: "ha un codice-breve di donazione sconosciuto %{shortcode}; Usa [etichetta-donazione] o [url-donazione]"
+              #Error shown to site admins when a donation shortcode in an
+              #announcement body has an attribute that can't be read, e.g. an
+              #unquoted value. %{shortcode} is the shortcode text as written.
+              malformed_donation_shortcode: "ha un shortcode di donazione con un attributo illeggibile %{shortcode}; valori di citazione come tier=\"min\""
+              #Error shown to site admins when a donation shortcode in an
+              #announcement body has an attribute it doesn't accept.
+              #%{attribute} is the attribute name, %{shortcode} the shortcode
+              #text as written.
+              unknown_donation_shortcode_attribute: "ha un codice-breve di donazione con un attributo sconosciuto %{attribute}: %{shortcode}"
+              #Error shown to site admins when a donation shortcode in an
+              #announcement body names a tier that doesn't exist. %{value} is
+              #the tier as written, %{allowed} lists the tier names.
+              invalid_donation_tier: "ha un codice-breve per donazioni con un livello sconosciuto %{value} (uno di %{allowed}): %{shortcode}"
+              #Error shown to site admins when a donation shortcode in an
+              #announcement body names a donation frequency that doesn't exist.
+              #%{value} is the frequency as written, %{allowed} lists the
+              #frequencies, e.g. "once, monthly".
+              invalid_donation_frequency: "ha un codice-breve per donazioni con frequenza sconosciuta %{value} (uno di %{allowed}): %{shortcode}"
+              #Error shown to site admins when a donation shortcode in an
+              #announcement body uses a tier and frequency that has no amount
+              #set for the default country, so some viewers would see nothing.
+              #%{tier} and %{frequency} are as written, e.g. "max" and "once".
+              unpriced_donation_tier: "ha un codice-breve per donazioni per un livello senza importo impostato (%{frequency} %{tier}): %{shortcode}"
+              #Error shown to site admins when the url attribute of a
+              #[donation-url] shortcode in an announcement body isn't a full
+              #http:// or https:// web address.
+              invalid_donation_url: "ha un codice-breve di donazione il cui URL deve essere un indirizzo completo http:// o https://: %{shortcode}"
             target_group_partition:
               #Error message shown when an Announcement has a value in the
               #target_group_partition attribute that is not a valid partition in the
@@ -9732,15 +9905,38 @@ it:
               must_have_more_than_three_points: deve avere oltre 3 punti
               polygon_with_less_than_four_points: ha un poligono con meno di 4 punti
         post:
+          #Shown when a post sets a blog-only field, such as a featured date
+          #or blog category, on a blog that doesn't support it, like a project
+          #journal or a network site's blog
+          not_available_on_this_post: non è disponibile in questo post
           attributes:
+            blog_category:
+              #Shown when a blog post is assigned a category that belongs to
+              #a different site's blog
+              must_belong_to_post_site: non appartiene al sito di questo post
+            cover_image:
+              #Shown when a blog post's cover image is not one of the images
+              #uploaded to that post
+              must_be_one_of_the_post_images: Dev'essere una delle immagini del post
+              #Shown when publishing a blog post whose cover image has no alt
+              #text, the description of the image read aloud by screen readers
+              needs_alt_text_to_publish: Necessita di testo alternativo per pubblicare
             parent:
               #Error message shown when a client tries to create a comment on a
               #post that does not allow comments. Theoretically an end user
               #should never see this, though an API client might.
               prefers_no_comments: non consente nuovi commenti
+            tag_list:
+              #Shown when a post's tags are too long in total or individually
+              too_long: devono essere sotto 750 caratteri in totale, non più di 256 caratteri per tag
             user:
               must_be_on_site_long_enough: |
                 devi essere registrato da più di 24 ore per pubblicare. Abbiamo un sacco di spammer, e questo è un modo per contrastarli. Tu puoi comunque salvare una bozza, e se tra un giorno userai ancora il sito, potrai pubblicare.
+        post_image:
+          attributes:
+            alt:
+              #Shown when clearing the alt text (screen reader description) of a published blog post's cover image
+              required_for_published_cover: non può essere rimosso dalla copertina di un post pubblicato
         project:
           attributes:
             base:
