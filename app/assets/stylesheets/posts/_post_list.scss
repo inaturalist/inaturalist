@@ -1,9 +1,7 @@
 @import "breakpoints";
 @import "colors";
 @import "post_card_row";
-
-$post-list-border: #d0d0d0;
-$post-list-divider: #e6e6e6;
+@import "post_type";
 
 .post-list-page {
   max-width: 1200px;
@@ -11,36 +9,24 @@ $post-list-divider: #e6e6e6;
 }
 
 .post-list-page__title {
+  @include post-page-title;
   margin: 0 0 32px;
-  font-size: 2.75rem;
-  line-height: 1.1;
-  font-weight: 700;
-
-  @media ( max-width: $md-max ) {
-    font-size: 2rem;
-  }
 }
 
 .post-list-page__heading {
+  @include post-section-heading;
   margin: 0 0 24px;
-  font-size: 1.875rem;
-  line-height: 1.2;
-  font-weight: 700;
 
   @media ( max-width: $md-max ) {
     margin-bottom: 16px;
-    font-size: 1.625rem;
   }
 }
 
 .post-list-page__archive {
+  @include post-text-link;
   display: flex;
-  align-items: center;
   width: fit-content;
-  min-height: 44px;
   margin: 8px auto 0;
-  font-size: 1rem;
-  font-weight: 700;
   text-decoration: underline;
 }
 
@@ -59,7 +45,7 @@ $post-list-divider: #e6e6e6;
 
   .post-list {
     padding-top: 32px;
-    border-top: 1px solid $post-list-divider;
+    border-top: 1px solid var(--inat-light-gray);
   }
 }
 
@@ -71,15 +57,8 @@ $post-list-divider: #e6e6e6;
 }
 
 .post-list-header__title {
+  @include post-page-title;
   margin: 0;
-  font-size: 2.75rem;
-  line-height: 1.1;
-  font-weight: 700;
-
-  @media ( max-width: $md-max ) {
-    font-size: 2rem;
-    line-height: 1.15;
-  }
 }
 
 @property --post-list-chips-fade {
@@ -124,13 +103,18 @@ $post-list-divider: #e6e6e6;
   white-space: nowrap;
   cursor: pointer;
   background: white;
-  border: 1px solid $post-list-border;
+  border: 1px solid var(--inat-medium-gray);
   border-radius: 999px;
 
   &[aria-pressed="true"] {
     color: white;
     background: $inat-green-text;
     border-color: $inat-green-text;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $inat-green-accessible;
+    outline-offset: 2px;
   }
 
   @media ( max-width: $md-max ) {
@@ -143,8 +127,8 @@ $post-list-divider: #e6e6e6;
   display: inline-flex;
   flex-shrink: 0;
   overflow: hidden;
-  border: 1px solid $post-list-border;
-  border-radius: 8px;
+  border: 1px solid var(--inat-medium-gray);
+  border-radius: var(--inat-radius-lg);
 }
 
 .post-list-toggle__button {
@@ -164,7 +148,13 @@ $post-list-divider: #e6e6e6;
 
   &[aria-pressed="true"] {
     color: white;
-    background: #767676;
+    background: var(--inat-dark-gray);
+  }
+
+  // .post-list-toggle clips overflow, so an outset ring would be cut off
+  &:focus-visible {
+    outline: 3px solid $inat-green-accessible;
+    outline-offset: -3px;
   }
 
   @media ( max-width: $md-max ) {
@@ -205,15 +195,10 @@ $post-list-divider: #e6e6e6;
 }
 
 .post-list-search__input {
-  width: 100%;
   min-height: 56px;
   padding: 0 16px 0 48px;
   font: inherit;
   font-size: 1.125rem;
-  color: $text-black;
-  background: white;
-  border: 2px solid $post-list-border;
-  border-radius: 8px;
 }
 
 .post-list-count {
@@ -226,7 +211,7 @@ $post-list-divider: #e6e6e6;
   font-size: 0.875rem;
   font-weight: 700;
   color: $text-muted;
-  background: #f2f2f2;
+  background: $pill-grey-green;
   border-radius: 6px;
 }
 
@@ -258,7 +243,7 @@ $post-list-divider: #e6e6e6;
 }
 
 .post-list--list > li {
-  border-bottom: 1px solid $post-list-divider;
+  border-bottom: 1px solid var(--inat-light-gray);
 }
 
 .post-list-island:not( .post-list-island--page ) .post-list--grid {
@@ -266,7 +251,7 @@ $post-list-divider: #e6e6e6;
     display: block;
 
     > li {
-      border-bottom: 1px solid $post-list-divider;
+      border-bottom: 1px solid var(--inat-light-gray);
     }
 
     .post-card {
@@ -313,17 +298,8 @@ $post-list-divider: #e6e6e6;
 
 .post-list-more {
   align-self: center;
-  min-height: 48px;
   margin-top: 16px;
-  padding: 0 28px;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  color: $text-black;
-  cursor: pointer;
-  background: white;
-  border: 1px solid $post-list-border;
-  border-radius: 8px;
+  font-family: inherit;
 
   &:disabled {
     cursor: wait;
@@ -331,6 +307,7 @@ $post-list-divider: #e6e6e6;
 
   @media ( max-width: $md-max ) {
     align-self: stretch;
+    max-width: none;
     margin-top: 8px;
   }
 }

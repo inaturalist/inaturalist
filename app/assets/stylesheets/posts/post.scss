@@ -6,6 +6,7 @@
 @import "../shared/notice";
 @import "../shared/loading_spinner";
 @import "post_legacy_shim";
+@import "post_type";
 @import "post_card";
 @import "post_list";
 
@@ -81,13 +82,8 @@ $post-column: 720px;
 }
 
 .post-article__back {
+  @include post-text-link;
   align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 1rem;
-  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -111,18 +107,11 @@ $post-column: 720px;
   gap: 16px;
 
   h1 {
+    @include post-page-title;
     flex: 1;
     min-width: 0;
     margin: 0;
-    font-size: 2.75rem;
-    line-height: 1.12;
-    font-weight: 700;
     overflow-wrap: break-word;
-
-    @media ( max-width: $md-max ) {
-      font-size: 2rem;
-      line-height: 1.15;
-    }
   }
 }
 
@@ -552,20 +541,14 @@ $post-column: 720px;
   border-top: 1px solid var(--inat-light-gray);
 
   h2 {
+    @include post-section-heading;
     margin: 0;
-    font-size: 1.875rem;
-    line-height: 1.2;
-    font-weight: 700;
   }
 
   @media ( max-width: $md-max ) {
     margin-top: 48px;
     padding-top: 0;
     border-top: 0;
-
-    h2 {
-      font-size: 1.625rem;
-    }
 
     .post-other-posts__cards {
       order: 1;
@@ -578,12 +561,7 @@ $post-column: 720px;
 }
 
 .post-other-posts__archive {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 1rem;
-  font-weight: 700;
+  @include post-text-link;
 }
 
 .post-article__back .fa,

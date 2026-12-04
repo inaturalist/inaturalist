@@ -130,7 +130,7 @@ const BlogPostList = ( {
           <input
             id="post-list-search-input"
             type="search"
-            className="post-list-search__input"
+            className="inat-input post-list-search__input"
             placeholder={I18n.t( "views.posts.blog_list.search_label" )}
             value={query}
             onChange={e => setQuery( e.target.value )}
@@ -186,7 +186,7 @@ const BlogPostList = ( {
         </p>
       ) }
       { posts.length < total && (
-        <button type="button" className="post-list-more" disabled={loading !== null} onClick={onLoadMore}>
+        <button type="button" className="inat-button inat-button--neutral post-list-more" disabled={loading !== null} onClick={onLoadMore}>
           { I18n.t( "views.posts.blog_list.load_more" ) }
           { loading === "more" && <span className="loading_spinner" aria-hidden="true" /> }
         </button>
