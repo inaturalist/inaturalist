@@ -2,7 +2,14 @@
 
 class Post < ApplicationRecord
   BLOG_V2_ATTRIBUTES = %w(cover_image_id featured_at mobile_featured_at locale blog_category_id).freeze
-  POSTS_JSON_PRELOADS = [{ user: :site }, :stored_preferences, :parent].freeze
+  POSTS_JSON_PRELOADS = [
+    { user: :site },
+    :stored_preferences,
+    :parent,
+    :tags,
+    :cover_image,
+    :blog_category
+  ].freeze
 
   acts_as_elastic_model
 
