@@ -186,8 +186,8 @@ describe( "BlogPostList", ( ) => {
   describe( "grid/list toggle", ( ) => {
     it( "switches the layout", async ( ) => {
       renderList( { showLayoutToggle: true } );
-      const grid = screen.getByRole( "button", { name: "views.posts.blog_list.grid_view" } );
-      const list = screen.getByRole( "button", { name: "views.posts.blog_list.list_view" } );
+      const grid = screen.getByRole( "button", { name: "grid_tooltip" } );
+      const list = screen.getByRole( "button", { name: "list_tooltip" } );
       expect( grid ).toHaveAttribute( "aria-pressed", "true" );
       expect( document.querySelector( ".post-list" ) ).toHaveClass( "post-list--grid" );
       await userEvent.click( list );
@@ -199,13 +199,13 @@ describe( "BlogPostList", ( ) => {
 
     it( "starts from the default layout", ( ) => {
       renderList( { showLayoutToggle: true, defaultLayout: "list" } );
-      expect( screen.getByRole( "button", { name: "views.posts.blog_list.list_view" } ) )
+      expect( screen.getByRole( "button", { name: "list_tooltip" } ) )
         .toHaveAttribute( "aria-pressed", "true" );
     } );
 
     it( "isn't shown unless asked for", ( ) => {
       renderList( );
-      expect( screen.queryByRole( "button", { name: "views.posts.blog_list.grid_view" } ) ).toBeNull( );
+      expect( screen.queryByRole( "button", { name: "grid_tooltip" } ) ).toBeNull( );
     } );
 
     it( "sits in the title row with the page heading", ( ) => {

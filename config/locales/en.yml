@@ -8933,20 +8933,14 @@ en:
           other: "%{count} posts tagged %{tag}"
         # Label for the group of category buttons that filter a list of blog posts
         filter_by_category: Filter by category
-        # Accessible name of the button that shows blog posts as a grid; on phones it shows only an icon
-        grid_view: Grid view
-        # Accessible name of the button that shows blog posts as a list; on phones it shows only an icon
-        list_view: List view
         # Button under a list of blog posts that loads the next page of posts
         load_more: Load more posts
         # Shown when a blog search finds nothing; %{query} is what the reader typed
-        no_results: No posts match “%{query}”. Try another word.
+        no_results: No posts match “%{query}”.
         # Heading above the newest blog posts and their category buttons on the blog home page
         recent_posts: Recent posts
         # Label for the blog search input
         search_label: Search posts
-        # Placeholder in the blog search input
-        search_placeholder: Search by species, place or topic
       formatting_none_help: "No HTML inserted, just uses the tags you enter."
       formatting_simple_help: "Automatically link URLs and insert line breaks."
       show_blog:

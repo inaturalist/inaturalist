@@ -15,7 +15,7 @@ const layoutOptions = ( ): LayoutOption[] => [
   {
     value: "grid",
     label: I18n.t( "grid" ),
-    name: I18n.t( "views.posts.blog_list.grid_view" ),
+    name: I18n.t( "grid_tooltip" ),
     icon: (
       <>
         <rect x="4" y="4" width="7" height="7" rx="1.5" />
@@ -28,7 +28,7 @@ const layoutOptions = ( ): LayoutOption[] => [
   {
     value: "list",
     label: I18n.t( "list" ),
-    name: I18n.t( "views.posts.blog_list.list_view" ),
+    name: I18n.t( "list_tooltip" ),
     icon: (
       <>
         <path d="M9 6h11M9 12h11M9 18h11" />
@@ -173,7 +173,7 @@ const BlogPostList = ( {
             id="post-list-search-input"
             type="search"
             className="post-list-search__input"
-            placeholder={I18n.t( "views.posts.blog_list.search_placeholder" )}
+            placeholder={I18n.t( "views.posts.blog_list.search_label" )}
             value={query}
             onChange={e => setQuery( e.target.value )}
           />
