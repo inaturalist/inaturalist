@@ -17,7 +17,13 @@ const PostCard = ( { post, variant = "grid" }: PostCardProps ) => (
           loading="lazy"
         />
       )
-      : <span className="post-card__img post-card__img--empty" aria-hidden="true" /> }
+      : (
+        <span
+          className="post-card__img post-card__img--empty"
+          style={post.fallback_image_url ? { backgroundImage: `url("${post.fallback_image_url}")` } : undefined}
+          aria-hidden="true"
+        />
+      ) }
     { post.blog_category && <span className="post-card__category">{ post.blog_category.label }</span> }
     <span className="post-card__title">{ post.title }</span>
     <span className="post-card__date">

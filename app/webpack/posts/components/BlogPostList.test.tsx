@@ -183,6 +183,24 @@ describe( "BlogPostList", ( ) => {
     } );
   } );
 
+  describe( "excluded posts", ( ) => {
+    it( "stay excluded when loading more", async ( ) => {
+      mockFetch( makePosts( 3, 10 ), 12 );
+      renderList( { totalEntries: 12, exclude: "1,2,3" } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( global.fetch ).toHaveBeenCalled( ) );
+      expect( fetchedParams( ).get( "exclude" ) ).toEqual( "1,2,3" );
+    } );
+
+    it( "stay excluded when picking a category", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( { exclude: "1,2,3" } );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      await waitFor( ( ) => expect( global.fetch ).toHaveBeenCalled( ) );
+      expect( fetchedParams( ).get( "exclude" ) ).toEqual( "1,2,3" );
+    } );
+  } );
+
   describe( "grid/list toggle", ( ) => {
     it( "switches the layout", async ( ) => {
       renderList( { showLayoutToggle: true } );

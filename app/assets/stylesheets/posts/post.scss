@@ -8,6 +8,7 @@
 @import "post_legacy_shim";
 @import "post_card";
 @import "post_list";
+@import "blog_landing";
 
 $post-column: 720px;
 
@@ -467,7 +468,7 @@ $post-column: 720px;
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  background: $placeholder-grey-green;
+  background: $pill-grey-green;
 }
 
 .post-comment__main {
