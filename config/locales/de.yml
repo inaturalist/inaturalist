@@ -4431,6 +4431,8 @@ de:
   #Post is a noun
   post_from_your_journal_html: Beitrag von <a href="%{url}">deinem Journal</a>
   post_published: Eintrag veröffentlicht!
+  #Shown when someone uploads more than 60 blog post images in an hour
+  post_image_upload_limit_reached: Du hast in letzter Zeit zu viele Bilder hochgeladen. Bitte versuche es später erneut.
   posted_by: Gepostet von
   #Shows the date a journal post was published
   posted_on_date_html: veröffentlicht am %{date}
@@ -7713,6 +7715,27 @@ de:
     posts:
       formatting_none_help: "Kein HTML eingefügt, sondern nur die von dir eingegebenen Tags."
       formatting_simple_help: "Verlinke URLs automatisch und füge Zeilenumbrüche ein."
+      show_blog:
+        #Label above the comment box under a blog post
+        add_a_comment: Kommentar hinzufügen
+        #Button that collapses the open list of comments under a blog post
+        hide_comments: Kommentare ausblenden
+        #Shown in place of the comments button when a blog post has no comments
+        no_comments_yet: Noch keine Kommentare
+        #Heading above cards linking to the newest other blog posts, under a blog post
+        other_posts: Weitere Beiträge
+        #Submit button for the comment form under a blog post
+        post_comment: Kommentar posten
+        #Button that expands the list of comments under a blog post
+        read_all_comments:
+          one: '%{count} Kommentar lesen'
+          other: Alle %{count} Kommentare lesen
+        #Link for logged-out readers under a blog post's comments
+        sign_in_to_comment: Melde dich an, um zu kommentieren
+        #Link back to the blog home from a blog post; %{site} is the site name, e.g. iNaturalist
+        site_blog: "%{site} Blog"
+        #Link from a blog post to the list of all blog posts by year and month
+        view_blog_archive: Blogarchiv anzeigen
     projects:
       project_type: Projekttyp
       collection: Sammlung
@@ -9654,6 +9677,11 @@ de:
             user:
               must_be_on_site_long_enough: |
                 muss sich vor mehr als 24 Stunden registriert haben, um zu veröffentlichen. Wir haben viele Spammer, und dies ist eine Art mit ihnen umzugehen. Du kannst immer noch einen Entwurf speichern, und wenn du die Seite in einem Tag immer noch benutzt, kannst du den Post veröffentlichen.
+        post_image:
+          attributes:
+            alt:
+              #Shown when clearing the alt text (screen reader description) of a published blog post's cover image
+              required_for_published_cover: kann nicht vom Titelbild eines veröffentlichten Beitrags entfernt werden
         project:
           attributes:
             base:
