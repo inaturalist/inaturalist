@@ -46,7 +46,9 @@ class ActivityCreatePanel extends React.Component {
       setNominateOnSubmit
     } = this.props;
     const input = $( ".id_tab input[name='taxon_name']" );
-    const selectedTaxon = input.data( "uiAutocomplete" ).selectedItem;
+    // Note that data( "uiAutocomplete" ).selectedItem is cleared when you
+    // re-focus on the taxon field even though the taxon still looks selected
+    const selectedTaxon = input.data( "autocomplete-item" );
     if ( selectedTaxon ) {
       addID( selectedTaxon, { body: content } );
       input.trigger( "resetSelection" );
