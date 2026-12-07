@@ -42,13 +42,6 @@ class PostsController < ApplicationController
       @posts = @posts.mobile_featured
     end
     @posts = @posts.order( "published_at DESC" ).page( params[:page] ).per_page( per_page )
-
-    if !params[:newer_than].blank? && ( newer_than_post = Post.find_by_id( params[:newer_than] ) )
-      @posts = @posts.where( "posts.published_at > ?", newer_than_post.published_at )
-    end
-    if !params[:older_than].blank? && ( older_than_post = Post.find_by_id( params[:older_than] ) )
-      @posts = @posts.where( "posts.published_at < ?", older_than_post.published_at )
-    end
     if @parent.is_a?( Site )
       @posts = @posts.includes( :blog_category, :cover_image )
       if request.format.json? && params[:category].present? && params[:category] != "all"
