@@ -21,8 +21,8 @@
         - if @posts.empty?
           %center#noposts.readable.description
             = t(:no_post_yet)
-            - if logged_in? && current_user.login == @display_user.login
-              = link_to t(:add_one), new_post_path(@display_user.login), |
+            - if logged_in? && @parent == current_user
+              = link_to t(:add_one), new_post_path(current_user.login), |
                 :class => "default button"                               |
       = will_paginate @posts, :renderer => INatLinkRenderer
     #sidecol.col-md-4

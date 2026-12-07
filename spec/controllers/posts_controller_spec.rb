@@ -239,6 +239,25 @@ describe PostsController, "create" do
         }
       end.not_to change( Post, :count )
     end
+    it "should claim the editor's uploads used in the body or as the cover" do
+      user = SiteAdmin.make!( site: site ).user
+      sign_in user
+      body_image = PostImage.make!( user: user )
+      cover = PostImage.make!( user: user )
+      post :create, params: {
+        post: {
+          title: "Foo",
+          body: "<img src=\"#{body_image.absolute_url( :large )}\">",
+          parent_type: "Site",
+          parent_id: site.id,
+          cover_image_id: cover.id
+        }
+      }
+      created = Post.last
+      expect( created.cover_image ).to eq cover
+      expect( body_image.reload.post ).to eq created
+      expect( cover.reload.post ).to eq created
+    end
   end
 end
 
@@ -355,6 +374,35 @@ describe PostsController, "update" do
       expect( p.featured_at ).not_to be_nil
       expect( p.mobile_featured_at ).not_to be_nil
       expect( p.cover_image ).to eq cover
+    end
+    it "should claim the editor's uploads used in the body or as the cover" do
+      site = Site.make!
+      user = SiteAdmin.make!( site: site ).user
+      sign_in user
+      p = Post.make!( :draft, parent: site, user: user )
+      body_image = PostImage.make!( user: user )
+      cover = PostImage.make!( user: user )
+      put :update, params: {
+        id: p.id,
+        post: { body: "<img src=\"#{body_image.absolute_url( :large )}\">", cover_image_id: cover.id }
+      }
+      p.reload
+      expect( p.cover_image ).to eq cover
+      expect( body_image.reload.post ).to eq p
+      expect( cover.reload.post ).to eq p
+    end
+    it "should not claim another user's uploads" do
+      site = Site.make!
+      user = SiteAdmin.make!( site: site ).user
+      sign_in user
+      p = Post.make!( :draft, parent: site, user: user )
+      someone_elses = PostImage.make!
+      put :update, params: {
+        id: p.id,
+        post: { body: "<img src=\"#{someone_elses.absolute_url( :large )}\">" }
+      }
+      expect( p.reload.body ).to include someone_elses.absolute_url( :large )
+      expect( someone_elses.reload.post ).to be_nil
     end
     it "should let the post's author set featured flags without being a site editor" do
       site = Site.default
@@ -563,12 +611,413 @@ describe PostsController, "show" do
       expect( html.css( ".post-nav-inline a[href='#observations']" ) ).not_to be_empty
     end
 
-    it "renders the post nav for a blog post" do
+    it "renders the post nav for a blog post when blog_v2 is off" do
       site_post = Post.make!( parent: Site.make!, user: user )
       Comment.make!( parent: site_post )
       get :show, params: { id: site_post.id }
       expect( response ).to be_successful
       expect( Nokogiri::HTML( response.body ).css( ".post-nav-inline" ) ).not_to be_empty
+    end
+  end
+
+  describe "templates" do
+    it "renders the blog page for a Site post when blog_v2 is on" do
+      Flipper.enable( :blog_v2 )
+      get :show, params: { id: Post.make!( parent: Site.make!, user: user ).id }
+      expect( response ).to render_template( :show_blog )
+    end
+
+    it "keeps the shared page for a Site post when blog_v2 is off" do
+      get :show, params: { id: Post.make!( parent: Site.make!, user: user, published_at: 1.hour.ago ).id }
+      expect( response ).to render_template( :show )
+      expect( response ).not_to render_template( :show_blog )
+    end
+
+    it "renders the blog page only for users blog_v2 is enabled for" do
+      staff = User.make!
+      Flipper.enable_actor( :blog_v2, staff )
+      blog_post = Post.make!( parent: Site.make!, user: user, published_at: 1.hour.ago )
+      sign_in staff
+      get :show, params: { id: blog_post.id }
+      expect( response ).to render_template( :show_blog )
+      sign_out staff
+      sign_in User.make!
+      get :show, params: { id: blog_post.id }
+      expect( response ).not_to render_template( :show_blog )
+    end
+
+    it "keeps the shared page for a journal post" do
+      get :show, params: { id: Post.make!( parent: user, user: user ).id, login: user.login }
+      expect( response ).to render_template( :show )
+      expect( response ).not_to render_template( :show_blog )
+    end
+
+    it "keeps the shared page for a project post" do
+      project = Project.make!
+      get :show, params: { id: Post.make!( parent: project, user: project.user ).id, project_id: project.id }
+      expect( response ).to render_template( :show )
+      expect( response ).not_to render_template( :show_blog )
+    end
+  end
+end
+
+describe PostsController, "show for a blog post" do
+  render_views
+  let( :site ) { Site.default }
+  let( :author ) { User.make! }
+  let( :blog_post ) { Post.make!( parent: site, user: author, published_at: 1.hour.ago ) }
+
+  before do
+    Flipper.enable( :blog_v2 )
+    controller.request.host = URI.parse( site.url ).host
+  end
+
+  def html
+    Nokogiri::HTML( response.body )
+  end
+
+  def show( post = blog_post )
+    get :show, params: { id: post.id }
+  end
+
+  def add_cover( post, attrs = {} )
+    cover = PostImage.make!( { post: post, user: post.user, alt: "A heron on a rock" }.merge( attrs ) )
+    post.update!( cover_image: cover )
+    cover
+  end
+
+  describe "other posts" do
+    it "lists the 3 newest other published posts from the same site" do
+      newest = [1, 2, 3].map {| d | Post.make!( parent: site, user: author, published_at: d.days.ago ) }
+      older = Post.make!( parent: site, user: author, published_at: 10.days.ago )
+      draft = Post.make!( parent: site, user: author, published_at: nil )
+      other_site = Post.make!( parent: Site.make!, user: author, published_at: 1.minute.ago )
+      show
+      expect( assigns( :other_posts ) ).to eq newest
+      expect( assigns( :other_posts ) ).not_to include( blog_post, older, draft, other_site )
+      expect( html.css( ".post-card" ).size ).to eq 3
+    end
+
+    it "skips the journal prev/next lookups" do
+      Post.make!( parent: site, user: author, published_at: 1.day.ago )
+      Post.make!( parent: site, user: author, published_at: 1.minute.ago )
+      show
+      expect( assigns( :prev ) ).to be_nil
+      expect( assigns( :next ) ).to be_nil
+    end
+
+    it "links to the blog archive" do
+      Post.make!( parent: site, user: author, published_at: 1.day.ago )
+      show
+      expect( html.at_css( "a[href='#{archives_site_posts_path}']" ) ).not_to be_nil
+    end
+  end
+
+  describe "deleted author" do
+    it "renders with a deleted user byline" do
+      blog_post
+      User.where( id: author.id ).delete_all
+      show
+      expect( response ).to be_successful
+      expect( html.at_css( ".post-article__byline" ).text ).to include I18n.t( :deleted_user )
+    end
+  end
+
+  describe "a post from another site" do
+    let( :other_site ) { Site.make! }
+    let( :other_post ) { Post.make!( parent: other_site, user: author, published_at: 1.hour.ago ) }
+
+    before { Post.make!( parent: other_site, user: author, published_at: 1.day.ago ) }
+
+    it "links back to that site's blog" do
+      show( other_post )
+      expect( html.at_css( ".post-article__back" )["href"] ).to eq "#{other_site.url}#{site_posts_path}"
+    end
+
+    it "links to that site's archive" do
+      show( other_post )
+      expect( html.at_css( ".post-other-posts__archive" )["href"] ).to eq "#{other_site.url}#{archives_site_posts_path}"
+    end
+
+    it "links its other post cards to that site" do
+      show( other_post )
+      expect( html.css( ".post-card" ).map {| a | a["href"] } ).to all( start_with( other_site.url ) )
+    end
+
+    it "keeps relative links for the current site's posts" do
+      show
+      expect( html.at_css( ".post-article__back" )["href"] ).to eq site_posts_path
+    end
+  end
+
+  describe "link previews" do
+    it "uses the cover image for og:image" do
+      cover = add_cover( blog_post )
+      show
+      expect( assigns( :shareable_image_url ) ).to include cover.file.url( :large ).split( "?" ).first
+    end
+
+    it "includes the cover's dimensions" do
+      add_cover( blog_post, width: 1024, height: 538 )
+      show
+      expect( html.at_css( "meta[property='og:image:width']" )["content"] ).to eq "1024"
+      expect( html.at_css( "meta[property='og:image:height']" )["content"] ).to eq "538"
+    end
+
+    it "gives the large style's dimensions, not the original's" do
+      add_cover( blog_post, width: 2048, height: 1076 )
+      show
+      expect( html.at_css( "meta[property='og:image:width']" )["content"] ).to eq "1024"
+      expect( html.at_css( "meta[property='og:image:height']" )["content"] ).to eq "538"
+    end
+
+    it "omits dimensions the cover doesn't have" do
+      add_cover( blog_post, width: nil, height: nil )
+      show
+      expect( html.at_css( "meta[property^='og:image:']" ) ).to be_nil
+    end
+
+    it "falls back to the first body image without a cover" do
+      post = Post.make!( parent: site, user: author, body: "<img src='https://example.org/a.png'>" )
+      show( post )
+      expect( assigns( :shareable_image_url ) ).to eq "https://example.org/a.png"
+    end
+  end
+
+  describe "cover" do
+    it "shows the hero with its alt text and a caption of caption and attribution" do
+      add_cover( blog_post, caption: "Riverweed on a rock", attribution: "Photo © seastarya, CC BY-NC" )
+      show
+      expect( html.at_css( ".post-article__hero img" )["alt"] ).to eq "A heron on a rock"
+      expect( html.at_css( ".post-article__hero figcaption" ).text.squish ).to eq(
+        "Riverweed on a rock. Photo © seastarya, CC BY-NC"
+      )
+    end
+
+    it "shows either caption part alone" do
+      add_cover( blog_post, attribution: "Photo © seastarya" )
+      show
+      expect( html.at_css( ".post-article__hero figcaption" ).text.squish ).to eq "Photo © seastarya"
+    end
+
+    it "has no caption when caption and attribution are empty" do
+      add_cover( blog_post )
+      show
+      expect( html.at_css( ".post-article__hero figcaption" ) ).to be_nil
+    end
+
+    it "has no hero without a cover" do
+      show
+      expect( html.at_css( ".post-article__hero" ) ).to be_nil
+    end
+  end
+
+  describe "category and tags" do
+    it "shows the category label and tags as plain text" do
+      blog_post.update!(
+        blog_category: BlogCategory.make!( site: site, label: "Behind the Observation" ),
+        tag_list: "herons, rivers"
+      )
+      show
+      expect( html.at_css( ".post-article__category" ).text.squish ).to eq "Behind the Observation"
+      expect( html.css( ".post-article__tags li" ).map {| li | li.text.squish } ).to match_array %w(#herons #rivers)
+      expect( html.css( ".post-article__tags a, .post-article__category a" ) ).to be_empty
+    end
+
+    it "has no tags row without tags" do
+      show
+      expect( html.at_css( ".post-article__tags" ) ).to be_nil
+    end
+  end
+
+  describe "body" do
+    it "renders inside the post content" do
+      show
+      content = html.at_css( ".post-article__content" )
+      expect( content["tabindex"] ).to be_nil
+      expect( content.text ).to include blog_post.body
+    end
+
+    it "renders tables as written" do
+      blog_post.update!( body: "<table><tr><td>a</td></tr></table><p>between</p><table><tr><td>b</td></tr></table>" )
+      show
+      expect( html.css( ".post-article__content > table" ).map( &:text ) ).to eq %w(a b)
+    end
+  end
+
+  describe "comments" do
+    it "offers to read all comments when there are some" do
+      2.times { Comment.make!( parent: blog_post ) }
+      show
+      expect( html.at_css( ".post-comments summary" ).text.squish ).to include "Read all 2 comments"
+    end
+
+    it "says there are no comments yet" do
+      show
+      expect( html.at_css( ".post-comments summary" ) ).to be_nil
+      expect( html.at_css( ".post-comments" ).text ).to include "No comments yet"
+    end
+
+    it "asks logged-out readers to sign in" do
+      show
+      expect( html.at_css( ".post-comments a[href='#{login_path}']" ).text.squish ).to eq "Sign in to comment"
+      expect( html.at_css( ".post-comments form" ) ).to be_nil
+    end
+
+    it "gives signed-in readers the comment form" do
+      sign_in make_user_with_privilege( UserPrivilege::INTERACTION )
+      Comment.make!( parent: blog_post )
+      show
+      form = html.at_css( ".post-comments form" )
+      expect( form.at_css( "input[type=submit]" )["value"] ).to eq "Post comment"
+      expect( form.text ).not_to include "Preview"
+    end
+
+    it "says comments are disabled instead of inviting readers to comment" do
+      blog_post.update!( prefers_no_comments: true )
+      show
+      expect( html.at_css( ".post-comments" ).text ).to include "Comments have been disabled"
+      expect( html.at_css( ".post-comments" ).text ).not_to include "No comments yet"
+      expect( html.at_css( ".post-comments a[href='#{login_path}']" ) ).to be_nil
+    end
+
+    it "says comments are disabled under existing comments" do
+      Comment.make!( parent: blog_post )
+      blog_post.update!( prefers_no_comments: true )
+      show
+      expect( html.at_css( ".post-comments summary" ) ).not_to be_nil
+      expect( html.at_css( ".post-comments" ).text ).to include "Comments have been disabled"
+    end
+
+    it "hides flagged comments" do
+      c = Comment.make!( parent: blog_post )
+      Flag.make!( flaggable: c, flag: Flag::INAPPROPRIATE )
+      show
+      expect( response.body ).not_to include c.body
+    end
+
+    it "marks flagged comments for curators" do
+      c = Comment.make!( parent: blog_post )
+      Flag.make!( flaggable: c, flag: Flag::INAPPROPRIATE )
+      sign_in make_curator
+      show
+      expect( html.at_css( "#activity_comment_#{c.uuid} a[href='#{comment_flags_path( c )}']" ) ).not_to be_nil
+    end
+
+    it "does not mark unflagged comments for curators" do
+      c = Comment.make!( parent: blog_post )
+      sign_in make_curator
+      show
+      expect( html.at_css( "a[href='#{comment_flags_path( c )}']" ) ).to be_nil
+    end
+  end
+
+  describe "without Bootstrap" do
+    it "renders the page outside Bootstrap's scope" do
+      show
+      expect( html.at_css( ".post-page" ).ancestors( ".bootstrap" ) ).to be_empty
+    end
+
+    it "keeps Bootstrap's scope for journal posts" do
+      get :show, params: { id: Post.make!( parent: author, user: author, published_at: 1.hour.ago ).id }
+      expect( html.at_css( "#wrapper.bootstrap" ) ).not_to be_nil
+    end
+
+    it "uses no Bootstrap component classes" do
+      commenter = make_user_with_privilege( UserPrivilege::INTERACTION )
+      Comment.make!( parent: blog_post, user: commenter )
+      sign_in author
+      show
+      page = html.at_css( ".post-page" )
+      expect( page.css( ".btn, .alert, .form-control, [data-toggle]" ) ).to be_empty
+    end
+
+    it "marks an unpublished post as a preview with a notice" do
+      sign_in author
+      show( Post.make!( parent: site, user: author, published_at: nil ) )
+      expect( html.at_css( ".post-page > .inat-notice" )&.text&.squish ).to eq "Preview"
+    end
+
+    it "gives the comment form a labeled textarea and shared buttons" do
+      sign_in make_user_with_privilege( UserPrivilege::INTERACTION )
+      show
+      form = html.at_css( ".post-comments form" )
+      textarea = form.at_css( "textarea.inat-input" )
+      expect( form.at_css( "label[for='#{textarea['id']}']" ).text.squish ).to eq "Add a comment"
+      expect( form.at_css( "input[type=submit].inat-button--primary" )["value"] ).to eq "Post comment"
+      expect( form.at_css( ".commentpreviewbutton" ) ).to be_nil
+    end
+
+    it "asks readers who can't interact yet to confirm their email instead of showing the form" do
+      sign_in User.make!
+      show
+      comments = html.at_css( ".post-comments" )
+      expect( comments.at_css( "form textarea" ) ).to be_nil
+      expect( comments.at_css( "a.inat-button.emailConfirmationModalTrigger" ) ).not_to be_nil
+    end
+
+    describe "a comment" do
+      let( :commenter ) { User.make! }
+      let!( :comment ) { Comment.make!( parent: blog_post, user: commenter, body: "What a cool plant!" ) }
+
+      def comment_item
+        html.at_css( "#activity_comment_#{comment.uuid}.post-comment" )
+      end
+
+      it "shows the commenter, when they commented and what they said" do
+        show
+        expect( comment_item.at_css( ".post-comment__who" )["href"] ).to eq person_path( commenter )
+        expect( comment_item.at_css( ".post-comment__who" ).text.squish ).to eq commenter.login
+        expect( comment_item.at_css( "time" )["datetime"] ).to eq comment.created_at.iso8601
+        expect( comment_item.at_css( ".post-comment__body" ).text ).to include "What a cool plant!"
+      end
+
+      it "lets the commenter edit and delete it" do
+        sign_in commenter
+        show
+        links = comment_item.css( ".post-comment__actions a" ).map {| a | a.text.squish }
+        expect( links ).to include( "Edit", "Delete" )
+      end
+
+      it "lets other signed-in readers flag it but not edit it" do
+        sign_in User.make!
+        show
+        links = comment_item.css( ".post-comment__actions a" ).map {| a | a.text.squish }
+        expect( links ).to include "Flag"
+        expect( links ).not_to include "Edit"
+      end
+
+      it "shows no actions to logged-out readers" do
+        show
+        expect( comment_item.at_css( ".post-comment__actions" ) ).to be_nil
+      end
+
+      it "hides the text of a hidden comment from other readers" do
+        ModeratorAction.make!( resource: comment, action: ModeratorAction::HIDE )
+        show
+        expect( comment_item.text ).not_to include "What a cool plant!"
+        expect( comment_item.text ).to include "Content Hidden"
+      end
+    end
+  end
+
+  describe "kept features" do
+    it "shows the edit button to its author" do
+      sign_in author
+      show
+      expect( html.at_css( ".post-article__title-row a.inat-button" )&.text ).to eq "Edit"
+    end
+
+    it "hides the edit button from other users" do
+      sign_in User.make!
+      show
+      expect( html.at_css( ".post-article__title-row a" ) ).to be_nil
+    end
+
+    it "shows linked observations" do
+      blog_post.observations << Observation.make!
+      show
+      expect( html.at_css( "#observations" ) ).not_to be_nil
     end
   end
 end
@@ -591,29 +1040,104 @@ describe PostsController, "edit" do
 end
 
 describe PostsController, "search" do
+  elastic_models( Post )
+
   let!( :site_post ) { Post.make!( body: "this is the post body", parent: Site.default ) }
   let( :user ) { User.make! }
   let!( :user_post ) { Post.make!( body: "this is the post body", parent: user ) }
 
-  it "returns matching site posts" do
-    get :search, params: { q: "post body" }
-    expect( assigns( :posts ).size ).to eq 1
-    expect( assigns( :posts ) ).to include( site_post )
+  shared_examples_for "a post search" do
+    it "returns matching site posts" do
+      get :search, params: { q: "post body" }
+      expect( assigns( :posts ).to_a ).to eq [site_post]
+    end
+
+    it "returns nothing on non-matching posts" do
+      get :search, params: { q: "nonsense" }
+      expect( assigns( :posts ).to_a ).to eq []
+    end
+
+    it "returns matching user posts" do
+      get :search, params: { q: "post body", post: { parent_type: "User", parent_id: user.id } }
+      expect( assigns( :posts ).to_a ).to eq [user_post]
+    end
+
+    it "returns nothing on non-matching user posts" do
+      get :search, params: { q: "nonsense", post: { parent_type: "User", parent_id: user.id } }
+      expect( assigns( :posts ).to_a ).to eq []
+    end
+
+    it "returns matching project posts" do
+      project = Project.make!
+      project_post = Post.make!( body: "this is the post body", user: project.user, parent: project )
+      get :search, params: { q: "post body", project_id: project.id }
+      expect( assigns( :posts ).to_a ).to eq [project_post]
+    end
+
+    it "excludes posts flagged as spam" do
+      Flag.make!( flaggable: site_post, flag: Flag::SPAM )
+      get :search, params: { q: "post body" }
+      expect( assigns( :posts ).to_a ).to eq []
+    end
+
+    it "renders matching posts as JSON" do
+      get :search, format: :json, params: { q: "post body" }
+      expect( JSON.parse( response.body ).map {| post | post["id"] } ).to eq [site_post.id]
+    end
+
+    it "sets pagination headers" do
+      Post.make!( body: "another post body", parent: Site.default )
+      get :search, params: { q: "post body", per_page: 1 }
+      expect( assigns( :posts ).size ).to eq 1
+      expect( response.headers["X-Total-Entries"] ).to eq "2"
+      expect( response.headers["X-Per-Page"] ).to eq "1"
+    end
   end
 
-  it "returns nothing on non-matching posts" do
-    get :search, params: { q: "nonsense" }
-    expect( assigns( :posts ) ).to eq []
+  context "with blog_v2_search enabled" do
+    before { Flipper.enable( :blog_v2_search ) }
+
+    it_behaves_like "a post search"
+
+    it "matches the author's login" do
+      get :search, params: { q: site_post.user.login }
+      expect( assigns( :posts ) ).to eq [site_post]
+    end
+
+    it "tolerates a typo" do
+      get :search, params: { q: "post bodu" }
+      expect( assigns( :posts ) ).to eq [site_post]
+    end
+
+    it "excludes posts by spammers" do
+      without_delay { site_post.user.update!( spammer: true ) }
+      get :search, params: { q: "post body" }
+      expect( assigns( :posts ) ).to eq []
+    end
   end
 
-  it "returns matching user posts" do
-    get :search, params: { q: "post body", post: { parent_type: "User", parent_id: user.id } }
-    expect( assigns( :posts ).size ).to eq 1
-    expect( assigns( :posts ) ).to include( user_post )
+  context "with blog_v2_search disabled" do
+    it_behaves_like "a post search"
+
+    it "does not query Elasticsearch" do
+      expect( PostSearch ).not_to receive( :new )
+      get :search, params: { q: "post body" }
+    end
+  end
+end
+
+describe PostsController, "archives" do
+  render_views
+  let( :user ) { User.make! }
+  before { sign_in user }
+
+  it "renders an empty site blog month for a logged in user" do
+    get :archives, params: { year: 2000, month: 1 }
+    expect( response ).to be_successful
   end
 
-  it "returns nothing on non-matching user posts" do
-    get :search, params: { q: "nonsense", post: { parent_type: "User", parent_id: user.id } }
-    expect( assigns( :posts ) ).to eq []
+  it "offers to add a post on the user's own empty journal month" do
+    get :archives, params: { login: user.login, year: 2000, month: 1 }
+    expect( response.body ).to include new_post_path( user.login )
   end
 end

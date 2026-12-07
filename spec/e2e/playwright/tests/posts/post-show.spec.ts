@@ -9,7 +9,7 @@ const LONG_TITLE = "A fairly long journal post title that has to wrap on narrow 
 
 let testEmail: string;
 let journalPostPath: string;
-let blogPostPath: string;
+let bareJournalPostPath: string;
 
 test.beforeAll( async () => {
   const user = await appMake( "create", "user", { password: TEST_PASSWORD } );
@@ -22,15 +22,8 @@ test.beforeAll( async () => {
     comment_count: 1
   } ) as Record<string, unknown>;
   journalPostPath = `/journal/${user.login}/${journalPost.id}`;
-
-  const site = await appMake( "create", "site", {} );
-  const blogPost = await app( "create_post", {
-    user_id: user.id,
-    parent_type: "Site",
-    parent_id: site.id,
-    title: LONG_TITLE
-  } ) as Record<string, unknown>;
-  blogPostPath = `/blog/${blogPost.id}`;
+  const bareJournalPost = await app( "create_post", { user_id: user.id, title: LONG_TITLE } ) as Record<string, unknown>;
+  bareJournalPostPath = `/journal/${user.login}/${bareJournalPost.id}`;
 } );
 
 test.beforeEach( async ( { page } ) => {
@@ -39,10 +32,6 @@ test.beforeEach( async ( { page } ) => {
 
 test.describe( "journal post", () => {
   expectNoHorizontalOverflow( () => journalPostPath, { waitForSelector: ".post-layout" } );
-} );
-
-test.describe( "blog post", () => {
-  expectNoHorizontalOverflow( () => blogPostPath, { waitForSelector: ".post-layout" } );
 } );
 
 test.describe( "post navigation", () => {
@@ -72,7 +61,7 @@ test.describe( "post navigation", () => {
 
   test( "is omitted and the body spans the full width when there is nothing to link to", async ( { page } ) => {
     await page.setViewportSize( VIEWPORTS.xl );
-    await page.goto( blogPostPath );
+    await page.goto( bareJournalPostPath );
 
     await expect( page.locator( ".post-nav" ) ).toHaveCount( 0 );
     const pageBox = await page.locator( ".post-layout" ).boundingBox();

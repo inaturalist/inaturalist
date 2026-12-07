@@ -105,13 +105,10 @@ class PostsController < ApplicationController
 
     respond_to do | format |
       format.html do
-        @next = @post.parent.journal_posts.published.where( "published_at > ?",
-          @post.published_at || @post.updated_at ).order( "published_at ASC" ).first
-        @prev = @post.parent.journal_posts.published.where( "published_at < ?",
-          @post.published_at || @post.updated_at ).order( "published_at DESC" ).first
         user_viewed_updates_for( @post ) if logged_in?
         @observations = @post.observations.order_by( "observed_on" )
-        @shareable_image_url = @post.body[/img.+?src=["'](.+?)["']/, 1] if @post.body
+        @shareable_image_url = helpers.image_url( @post.cover_image.file.url( :large ) ) if @post.cover_image
+        @shareable_image_url ||= @post.body[/img.+?src=["'](.+?)["']/, 1] if @post.body
         @shareable_image_url ||= case @post.parent_type
         when "Project"
           helpers.image_url( @post.parent.icon.url( :original ) )
@@ -122,6 +119,18 @@ class PostsController < ApplicationController
         end
         @shareable_description = helpers.shareable_description( @post.body ) if @post.body
         @responsive = true
+        if @post.parent_type == "Site" && FeatureFlagging.enabled?( :blog_v2, current_user )
+          @no_bootstrap = true
+          # TODO: Use ES to find other recommended posts
+          @other_posts = @post.parent.posts.published.where.not( id: @post.id ).
+            order( published_at: :desc ).limit( 3 ).includes( :blog_category, :cover_image )
+          render :show_blog
+        else
+          @next = @post.parent.journal_posts.published.where( "published_at > ?",
+            @post.published_at || @post.updated_at ).order( "published_at ASC" ).first
+          @prev = @post.parent.journal_posts.published.where( "published_at < ?",
+            @post.published_at || @post.updated_at ).order( "published_at DESC" ).first
+        end
       end
       format.json { render json: posts_json( [@post] ).first }
     end
@@ -143,6 +152,7 @@ class PostsController < ApplicationController
     if params[:observations]
       @post.observations << Observation.by( current_user ).find( params[:observations] )
     end
+    @post.editor = current_user
     if @post.save
       respond_to do | format |
         format.html do
@@ -193,6 +203,7 @@ class PostsController < ApplicationController
       @post.observations.clear
     end
 
+    @post.editor = current_user
     if @post.update( params[@post.class.name.underscore.to_sym] )
       respond_to do | format |
         format.html do
@@ -241,9 +252,19 @@ class PostsController < ApplicationController
   end
 
   def search
-    @posts = Post.not_flagged_as_spam.
-      published.dbsearch( @parent, params[:q] ).
-      page( params[:page] ).per_page( limited_per_page )
+    @posts = if FeatureFlagging.enabled?( :blog_v2_search, current_user )
+      PostSearch.new(
+        q: params[:q],
+        parent_type: @parent.class.polymorphic_name,
+        parent_id: @parent.id,
+        page: params[:page],
+        per_page: limited_per_page
+      ).results
+    else
+      Post.not_flagged_as_spam.
+        published.dbsearch( @parent, params[:q] ).
+        page( params[:page] ).per_page( limited_per_page )
+    end
     pagination_headers_for @posts
     respond_to do | format |
       format.html
