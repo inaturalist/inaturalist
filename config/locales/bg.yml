@@ -1663,6 +1663,9 @@ bg:
   #Adjective, as in a fluid layout of images
   fluid: течност
   follow: Следвай
+  #Text for a button to follow updates on an observation
+  follow_observation: Следвай наблюдението
+  follow_receive_updates_about_new_observations: Следвай (получавай известия за нови наблюдения)
   #Text for a button to follow updates from a specific user
   follow_user: "Следвай %{user}"
   followers: Последователи
@@ -2863,6 +2866,10 @@ bg:
   people_following_user: "Хора следващи %{user}"
   people_user_follows: "Хора които %{user} следва"
   people_added:
+    #Text shown on /people when the person has added an observation. Follows a header with the username, so the text looks like
+    #kueda
+    #added an observation
+    observation: добави <a href="%{observation_url}">наблюдение</a>
     identification:
       #Text shown on /people when the person has added an observation. Follows a header with the username, so the text looks like
       #kueda
@@ -3472,7 +3479,7 @@ bg:
   rank_levels:
     #Label when displaying genus level, which is the same for genus and
     #genushybrid
-    genus: Род / Родхибрид
+    genus: Род / Родов хибрид
     #Label when displaying species level, which is the same for species and
     #hybrid
     species: Видове / Хибрид
@@ -4126,6 +4133,7 @@ bg:
     Администратор е човекът създал проекта. Той може да прави всичко, което могат управителите и кураторите, както и да изтрие проекта.
   the_below_items_are_needed_to_achieve: |
     Долните елементи са необходими за достигане на <span className="bold">Изследователско качество:</span>
+  the_community_id_requires_at_least_two_identifications: Консенсусното разпознаване се нуждае от поне две разпознавания
   the_following_observations_could: "Следните наблюдения не можаха да бъдат добавени до %{link}"
   the_following_photos_have_been_tagged: "Следните снимки бяга тагнати:"
   the_name_of_the_taxon_including_space: Таксономичното име, включително интервала пред видовия и подвидовия епитет.
@@ -4357,6 +4365,8 @@ bg:
   unknown: Неизвестен
   unknown_error: Незнайна грешка
   unknown_rank: '(Неизвестен ранг)'
+  #Text for a button to stop following updates on an observation
+  unfollow_observation: Отпиши ме от наблюдението
   updating: Обновяване...
   unpublish: Непубликувано
   #Undo the action of resolving a flag
@@ -4456,6 +4466,7 @@ bg:
   user_added_an_x_to_noun_html: "%{user} добави %{x} към %{noun}"
   user_autocomplete_placeholder: kueda, simon123 и т.н.
   user_blocked: Блокиран потребител
+  user_commented: "%{user} коментира"
   user_disagrees_this_is_taxon: "Потребителят %{user} не е съгласен, че това е %{taxon}"
   user_faved_this_observation: "%{user} хареса това наблюдение"
   user_hasnt_joined_any_projects: "%{user} не участва в никакви проекти"
