@@ -265,17 +265,30 @@ shared_examples_for "a PostsController" do
       end
     end
 
-    it "links a journal post on the request's host" do
+    it "links a journal post on the current site's URL" do
       post = Post.make!( parent: author, user: author )
       expect( json_for( :show, post )["link"] ).
-        to eq "http://test.host#{journal_post_path( author.login, post )}"
+        to eq "#{site.url.chomp( '/' )}#{journal_post_path( author.login, post )}"
     end
 
-    it "links a project post on the request's host" do
+    it "links a project post on the current site's URL" do
       project = Project.make!
       post = Post.make!( parent: project, user: project.user )
       expect( json_for( :index, post, project_id: project.id )["link"] ).
-        to eq "http://test.host#{project_journal_post_path( project.slug, post )}"
+        to eq "#{site.url.chomp( '/' )}#{project_journal_post_path( project.slug, post )}"
+    end
+
+    it "doesn't link to the host the request came in on" do
+      post = Post.make!( parent: author, user: author )
+      request.host = "internal.example"
+      expect( json_for( :show, post )["link"] ).
+        to eq "#{site.url.chomp( '/' )}#{journal_post_path( author.login, post )}"
+    end
+
+    it "links a post of a site without a URL on the current site's URL" do
+      post = Post.make!( parent: Site.make!( url: nil ), user: author )
+      expect( json_for( :show, post )["link"] ).
+        to eq "#{site.url.chomp( '/' )}/blog/#{post.to_param}"
     end
 
     it "returns the stored body from index and the rendered body from show" do

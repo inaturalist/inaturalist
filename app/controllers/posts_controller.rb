@@ -360,7 +360,7 @@ class PostsController < ApplicationController
   end
 
   def post_link( post )
-    base = post.parent.is_a?( Site ) ? post.parent.url : request.base_url
+    base = ( post.parent.is_a?( Site ) && post.parent.url.presence ) || root_url
     UrlHelper.uri_join( base, path_for_post( post ) )
   end
 
