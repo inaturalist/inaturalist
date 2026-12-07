@@ -325,7 +325,8 @@ class PostsController < ApplicationController
     @responsive = true
     @no_bootstrap = true
     @posts = @posts.page( 1 ).per_page( BLOG_PER_PAGE )
-    @blog_categories = @parent.blog_categories.where( id: @parent.posts.published.select( :blog_category_id ) ).
+    @blog_categories = @parent.blog_categories.
+      where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
       order( :position, :label )
     @blog_payload = {
       posts: posts_json( @posts, skip_body: true ),

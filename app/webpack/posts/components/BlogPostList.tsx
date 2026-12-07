@@ -163,9 +163,11 @@ const BlogPostList = ( {
             : I18n.t( "views.posts.blog_list.count", { count: total } ) }
         </p>
       ) }
-      { total === 0 && searchedQuery.current && (
+      { total === 0 && (
         <p className="post-list-empty">
-          { I18n.t( "views.posts.blog_list.no_results", { query: searchedQuery.current } ) }
+          { searchedQuery.current
+            ? `${I18n.t( "no_results_for" ).trim( )} ${searchedQuery.current}`
+            : I18n.t( "no_results_found" ) }
         </p>
       ) }
       <div className={loading === "filter" ? "post-list-results post-list-results--loading" : "post-list-results"}>

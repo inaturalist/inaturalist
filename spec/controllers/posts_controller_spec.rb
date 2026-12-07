@@ -201,6 +201,15 @@ describe PostsController, "blog index html" do
     expect( assigns( :blog_categories ) ).to eq [used]
   end
 
+  it "leaves out categories whose only published posts are spam" do
+    Flipper.enable( :blog_v2 )
+    spam_only = BlogCategory.make!( site: site )
+    spam = Post.make!( parent: site, published_at: 1.hour.ago, blog_category: spam_only )
+    Flag.make!( flaggable: spam, flag: Flag::SPAM )
+    get :index
+    expect( assigns( :blog_categories ) ).not_to include spam_only
+  end
+
   it "keeps the old index when blog_v2 is off" do
     get :index
     expect( response ).to render_template( :index )

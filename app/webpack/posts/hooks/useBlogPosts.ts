@@ -18,6 +18,9 @@ const blogUrl = ( filters: BlogFilters, page: number, perPage: number ) => {
   return `/blog.json?${params}`;
 };
 
+const newPosts = ( loaded: BlogPost[], incoming: BlogPost[] ) => incoming
+  .filter( post => !loaded.some( seen => seen.id === post.id ) );
+
 const useBlogPosts = ( initial: BlogPostsState, perPage: number ) => {
   const [state, setState] = useState( initial );
   const [loading, setLoading] = useState<"filter" | "more" | null>( null );
@@ -38,7 +41,7 @@ const useBlogPosts = ( initial: BlogPostsState, perPage: number ) => {
       const posts: BlogPost[] = await response.json( );
       if ( request !== latestRequest.current ) return;
       setState( prev => ( {
-        posts: page === 1 ? posts : [...prev.posts, ...posts],
+        posts: page === 1 ? posts : [...prev.posts, ...newPosts( prev.posts, posts )],
         total: Number( response.headers.get( "X-Total-Entries" ) ),
         page,
         filters

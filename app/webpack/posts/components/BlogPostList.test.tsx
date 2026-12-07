@@ -103,6 +103,14 @@ describe( "BlogPostList", ( ) => {
       await waitFor( ( ) => expect( fetchedParams( 1 ).has( "category" ) ).toBe( false ) );
     } );
 
+    it( "shows a generic empty state when a category has no posts", async ( ) => {
+      mockFetch( [], 0 );
+      renderList( );
+      await userEvent.click( screen.getByRole( "button", { name: "Science" } ) );
+      await waitFor( ( ) => expect( screen.getByText( "no_results_found" ) ).toBeInTheDocument( ) );
+      expect( screen.queryByText( /no_results_for/ ) ).toBeNull( );
+    } );
+
     it( "hides the chips when there are no categories", ( ) => {
       renderList( { categories: [] } );
       expect( screen.queryByRole( "button", { name: "all" } ) ).toBeNull( );
@@ -141,6 +149,14 @@ describe( "BlogPostList", ( ) => {
       expect( fetchedParams( ).get( "category" ) ).toEqual( "stories" );
       expect( screen.getByRole( "link", { name: /Post 10/ } ) ).toHaveFocus( );
       expect( screen.queryByRole( "button", { name: "views.posts.blog_list.load_more" } ) ).toBeNull( );
+    } );
+
+    it( "skips posts already in the list when newer posts shift the pages", async ( ) => {
+      mockFetch( makePosts( 3, 9 ), 12 );
+      renderList( { totalEntries: 12 } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( cardTitles( ) ).toHaveLength( 11 ) );
+      expect( cardTitles( ).filter( title => title === "Post 9" ) ).toHaveLength( 1 );
     } );
 
     it( "shows a spinner in the button while the next page loads", async ( ) => {
@@ -269,8 +285,8 @@ describe( "BlogPostList", ( ) => {
       type( "zzz" );
       wait( 300 );
       await waitFor( ( ) => expect(
-        screen.getByText( /views\.posts\.blog_list\.no_results/ )
-      ).toHaveTextContent( "zzz" ) );
+        screen.getByText( "no_results_for zzz" )
+      ).toBeInTheDocument( ) );
     } );
   } );
 
