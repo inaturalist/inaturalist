@@ -137,6 +137,11 @@ class PostsController < ApplicationController
   end
 
   def new
+    # New blog posts are written as HTML (images panel snippets, Claude), so
+    # they start on "no formatting" unless the request chose one
+    if @post.parent.is_a?( Site ) && @post.parent.blog_v2? && params.dig( :post, :preferred_formatting ).blank?
+      @post.preferred_formatting = Post::FORMATTING_NONE
+    end
     return unless ( @list = List.find_by_id( params[:list_id] ) )
 
     @listed_taxa = @list.listed_taxa.includes( :taxon ).limit( 500 )

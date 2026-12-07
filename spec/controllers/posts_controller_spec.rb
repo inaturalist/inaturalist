@@ -713,6 +713,73 @@ describe PostsController, "post form blog fields" do
   end
 end
 
+describe PostsController, "post form formatting" do
+  render_views
+
+  def checked_formatting
+    Nokogiri::HTML( response.body ).at_css( "input[name='post[preferred_formatting]'][checked]" )["value"]
+  end
+
+  it "defaults to no formatting on a new default site post" do
+    site = Site.default
+    sign_in SiteAdmin.make!( site: site ).user
+    get :new, params: { inat_site_id: site.id }
+    expect( checked_formatting ).to eq Post::FORMATTING_NONE
+  end
+
+  it "keeps a formatting passed for a new default site post" do
+    site = Site.default
+    sign_in SiteAdmin.make!( site: site ).user
+    get :new, params: { inat_site_id: site.id, post: { preferred_formatting: Post::FORMATTING_SIMPLE } }
+    expect( checked_formatting ).to eq Post::FORMATTING_SIMPLE
+  end
+
+  it "keeps the submitted formatting when creating a default site post fails" do
+    site = Site.default
+    sign_in SiteAdmin.make!( site: site ).user
+    post :create, params: {
+      post: {
+        title: "",
+        body: "Bar",
+        parent_type: "Site",
+        parent_id: site.id,
+        preferred_formatting: Post::FORMATTING_SIMPLE
+      }
+    }
+    expect( checked_formatting ).to eq Post::FORMATTING_SIMPLE
+  end
+
+  it "defaults to simple formatting on a new post for a site other than the default" do
+    site = Site.make!
+    sign_in SiteAdmin.make!( site: site ).user
+    get :new, params: { inat_site_id: site.id }
+    expect( checked_formatting ).to eq Post::FORMATTING_SIMPLE
+  end
+
+  it "defaults to simple formatting on a new journal post" do
+    user = User.make!
+    sign_in user
+    get :new, params: { login: user.login }
+    expect( checked_formatting ).to eq Post::FORMATTING_SIMPLE
+  end
+
+  it "defaults to simple formatting on a new project post" do
+    user = make_user_with_privilege( UserPrivilege::ORGANIZER )
+    project = Project.make!( user: user )
+    sign_in user
+    get :new, params: { project_id: project.id }
+    expect( checked_formatting ).to eq Post::FORMATTING_SIMPLE
+  end
+
+  it "doesn't change the formatting of an existing default site post" do
+    site = Site.default
+    p = Post.make!( parent: site )
+    sign_in SiteAdmin.make!( site: site ).user
+    get :edit, params: { id: p.id }
+    expect( checked_formatting ).to eq Post::FORMATTING_SIMPLE
+  end
+end
+
 describe PostsController, "for projects" do
   let( :project ) { Project.make! }
   describe "edit" do
