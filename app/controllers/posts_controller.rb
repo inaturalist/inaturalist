@@ -4,6 +4,7 @@ class PostsController < ApplicationController
   before_action :doorkeeper_authorize!, only: %i[for_project_user for_user], if: -> { authenticate_with_oauth? }
   before_action :authenticate_user!, except: %i[index show browse for_user archives search],
                 unless: -> { authenticated_with_oauth? }
+  before_action :remove_post_image_ids_param
   load_only = %i[show edit update destroy]
   before_action :load_post, only: load_only
   blocks_spam only: load_only, instance: :post
@@ -400,6 +401,15 @@ class PostsController < ApplicationController
 
     @selected_user = @display_user if @parent.is_a? User
     true
+  end
+
+  # ApplicationController#permit_params permits everything, so
+  # post[post_image_ids] would move other posts' images to this one and delete
+  # the ones left out. Post#sync_post_images is the only way to claim an image.
+  def remove_post_image_ids_param
+    [:post, :trip].each do | key |
+      params[key].delete( :post_image_ids ) if params[key].respond_to?( :delete )
+    end
   end
 
   def load_new_post
