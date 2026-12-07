@@ -125,14 +125,66 @@ describe PostImagesController do
       expect( post_image.width ).not_to eq 1
     end
 
-    it "is forbidden to other users" do
+    it "is forbidden to other users for an unclaimed image" do
       sign_in User.make!
       patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
       expect( response ).to have_http_status :forbidden
       expect( post_image.reload.alt ).to be_nil
     end
 
-    it "is forbidden to admins who didn't upload the image" do
+    it "is forbidden to admins who didn't upload an unclaimed image" do
+      sign_in make_admin
+      patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
+      expect( response ).to have_http_status :forbidden
+    end
+
+    describe "for an image claimed by a site post" do
+      let( :site ) { Site.make! }
+      let( :site_post ) { Post.make!( :draft, parent: site, user: User.make! ) }
+
+      before { post_image.update!( post: site_post ) }
+
+      it "lets a site admin who didn't upload it update it" do
+        sign_in SiteAdmin.make!( site: site ).user
+        patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
+        expect( response ).to have_http_status :ok
+        expect( post_image.reload.alt ).to eq metadata[:alt]
+      end
+
+      it "lets an admin who didn't upload it update it" do
+        sign_in make_admin
+        patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
+        expect( response ).to have_http_status :ok
+        expect( post_image.reload.alt ).to eq metadata[:alt]
+      end
+
+      it "lets the post's author who didn't upload it update it" do
+        sign_in site_post.user
+        patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
+        expect( response ).to have_http_status :ok
+        expect( post_image.reload.alt ).to eq metadata[:alt]
+      end
+
+      it "is forbidden to users who can't edit the post" do
+        sign_in User.make!
+        patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
+        expect( response ).to have_http_status :forbidden
+        expect( post_image.reload.alt ).to be_nil
+      end
+
+      it "won't let an editor who didn't upload it clear the alt text of a published cover" do
+        post_image.update!( alt: "A heron" )
+        site_post.update!( cover_image: post_image, published_at: Time.now )
+        sign_in SiteAdmin.make!( site: site ).user
+        patch :update, format: :json, params: { id: post_image.id, post_image: { alt: "" } }
+        expect( response ).to have_http_status :unprocessable_entity
+        expect( post_image.reload.alt ).to eq "A heron"
+      end
+    end
+
+    it "is forbidden to admins for an image claimed by another user's journal post" do
+      journal_post = Post.make!( :draft, user: user, parent: user )
+      post_image.update!( post: journal_post )
       sign_in make_admin
       patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
       expect( response ).to have_http_status :forbidden
