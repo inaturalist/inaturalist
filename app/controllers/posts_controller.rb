@@ -65,8 +65,7 @@ class PostsController < ApplicationController
       format.atom
       format.json do
         Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
-        # v1 /posts passes this body through, so it stays the stored text
-        render json: posts_json( @posts, render_body: false )
+        render json: posts_json( @posts )
       end
     end
   end
@@ -320,7 +319,7 @@ class PostsController < ApplicationController
   private
 
   # Lists should preload Post::POSTS_JSON_PRELOADS first
-  def posts_json( posts, render_body: true )
+  def posts_json( posts )
     posts_by_id = posts.index_by( &:id )
     # acts-as-taggable-on makes tag_list an attribute, which as_json would load
     # with 2 queries per post; tags replaces it
@@ -335,16 +334,14 @@ class PostsController < ApplicationController
       }
     } ).each do | post_json |
       ar_post = posts_by_id[post_json["id"].to_i]
-      if render_body
-        post_json["body"] = helpers.formatted_user_text(
-          post_json["body"],
-          scrubber: PostScrubber.new(
-            tags: Post::ALLOWED_TAGS,
-            attributes: Post::ALLOWED_ATTRIBUTES
-          ),
-          skip_simple_format: ( ar_post.preferred_formatting == Post::FORMATTING_NONE )
-        )
-      end
+      post_json["body"] = helpers.formatted_user_text(
+        post_json["body"],
+        scrubber: PostScrubber.new(
+          tags: Post::ALLOWED_TAGS,
+          attributes: Post::ALLOWED_ATTRIBUTES
+        ),
+        skip_simple_format: ( ar_post.preferred_formatting == Post::FORMATTING_NONE )
+      )
       post_json["cover_image"] = ar_post.cover_image&.cover_json
       post_json["tag_list"] = ar_post.tags.map( &:name )
       post_json["category"] = ar_post.blog_category&.slice( :id, :slug, :label )

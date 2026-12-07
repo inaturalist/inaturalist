@@ -27,6 +27,22 @@ shared_examples_for "a PostsController" do
       expect( response.response_code ).to eq 200
       expect( json.detect {| post_json | post_json["id"] == post.id } ).not_to be_blank
     end
+
+    it "should return the rendered body" do
+      project = Project.make!
+      post = Post.make!( parent: project, user: project.user, body: "foo\n\nbar" )
+      get :index, format: :json, params: { project_id: project.id }
+      json = JSON.parse( response.body )
+      expect( json.detect {| p | p["id"] == post.id }["body"] ).to include "<p>"
+    end
+
+    it "should not include disallowed tags like figure" do
+      project = Project.make!
+      post = Post.make!( parent: project, user: project.user, body: "<figure>foo</figure>" )
+      get :index, format: :json, params: { project_id: project.id }
+      json = JSON.parse( response.body )
+      expect( json.detect {| p | p["id"] == post.id }["body"] ).not_to match( /<figure>/ )
+    end
   end
 
   describe "show" do
@@ -289,12 +305,6 @@ shared_examples_for "a PostsController" do
       post = Post.make!( parent: Site.make!( url: nil ), user: author )
       expect( json_for( :show, post )["link"] ).
         to eq "#{site.url.chomp( '/' )}/blog/#{post.to_param}"
-    end
-
-    it "returns the stored body from index and the rendered body from show" do
-      post = Post.make!( parent: site, user: author, body: "foo\n\nbar" )
-      expect( json_for( :index, post )["body"] ).to eq "foo\n\nbar"
-      expect( json_for( :show, post )["body"] ).to include "<p>"
     end
   end
 
