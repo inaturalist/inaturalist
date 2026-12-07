@@ -4041,6 +4041,8 @@ fi:
   popular: Suosittu
   position: Sijainti
   post_published: Viesti julkaistu
+  #Shown when someone uploads more than 60 blog post images in an hour
+  post_image_upload_limit_reached: Olet ladannut viime aikoina liikaa kuvia. Yritä myöhemmin uudelleen.
   posted_by: Lähettänyt
   #Shows the date a journal post was published
   posted_on_date_html: Julkaistu %{date}
@@ -6525,6 +6527,27 @@ fi:
     posts:
       formatting_none_help: "Ei HTML-asetusta, käytä vain syöttämiäsi tunnisteita."
       formatting_simple_help: "Linkitä URL-osoitteet ja aseta rivinvaihdot automaattisesti."
+      show_blog:
+        #Label above the comment box under a blog post
+        add_a_comment: Lisää kommentti
+        #Button that collapses the open list of comments under a blog post
+        hide_comments: Piilota kommentit
+        #Shown in place of the comments button when a blog post has no comments
+        no_comments_yet: Ei vielä kommentteja
+        #Heading above cards linking to the newest other blog posts, under a blog post
+        other_posts: Muut julkaisut
+        #Submit button for the comment form under a blog post
+        post_comment: Lähetä kommentti
+        #Button that expands the list of comments under a blog post
+        read_all_comments:
+          one: Lue %{count} kommentti
+          other: Lue kaikki %{count} kommentit
+        #Link for logged-out readers under a blog post's comments
+        sign_in_to_comment: Kirjaudu sisään kommentoidaksesi
+        #Link back to the blog home from a blog post; %{site} is the site name, e.g. iNaturalist
+        site_blog: "%{site} blogi"
+        #Link from a blog post to the list of all blog posts by year and month
+        view_blog_archive: Katso blogiarkisto
     projects:
       project_type: Projektin tyyppi
       collection: Koonti
@@ -8045,6 +8068,11 @@ fi:
             user:
               must_be_on_site_long_enough: |
                 täytyy olla rekisteröitynyt aiemmin kuin 24 tuntia sitten, jotta voit julkaista tietoja. Saamme paljon roskaviestejä (spam) ja tällä tavalla pyrimme estämään niiden määrää. Voit tallentaa tietosi luonnoksena, ja jos käytät vielä sivustoa vuorokauden päästä, voit julkaista ne.
+        post_image:
+          attributes:
+            alt:
+              #Shown when clearing the alt text (screen reader description) of a published blog post's cover image
+              required_for_published_cover: ei voi poistaa julkaistun julkaisun kannesta
         project_fave:
           attributes:
             base:
