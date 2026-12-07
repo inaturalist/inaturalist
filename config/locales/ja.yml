@@ -174,13 +174,13 @@ ja:
   about_trusting_projects: Trust Projectsについて
   about_trusting_projects_options_any: このプロジェクトのあなたのすべての観察記録
   about_trusting_projects_options_any_desc: |-
-    これには、あなたが位置情報公開状況を「不明瞭」または「非公開」に設定した観察記録が含まれます。例えば、あなたの裏庭や他の人に知られたくない場所での観察記録などです。
+    あなた自身が位置情報の公開設定を「マスキング」または「非公開」にした観察記録についても、プロジェクトのキュレーターは正確な位置情報を閲覧できます。自宅の庭や他の利用者に知られたくない場所での観察記録も含まれます。
   about_trusting_projects_options_taxon: |-
-    このプロジェクトのあなたの観察記録のうち、絶滅危惧種のため場所が不明瞭なもののみ
+    このプロジェクトに含まれるあなたの観察記録のうち、絶滅のおそれがある分類群の保護を理由に位置情報がマスキングされているもののみ
   about_trusting_projects_options_taxon_desc: |-
-    多くのプロジェクトでは、絶滅のおそれのある分類群を観察しているために、不明瞭になっている座標にアクセスする必要があります。
+    多くのプロジェクトで必要とされるのは、絶滅のおそれがある分類群の保護を理由にマスキングされた観察地点の正確な位置情報だけです。
   about_trusting_projects_overview: |-
-    隠された座標へのアクセスを許可することで、このプロジェクトの管理者は、このプロジェクトでのあなたの観察記録について、正確な座標を見ることができます。これは、科学者や資源管理者が分析や意思決定のために正確な座標へのアクセスを必要とする状況において、非常に重要なことです。
+    非公開またはマスキングされた位置情報の閲覧を許可すると、このプロジェクトの管理者は、プロジェクト内のあなたの観察記録の正確な位置情報を閲覧できるようになります。これは、研究者や自然資源の管理者がデータの分析や意思決定のために正確な座標を必要とする場合に、非常に重要です。
   #Header for a section listing all the project managers (admins and curators)
   #of a project
   about_trusting_projects_project_managers_are: |-
@@ -250,14 +250,14 @@ ja:
   add_an_observation: 観察記録の追加
   add_an_observation_of: "%{taxon}の観察記録を追加"
   add_an_observation_to_project_html: 観察記録を%{project} に追加
-  add_annotations_for_x: '「%{x}」の注釈を追加'
+  add_annotations_for_x: '「%{x}」の詳細情報を追加'
   add_annotations_for_controlled_attribute:
-    sex: '「性別」の注釈を追加'
-    plant_phenology: '「植物季節学」の注釈を追加'
-    flowers_and_fruits: '"花と実"に注釈を追加'
-    leaves: '"葉"に注釈を追加'
-    life_stage: '「生育段階」の注釈を追加'
-    evidence_of_presence: '「存在の証拠」の注釈を追加'
+    sex: '「性別」の詳細情報を追加'
+    plant_phenology: '「植物の季節変化」の詳細情報を追加'
+    flowers_and_fruits: '「花と果実」の詳細情報を追加'
+    leaves: '「葉」の詳細情報を追加'
+    life_stage: 詳細情報「成長段階」を追加
+    evidence_of_presence: 詳細情報「生息の証拠」を追加
   add_another_flag: フラグをさらに追加
   add_another_photo: 写真をもう1枚追加
   add_another_section: セクションを追加
@@ -304,50 +304,50 @@ ja:
   #"one" refers to a photo
   add_one_now: 今すぐ追加
   add_place: 場所を追加
-  add_alive_or_dead_alive_annotation: '"生死：生きている"の注釈を追加する'
-  add_alive_or_dead_cannot_be_determined_annotation: '"生死：判別できない"の注釈を追加する'
-  add_alive_or_dead_dead_annotation: '"生死：死んでいる"の注釈を追加する'
-  add_plant_phenology_budding_annotation: '"植物季節学：つぼみ"の注釈を追加する'
-  add_plant_phenology_flower_budding_annotation: '"植物季節学：つぼみ"の注釈を追加する'
-  add_plant_phenology_flowering_annotation: '"植物季節学：開花中（花あり）"の注釈を追加する'
-  add_plant_phenology_fruiting_annotation: '"植物季節学：果実あり"の注釈を追加する'
-  add_plant_phenology_no_evidence_of_flowering_annotation: '"植物季節学：開花の証拠がない" の注釈を追加する'
-  add_flowers_and_fruits_flower_buds_annotation: '「花と実：花芽（つぼみ）」の注釈を追加'
-  add_flowers_and_fruits_flowers_annotation: '「花と果実：花」の注釈を追加'
-  add_flowers_and_fruits_fruits_and_seeds_annotation: '「花と実：果実または種子」の注釈を追加'
-  add_flowers_and_fruits_no_flower_or_fruits: '「花と実：花や実なし」の注釈を追加'
-  add_leaves_breaking_leaf_buds: '「葉：芽吹き」の注釈を追加'
-  add_leaves_green_leaves: '「葉：青葉」の注釈を追加'
-  add_leaves_colored_leaves: '「葉：紅葉、黄葉」の注釈を追加'
-  add_leaves_no_live_leaves: '「葉：生きた葉なし」の注釈を追加'
-  add_life_stage_adult_annotation: '“ライフステージ: 成体・成虫”の注釈を追加する'
-  add_life_stage_teneral_annotation: '“ライフステージ: テネラル (脱皮したての成虫/成体)”の注釈を追加する'
-  add_life_stage_subimago_annotation: '“ライフステージ: 亜成虫”の注釈を追加する'
-  add_life_stage_pupa_annotation: '“ライフステージ: 蛹”の注釈を追加する'
-  add_life_stage_nymph_annotation: '“ライフステージ: 幼虫・幼体・幼生・若虫 (Nymph)”の注釈を追加する'
-  add_life_stage_larva_annotation: '“ライフステージ: 幼虫・幼生 (Larva)”の注釈を追加する'
-  add_life_stage_juvenile_annotation: '幼虫・幼体 (Juvenile)'
-  add_life_stage_egg_annotation: '“ライフステージ: 卵”の注釈を追加する'
-  add_evidence_of_presence_organism_annotation: '「存在の証拠:生物」の注釈を追加'
-  add_evidence_of_presence_feather_annotation: '「存在の証拠:羽」の注釈を追加'
-  add_evidence_of_presence_gall_annotation: '「存在の証拠:虫こぶ」の注釈を追加'
-  add_evidence_of_presence_scat_annotation: '「存在の証拠:糞」の注釈を追加'
-  add_evidence_of_presence_track_annotation: '「存在の証拠:足跡」の注釈を追加'
-  add_evidence_of_presence_bone_annotation: '「存在の証拠:骨」の注釈を追加'
-  add_evidence_of_presence_molt_annotation: '「存在の証拠: 脱皮殻」の注釈を追加'
-  add_evidence_of_presence_leafmine_annotation: '「存在の証拠:潜葉痕」の注釈を追加'
-  add_evidence_of_presence_hair_annotation: '「存在の証拠:体毛」の注釈を追加'
-  add_evidence_of_presence_egg_annotation: '「存在の証拠:卵」の注釈を追加'
-  add_evidence_of_presence_construction_annotation: '「存在の証拠:構造物」の注釈を追加'
-  add_established_not_established: '「定着状況：未定着」の注釈を追加'
+  add_alive_or_dead_alive_annotation: '詳細情報「生死：生存」を追加'
+  add_alive_or_dead_cannot_be_determined_annotation: '詳細情報「生死：判別不能」を追加'
+  add_alive_or_dead_dead_annotation: '詳細情報「生死：死亡」を追加'
+  add_plant_phenology_budding_annotation: '詳細情報「植物の季節変化：つぼみ」を追加'
+  add_plant_phenology_flower_budding_annotation: '詳細情報「植物の季節変化：花芽（つぼみ）が見られる」を追加'
+  add_plant_phenology_flowering_annotation: '詳細情報「植物の季節変化：開花中」を追加'
+  add_plant_phenology_fruiting_annotation: '詳細情報「植物の季節変化：結実中」を追加'
+  add_plant_phenology_no_evidence_of_flowering_annotation: '詳細情報「植物の季節変化：開花の証拠なし」を追加'
+  add_flowers_and_fruits_flower_buds_annotation: '詳細情報「花と果実：花芽（つぼみ）」を追加'
+  add_flowers_and_fruits_flowers_annotation: '詳細情報「花と果実：花」を追加'
+  add_flowers_and_fruits_fruits_and_seeds_annotation: '詳細情報「花と果実：果実・種子」を追加'
+  add_flowers_and_fruits_no_flower_or_fruits: '詳細情報「花と果実：花・果実・種子が見られない」を追加'
+  add_leaves_breaking_leaf_buds: '詳細情報「葉：芽吹き」を追加'
+  add_leaves_green_leaves: '詳細情報「葉：緑色の葉」を追加'
+  add_leaves_colored_leaves: '詳細情報「葉：紅葉・黄葉・水分不足による変色」を追加'
+  add_leaves_no_live_leaves: '詳細情報「葉：生きた葉が見られない」を追加'
+  add_life_stage_adult_annotation: '詳細情報「成長段階：成体・成虫」を追加'
+  add_life_stage_teneral_annotation: '詳細情報「成長段階：羽化直後」を追加'
+  add_life_stage_subimago_annotation: '詳細情報「成長段階：亜成虫」を追加'
+  add_life_stage_pupa_annotation: '詳細情報「成長段階：蛹」を追加'
+  add_life_stage_nymph_annotation: '詳細情報「成長段階：幼虫・若虫（不完全変態）」を追加'
+  add_life_stage_larva_annotation: '詳細情報「成長段階：幼虫（完全変態）」を追加'
+  add_life_stage_juvenile_annotation: '詳細情報「成長段階：幼体・幼生・幼虫」を追加'
+  add_life_stage_egg_annotation: '詳細情報「成長段階：卵」を追加'
+  add_evidence_of_presence_organism_annotation: '詳細情報「生息の証拠：生物本体」を追加'
+  add_evidence_of_presence_feather_annotation: '詳細情報「生息の証拠：羽毛」を追加'
+  add_evidence_of_presence_gall_annotation: '詳細情報「生息の証拠：虫こぶ」を追加'
+  add_evidence_of_presence_scat_annotation: '詳細情報「生息の証拠：糞」を追加'
+  add_evidence_of_presence_track_annotation: '詳細情報「生息の証拠：足跡」を追加'
+  add_evidence_of_presence_bone_annotation: '詳細情報「生息の証拠：骨」を追加'
+  add_evidence_of_presence_molt_annotation: '詳細情報「生息の証拠：脱皮殻」を追加'
+  add_evidence_of_presence_leafmine_annotation: '詳細情報「生息の証拠：潜葉痕」を追加'
+  add_evidence_of_presence_hair_annotation: '詳細情報「生息の証拠：体毛」を追加'
+  add_evidence_of_presence_egg_annotation: '詳細情報「生息の証拠：卵」を追加'
+  add_evidence_of_presence_construction_annotation: '詳細情報「生息の証拠：構造物」を追加'
+  add_established_not_established: '詳細情報「定着状況：未定着の個体群」を追加'
   #As in a Taxon Framework Relationship
   add_relationship: '新規関連'
   #As in a Guide Section
   add_section: 新規セクション
   add_several_observations_at_once: 同時に複数の観察記録を追加する。
-  add_sex_female_annotation: '“性別: メス”の注釈を追加する'
-  add_sex_male_annotation: '“性別: オス”の注釈を追加する'
-  add_sex_cannot_be_determined_annotation: '"生死：判別できない"の注釈を追加する'
+  add_sex_female_annotation: '詳細情報「性別：メス」を追加'
+  add_sex_male_annotation: '詳細情報「性別：オス」を追加'
+  add_sex_cannot_be_determined_annotation: '詳細情報「性別：判別不能」を追加'
   add_some_now: 今すぐ追加する
   add_tag: 新規タグ
   add_tags: タグを追加
@@ -363,7 +363,7 @@ ja:
   add_to_favorites: お気に入りに追加
   add_to_list: リストに追加
   add_to_project: プロジェクトに追加
-  add_to_your_list: 自分のリストに追加
+  add_to_your_list: リストに追加
   add_your_email_to_get: |
     メールを追加すると、コミュニティから観察のフィードバックを得ることができます。
     共有したくない方は、すぐにチェックしてみてください！
@@ -515,8 +515,8 @@ ja:
   and_other_taxa: "&amp; その他の分類群"
   android: Android
   animals: 動物
-  annotation: 注釈
-  annotations: より詳細な情報
+  annotation: 詳細情報
+  annotations: 詳細情報
   announcement_was_successfully_created: お知らせは無事作成されました
   announcement_was_successfully_updated: お知らせは無事更新されました
   announcements: お知らせ
@@ -605,7 +605,7 @@ ja:
   apply_to_selected: 選択された項目に適応
   apply_captive_cultivated: "飼育/栽培として付ける"
   apply_fields: フィールドを適用する
-  apply_geoprivacy: この位置情報公開状況を適用する
+  apply_geoprivacy: 位置情報の公開設定を適用
   apply_darr: "適用 &darr;"
   apply_establishment_means_to_descendant_places: "定着状況を下級場所にも適用"
   apply_these_settings_to_all: この設定を以下の観測記録すべてに適用する
@@ -709,7 +709,7 @@ ja:
   attached_taxon: 関連する分類群
   #Noun form, as in a property of something. Generally used to describe the
   #name of an attribute available for annotation, e.g. "Life Stage"
-  attribute: 属性
+  attribute: 項目
   attribution: 帰属
   #Shows photo attribution along with who uploaded the photo. %
   #{attribution} will be one of the copyright.* keys, like
@@ -887,7 +887,7 @@ ja:
     swap: 入力分類群を出力分類群に置き換え
     drop: 分類群を本サイト内で無効名扱いする場合。ほとんどは本機能ではなく分類群の入れ替えで対処できますが、データ参照元との互換性のため一部の無効な分類群にこれが用いられます。
     stage: 変更グループの一部としてリリースするための非アクティブなコンセプトを準備する
-  change_geoprivacy: '位置情報公開状況を変更する'
+  change_geoprivacy: '位置情報の公開設定を変更'
   change_group: グループを変更
   change_icon: アイコンを変更
   change_password: パスワードを変更
@@ -925,7 +925,7 @@ ja:
   changes: 更新履歴
   #disagreements are identifications that disagree with other identifications on the same observation
   changing_the_ancestry_to_that_parent: 祖先分類群を変更すると、意図しない同定の不同意が起きる可能性があります。先に祖先分類群を分析してください。しばらく時間がかかる場合があります。
-  changing_the_geoprivacy: 'あなたの観察記録の位置情報公開状況を変更することにより、位置情報を不明瞭または完全非公開にすることができます。'
+  changing_the_geoprivacy: '位置情報の公開設定を変更すると、あなたの観察記録の位置情報が他の利用者にどのように表示されるかが変わります。'
   check_above_for_errors: 上記のエラーをチェック
   check_back_soon: お早めに!
   check_here_to_autoload_description: Wikipediaから説明を自動ロードするには、ここをチェックします。分類群の学名が非科学的な単語であったり、「Parus」のように平凡なスペルミスであったりする場合は、このチェックボックスをオフにするとよいでしょう。
@@ -982,8 +982,11 @@ ja:
   columns: 列
   combine: 統合
   comma_separated_list_of_tracking_codes: |
-    追跡コードのカンマ区切りリスト。%{root_url}observations/new?project_id=%{project_id}&tracking_code=yourcode123 などの新しい観察フォームに人々を送るときにトラッキングコードを追加したい場合は、これらを追加してください。
-    異なるソースからの参加を追跡するために使用できます。プロジェクトの観察記録をCSVでダウンロードするときに、これらのコードにアクセスできます。
+    トラッキングコードをカンマ区切りで入力してください。利用者を新規観察記録の投稿フォームに誘導する際に、以下の例のようにURLにトラッキングコードを追加できます。
+
+    %{root_url}observations/new?project_id=%{project_id}&tracking_code=yourcode123
+
+    これにより、どの経路からプロジェクトへの参加があったかを把握できます。トラッキングコードは、プロジェクトの観察記録をCSV形式でダウンロードすると確認できます。
   comma_separated_please: カンマ区切りでお願いします
   #Noun, used to label a comment or a comment field in a form
   comment: コメント
@@ -1092,15 +1095,11 @@ ja:
     place: このステータスが制限されている場所。
     url: 保全状況を明記するウェブページのURL
     geoprivacy: |
-      この分類群のデフォルトの位置情報公開状況。大陸、国、または県/州単位などで個別に設定されている位置情報公開状況は、より大きい場所を指定して追加されている位置情報公開状況または場所を指定せず（対象:世界）追加されている位置情報公開状況よりも優先されます。
+      この分類群の観察記録に適用される位置情報の公開設定の初期値です。大陸・国・州単位の保全状況に基づく公開設定が、世界全体や、より広い地域の設定よりも優先されることがあります。
     iucn: |
-      同等のIUCNレッドリストコード。これは実際のIUCN評価ではありません。
-      座標開示の脅威に最も一致するIUCNコードだけです
-      このステータスが暗示しています。これは、ジオプライバシーが「最小」の場合にオーバーライドされます。
-      懸念」以下なので、これの観察を曖昧にしたい場合は
-      分類群に設定する場合は、これを「準絶滅危惧種」以上に設定します。
+      対応するIUCNレッドリストのカテゴリーを指定します。これはIUCNによる実際の評価ではなく、この保全状況から想定される、座標の公開による脅威の程度に最も近いカテゴリーを指定するものです。「低懸念（LC）」以下に設定すると、位置情報の公開設定が上書きされます。この分類群の観察記録の位置情報をマスキングするには、「準絶滅危惧（NT）」以上に設定してください。
   conservation_status_geoprivacy_desc: |
-    この場所でのこの分類群のすべての観察記録に適用されるデフォルトの位置情報公開状況
+    この地域における、この分類群のすべての観察記録に適用される位置情報の公開設定の初期値。
   contact_support: サポートへのお問い合わせ
   contain_all_descendants?: リストにはこの場所で生息する当分類群のすべての種が含まれていますか？
   #Noun, e.g. a header in a table showing flags for a column containing the content that was flagged.
@@ -1145,44 +1144,44 @@ ja:
     sex: 性別
     male: オス
     female: メス
-    plant_phenology: 植物季節学
-    flowers_and_fruits: 花と実
+    plant_phenology: 植物の季節変化
+    flowers_and_fruits: 花と果実
     budding: 出芽
-    flower_budding: つぼみ
+    flower_budding: 花芽（つぼみ）が見られる
     flowering: 開花中
-    fruiting: 果実あり
+    fruiting: 結実中
     no_flowers_or_fruits: 花や実なし
     flower_buds: 花芽（つぼみ）
     flowers: 花
-    fruits_or_seeds: 果実または種子
+    fruits_or_seeds: 果実・種子
     leaves: 葉
     breaking_leaf_buds: 芽吹き
-    green_leaves: 青葉
-    colored_leaves: 紅葉、黄葉
-    no_live_leaves: 生きた葉なし
-    life_stage: ライフステージ
+    green_leaves: 緑色の葉
+    colored_leaves: 紅葉・黄葉・水分不足による変色
+    no_live_leaves: 生きた葉が見られない
+    life_stage: 成長段階
     adult: 成体・成虫
     teneral: 脱皮直後
     subimago: 亜成虫
     pupa: 蛹
-    no_evidence_of_flowering: 開花していない（花なし）
-    nymph: 幼虫・幼体・幼生・若虫 (Nymph)
+    no_evidence_of_flowering: 開花の証拠なし
+    nymph: 幼虫・若虫（不完全変態）
     larva: 幼虫・幼生 (Larva)
     #Evidence of an egg of an organism
     egg: 卵
-    juvenile: 幼虫・幼体 (Juvenile)
+    juvenile: 幼体・幼生・幼虫
     alive_or_dead: 生死
     alive: 生存
     dead: 死亡
     cannot_be_determined: 判別不能
-    evidence_of_presence: 存在の証拠
+    evidence_of_presence: 生息の証拠
     #As in the feather on a bird
     feather: 羽毛
     #Abnormal growth
-    gall: 虫こぶ（虫癭）
+    gall: 虫こぶ
     #Refers to an observation that depicts the actual organism and not some
     #kind of secondary evidence like a footprint
-    organism: 生物
+    organism: 生物本体
     #Fecal matter, not regurgitated matter
     scat: 糞
     #Impression made by the organism on the ground or in snow, like a footprint
@@ -1191,7 +1190,7 @@ ja:
     bone: 骨
     #Skin or exoskeleton shed by a reptile or arthropod, not a particular
     #plumage in a bird or seasonal hair/fur in a mammal
-    molt: 抜け殻
+    molt: 脱皮殻
     #Evidence of an organism feeding between the dermal layers of a leaf
     leafmine: 潜葉痕
     #Evidence of hair no longer attached to the organism from which it originated
@@ -1199,36 +1198,36 @@ ja:
     #Evidence of something made my an organism, made with or excavated from other materials
     construction: 構造物
     #Does the observation belong to a non-established population or not
-    established: 定着している個体群
+    established: 定着状況
     #Organism is not a member of an established population
     not_established: 未定着の個体群
   controlled_term_definitions:
     alive: 生物は生きており、差し迫った死の兆候はない
     bone: |
-      脊椎動物の白骨化した骨格
+      主に内骨格が残っているものを指します。生物の体がほぼ原形をとどめており、骨が部分的に露出している場合は「生物本体」を選択してください。
     cannot_be_determined: 提供された証拠から判断することはできません
     dead: 生物は死んでいるか、瀕死である
     feather: 生物の本体から分離した羽毛
-    female: 生物が有性生殖に使用する卵子を生産できることを示す証拠
-    flower_budding: 花芽は見えるが開いていない
-    flowering: 花が開いていて植物に付いている
-    fruiting: 植物に果実が付いている
+    female: 有性生殖に用いられる卵細胞を形成できると、観察記録の証拠から判断できる。
+    flower_budding: 花芽（つぼみ）が確認できるが、まだ開花していない。
+    flowering: 花が開いており、植物体についた状態で確認できる。
+    fruiting: 果実が植物体についた状態で確認できる。
     flowers: 少なくとも1つの開いた花がある
     flower_buds: 少なくとも1つの閉じた花芽（つぼみ）がある
     fruits_or_seeds: 少なくとも1つの果実または種子がある
     breaking_leaf_buds: 最初の葉または針状葉が完全に展開していない芽が少なくとも1つある
-    green_leaves: 少なくとも1枚の緑色の葉または針状葉（または通常の健康な色であれば赤みがかったもの）
-    colored_leaves: 少なくとも1枚の葉または針状葉が、晩秋または干ばつの色をしている
-    no_live_leaves: 新芽が出たり、緑や色のついた葉や針状葉が見受けられない
-    gall: 寄生生物によって引き起こされた植物組織の奇形的な突出
-    male: 生物が有性生殖に使用する精子を生産できることを示す証拠
+    green_leaves: 緑色の葉（針葉を含む）が少なくとも1枚確認できる。ただし、健康な葉が通常赤みを帯びている場合は、そのような葉も含む。
+    colored_leaves: 季節の進行や水分不足によって変色した葉（針葉を含む）が少なくとも1枚確認できる。
+    no_live_leaves: 芽吹いた葉芽、緑色の葉、紅葉・黄葉や水分不足によって変色した葉（針葉を含む）のいずれも確認できない。
+    gall: 寄生生物の影響によって植物の組織が異常に発達し、こぶ状に盛り上がったもの。
+    male: 有性生殖に用いられる精細胞を形成できると、観察記録の証拠から判断できる。
     molt: 脱ぎ捨てられた皮膚または外骨格
-    leafmine: 葉の表皮の中で摂食している証拠
+    leafmine: 葉の表皮の間を食べ進んだ痕跡。
     hair: 元の生物から脱落した体毛
     egg: 卵全体または卵の一部
     construction: 動物が作ったもの、他の材料で作られたもの、発掘されたもの
-    no_evidence_of_flowering: 写真/動画/音声は生殖構造の存在を示していません
-    no_flowers_or_fruits: 花、果実、種子（全部または一部）が見えない
+    no_evidence_of_flowering: 写真などのメディアから生殖器官（花芽・花・果実など）が確認できない。
+    no_flowers_or_fruits: 花・果実・種子のいずれも、全体または一部を確認できない。
     not_established: 飼育下から放逐・逸出したペット、物品などに紛れて運ばれた個体、通常の分布域から大きく外れた場所に偶然現れた個体など、その地域に定着している個体群に属さない生物です。
     organism: 生物の本体またはその一部
     scat: 糞（フクロウのペリットやその他の口から吐き出されたものは含まない）
@@ -1242,9 +1241,9 @@ ja:
   #permission to see the "true" or "hidden" coordinates for observations in a
   #particular project, i.e. anythign unobscured as well as anything obscured
   #that the viewer has permission to see
-  coords_viewable_for_proj_label: 完全な緯度経度のみ
+  coords_viewable_for_proj_label: 正確な位置情報を閲覧できる観察記録のみ
   coords_viewable_for_proj_desc: |
-    このプロジェクトでは、不明瞭でない観察記録、あなたを信頼する人々による不明瞭な観察記録、このプロジェクトに一任する人々による不明瞭な観察記録、絶滅危惧分類群によって不明瞭にされた観察記録を見るためだけにこのプロジェクトを信頼する人々による絶滅危惧分類群によって不明瞭にされた観察記録を含む、「真の」座標を見ることができる観察記録だけを表示します。
+    現在閲覧中のプロジェクトに含まれる観察記録のうち、正確な位置情報を閲覧できるもののみを表示します。位置情報が公開されている観察記録に加え、投稿者があなた個人またはこのプロジェクトの管理者に正確な位置情報の閲覧を無条件で許可している観察記録も対象となります。また、投稿者が絶滅のおそれがある分類群の保護を理由にマスキングされた位置情報のみ閲覧を許可している場合は、その条件に該当する観察記録も表示されます。
   copy: コピー
   copy_and_paste_the_following_code_to: この評価を別のウェブページに埋め込めるには、以下のコードをコピーし、貼り付けてください。
   copy_and_paste_this_into_your_own_html: こちらをコピーし、自分のHTMLの中に貼り付けしてご利用ください。
@@ -1364,7 +1363,7 @@ ja:
   #Description of a curator's ability to edit the taxonomy; part of a list of
   #things curators can do, so you might imagine it is preceded with "Curators
   #can..."
-  curator_application_what_curators_can_do_edit_taxonomy_html: 'キュレーターは、キュレーターガイドの <a href="/pages/curator+guide#policies" target="_blank">方針欄</a>に記載されている方針に従って、iNaturalistの分類群を編集することができます。つまり、iNaturalist上での分類群の追加、分割、統合、無効名化、削除などが可能です。 また、保全状況や位置情報公開状況を編集したり、任意のユーザーによって追加された和名（一般名）を編集および管理することもできます。'
+  curator_application_what_curators_can_do_edit_taxonomy_html: 'キュレーターは、<a href="/pages/curator+guide#policies" target="_blank">キュレーターガイドの方針</a>に従って、iNaturalistの分類体系を編集できます。具体的には、分類群の追加、分割、置換、統合、無効化、削除ができます。また、保全状況や分類群ごとの位置情報の公開設定を編集できるほか、どの利用者が追加した一般名（和名など）でも編集・管理できます。'
   curator_application_what_curators_can_do_hide_comments_html: |
     <a
     href="/pages/community+guidelines" target="_blank">コミュニティガイドライン</a>.に違反しているコメントを隠すこと、上に違反しているユーザーを利用停止すること
@@ -1431,7 +1430,7 @@ ja:
   curator_guide: キュレーターガイド
   curators_changed_for_x_html: "%{x}のキュレーターが変わりました"
   curators: キュレーター管理者
-  curators_can_remove_observations_from: キュレーターはプロジェクトから観察を削除でき、同定結果をプロジェクト固有の表示画面に示すことができます。キュレーターはこのプロジェクト上で個人の不明瞭な投稿の真の座標を閲覧することもできます。
+  curators_can_remove_observations_from: キュレーターは、プロジェクトから観察記録を除外できます。プロジェクト専用の画面では、観察記録とともにキュレーターによる同定が表示されます。また、このプロジェクトに追加された観察記録は、位置情報がマスキングまたは非公開に設定されていても、キュレーターが正確な位置情報を閲覧できます。
   curator_coordinate_access: キュレーターコーディネートアクセス
   curator_coordinate_access_desc: |
     手動プロジェクトでは、キュレーターが観察記録の正確な位置情報を閲覧できるかどうかは、誰がその記録をプロジェクトに追加したかによって決まります。ただし、キュレーターによる位置情報の閲覧権限は初期設定にすぎず、観察者は記録ごとに変更できます。
@@ -1516,7 +1515,7 @@ ja:
       december: 12月
   date_is_accurate: 正確な日付
   date_joined: 追加日
-  date_obscured_notice: 個人または生物のプライバシーを保護するために日付が隠されています
+  date_obscured_notice: 個人のプライバシーや生物の保護のため、日付がマスキングされています。
   date_observed: 観測された日付
   date_observed_: 観測日
   date_observed_on: 観測された日付
@@ -2139,11 +2138,11 @@ ja:
   geomodel_expected_nearby_label_is_derived: |
     「Expected Nearby」ラベルはジオモデルに基づき生成されています。
     <a href="%{url}">ジオモデルの詳細についてはこちらをご覧ください</a>。
-  geoprivacy: 位置情報公開状況
-  geoprivacy_is_obscured: 位置情報プライバシーは不明瞭
-  geoprivacy_is_obscured_desc: 投稿者は、座標を曖昧にすることを選択しました。
-  geoprivacy_is_private: 位置情報公開状況は非公開に設定されています
-  geoprivacy_is_private_desc: 投稿者は座標を不明瞭にすることを選択しました。
+  geoprivacy: 位置情報の公開設定
+  geoprivacy_is_obscured: 位置情報はマスキングされています。
+  geoprivacy_is_obscured_desc: 投稿者は座標をマスキングするように設定しています。
+  geoprivacy_is_private: 位置情報は非公開に設定されています。
+  geoprivacy_is_private_desc: 投稿者は座標をマスキングするように設定しています。
   georeferenced: 位置データありますか？
   #short heading for a category of filters relating to geospatial qualities of
   #an observation - relating to its location
@@ -2237,10 +2236,10 @@ ja:
     一度非表示にされたコンテンツを解除できるのはサイトスタッフのみのため、本機能はコミュニティガイドラインへの明確な違反が行われている場合のみ使用してください。
   #Option to hide data series that show "No Annotation" data, i.e. records that
   #have no annotation
-  hide_no_annotation: '「情報なし」を非表示'
+  hide_no_annotation: '「詳細情報なし」を非表示'
   #Label for a checkbox to remove observations from search results where the
   #observation locations are private due to geoprivacy
-  hide_observations_with_private_locations: プライベートロケーションの観察記録を非表示
+  hide_observations_with_private_locations: 位置情報が非公開の観察記録を非表示にする
   #Label for a button to hide the running total of an accumulation chart
   hide_running_total: 現在の総計を非表示
   hide_uncountable_species: 数えられない種を非表示
@@ -2303,6 +2302,8 @@ ja:
   #Notice when an identification has been hidden by moderators
   identification_hidden: 同定は非表示
   identification_tips:
+    #Label for a menu option to nominate an identification as an ID tip
+    nominate: 同定ヒントとして推薦
     #displayed next to an identification indicating which user nominated it as an ID tip
     user_nominated_this_as_an_id_tip_html: "%{user} がこの説明を同定のヒントとして推薦しました"
     #displayed when creating IDs allowing the creator to nominate as an ID tip at the time of creation
@@ -2428,7 +2429,7 @@ ja:
     これをオフにすると，「あなたの同定に種レベルで同意しているものの亜種以下のみで異なる同定」が追加された場合，通知されません．（あなたの同定に対して不同意であるか，追加の説明がある場合には，変わらず通知されます）
   input_taxon: 分類群を入力
   insects: 昆虫類
-  insect_life_stage: 昆虫の変態段階
+  insect_life_stage: 昆虫の成長段階
   instagram: Instagram
   #Tool tip for a button that inserts quoted text into a text area
   insert_a_quote: 引用を挿入
@@ -2803,7 +2804,7 @@ ja:
   location_is_accurate: 正確な位置
   location_is_exact: 正確位置
   location_is_public: 位置情報は公開中
-  location_is_obscured: 位置情報はカモフラージュ中
+  location_is_obscured: 位置情報はマスキングされています。
   location_is_private: 位置情報は非公開
   location_specified: 指定した位置
   locked_taxa_will_not_allow_new: ロックされた分類群には新しい子孫分類群を追加することができません。そのため、両生類をロックしているときに誰かが外部の名前提供者から <i>Rana catesbeiana</i> をインポートしようとすると、新しい分類群が作成されますが、両生類として分類できません。このような場合、新しく追加された分類群にはキュレーターの注意を促すフラグが付けられるべきです。これは本当に、すでにすべての子分類群を持っていると考えられる分類群にのみ使用すべきです。キュレーターは分類群を編集して親分類群の ID を直接入力することでこれを上書きすることができますが、その代わりに新しい分類 群を既存の分類群にマージすることを検討してください。
@@ -3038,8 +3039,8 @@ ja:
   more_filters: その他のフィルター
   more_from_x: '%{x}さんの観察記録'
   more_import_options: その他のインポート設定
-  more_info: 詳細情報
-  more_info_title: 詳細情報
+  more_info: 詳しく見る
+  more_info_title: 詳しく見る
   more_journal_posts: ユーザーブログをもっと表示する
   more_observations: 観測記録をもっと表示する
   #Label for a button or section that shows additional options
@@ -3104,6 +3105,7 @@ ja:
   names: 名称
   names_for_taxon_html: "%{taxon}の名称一覧"
   native: 在来種
+  native_page_url: 元のページのURL
   native_to_place: "%{place}の在来種"
   #Short for "navigation," used to describe a navigational component on the
   #project detail page when editing custom project data
@@ -3119,6 +3121,14 @@ ja:
   needs_id_expandable_html: "<span class='full'>要</span>ID"
   needs_id_tooltip_html: '"要同定"の観察記録は、メディア、位置、日付が特定されていますが、正確な同定にするためにコミュニティの合意がさらに必要です。<a href="https://www.inaturalist.org/pages/help#quality">品質グレードの詳細</a>'
   needs_id_tooltip_html2: '「要同定」の観察記録は、メディア、位置、日付データが揃っていますが、正確な同定にするためにコミュニティの合意がさらに必要なものです。<a href="https://www.inaturalist.org/pages/help#quality">品質グレードの詳細</a>'
+  #@vow_or_con can be used here for the first letter of %{place}
+  network_affiliation_prompt_from_inat_html: |
+    <strong>%{site_name}</strong> は、国際的な iNaturalist ネットワークの一員として、%{place} の生物多様性と地域の人々を重視しています。アカウントの所属先を <strong>%{inat_site_name}</strong> から <strong>%{site_name}</strong> に変更し、地域の機関とデータを共有しますか？
+  #Special version for network_affiliation_prompt_from_inat_html, which cannot
+  #be properly translated into Finnish with the %{place} variable. Please don't
+  #feel obligated to translate this into any language other than Finnish
+  network_affiliation_prompt_from_inat_to_inaturalist_suomi_html: |
+    <strong>iNaturalist Suomi</strong> は、国際的な iNaturalist ネットワークの一員として、フィンランドの生物多様性と地域の人々を重視しています。アカウントの所属先を <strong>%{inat_site_name}</strong> から <strong>iNaturalist Suomi</strong> に変更し、地域の機関とデータを共有しますか？
   network_affiliation_prompt_from_other_site_html: |
     所属を<strong>%{other_site_name}</strong> から<strong>%{site_name}</strong> に変更しますか?
   #Column header in a table listing iNaturalist Network members
@@ -3126,11 +3136,13 @@ ja:
   new: 新規
   new_and_noteworthy: 注目すべき新機能
   new_announcement: 新着お知らせ
+  new_application: アプリケーションを新規登録
   new_assessment: 新規評定
   #Button and page title for creating a new blog category
   new_blog_category: 新しいカテゴリー
   new_check_list: 新規チェックリスト
   new_check_list_for: "%{place}&raquo; の新しいチェックリストを作成"
+  new_check_list_record: "対象となる分類群の全種を網羅したリストとして設定するには、まずリストを作成して分類群を追加してください。その後、リストの編集画面を開くと、ここでその設定ができるようになります。"
   new_comment_on_a_parent_by_user_link: '%{user_link}さんから@vow_or_con{vow:an|a} %{parent}に新規コメントがあります'
   new_conservation_status: 新しい保全状況
   new_flag_for: 新規フラグ：
@@ -3220,6 +3232,7 @@ ja:
   no_more_taxa_to_load: 未読の分類群がありません
   no_more_results_found: これ以上結果がありません
   no_new_messages: 新着メッセージはありません
+  no_new_parent_specified: 新しい上位分類群が指定されていません。
   no_observations: 観察記録なし
   no_observations_from_this_place_yet: この場所からの観測記録はまだありません
   no_observations_matching_those_ids: 同定に該当する観察記録がありません
@@ -3240,13 +3253,17 @@ ja:
   no_attached_range: 生息範囲は追加されていません
   no_range_data_available: 分布・生息区域データありません
   no_recent_activity: 新着情報がありません
+  no_relevant_annotations: 該当する詳細情報はありません。
   no_reply_yet: 返事はまだありません
   no_results_found: 該当するものはありません
   no_results_for: '該当するものはありません'
   no_results_matching: 該当するものはありません
   no_sections_available: 使用可能なセクションがありません
+  no_sections_have_been_added_to_this_assessments_yet: この評価には、まだ評価項目が追加されていません。
   no_species_have_been_listed: この場所のリストに種がまだ含まれていません
   no_species_on_this_list: リストに種はまだありません！
+  no_species_on_this_list_for_owner: |
+    右側にある「リストに追加」ツールを使って、このリストに種を追加できます。
   no_subject_parens: "（件名なし）"
   no_such_wiki_page: そのようなページはありません
   no_such_wiki_page_html: そのようなページは存在しません. <a href="%{new_url}">作成</a>しますか?
@@ -3312,10 +3329,10 @@ ja:
   number_of_observers: "投稿者数"
   number_selected: "# 選択済み"
   obs: 観察記録
-  obscured: 不明瞭
-  obscured_or_private: 不明瞭または非公開
+  obscured: マスキング
+  obscured_or_private: マスキングまたは非公開
   obscured_description: |
-    公開座標は、真の座標を含む 0.2 度の緯度・経度のセル内のランダムな点として表示されます。
+    実際の観察地点を含む緯度・経度それぞれ0.2度の区画内からランダムに選ばれた地点が、観察地点として一般に公開されます。
   #verb, call to action, e.g. "Observe nature nearby"
   observe: 見てみろ
   observation: 観察記録
@@ -3460,7 +3477,7 @@ ja:
   observations: 観察記録
   observations_: 観察記録
   observations_added_by_x_html: "%{x}によって追加された観察記録"
-  observations_annotated_with_annotation: "%{annotation} で注釈が付けられた観察記録"
+  observations_annotated_with_annotation: "詳細情報「%{annotation}」が付けられた観察記録"
   observations_by: 観察者：
   observations_by_user: "%{user}さんの観察記録"
   observations_deleted: 観察記録が削除されました
@@ -3520,7 +3537,7 @@ ja:
     doubtful: 不在疑惑
     absent: 不在
   of_places: 場所
-  of_this_taxon: この分類群の
+  of_this_taxon: この分類群
   offensive_inappropriate: 不快／不適切
   off_caps: "OFF"
   official_blog: 公式ブログ
@@ -3583,7 +3600,7 @@ ja:
   #Geoprivacy status in which no privacy has been applied
   open: 公開
   #Geoprivacy status in which no privacy has been applied
-  open_: オープン
+  open_: 公開
   open_description: "分類群の位置情報は、絶滅の恐れがある場合を除き一般公開されます"
   open_street_map: OpenStreetMap
   optional: 任意
@@ -3745,7 +3762,7 @@ ja:
     アメリカ合衆国に転送されることを許可することに同意します
   pin_verb: ピン
   pinned_locations_desc: |
-    後で使用できるように、座標、座標の精度、位置情報公開状況、および地域の名称の設定を保存する
+    後で再利用できるように、座標、位置精度、位置情報の公開設定、地点に関するメモをまとめて登録します。
   place: 場所
   placeholder: プレースホルダー
   place_autocomplete_placeholder: ザイオン国立公園、マイアミなど。
@@ -4722,7 +4739,7 @@ ja:
   show_more_login_options: その他のログインオプションを表示する
   #Option to show data series that show "No Annotation" data, i.e. records that
   #have no annotation
-  show_no_annotation: '「注釈なし」を表示'
+  show_no_annotation: '「詳細情報なし」を表示'
   show_off_your_recent_observations: 最近の観察記録を自分のブログまたはホームページで紹介しよう！
   show_only: '表示限定:'
   #Label for a button that shows map data from OpenStreetMap
@@ -4780,25 +4797,37 @@ ja:
   sites_affiliation_examples_portugal_atlas_html: |
     ポルトガルのiNaturalistネットワーク・メンバーである %{start_tag_portugal}BioDiversity4All%{end_tag_portugal} は、ポルトガルの渡り鳥アトラス、哺乳類アトラス、その他いくつかのポルトガルの科学研究論文の記録データを共有します。
   sites_affiliation_more_automatically_hidden_coordinates: |
-    自動で不明瞭または非公開に設定されている位置情報（分類群に設定されている位置情報公開状況による）
+    自動的に隠された位置情報（分類群ごとの位置情報の公開設定により、マスキングまたは非公開になっているもの）
   sites_affiliation_more_automatically_hidden_coordinates_desc: |
     iNaturalistは一部の種を騒動、採集、密猟から保護するために自動的に座標を隠しています。もし、種の保護のために観測座標が自動的に隠されただけであれば、iNaturalistはそれぞれの国からのすべての観測座標の真の座標をネットワークメンバーと共有します。
   sites_affiliation_more_email_addresses: |
     メールアドレスは、本サイトに関連する連絡のためにのみ、ネットワークメンバーと共有されます。
   sites_affiliation_more_twice_per_year: |
-    iNaturalistは年に2回、iNaturalistのデータを各地域の研究、保全、管理のために利用しやすくするために、iNaturalistネットワーク・メンバーと提携しているアカウントのメールアドレスと一部の非表示座標（公開されていない座標や非公開の座標）を共有しています。座標を隠すことができる2つの方法は以下に説明するように共有方法が異なります。
+    iNaturalistは、各地域での研究、自然保護、管理にデータを活用できるよう、年に2回、加盟サイトに所属するアカウントのメールアドレスと、一般にはマスキングまたは非公開となっている位置情報の一部を、iNaturalistネットワークの各加盟サイトに共有しています。位置情報が隠される理由には2種類あり、以下に説明するように、それぞれ共有の条件が異なります。
   sites_affiliation_more_user_hidden_coordinates: |
-    投稿者によって不明瞭または非公開にされた位置情報
+    投稿者が隠した位置情報（位置情報の公開設定により、マスキングまたは非公開になっているもの）
+  sites_affiliation_more_user_hidden_coordinates_desc: |
+    投稿者自身の設定によって位置情報が隠されている観察記録は、共有先や共有条件がより厳しく制限されています。iNaturalistネットワークのサイトに所属すると、分類群ごとの位置情報の公開設定によってマスキングまたは非公開になっている観察記録に加え、投稿者自身がマスキングまたは非公開に設定した観察記録についても、正確な座標が所属先サイトの管理者と共有されます。これにより、あなたの観察記録を地域の自然保護活動により有効に活用できるようになります。
+  sites_affiliation_overview_the_inaturalist_network_is_a_collection_html: |
+    %{start_tag_network}iNaturalistネットワーク（iNaturalist Network）%{end_tag_network}は、各地域に合わせたウェブサイトで構成されており、いずれのサイトも%{start_tag_global}世界共通のiNaturalistコミュニティ%{end_tag_global}の一部です。
   sites_affiliation_overview_the_inaturalist_network_offers_a_localized_html: |
     %{start_tag_network}iNaturalistネットワーク%{end_tag_network} は、%{start_tag_global}グローバルなiNaturalistコミュニティー%{end_tag_global} の中で、地域に根ざした体験を提供します。
+  sites_affiliation_overview_when_you_affiliate: |
+    iNaturalistネットワークの加盟サイトに所属すると、あなたのメールアドレスと、マスキングまたは非公開になっている観察地点の正確な位置情報が、その加盟サイトに共有されます。これにより、あなたの観察記録を地域の自然保護活動により有効に活用できるようになります。ネットワークの加盟サイトが対象とする地域に住んでいる場合や、その地域を頻繁に訪れる場合は、データの共有を促進するため、そのサイトを所属先として選択することをおすすめします。
+  sites_affiliation_overview_you_can_continue_html: |
+    引き続きiNaturalist.orgまたは所属先のウェブサイトからログインできます。どのサイトに所属していても、すべてのデータは同じ場所に保存され、世界のiNaturalistコミュニティの利用者とも引き続き交流できます。各iNaturalistアカウントの所属先は、ネットワークの加盟機関のうち1つに限られます。所属先は%{start_tag_settings}アカウント設定%{end_tag_settings}から確認・変更できます。
   sites_network_agreements_html: |
     iNaturalistはiNaturalistプラットフォームの利用をサポートするため、それぞれの地域の組織と正式な契約を結んでいます。<strong>あなたの組織がiNaturalistネットワークへの参加にご興味がある場合は、%{start_tag_join}こちら%{end_tag_join}で詳細をご確認いただけます。</strong>
   sites_network_agreements2_html: |
     iNaturalistはiNaturalistプラットフォームの利用をサポートするため、これらの地域の各組織と正式な契約を結んでいます。2024年現在、私たちはネットワーク・パートナーシップの簡略化したアプローチを試験的に行っています。
     <strong>あなたの組織がiNaturalistネットワークへの参加にご興味がある場合は、%{start_tag_join}こちら%{end_tag_join} から詳細をご覧いただけます。</strong>
   sites_network_consists_of: "iNaturalistネットワークはいくつかの組織で構成されています:"
+  sites_network_inaturalist_network_collection: |
+    iNaturalistネットワークは、世界のiNaturalistコミュニティとつながる、各地域向けのウェブサイトの集まりです。加盟サイトは地域の機関によって支えられており、これらの機関は地域でのiNaturalistの利用を促進するとともに、地域の生物多様性の保全に役立つよう、データの活用を支援しています。また、絶滅のおそれがある種をより効果的に保護するため、各機関は担当する地域内で自動的にマスキングされた観察記録の正確な位置情報にアクセスできます。
   sites_network_inaturalist_network_collection2: |
-    iNaturalistネットワークはグローバルなiNaturalistコミュニティに完全に接続されたローカルな活動です。ネットワークメンバーは、地域の生物多様性のためにiNaturalistのデータの利用を促進する地域の機関です。彼らは絶滅危惧種をより適切に保護するために、自動的に一般公開されない地理的エリア内の真の座標にアクセスすることができます。
+    iNaturalistネットワークでは、世界のiNaturalistコミュニティとのつながりを維持しながら、各地域に合わせたサービスを提供しています。ネットワークの加盟機関は、地域でのiNaturalistの利用を促進するとともに、地域の生物多様性の保全に役立つよう、データの活用を支援しています。また、絶滅のおそれがある種をより効果的に保護するため、各加盟機関は、担当する地域内で自動的にマスキングされた観察記録の正確な位置情報を閲覧できます。
+  sites_network_your_username: |
+    iNaturalistネットワークのすべての加盟サイトで、同じユーザー名とパスワードを使用できます。加盟サイトを所属先として選択すると、そのサイトを支える地域の機関は、あなたのメールアドレス（サイトの活動に関する連絡にのみ使用）に加え、あなた自身が位置情報をマスキングまたは非公開に設定した観察記録の正確な位置情報にもアクセスできるようになります。
   some_agree: 一部が賛成
   some_observations_are_missing_media_or_identifications: |
     一部の観察記録にメディアや同定の欠落があります
@@ -5039,7 +5068,7 @@ ja:
   taxa_to_include: 対象分類群
   taxon: 分類群
   taxon_autocomplete_placeholder: 鳥綱、オオカバマダラなど。
-  taxon_geoprivacy: 分類群の位置情報公開状況
+  taxon_geoprivacy: 分類群ごとの位置情報の公開設定
   taxon_is_a_rank: "%{taxon} は %{rank} です"
   taxon_is_a_rank_in_iconic_taxon_with_x_observations:
     other: "%{taxon}は観察%{count}件で%{iconic_taxon}の%{rank}位"
@@ -5074,9 +5103,9 @@ ja:
   taxon_is_threatened_coordinates_hidden: この分類群は絶滅の危機に瀕しているため、緯度経度が不明瞭に表示されるよう設定されています。
   taxon_is_threatened_coordinates_hidden_desc: |
     同定で提案された分類群、またはその下位の分類群には、希少および/または絶滅の恐れがあることが知られているため、この観察記録の座標は非公開にされています。
-  taxon_is_threatened_coordinates_obscured: この分類群は絶滅の危機に瀕しているため、表示される座標を不明瞭にしています。
+  taxon_is_threatened_coordinates_obscured: 絶滅のおそれがある分類群のため、位置情報は自動的にマスキングされています。
   taxon_is_threatened_coordinates_obscured_desc: |
-    同定で提案された分類群、またはその下位の分類群には、希少および/または絶滅の恐れがあることが知られているため、この観察記録の座標は不明瞭にされています。
+    同定で提示された分類群のいずれか、またはその上位分類群が希少であるか、絶滅のおそれがあることが知られているため、この観察記録の位置情報はマスキングされています。
   taxonomy: 分類
   taxon_change_must_be_committed_to_update_records: 記録を更新するには分類群の変更をコミットする必要があります
   taxon_deleted: 分類群（taxon）が削除されました
@@ -5382,7 +5411,7 @@ ja:
   today: 今日
   too_many_results: 検索結果が多すぎます
   too_many_taxa_to_render: |
-    このクエリは、一度に描画するにはあまりにも多くの分類群を返します。より多くのフィルタを追加してみてください。
+    検索条件に該当する分類群が多すぎるため、一度に表示できません。フィルターを追加して絞り込んでください。 
   tools: ツール
   top_contributors: トップ協力者
   top_identifier_caps: トップ同定者
@@ -5591,9 +5620,9 @@ ja:
   user_suggested_an_id: "%{user} さんが 同定を提案しました"
   user_trusts_this_project_for_none: ユーザーは、このプロジェクトのプロジェクト管理者に不明瞭化された位置情報を共有していません。
   user_trusts_this_project_for_any: |
-    ユーザーはこのプロジェクトのプロジェクトキュレーター/管理者に不明瞭な場所が見えるようになる設定を行っています。
+    投稿者は、位置情報がマスキングされた理由にかかわらず、このプロジェクトの管理者に正確な位置情報の閲覧を許可しています。
   user_trusts_this_project_for_taxon: |
-    ユーザーはこのプロジェクトのプロジェクトキュレーター/管理者に不明瞭な場所が明瞭に見えるようになる設定を行っていますが、それは自動で絶滅危惧種の場所が不明瞭に設定された場合のみで、ユーザーが手動で観察記録の場所を不明瞭に設定した場合はこのプロジェクトの管理者は場所を明瞭に見ることはできません。
+    投稿者は、絶滅のおそれがある分類群の保護を理由に自動的にマスキングされた位置情報に限り、このプロジェクトの管理者に正確な位置情報の閲覧を許可しています。投稿者自身がマスキングした位置情報は閲覧の対象外です。
   user_trusts_this_project_when_added_by_any: |
     ユーザーは、観測の非表示座標が追加されたプロジェクトキュレーターを信頼します
     どなたでもプロジェクトに。
@@ -5787,9 +5816,9 @@ ja:
   who_user_helped_the_most: "%{user} さんが最も同定を助けたユーザー"
   #Question mark added to the end of the word "Why" to make it a question. e.g. "Why should I use iNaturalist?"
   why_question: なぜでしょうか?
-  why_the_coordinates_are_obscured: 座標が不明瞭な理由
-  with_annotation: 注釈付き
-  without_annotation: 注釈なし
+  why_the_coordinates_are_obscured: 位置情報がマスキングされている理由
+  with_annotation: 詳細情報あり
+  without_annotation: 詳細情報なし
   widget: ウィジェット
   widget_code: ウィジェットコード
   wikipedia_attribution_cc_by_sa_3: |
@@ -5837,7 +5866,7 @@ ja:
   #with access to their hidden coordinates but only for observations of
   #threatened taxa
   yes_but_only_for_threatened: |-
-    はい。しかし絶滅危惧種の観察記録のみで、私が自ら位置情報プライバシーを設定している場合は公開に応じません
+    はい。ただし、絶滅のおそれがある分類群の観察記録のみが共有対象です。投稿者自身が位置情報をマスキングまたは非公開に設定した観察記録は対象外です。
   yes_find_them!: "はい、見つけてください！"
   #Used when trusting a project and the user is agreeing to trust the project
   #with access to their hidden coordinates
@@ -5955,6 +5984,8 @@ ja:
   you_cant_leave_a_project_you_created: 自分が作成したプロジェクトから退会することはできません
   you_cant_rotate_photos_hostde_outside: "%{site_name}の外部サイトで保存されている写真は回転することができません。"
   you_cannot_delete_taxa_involved_in_taxon_changes: 分類群変更に関与する分類群、またはその上位分類群は削除できません
+  you_curate_a_project_that_contains_this_observation_desc: |
+    あなたが管理するプロジェクトに含まれる観察記録では、投稿者がそのプロジェクトのキュレーターへの位置情報の共有を許可している場合に限り、マスキングされていても正確な位置情報を閲覧できます。
   you_didnt_select_any_observations: 観察記録が選択されていません。
   you_didnt_select_any_photos_to_tag: タグ付け用の写真が選択されていません
   you_dont_have_permission_to_do_that: 必要な権限がありません。
@@ -6019,7 +6050,7 @@ ja:
   your_projects: あなたのプロジェクト
   your_google_account: あなたのGoogle アカウント
   your_google_account_info: あなたのGoogleアカウント情報
-  your_pinned_locations: 保存済みの場所
+  your_pinned_locations: 登録済みの地点
   your_profile_was_successfully_updated: プロフィールは無事更新されました
   your_recent_projects: あなたの最近のプロジェクト
   your_relationships: ユーザーとの関係
@@ -6333,9 +6364,7 @@ ja:
         coordinates_desc: |
           ガイドに位置情報を設定すれば、ユーザーが検索するときに見つかりやすくなります。
         licensing_explanation: |
-          あなたのコンテンツのライセンスを明示することで、他の人々に条件付きまたは無条件で、あなたのコンテンツを複製し、改変する権利を与えることができます。
-          例えばWikipediaなどでは、iNaturalistに投稿された生物の画像がライセンスの範囲内で多数活用されています。
-          クリエイティブ・コモンズ・ライセンスの概要とその意味をご覧ください：
+          あなたのコンテンツにライセンスを設定すると、他の利用者は個別に許可を得ることなく、そのコンテンツを複製したり改変したりできるようになります。これにより、あなたの作品をより簡単に共有できます。また、Wikipediaなど、クリエイティブ・コモンズの継承（ShareAlike）ライセンスが適用された第三者のコンテンツを取り入れる場合は、同様のライセンスを使用する法的義務があります。以下に、クリエイティブ・コモンズの各ライセンスとその意味を示します：
         places_note: |
           注意: すべての場所に分類群のチェックリストがあるわけではありません。 分類群のある場所を
           で見つけるのに問題がある場合は、国家、州、州、郡などの広い地域を選択してみてください。
@@ -6466,11 +6495,14 @@ ja:
     observations:
       community_id:
         agreement: 同定への同意
+        algorithm_summary: アルゴリズムの概要
         ancestor_disagreements: 祖先の不一致数
+        below_cutoff: 基準値未満
         cumulative_count: 一致数
         disagreement: 不一致
         disagreement_count: 不一致数
         identification_count: 同定件数
+        score: スコア
         explanation: |
           <p>
           もしユーザーが何らかの理由でコミュニティ分類群に同意しない場合はそれを否定できます。その場合、そのユーザーの判定が他の観察やライフリストの更新へのリンクなどに使われます。またコミュニティの同意が得られた場合にのみ、その観察は研究用に使用できます。
@@ -6511,15 +6543,18 @@ ja:
         observed_on_string: 投稿者が入力した日時
         time_zone: 観察記録のタイムゾーン
         place_guess: 投稿者によって入力された場所の説明
-        private_latitude: "非公開緯度（観察記録が非公開または不明瞭な場合）"
-        private_longitude: "非公開緯度（観察記録が非公開または不明瞭な場合）"
-        taxon_geoprivacy: "現在設定されている複数の位置情報公開状況の中から、もっとも保守的な位置情報公開状況が適用されました。"
+        private_latitude: "一般には公開されていない実際の緯度。位置情報が非公開またはマスキングされている場合に値が設定されます。"
+        private_longitude: "一般には公開されていない実際の経度。位置情報が非公開またはマスキングされている場合に値が設定されます。"
+        taxon_geoprivacy: "現在の同定に含まれる分類群の保全状況に基づき、位置情報の公開範囲が最も制限される設定が適用されています。"
+        coordinates_obscured: "投稿者による位置情報の公開設定、または絶滅のおそれがある分類群の保護を理由に、位置情報がマスキングされているかどうか。"
         created_at: 観察記録の作成日時
         updated_at: 観察記録の最新更新日時
         url: 観測記録のURL
         tag_list: カンマ区切りのタグリスト
         positioning_method: 座標測定方法
         positioning_device: 座標測定機器
+        private_place_guess: |
+          位置情報がマスキングされている場合の投稿者が記入した観察地点名。
       identify:
         review_all_tooltip: "ページ内のすべての観察記録を確認済みにする"
         you_reviewed_message: "条件に一致する %{total} 件の観察記録の中で、このページに表示された %{pageTotal} 件のうち %{reviewed} 件を確認しました。"
@@ -6529,7 +6564,7 @@ ja:
       import:
         date_column_format: YYYY-MM-DD HH:MM
         geoprivacy_must_be_in_english: |
-          位置情報公開状況の列は英語でなければなりません。空白または「obscured」（不明瞭）または「private」（非公開）の値である必要があります。
+          位置情報の公開設定の列には英語を使用してください。「obscured（マスキング）」または「private（非公開）」のいずれかを入力するか、空欄にしてください。
       show:
         allow_curator_coordinate_access_desc_html: |
           この観察記録の非公開位置情報の閲覧をプロジェクトキュレーターに許可
@@ -6554,12 +6589,24 @@ ja:
           ザ <strong>コミュニティ分類群と観察分類群の一致</strong>
           (観察分類群がもっと
           コミュニティ分類群よりも具体的)
+        #One of a list of requirements an observation must meet to be in the Research Grade category
+        dqa_help_research_grade_community_species_html: |
+          %{site_name}の<strong>コミュニティが種またはそれより下位の分類階級での同定に合意している</strong>。つまり、同定者の3分の2を超える人が同じ分類群を支持している（コミュニティ分類群をこれ以上絞り込めないという投票結果が得られた場合は、同定の条件が亜科またはそれより下位の分類階級に緩和される）。
+        #Leads a list of ways an observation to revert to Casual status
+        dqa_help_casual_lead_html: |
+          上記の条件が満たされていない場合、または以下のいずれかに該当するとコミュニティが判断した場合、観察記録は<strong>「カジュアル」</strong>に戻る。
         #One of a list of reasons for an observation to revert to Casual
         dqa_help_casual_not_accurate_evidence_html: |
           観察 <strong>生物の正確な証拠を提示しない、または
           シーン</strong> (例:人工知能を使用して追加、削除、または置換
           画像またはサウンドの要素。ノイズ除去、フォーカススタッキング、または作成
           センサーのほこりを取り除くなどの小さな修正は通常問題ありません)。
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_voted_out_html: |
+          これ以上の同定が不要と判断され、<em>なおかつ</em>、コミュニティ分類群が科以上の分類階級にある。
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_opted_out_maverick_html: |
+          コミュニティ分類群が、投稿者自身が同定した分類群の上位分類群にも下位分類群にも該当せず、<em>なおかつ</em>、投稿者がコミュニティ分類群を採用しない設定にしている。
         identification_count_desc: '単一の分類群に対する同定の件数'
         score_desc: "スコア ＝ 一致数 ÷ ( 一致数 ＋ 不一致数 + 祖先の不一致数)"
         observation_flagged_notice_html: |
@@ -6578,7 +6625,7 @@ ja:
           次のプロジェクトで観察記録の要件が変更されました:
         subject: プロジェクト %{project} で観察記録の要件が変更されました
         wondering_what_this_means_html: |
-          位置情報プライバシーとは？ <a href="%{url}">詳しくはドキュメントをご覧ください</a>
+          「位置情報の公開設定」とは何でしょうか？ 詳しくは<a href="%{url}">ヘルプ</a>をご覧ください。
         you_can_change_html: |-
           <a href="%{url}">プロジェクトページ</a>から、設定の変更やプロジェクトの退会をすることができます。
       parental_consent:
@@ -6671,6 +6718,13 @@ ja:
           <p>
           お子様はSeekアプリを使って観察記録をiNaturalistアカウントに投稿し、iNaturalist.orgで見ることができるようになります。
           </p>
+      user_unsuspended:
+        #A message included in account unsuspension emails requesting that users abide by guidelines and warning of
+        #longer future suspensions.
+        please_abide_html: '<a href="%{community_guidelines_url}">iNaturalistのコミュニティガイドライン</a>と<a href="%{terms_of_use_url}">利用規約</a>を遵守してください。今後、再び違反した場合は、利用停止期間が長くなることがあります。'
+      user_suspended:
+        #A paragraph in a suspension notification email asking users to follow community guidelines and terms of use, with links.
+        abide_html: 'iNaturalistコミュニティのすべての利用者に、<a href="%{community_guidelines_url}">コミュニティガイドライン</a>と<a href="%{terms_of_use_url}">利用規約</a>を遵守していただくようお願いしています。'
       users_updates_suspended:
         message: |
           しばらくのあいだ%{site_name}で活動をお休みしていたようなので、フォローを停止しました。再びサイト活動の更新情報を受けるには、<a href="%{login_url}">ご自分のアカウントにログインし直して</a>ください。
@@ -6764,8 +6818,7 @@ ja:
         trust_allow_members_to_trust: |-
           メンバーがこのプロジェクトの管理者が不明瞭/非公開の位置情報を閲覧できるようにすることを許可する
         trust_help_desc: |-
-          このオプションを選択すると、このプロジェクトに参加したユーザーが、不明瞭化された位置情報の正確な位置の閲覧をプロジェクト管理者に許可できます。
-          ユーザーは、本プロジェクト内の観察記録の不明瞭化された位置情報のすべてをプロジェクト管理者に共有するか、絶滅危惧種等の理由により強制的に不明瞭化された位置情報のみをプロジェクト管理者に共有するか選択することができます。
+          位置情報がマスキングされた観察記録の正確な位置情報を閲覧したい場合は、このオプションを有効にしてください。プロジェクトの参加者が、プロジェクトの管理者に正確な位置情報の閲覧を許可できるようになります。参加者はこのプロジェクトに含まれる自分の観察記録について、マスキングされた理由にかかわらず閲覧を許可するか、絶滅のおそれがある分類群の保護を理由に自動的にマスキングされたものに限って閲覧を許可するかを選択できます。
         trust_help_notification2: |-
           注意：この設定を有効にすると、あなたがプロジェクトの設定を変更するたび、プロジェクトメンバーに通知が行われます。また、この場合、メンバーが新しい設定でも位置情報を共有しつづけたいかの確認のため、1週間の間、あなたは共有されている正確な不明瞭化された位置情報へのアクセスができなくなります（この期間は通常と同じように、不明瞭化された状態でしか見られなくなります）。
       new:
@@ -6784,7 +6837,7 @@ ja:
           カスタムの観察フィールドや、自動フィルタリングできない個々の観察記録の追加など、手動プロジェクトの機能が必要ですか？
         duplicate_project: プロジェクトの複製
         include_annotated_observations: |
-          特定の属性（例：ライフステージ）、または特定の属性と値（例：ライフステージ＝成体）で注釈がつけられた観察記録のみを含めます。1つのプロジェクトにつき、1つの注釈のフィルターに制限されます。
+          詳細情報に特定の項目（例：成長段階）、または特定の項目と値の組み合わせ（例：成長段階＝成体・成虫）が設定されている観察記録のみを対象とします。詳細情報による絞り込み条件は、1つのプロジェクトにつき1つまで設定できます。
         leaderboards_among_projects_and_bioblitzes: |
           <strong>傘下プロジェクト</strong>の順位の表示
         multiple_project_administrators: 複数人のプロジェクト管理者を設定できます
@@ -6845,24 +6898,32 @@ ja:
           name_less_than_100_characters: プロジェクト名は100文字未満にする必要があります
           name_already_taken: このプロジェクト名は既に使用されています
           summary_is_required: プロジェクトの概要が必要です。
+      project_location_privacy_notice_html: |
+        <p>
+        このプロジェクトのキュレーターは、あなたが閲覧の許可を取り消さない限り、プロジェクト内のあなたの観察記録について、マスキングまたは非公開に設定されていても正確な位置情報を閲覧できます。また、<a href="/users/edit">設定を変更</a>しない限り、あなたのどの観察記録でもこのプロジェクトに追加できます。位置情報の閲覧は、観察記録ごとに許可したり、許可を取り消したりすることができます。
+        </p>
+        <p>
+        位置情報の公開に不安がある場合は、キュレーターを信頼できるプロジェクトにのみ参加してください。
+        </p>
       project_user_curator_coordinate_access_labels:
         observer: 同意します。ただしその観察記録をプロジェクトに追加したのが私自身だった場合に限定します。
         any: その観察記録をプロジェクトに追加したのが私自身ではない場合も同意します。
         none: いいえ。
       curator_coordinate_access_label: |
-        非公開/不明瞭な観察座標をプロジェクトキュレーターに提供しますか？
+        あなたの観察記録のうち、位置情報がマスキングまたは非公開に設定されているものについて、プロジェクトのキュレーターに正確な位置情報の閲覧を許可しますか？
       curator_coordinate_access_note: |
         あなたは非公開・不明瞭に設定された観察記録の座標を状況次第で共有することもできます。これはプロジェクトに追加された新規追加された観察記録のデフォルトです。
+      project_terms_desc_html: |
+        このプロジェクトのキュレーターが、<a href="%{url}">プロジェクトの規約</a>に従ってあなたの観察記録を利用することを許可します。
       show:
         are_you_sure_you_want_to_convert: |
           このプロジェクトをコレクションプロジェクトに変換してもよろしいですか？
         bioblitz_results_desc_html: |
           <p>
-          通常のプロジェクトと異なり、bioblitz は特定の場所と時間枠で記録された<em>全ての</em>観察統計を表示し、対象は人々が意図的にプロジェクトに追加した観察に限定されません。
-          プロジェクトチームと参加者が通常のプロジェクトのように、関連する観察を積極的に追加しない限り、観察をエクスポートしたり、さまざまなプロジェクトビュー（Webサイトのメンバー投稿やモバイルアプリのプロジェクト観察検索など）に表示することはできません。
+          バイオブリッツ（BioBlitz）では、通常のプロジェクトとは異なり、利用者が自らプロジェクトに追加した観察記録だけでなく、指定された地域・期間内の<em>すべての</em>観察記録を対象として、イベントの統計情報を表示します。これは、統計情報をリアルタイムで更新するためだけに観察記録をプロジェクトに追加する手間を省くためです。ただし、通常のプロジェクトと同様に、運営チームや参加者が該当する観察記録を追加しない限り、それらの観察記録をエクスポートすることはできません。また、ウェブサイトの参加者別の投稿一覧や、モバイルアプリでのプロジェクト内の観察記録の検索結果などにも表示されません。
           </p>
           <p>
-          この種のプロジェクトは、プロジェクトに自動的に追加された観察記録も統計に表示しますが、キュレータがそれらの観察の非公開または不明瞭な座標を表示することはできず、また観察者がプロジェクトの規約を遵守したとは見なしません。あなたがプロジェクト管理者で非公開の座標にアクセスしたい場合、あるいはまた観察をキュレーション済みのプロジェクトのチェックリストに含めたい場合は、通常のプロジェクトの場合と同様、プロジェクトに登録した人に観察を追加してもらう必要があります。
+          バイオブリッツでは、プロジェクトに追加されていない観察記録も統計情報に反映されます。ただし、キュレーターは、それらの観察記録の位置情報がマスキングまたは非公開に設定されている場合、正確な位置情報を閲覧することはできません。また、投稿者がプロジェクトの規約に同意したとみなすこともできません。キュレーターが一般には公開されていない正確な位置情報を必要とする場合や、参加者にプロジェクトの規約への同意を求める場合、観察記録をキュレーターが管理するチェックリストに反映させたい場合は、通常のプロジェクトと同様に、参加者にプロジェクトへの参加と観察記録の追加を促してください。
           </p>
         no_journal_blurb_html: |
           <p>
@@ -6995,6 +7056,17 @@ ja:
           「定着方法」とは、ある種がどのように現在の場所で棲息することになったかを示します。「外来種」とは、人間の活動によりこの場所で棲息するようになった場合を指し、「在来種」とは、人間の活動に頼らず、以前から棲息していたことを示します。「固有種」とは、特定の場所にしか存在しないことを表します。
         charts_help_seasonality: |
           このグラフは、この分類群の観察記録数を月ごとに分類したものです。これらは観察記録数なので、その生物が観察できる時期と、積極的に観察する人の時期の両方に影響されることに留意してください。つまり、ある鳥は5月に非常に活発になるように見えるかもしれませんが、それは5月に野鳥を観察する人が多く、それ以降の月にはその種を無視する傾向があるためかもしれません。同様に、1月よりも6月にトンボを多く見かけたとしても、それはおそらく北半球で観察する人が南半球よりも多いからであって、6月にトンボがより活発になるからではありません。観察記録数が少なかったり、「要同定」と「研究用」の観察記録数に大きな乖離がある場合は、これらのチャートに対して常に懐疑的になることをお勧めします。
+        charts_help_other: |
+          観察記録の詳細情報に基づく季節変化のグラフも表示されます。詳細情報（Annotation）とは、あらかじめ定められた用語を使って観察記録にメタデータを追加する仕組みです。例えば、観察された植物が開花しているか、結実しているかといった情報を追加できます。
+        identifications:
+          #Label for a a taxon page tab that displays Identifications with remarks
+          #that make them useful information or advice for how to identify the organism
+          identification_tips: 同定のヒント
+          #label for a subtab that displays only IDs that have not yet been nominated
+          not_nominated: 推薦されていません
+          #label for a link to view an identification in the context of its associated
+          #observation so users can view other remarks relevant to the conversation
+          view_full_conversation: 会話全体を見る
         frequency:
           research: 研究用
           verifiable: 研究用+要同定
@@ -7003,26 +7075,26 @@ ja:
           "Plant Phenology=Flower Budding": 花芽（つぼみ）が見られる
           "Plant Phenology=Flowering": 開花中
           "Plant Phenology=Fruiting": 結実中
-          "Plant Phenology=No Evidence of Flowering": 開花の証拠が見られない
+          "Plant Phenology=No Evidence of Flowering": 花芽・花・果実が見られない
           "Flowers and Fruits=Flower Buds": 花芽（つぼみ）
           "Flowers and Fruits=Flowers": 花
-          "Flowers and Fruits=Fruits or Seeds": 果実または種子
-          "Flowers and Fruits=No Flowers or Fruits": 花や実なし
+          "Flowers and Fruits=Fruits or Seeds": 果実・種子
+          "Flowers and Fruits=No Flowers or Fruits": 花・果実・種子が見られない
           "Leaves=Breaking Leaf Buds": 芽吹き
-          "Leaves=Green Leaves": 青葉
-          "Leaves=Colored Leaves": 紅葉、黄葉
-          "Leaves=No Live Leaves": 生きた葉なし
+          "Leaves=Green Leaves": 緑色の葉
+          "Leaves=Colored Leaves": 紅葉・黄葉・水分不足による変色
+          "Leaves=No Live Leaves": 生きた葉が見られない
           "Life Stage=Egg": 卵
-          "Life Stage=Larva": 幼虫・幼生
-          "Life Stage=Juvenile": 幼体
-          "Life Stage=Nymph": 若虫（不完全変態の昆虫における幼体）
+          "Life Stage=Larva": 幼虫（完全変態）
+          "Life Stage=Juvenile": 幼体・幼生・幼虫
+          "Life Stage=Nymph": 幼虫・若虫（不完全変態）
           "Life Stage=Pupa": 蛹
           "Life Stage=Subimago": 亜成虫
           "Life Stage=Teneral": 脱皮直後
           "Sex=Cannot Be Determined": 判別不能
           "Sex=Female": メス
           "Sex=Male": オス
-          unannotated: 情報なし
+          unannotated: 詳細情報なし
         max_photos_desc: |
           分類群は最大%{max}枚の写真のみ追加できます。他の写真を追加するには、既存の写真を削除してください。
         photo_chooser_modal_desc: |
@@ -7079,6 +7151,9 @@ ja:
         places_help_html: |
           場所に名前を追加して、その場所のサイトやユーザーに優先順位をつけます。1つの場所に複数の名前がある場合は、 <a href="%{url}">ここ</a>で優先順位をつけることができます。 <strong>名前が使われているすべての場所に名前を追加するのではなく</strong>、他の場所と競合する場所にだけ名前を追加してください。
     users:
+      dashboard:
+        curators_can_see: |
+          このプロジェクトに追加した観察記録は、位置情報がマスキングまたは非公開に設定されていても、プロジェクトのキュレーターが正確な位置情報を閲覧できますので、ご注意ください。
       delete:
         by_deleting_your_account_you_will_remove: |
           アカウントを削除することにより、以下を削除することになります
@@ -7121,19 +7196,21 @@ ja:
           ブロックしても対話が妨げられない状況は 2 つあります。
         block_desc_unlike_more_personal: |
           観察記録やブログ記事とは異なり、分類群の情報はすべてのユーザーで共有されるものであり、誰でも自由に議論できるべきです。ただし、ユーザーをブロックすると、そのユーザーが分類群の情報に投稿したコメントについても、通知を受け取らなくなります。
+        block_desc_if_harassing_html: |
+          %{site_name}で他の利用者から嫌がらせやつきまとい行為を受けている場合は、<a href="mailto:%{help_email}">運営にご連絡ください</a>。利用規約に違反する行為や、運営がこのサイトにふさわしくないと判断する行為については、調査を行います。
         common_scientific_name_display_order: 一般名 / 学名の表示順
         if_you_change_your_mind_you_can_always_edit_your_settings_html: |
           考えが変わっても、いつでも
           <a href='/users/edit'>設定</a>は変更できます。
         inaturalist_network_affiliation_desc_html: |
           <p>
-          <a href="%{url}" target="_blank">iNaturalist Network</a> は、世界のiNaturalistコミュニティに完全に接続された地域に特化したウェブサイトの集合体です。ネットワークサイトは、地元での利用を促進し地元の生物多様性に利益をもたらすために、iNaturalistと契約を結んだ地元の機関によってサポートされています。これらのサイトは、絶滅の危機に瀕している種を保護するために、自動的に一般の目には見えないようになっている自国の真の座標にアクセスすることができます。
+          <a href="%{url}" target="_blank">iNaturalistネットワーク（iNaturalist Network）</a>は、各地域に合わせたウェブサイトで構成されており、いずれのサイトも世界共通のiNaturalistコミュニティとつながっています。加盟サイトを支える地域の機関は、地域でのiNaturalistの利用を促進し、生物多様性の保全に役立てることを目的として、iNaturalistと協定を結んでいます。これらの機関は、担当する国で、絶滅のおそれがある種の保護を理由に自動的にマスキングされた観察記録の正確な位置情報を閲覧できます。
           </p>
           <p>
-          あなたのユーザー名とパスワードは、iNaturalist Networkの一部であるすべてのサイトで使用できます。ネットワークサイトとのアフィリエイトを選択した場合、各サイトを運営している現地機関は、あなたのメールアドレスにもアクセスすることができます（サイトの活動についてあなたと連絡を取るためだけに使用します）。
+          iNaturalistネットワークのすべての加盟サイトで、同じユーザー名とパスワードを使用できます。加盟サイトを所属先として選択すると、そのサイトを運営する地域の機関は、あなたのメールアドレス（サイトの活動に関する連絡にのみ使用）に加え、位置情報がマスキングまたは非公開に設定されている観察記録の正確な位置情報にもアクセスできるようになります。
           </p>
           <p>
-          注意: 1000件以上の観察記録がある場合は、実験的に所属を変更しないでください。
+          注意：観察記録が1,000件を超える場合は、試しに所属先を変更することはお控えください。
           </p>
         licensing_desc_html: |
           あなたがコンテンツ（写真、音声など）のライセンスを取得すると、全ての人に対して、ライセンスを順守している限り、あなたの許可なしにコンテンツを使用する法的権利が与えられます。さらに、%{site_name} では、クリエイティブ・コモンズでライセンスされたコンテンツを、当社のデータに関心のある特定のパートナー組織のために定期的に更新されるアーカイブに収録しています。例えば、世界中の生物多様性情報を編集・配布している国際的な政府間組織である<a href="http://www.gbif.org/">地球規模生物多様性情報機構</a> (GBIF) のために作成したアーカイブには、著作権なし (CC0), 表示 (CC BY), 表示ー非営利 (CC BY-NC) の記録が含まれています。
@@ -7180,8 +7257,10 @@ ja:
         prefers_community_taxa_desc: |
           %{site_name} は、あなたの観察記録に対するあなた自身やコミュニティによる評価を追跡します。データ提携先と共有する同定情報はコミュニティの同定ですが、もしコミュニティの意見であなた自身の同定を上書きしないほうがよいと考える場合、これを解除できます。人々は引き続き同定情報を追加できても、あなたの意見よりコミュニティの意見が優先されることはありません。これにより、コミュニティ同定に同意しない限り、あなたの観察記録は研究用になりません。
         prefers_coordinate_interpolation_protection_desc: |
-          観測記録の位置情報公開状況を「不明瞭」または「非公開」に設定した場合、特定を防ぐため日付も月までしか表示されなくなります。
+          観察記録の位置情報の公開設定を「マスキング」または「非公開」にすると、同じ日に観察した自分のすべての観察記録にも同じ設定が適用されます。これにより、近い時間帯の観察記録から、他の利用者が正確な観察地点を推測することが難しくなります。
         prefers_no_tracking_label: サードパーティのサービスを使用して安定性や利用状況のデータを収集しない
+        prefers_no_tracking_label_desc_value_html: |
+          比較的少人数のスタッフでiNaturalistの安定性と使いやすさを維持するうえで、<strong>これらの外部サービスは運営にとって非常に大きな助けとなっています</strong>。モバイル端末では、運営が管理していない端末上でソフトウェアが動作するため、発生している問題を把握する手段はほかにほとんどありません。こうしたサービスから提供されるデータを確認するまで、問題の発生にさえ気づかないこともあります。<strong>この情報を共有していただくことで、私たちはあなた自身を含むiNaturalistコミュニティ全体によりよいサービスを提供できます。</strong>
         prefers_no_tracking_label_desc_limits: |
           このオプションは私たちが明示的にこれらの企業に送信している分析およびクラッシュ・データにのみ適用されることに注意してください。iNaturalistの全てのサーバーはマイクロソフト社によって提供され、ホストされています。iNaturalistの全ての画像はアマゾン社によってホストされ、iNaturalistのほぼ全ての地図はグーグル社によって提供されています。つまり、あなたがiNaturalistで観測を見るたびに、あなたはこれらの企業が提供するサービスに接続し、少なくともあなたのIPアドレスをこれらの企業に公開していることになります（iPhoneアプリではアップル社の地図を使用しています）。iNaturalistはおそらくこれらの企業が提供するサービスなしには存在しないでしょうし、iNatの使用中にあなたがこれらの企業と共有するデータの量と種類を制限することはできますが、データの流れを完全に止めることはできません。
         project_settings_desc: |
@@ -7232,6 +7311,8 @@ ja:
         step1_desc: |
           個人情報保護規則を遵守するため、13歳未満の方のアカウント作成には親または法的保護者の同意が必要です。お子様がiNaturalistをご利用いただく場合は、身分証明書と連絡先情報をご提供ください。
         step2_title: クレジットカードで身元確認を行う
+        step2_desc: |
+          あなたが成人であることを確認するため、クレジットカードでiNaturalistに1米ドル以上の少額の寄付をしていただく必要があります。これは、プライバシーに関する法律を遵守しながら、個人への負担を最小限に抑えて本人確認を行う方法です。前の手順で「保護者のメールアドレス」として入力したものと同じメールアドレスを使用してください。
         step3_title: 確認メールをお待ちください
     welcome:
       index:
@@ -7688,7 +7769,7 @@ ja:
         description: 説明
         place_id: 場所
         url: URL
-        geoprivacy: 位置情報公開状況
+        geoprivacy: 位置情報の公開設定
         iucn: IUCN相当
       flag:
         #The reason the item was flagged
@@ -8077,7 +8158,7 @@ ja:
         default: "@con"
       "@gender":
         m: 男性
-        f: メス
+        f: 女性
         "n": 中性
         #Gender of this key translated in this locale (@m for masculine, @f for feminine, @n for neuter)
         application: "@n"
