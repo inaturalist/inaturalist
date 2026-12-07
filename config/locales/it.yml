@@ -2107,7 +2107,7 @@ it:
   #Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
   feature_in_the_app: Messi in evidenza nell'app
   #Checkbox label on the site blog post form; checked posts are featured on the website blog
-  feature_on_the_blog: Messi in evidenza sul blog
+  feature_on_the_website: Messi in evidenza sul sito
   feature_this_project_: "Evidenzia questo progetto"
   featured: In evidenza
   #Title for a button or section describing the "featured" status of a project
@@ -7888,6 +7888,23 @@ it:
         coordinates_desc: Devi specificare le coordinate se non tracci i confini o non carichi un file KML.
         map_instruction: Utilizza lo strumento 'poligono' per tracciare i confini del luogo.
     posts:
+      blog_list:
+        #Number of blog posts in a list, e.g. on a blog category or search page
+        count:
+          one: "%{count} post"
+          other: "%{count} post"
+        #Number of blog posts with a tag; %{tag} is the tag, e.g. "12 posts tagged riverweeds"
+        count_tagged:
+          one: "%{count} post taggato %{tag}"
+          other: "%{count} post taggati %{tag}"
+        #Label for the group of category buttons that filter a list of blog posts
+        filter_by_category: Filtra per categoria
+        #Button under a list of blog posts that loads the next page of posts
+        load_more: Carica altri post
+        #Heading above the newest blog posts and their category buttons on the blog home page
+        recent_posts: Post recenti
+        #Label for the blog search input
+        search_label: Cerca post
       formatting_none_help: "No HTML inserito, utilizza solo i tag che hai inserito."
       formatting_simple_help: "Collega automaticamente URL e inserisci interruzioni di riga."
       show_blog:
