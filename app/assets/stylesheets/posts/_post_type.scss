@@ -1,0 +1,31 @@
+@import "breakpoints";
+
+@mixin post-page-title {
+  font-size: 2.75rem;
+  line-height: 1.12;
+  font-weight: 700;
+
+  @media ( max-width: $md-max ) {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+}
+
+@mixin post-section-heading {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 700;
+
+  @media ( max-width: $md-max ) {
+    font-size: 1.625rem;
+  }
+}
+
+@mixin post-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 700;
+}

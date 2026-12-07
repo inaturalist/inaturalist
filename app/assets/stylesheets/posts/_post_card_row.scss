@@ -1,0 +1,40 @@
+@import "breakpoints";
+
+@mixin post-card-row {
+  display: grid;
+  grid-template-columns: 120px minmax( 0, 1fr );
+  align-content: center;
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 4px;
+  padding: 16px 0;
+
+  .post-card__img {
+    grid-row: 1 / span 3;
+    width: 120px;
+    height: 80px;
+    margin-bottom: 0;
+    border-radius: 10px;
+  }
+
+  .post-card__title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  @media ( max-width: $md-max ) {
+    grid-template-columns: 96px minmax( 0, 1fr );
+    align-items: start;
+    column-gap: 14px;
+
+    .post-card__img {
+      width: 96px;
+      height: 64px;
+      border-radius: 8px;
+    }
+
+    .post-card__title {
+      font-size: 1.0625rem;
+    }
+  }
+}

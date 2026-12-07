@@ -1,4 +1,5 @@
-= link_to "#{blog_root}#{site_post_path( post )}", class: "post-card" do
+- variant = local_assigns.fetch( :variant, "grid" )
+= link_to "#{blog_root}#{site_post_path( post )}", class: ["post-card", ( "post-card--list" if variant == "list" )] do
   - if post.cover_image
     = image_tag post.cover_image.file.url( :large ), alt: post.cover_image.alt.to_s, class: "post-card__img", loading: "lazy"
   - else

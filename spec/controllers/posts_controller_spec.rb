@@ -89,6 +89,141 @@ describe PostsController, "site blog index" do
   end
 end
 
+describe PostsController, "blog index json" do
+  let( :site ) { Site.default }
+  let( :category ) { BlogCategory.make!( site: site ) }
+
+  def json
+    JSON.parse( response.body )
+  end
+
+  it "filters by category slug" do
+    in_category = Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    Post.make!( parent: site, published_at: 1.hour.ago )
+    get :index, format: :json, params: { category: category.slug }
+    expect( json.map {| p | p["id"] } ).to eq [in_category.id]
+  end
+
+  it "returns every post for the all category" do
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    Post.make!( parent: site, published_at: 1.hour.ago )
+    get :index, format: :json, params: { category: "all" }
+    expect( json.length ).to eq 2
+  end
+
+  it "pages with per_page and reports the total" do
+    3.times {| i | Post.make!( parent: site, published_at: i.hours.ago ) }
+    get :index, format: :json, params: { per_page: 2, page: 2 }
+    expect( json.length ).to eq 1
+    expect( response.headers["X-Total-Entries"].to_i ).to eq 3
+  end
+
+  it "includes the category and cover" do
+    post = Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    cover = PostImage.make!( post: post, user: post.user, alt: "A heron" )
+    post.update!( cover_image: cover )
+    get :index, format: :json
+    expect( json[0]["blog_category"] ).to include( "label" => category.label, "slug" => category.slug )
+    expect( json[0]["cover_image_url"] ).to be_present
+    expect( json[0]["cover_image_alt"] ).to eq "A heron"
+  end
+
+  it "includes the post path" do
+    post = Post.make!( parent: site, published_at: 1.hour.ago )
+    get :index, format: :json
+    expect( json[0]["path"] ).to eq site_post_path( post )
+  end
+
+  it "omits the body with skip_body" do
+    Post.make!( parent: site, published_at: 1.hour.ago, body: "A heron" )
+    get :index, format: :json, params: { skip_body: true }
+    expect( json[0] ).not_to have_key( "body" )
+  end
+
+  it "includes the formatted body by default" do
+    Post.make!( parent: site, published_at: 1.hour.ago, body: "A heron" )
+    get :index, format: :json
+    expect( json[0]["body"] ).to include "A heron"
+  end
+
+  it "keeps the fields existing callers read" do
+    post = Post.make!( parent: site, published_at: 1.hour.ago )
+    get :index, format: :json
+    expect( json[0] ).to include( "id" => post.id, "title" => post.title )
+    expect( json[0]["published_at"] ).to be_present
+    expect( json[0]["user"] ).to include( "id" => post.user.id, "login" => post.user.login )
+    expect( json[0]["user"] ).to have_key( "user_icon_url" )
+    expect( json[0]["parent"] ).to include( "id" => site.id, "name" => site.name )
+  end
+end
+
+describe PostsController, "blog index html" do
+  render_views
+  let( :site ) { Site.default }
+
+  def html
+    Nokogiri::HTML( response.body )
+  end
+
+  it "renders the blog list shell when blog_v2 is on" do
+    Flipper.enable( :blog_v2 )
+    post = Post.make!( parent: site, published_at: 1.hour.ago )
+    get :index
+    expect( response ).to render_template( :blog_index )
+    expect( html.at_css( "#BlogPostList a.post-card[href$='#{site_post_path( post )}']" ) ).not_to be_nil
+    expect( html.at_css( "a[href$='#{archives_site_posts_path}']" ) ).not_to be_nil
+  end
+
+  it "ignores the page and category params" do
+    Flipper.enable( :blog_v2 )
+    category = BlogCategory.make!( site: site )
+    newest = Post.make!( parent: site, published_at: 1.minute.ago )
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    get :index, params: { page: 2, category: category.slug, per_page: 1 }
+    expect( assigns( :posts ).first ).to eq newest
+    expect( assigns( :posts ).size ).to eq 2
+    expect( assigns( :blog_payload )[:perPage] ).to eq PostsController::BLOG_PER_PAGE
+  end
+
+  it "leaves the body out of the page payload" do
+    Flipper.enable( :blog_v2 )
+    Post.make!( parent: site, published_at: 1.hour.ago )
+    get :index
+    expect( assigns( :blog_payload )[:posts].first ).not_to have_key( "body" )
+  end
+
+  it "only lists categories with published posts" do
+    Flipper.enable( :blog_v2 )
+    used = BlogCategory.make!( site: site )
+    BlogCategory.make!( site: site )
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: used )
+    get :index
+    expect( assigns( :blog_categories ) ).to eq [used]
+  end
+
+  it "leaves out categories whose only published posts are spam" do
+    Flipper.enable( :blog_v2 )
+    spam_only = BlogCategory.make!( site: site )
+    spam = Post.make!( parent: site, published_at: 1.hour.ago, blog_category: spam_only )
+    Flag.make!( flaggable: spam, flag: Flag::SPAM )
+    get :index
+    expect( assigns( :blog_categories ) ).not_to include spam_only
+  end
+
+  it "keeps the old index when blog_v2 is off" do
+    get :index
+    expect( response ).to render_template( :index )
+    expect( response ).not_to render_template( :blog_index )
+  end
+
+  it "keeps the old index for a journal when blog_v2 is on" do
+    Flipper.enable( :blog_v2 )
+    user = User.make!
+    get :index, params: { login: user.login }
+    expect( response ).not_to render_template( :blog_index )
+  end
+end
+
 describe PostsController, "create" do
   let( :site_only_values ) do
     { featured_at: Time.now, mobile_featured_at: Time.now, blog_category_id: BlogCategory.make!.id }
