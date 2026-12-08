@@ -262,7 +262,7 @@ shared_examples_for "a PostsController" do
         it "includes tag_list, category, locale and mobile_featured_at" do
           json = json_for( action, blog_post )
           expect( json["tag_list"] ).to match_array %w(frogs toads)
-          expect( json["category"] ).to eq( { "id" => category.id, "slug" => category.slug, "label" => "Frogs" } )
+          expect( json["blog_category"] ).to eq( { "id" => category.id, "slug" => category.slug, "label" => "Frogs" } )
           expect( json["locale"] ).to eq "es"
           expect( Time.parse( json["mobile_featured_at"] ).to_i ).to eq blog_post.mobile_featured_at.to_i
         end
@@ -270,7 +270,7 @@ shared_examples_for "a PostsController" do
         it "has nil cover and category and no tags when the post has none" do
           json = json_for( action, plain_post )
           expect( json["cover_image"] ).to be_nil
-          expect( json["category"] ).to be_nil
+          expect( json["blog_category"] ).to be_nil
           expect( json["tag_list"] ).to eq []
         end
 

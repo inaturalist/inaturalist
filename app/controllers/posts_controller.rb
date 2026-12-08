@@ -65,7 +65,7 @@ class PostsController < ApplicationController
       format.atom
       format.json do
         Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
-        render json: posts_json( @posts )
+        render json: posts_json( @posts, skip_body: params[:skip_body].yesish? )
       end
     end
   end
@@ -318,12 +318,29 @@ class PostsController < ApplicationController
 
   private
 
+  def render_blog_index
+    @responsive = true
+    @no_bootstrap = true
+    @posts = @posts.page( 1 ).per_page( BLOG_PER_PAGE )
+    @blog_categories = @parent.blog_categories.
+      where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
+      order( :position, :label )
+    Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
+    @blog_payload = {
+      posts: posts_json( @posts, skip_body: true ),
+      categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
+      totalEntries: @posts.total_entries,
+      perPage: @posts.per_page
+    }
+    render :blog_index
+  end
+
   # Lists should preload Post::POSTS_JSON_PRELOADS first
-  def posts_json( posts )
+  def posts_json( posts, skip_body: false )
     posts_by_id = posts.index_by( &:id )
     # acts-as-taggable-on makes tag_list an attribute, which as_json would load
-    # with 2 queries per post; tags replaces it
-    posts.as_json( except: [:tag_list], include: {
+    # with 2 queries per post; it's rebuilt from the preloaded tags below
+    posts.as_json( except: skip_body ? [:tag_list, :body] : [:tag_list], include: {
       user: {
         only: [:id, :login],
         methods: [:user_icon_url, :medium_user_icon_url]
@@ -331,9 +348,18 @@ class PostsController < ApplicationController
       parent: {
         only: [:id, :title, :name],
         methods: [:icon_url]
-      }
+      },
+      blog_category: { only: [:id, :label, :slug] }
     } ).each do | post_json |
       ar_post = posts_by_id[post_json["id"].to_i]
+      post_json["cover_image"] = ar_post.cover_image&.cover_json
+      post_json["cover_image_url"] = ar_post.cover_image&.file&.url( :large )
+      post_json["cover_image_alt"] = ar_post.cover_image&.alt
+      post_json["tag_list"] = ar_post.tags.map( &:name )
+      post_json["link"] = post_link( ar_post )
+      post_json["path"] = site_post_path( ar_post ) if ar_post.parent_type == "Site"
+      next if skip_body
+
       post_json["body"] = helpers.formatted_user_text(
         post_json["body"],
         scrubber: PostScrubber.new(
@@ -342,10 +368,6 @@ class PostsController < ApplicationController
         ),
         skip_simple_format: ( ar_post.preferred_formatting == Post::FORMATTING_NONE )
       )
-      post_json["cover_image"] = ar_post.cover_image&.cover_json
-      post_json["tag_list"] = ar_post.tags.map( &:name )
-      post_json["category"] = ar_post.blog_category&.slice( :id, :slug, :label )
-      post_json["link"] = post_link( ar_post )
     end
   end
 
