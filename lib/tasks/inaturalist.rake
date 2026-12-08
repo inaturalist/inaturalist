@@ -353,6 +353,7 @@ namespace :inaturalist do
       "copyright",
       "data_quality",
       "date.formats.month_day_year",
+      "date.formats.short_with_year",
       "date_added",
       "date_format.month",
       "date_observed",

@@ -112,6 +112,10 @@ const config = {
       import: "./users/subnav/webpack-entry",
       dependOn: ["react-main"]
     },
+    "posts-blog": {
+      import: "./posts/webpack-entry",
+      dependOn: ["react-main"]
+    },
     "users-confirmation-banner": {
       import: "./users/confirmation_banner/webpack-entry",
       dependOn: ["react-main"]
