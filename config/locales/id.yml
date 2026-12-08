@@ -2044,6 +2044,8 @@ id:
   feature_flags_your_variant: "Varian Anda untuk %{experiment}:"
   #Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
   feature_in_the_app: Tampilkan di aplikasi
+  #Checkbox label on the site blog post form; checked posts are featured on the website blog
+  feature_on_the_website: Fitur di situs web
   feature_this_project_: "Pamerkan Proyek Ini"
   featured: Sorotan
   #Title for a button or section describing the "featured" status of a project
@@ -7800,6 +7802,21 @@ id:
         coordinates_desc: Anda harus menentukan koordinat jika Anda tidak menggambar batas atau mengunggah KML.
         map_instruction: Gunakan alat poligon untuk menggambar batas tempat.
     posts:
+      blog_list:
+        #Number of blog posts in a list, e.g. on a blog category or search page
+        count:
+          other: "%{count} postingan"
+        #Number of blog posts with a tag; %{tag} is the tag, e.g. "12 posts tagged riverweeds"
+        count_tagged:
+          other: "%{count} postingan yang diberi tag %{tag}"
+        #Label for the group of category buttons that filter a list of blog posts
+        filter_by_category: Saring berdasarkan kategori
+        #Button under a list of blog posts that loads the next page of posts
+        load_more: Muat lebih banyak postingan
+        #Heading above the newest blog posts and their category buttons on the blog home page
+        recent_posts: Postingan terbaru
+        #Label for the blog search input
+        search_label: Cari postingan
       formatting_none_help: "Tidak ada HTML yang dimasukkan, hanya menggunakan label yang Anda masukkan."
       formatting_simple_help: "Menghubungkan URL dan memasukkan jeda baris secara otomatis."
       show_blog:
