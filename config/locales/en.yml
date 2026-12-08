@@ -8941,6 +8941,41 @@ en:
         search_label: Search posts
       formatting_none_help: "No HTML inserted, just uses the tags you enter."
       formatting_simple_help: "Automatically link URLs and insert line breaks."
+      images_panel:
+        # Label for the text that describes an image to people who can't see it, on the blog post form
+        alt_text: Alt text
+        # Label for an image's caption on the blog post form
+        caption: Caption
+        # Help text under an image's fields on the blog post form; <em> is an HTML tag, don't translate it
+        caption_hint: Use <em> in the caption for scientific names.
+        # Button that copies the uploaded images' details to paste into Claude; Claude is a product name
+        copy_for_claude: Copy for Claude
+        # Button that copies the HTML for an image on the blog post form
+        copy_snippet: Copy snippet
+        # Marks the image chosen as the blog post's cover image
+        cover: Cover
+        # Help text for the cover image's alt text on the blog post form
+        cover_alt_hint: A post with a cover image needs alt text to be published.
+        # Label for an image's photo credit on the blog post form, e.g. "Photo © name"
+        credit: Credit
+        # Instructions in the image upload area of the blog post form; %{megabytes} is a number
+        drop_hint: Drop images here or choose files. JPEG, PNG, GIF or WebP, up to %{megabytes} MB each.
+        # Number of an uploaded image on the blog post form, e.g. "Image 2"
+        image_number: Image %{number}
+        # Button that puts an image's HTML into the post body where the text cursor is
+        insert_at_cursor: Insert at cursor
+        # Button that stops using an image as the blog post's cover image
+        remove_cover: Remove cover
+        # Shown on the blog post form when the post uses simple formatting; %{formatting} is the option to choose
+        simple_formatting_hint: Image snippets are HTML and work best with formatting set to "%{formatting}".
+        # Heading of the image upload section of the blog post form
+        title: Images
+        # Error for a chosen file that can't be uploaded to a blog post
+        unsupported_file_type: Only JPEG, PNG, GIF and WebP images can be uploaded.
+        # Shown beside an image on the blog post form while it uploads
+        uploading: "Uploading..."
+        # Button that makes an image the blog post's cover image
+        use_as_cover: Use as cover
       show_blog:
         # Label above the comment box under a blog post
         add_a_comment: Add a comment
