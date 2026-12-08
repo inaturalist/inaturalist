@@ -98,14 +98,20 @@ const ImageRow = ( {
           { I18n.t( "views.posts.images_panel.caption_hint" ) }
           { isCover && ` ${I18n.t( "views.posts.images_panel.cover_alt_hint" )}` }
         </p>
-        { isCover && coverSave.state === "saving" && (
-          <span className="post-images-panel__status">{ I18n.t( "saving" ) }</span>
-        ) }
-        { isCover && coverSave.state === "saved" && (
-          <span className="post-images-panel__status">{ I18n.t( "saved" ) }</span>
-        ) }
-        { isCover && coverSave.state === "error" && (
-          <span role="alert" className="post-images-panel__error">{ coverSave.message }</span>
+        { /* Always there on the cover, so the form doesn't move when a field
+          is saved on blur: a click on Publish that moved it would be lost */ }
+        { isCover && (
+          <div className="post-images-panel__cover-save">
+            { coverSave.state === "saving" && (
+              <span className="post-images-panel__status">{ I18n.t( "saving" ) }</span>
+            ) }
+            { coverSave.state === "saved" && (
+              <span className="post-images-panel__status">{ I18n.t( "saved" ) }</span>
+            ) }
+            { coverSave.state === "error" && (
+              <span role="alert" className="post-images-panel__error">{ coverSave.message }</span>
+            ) }
+          </div>
         ) }
       </div>
       <div className="post-images-panel__actions">

@@ -105,6 +105,12 @@
     gap: 4px;
   }
 
+  // Keeps its height while empty: see ImageRow
+  &__cover-save {
+    min-height: 18px;
+    line-height: 18px;
+  }
+
   &__status {
     font-size: 12px;
     color: #777;
