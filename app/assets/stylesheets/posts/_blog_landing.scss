@@ -118,8 +118,10 @@
   }
 
   .post-card__title {
-    font-size: 2.375rem;
-    line-height: 1.2;
+    @media ( min-width: $md ) {
+      font-size: 2.375rem;
+      line-height: 1.2;
+    }
   }
 
   .post-card__date {
