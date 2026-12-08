@@ -914,6 +914,45 @@ describe PostsController, "post form formatting" do
   end
 end
 
+describe PostsController, "post form buttons" do
+  render_views
+  let( :user ) { User.make! }
+
+  before { sign_in user }
+
+  def buttons
+    Nokogiri::HTML( response.body ).css( "form.post_form input[type='submit']" ).map {| button | button["value"] }
+  end
+
+  it "still offers to publish a new post that couldn't be published" do
+    post :create, params: {
+      commit: I18n.t( :publish ),
+      post: { title: "", body: "A heron", parent_type: "User", parent_id: user.id }
+    }
+    expect( Post.count ).to eq 0
+    expect( buttons ).to eq [I18n.t( :save_draft ), I18n.t( :publish )]
+  end
+
+  it "still offers to publish a draft that couldn't be published" do
+    draft = Post.make!( :draft, user: user, parent: user )
+    put :update, params: { id: draft.id, commit: I18n.t( :publish ), post: { title: "" } }
+    expect( draft.reload.published_at ).to be_nil
+    expect( buttons.first( 2 ) ).to eq [I18n.t( :save_draft ), I18n.t( :publish )]
+  end
+
+  it "still offers to unpublish a published post that couldn't be unpublished" do
+    published = Post.make!( user: user, parent: user )
+    put :update, params: { id: published.id, commit: I18n.t( :unpublish ), post: { title: "" } }
+    expect( published.reload.published_at ).not_to be_nil
+    expect( buttons.first( 2 ) ).to eq [I18n.t( :save ), I18n.t( :unpublish )]
+  end
+
+  it "offers to unpublish a published post" do
+    get :edit, params: { id: Post.make!( user: user, parent: user ).id }
+    expect( buttons.first( 2 ) ).to eq [I18n.t( :save ), I18n.t( :unpublish )]
+  end
+end
+
 describe PostsController, "for projects" do
   let( :project ) { Project.make! }
   describe "edit" do

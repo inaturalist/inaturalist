@@ -59,7 +59,7 @@
       = f.hidden_field :parent_id
       = f.hidden_field :parent_type
       .actions
-        - if post.published_at
+        - if post.published_at_in_database
           = f.submit t(:save), :id => 'post_save', :class => 'btn btn-primary'
           = f.submit t(:unpublish), :class => 'btn btn-default'
         - else
