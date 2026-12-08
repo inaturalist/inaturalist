@@ -251,6 +251,14 @@ describe PostsController, "blog index html" do
     end
   end
 
+  it "links to the archive when every post is a featured story" do
+    Flipper.enable( :blog_v2 )
+    3.times {| i | Post.make!( parent: site, published_at: i.hours.ago ) }
+    get :index
+    expect( html.at_css( "#BlogPostList" ) ).to be_nil
+    expect( html.at_css( "a[href$='#{archives_site_posts_path}']" ) ).not_to be_nil
+  end
+
   it "says there are no posts instead of listing them" do
     Flipper.enable( :blog_v2 )
     get :index

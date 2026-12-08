@@ -51,6 +51,9 @@ const BlogPostList = ( {
   const searchedQuery = useRef( q );
   const focusIndex = useRef<number | null>( null );
   const listRef = useRef<HTMLUListElement>( null );
+  const unfilteredOnly = ( slug: string, search: string ) => (
+    slug === "all" && !search ? exclude : undefined
+  );
   const {
     posts, total, loading, error, filter, loadMore
   } = useBlogPosts( {
@@ -77,7 +80,10 @@ const BlogPostList = ( {
       if ( query === searchedQuery.current ) return;
       searchedQuery.current = query;
       filter( {
-        category: selectedCategory, q: query, tag, exclude
+        category: selectedCategory,
+        q: query,
+        tag,
+        exclude: unfilteredOnly( selectedCategory, query )
       } );
       if ( syncUrl === "search" ) replaceUrl( searchPath( query, tag ) );
     }, SEARCH_DELAY_MS );
@@ -87,7 +93,10 @@ const BlogPostList = ( {
   const pickCategory = ( slug: string ) => {
     setSelectedCategory( slug );
     filter( {
-      category: slug, q: searchedQuery.current, tag, exclude
+      category: slug,
+      q: searchedQuery.current,
+      tag,
+      exclude: unfilteredOnly( slug, searchedQuery.current )
     } );
     if ( syncUrl === "category" ) replaceUrl( `/blog/category/${slug}` );
   };

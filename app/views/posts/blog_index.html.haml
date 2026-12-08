@@ -38,8 +38,9 @@
           %ul.post-list.post-list--grid
             - @posts.each do | post |
               %li= render "posts/post_card", post: post, blog_root: ""
-      = link_to t( "views.posts.show_blog.view_blog_archive" ), archives_site_posts_path,
-        class: "post-list-page__archive"
+  - if @hero
+    = link_to t( "views.posts.show_blog.view_blog_archive" ), archives_site_posts_path,
+      class: "post-list-page__archive"
   - if @site == Site.default
     %section.blog-newsletter{ "aria-labelledby": "blog-newsletter-heading" }
       %h2#blog-newsletter-heading= t( "views.posts.blog_index.newsletter_heading" )

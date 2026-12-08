@@ -1,8 +1,6 @@
 @import "breakpoints";
 @import "colors";
 
-$blog-newsletter-green: #f1f5e8;
-
 .blog-landing {
   display: flex;
   flex-direction: column;
@@ -156,7 +154,7 @@ $blog-newsletter-green: #f1f5e8;
   padding: 48px 56px;
   font-size: 1rem;
   text-align: center;
-  background: $blog-newsletter-green;
+  background: #f1f5e8;
   border-radius: 16px;
 
   h2 {
