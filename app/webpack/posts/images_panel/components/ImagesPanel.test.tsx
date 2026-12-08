@@ -140,20 +140,31 @@ describe( "ImagesPanel", ( ) => {
   } );
 
   describe( "uploading", ( ) => {
-    it( "uploads each chosen file and lists it when it's done", async ( ) => {
+    it( "uploads the chosen files one at a time and lists each when it's done", async ( ) => {
       const first = deferred<PostImage>( );
       upload.mockImplementationOnce( ( ) => first.promise );
       upload.mockImplementationOnce( ( ) => Promise.resolve( postImage( 202 ) ) );
       const { panelImageIds } = renderPanel( );
       await userEvent.upload( fileInput( ), [jpeg( "one.jpg" ), jpeg( "two.jpg" )] );
-      expect( upload ).toHaveBeenCalledTimes( 2 );
       expect( within( rows( )[0] ).getByText( `${T}.uploading` ) ).toBeInTheDocument( );
       expect( within( rows( )[0] ).getByText( "one.jpg" ) ).toBeInTheDocument( );
-      await waitFor( ( ) => expect( panelImageIds( ) ).toEqual( ["202"] ) );
+      expect( within( rows( )[1] ).getByText( "two.jpg" ) ).toBeInTheDocument( );
+      // One at a time, so the server numbers the images in the order chosen
+      // and the list keeps that order when the form is shown again
+      expect( upload ).toHaveBeenCalledTimes( 1 );
       first.resolve( postImage( 201 ) );
       await waitFor( ( ) => expect( panelImageIds( ) ).toEqual( ["201", "202"] ) );
+      expect( upload ).toHaveBeenCalledTimes( 2 );
       expect( within( rows( )[0] ).getByRole( "img" ) )
         .toHaveAttribute( "src", "https://static.inaturalist.org/post_images/201/small.jpg" );
+    } );
+
+    it( "carries on with the next file when an upload fails", async ( ) => {
+      upload.mockImplementationOnce( ( ) => Promise.reject( new Error( "Nope" ) ) );
+      upload.mockImplementationOnce( ( ) => Promise.resolve( postImage( 202 ) ) );
+      const { panelImageIds } = renderPanel( );
+      await userEvent.upload( fileInput( ), [jpeg( "one.jpg" ), jpeg( "two.jpg" )] );
+      await waitFor( ( ) => expect( panelImageIds( ) ).toEqual( ["202"] ) );
     } );
 
     it( "uploads dropped files", async ( ) => {
@@ -240,10 +251,11 @@ describe( "ImagesPanel", ( ) => {
     } );
 
     it( "copies every uploaded image for Claude as JSON, skipping unfinished uploads", async ( ) => {
-      upload.mockImplementationOnce( ( ) => new Promise( ( ) => {} ) );
       upload.mockImplementationOnce( ( ) => Promise.reject( new Error( "Nope" ) ) );
+      upload.mockImplementationOnce( ( ) => new Promise( ( ) => {} ) );
       renderPanel( { images: [image, postImage( 102 )] } );
-      await userEvent.upload( fileInput( ), [jpeg( "pending.jpg" ), jpeg( "failed.jpg" )] );
+      await userEvent.upload( fileInput( ), [jpeg( "failed.jpg" ), jpeg( "pending.jpg" )] );
+      await waitFor( ( ) => expect( upload ).toHaveBeenCalledTimes( 2 ) );
       await describeImage( rows( )[0] );
       await userEvent.click( button( `${T}.copy_for_claude` ) );
       const copied = JSON.parse( writeText.mock.calls[0][0] );

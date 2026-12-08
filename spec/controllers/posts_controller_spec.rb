@@ -713,6 +713,140 @@ describe PostsController, "post form blog fields" do
   end
 end
 
+describe PostsController, "post form images panel" do
+  render_views
+  let( :site ) { Site.default }
+  let( :editor ) { SiteAdmin.make!( site: site ).user }
+
+  before { sign_in editor }
+
+  def panel
+    Nokogiri::HTML( response.body ).at_css( "form.post_form #PostImagesPanel" )
+  end
+
+  def panel_payload
+    JSON.parse( panel["data-payload"] )
+  end
+
+  def panel_image_ids
+    panel_payload["images"].map {| image | image["id"] }
+  end
+
+  it "is on a new default site post, with its script and styles" do
+    get :new, params: { inat_site_id: site.id }
+    expect( panel_payload ).to eq( "images" => [], "coverImageId" => nil )
+    expect( response.body ).to include "posts-images-panel-webpack"
+    expect( response.body ).to match %r{posts/images_panel[^"]*\.css}
+  end
+
+  it "lists a default site post's images and its cover" do
+    p = Post.make!( parent: site )
+    cover = PostImage.make!( post: p, alt: "A heron" )
+    body_image = PostImage.make!( post: p )
+    p.update!( cover_image: cover )
+    get :edit, params: { id: p.id }
+    expect( panel_image_ids ).to eq [cover.id, body_image.id]
+    expect( panel_payload["coverImageId"] ).to eq cover.id
+    expect( panel_payload["images"].first ).to include( "alt" => "A heron", "claimed" => true )
+  end
+
+  it "keeps an unsaved cover and the panel's unused uploads on preview" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    cover = PostImage.make!( user: editor, alt: "A heron" )
+    unused = PostImage.make!( user: editor )
+    put :update, params: {
+      id: p.id,
+      commit: I18n.t( :preview ),
+      post: { cover_image_id: cover.id },
+      panel_image_ids: [cover.id, unused.id]
+    }
+    expect( panel_image_ids ).to eq [cover.id, unused.id]
+    expect( panel_payload["coverImageId"] ).to eq cover.id
+    expect( p.reload.cover_image_id ).to be_nil
+  end
+
+  it "won't publish with a cover that has no alt text, and keeps the cover on the form" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    cover = PostImage.make!( user: editor )
+    put :update, params: { id: p.id, commit: I18n.t( :publish ), post: { cover_image_id: cover.id } }
+    expect( p.reload.published_at ).to be_nil
+    expect( response.body ).to include(
+      I18n.t( "activerecord.errors.models.post.attributes.cover_image.needs_alt_text_to_publish" )
+    )
+    expect( panel_payload["coverImageId"] ).to eq cover.id
+  end
+
+  it "saves a draft with a cover that has no alt text" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    cover = PostImage.make!( user: editor )
+    put :update, params: { id: p.id, commit: I18n.t( :save_draft ), post: { cover_image_id: cover.id } }
+    expect( p.reload.cover_image ).to eq cover
+  end
+
+  it "publishes with a cover that has alt text" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    cover = PostImage.make!( user: editor, alt: "A heron" )
+    put :update, params: { id: p.id, commit: I18n.t( :publish ), post: { cover_image_id: cover.id } }
+    p.reload
+    expect( p.published_at ).not_to be_nil
+    expect( p.cover_image ).to eq cover
+  end
+
+  it "keeps the cover and the panel's unused uploads when creating a post fails" do
+    cover = PostImage.make!( user: editor )
+    unused = PostImage.make!( user: editor )
+    post :create, params: {
+      commit: I18n.t( :publish ),
+      post: { title: "Foo", body: "Bar", parent_type: "Site", parent_id: site.id, cover_image_id: cover.id },
+      panel_image_ids: [cover.id, unused.id]
+    }
+    expect( Post.count ).to eq 0
+    expect( panel_image_ids ).to eq [cover.id, unused.id]
+    expect( panel_payload["coverImageId"] ).to eq cover.id
+  end
+
+  it "removes the cover when the form sends a blank cover" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    p.update!( cover_image: PostImage.make!( post: p ) )
+    put :update, params: { id: p.id, post: { cover_image_id: "" } }
+    expect( p.reload.cover_image_id ).to be_nil
+  end
+
+  it "refuses someone else's unclaimed upload as the cover and doesn't show it" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    someone_elses = PostImage.make!( alt: "A heron" )
+    put :update, params: { id: p.id, post: { cover_image_id: someone_elses.id } }
+    expect( p.reload.cover_image_id ).to be_nil
+    expect( panel_payload ).to eq( "images" => [], "coverImageId" => nil )
+  end
+
+  it "isn't on a post for a site other than the default" do
+    other_site = Site.make!
+    sign_in SiteAdmin.make!( site: other_site ).user
+    get :edit, params: { id: Post.make!( parent: other_site ).id }
+    expect( response ).to be_successful
+    expect( panel ).to be_nil
+    expect( response.body ).not_to include "posts-images-panel-webpack"
+  end
+
+  it "isn't on a journal post" do
+    user = User.make!
+    sign_in user
+    get :edit, params: { id: Post.make!( parent: user, user: user ).id, login: user.login }
+    expect( response ).to be_successful
+    expect( panel ).to be_nil
+  end
+
+  it "isn't on a project post" do
+    user = make_user_with_privilege( UserPrivilege::ORGANIZER )
+    project = Project.make!( user: user )
+    sign_in user
+    get :edit, params: { id: Post.make!( parent: project, user: user ).id, project_id: project.id }
+    expect( response ).to be_successful
+    expect( panel ).to be_nil
+  end
+end
+
 describe PostsController, "post form formatting" do
   render_views
 

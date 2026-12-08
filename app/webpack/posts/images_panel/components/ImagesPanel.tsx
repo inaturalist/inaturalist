@@ -72,6 +72,9 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
   const submitAnyway = useRef( false );
   const bodyFocused = useRef( false );
   const uploadCount = useRef( 0 );
+  // Uploads run one at a time so the server numbers the images in the order
+  // they were chosen, which is the order it lists them in afterwards
+  const uploads = useRef<Promise<void>>( Promise.resolve( ) );
   const fileInput = useRef<HTMLInputElement>( null );
 
   const body = ( ) => form?.querySelector<HTMLTextAreaElement>( "textarea[name='post[body]']" ) || null;
@@ -159,7 +162,7 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
           error: I18n.t( "uploader.errors.file_too_big", { megabytes: MAX_MEGABYTES } )
         };
       }
-      uploadPostImage( file ).then(
+      uploads.current = uploads.current.then( ( ) => uploadPostImage( file ) ).then(
         image => {
           saved.current.set( image.id, savedFieldsOf( image ) );
           updateRow( row.key, { status: "ready", image } );

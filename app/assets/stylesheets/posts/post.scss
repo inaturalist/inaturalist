@@ -333,7 +333,9 @@ $post-column: 720px;
   }
 }
 
-.post-article__content .post-figure__caption {
+// .post-caption and .post-credit are what the post form's images panel writes
+.post-article__content .post-figure__caption,
+.post-article__content .post-caption {
   margin: 0.75rem 0 0;
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -345,7 +347,8 @@ $post-column: 720px;
   }
 }
 
-.post-figure__credit {
+.post-figure__credit,
+.post-credit {
   font-size: inherit;
 }
 
