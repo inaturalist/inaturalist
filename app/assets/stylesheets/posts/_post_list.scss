@@ -75,8 +75,8 @@
   @media ( max-width: $md-max ) and ( pointer: coarse ) {
     flex-wrap: nowrap;
     gap: 8px;
-    margin: 0 -16px;
-    padding: 0 16px;
+    margin: 0 (-$post-gutter-mobile);
+    padding: 0 $post-gutter-mobile;
     overflow-x: auto;
     scrollbar-width: none;
     mask-image: linear-gradient( to right, black calc( 100% - var( --post-list-chips-fade ) ), transparent calc( 100% - var( --post-list-chips-fade ) / 4 ) );
@@ -105,11 +105,6 @@
     color: white;
     background: $inat-green-text;
     border-color: $inat-green-text;
-  }
-
-  &:focus-visible {
-    outline: 3px solid $inat-green-accessible;
-    outline-offset: 2px;
   }
 
   @media ( max-width: $md-max ) {
@@ -147,8 +142,7 @@
   }
 
   // .post-list-toggle clips overflow, so an outset ring would be cut off
-  &:focus-visible {
-    outline: 3px solid $inat-green-accessible;
+  .post-list-toggle &:focus-visible {
     outline-offset: -3px;
   }
 
@@ -242,17 +236,7 @@
 }
 
 .post-list-island:not( .post-list-island--page ) .post-list--grid {
-  @media ( max-width: $md-max ) {
-    display: block;
-
-    > li {
-      border-bottom: 1px solid var(--inat-light-gray);
-    }
-
-    .post-card {
-      @include post-card-row;
-    }
-  }
+  @include post-card-rows-on-mobile;
 }
 
 .post-list-results {

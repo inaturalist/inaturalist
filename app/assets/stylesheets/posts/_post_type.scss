@@ -1,4 +1,27 @@
 @import "breakpoints";
+@import "colors";
+
+$post-gutter: 24px;
+$post-gutter-mobile: 16px;
+
+@mixin post-full-bleed {
+  width: calc( 100% + #{2 * $post-gutter-mobile} );
+  max-width: none;
+  margin-right: -$post-gutter-mobile;
+  margin-left: -$post-gutter-mobile;
+}
+
+@mixin post-eyebrow( $size, $mobile-size ) {
+  font-size: $size;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $inat-green-text;
+
+  @media ( max-width: $md-max ) {
+    font-size: $mobile-size;
+  }
+}
 
 @mixin post-page-title {
   font-size: 2.75rem;

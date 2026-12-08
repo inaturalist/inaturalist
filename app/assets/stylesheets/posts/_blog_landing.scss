@@ -1,5 +1,6 @@
 @import "breakpoints";
 @import "colors";
+@import "post_type";
 
 .blog-landing {
   display: flex;
@@ -31,15 +32,9 @@
 }
 
 .blog-landing__title {
+  @include post-page-title;
   min-width: 0;
   margin: 0;
-  font-size: 2.75rem;
-  line-height: 1.1;
-  font-weight: 700;
-
-  @media ( max-width: $md-max ) {
-    font-size: 2rem;
-  }
 }
 
 .blog-landing__wordmark {
@@ -64,10 +59,12 @@
     gap: 32px;
 
     .post-card__img {
-      width: calc( 100% + 32px );
-      max-width: none;
-      margin: 0 -16px 6px;
+      @include post-full-bleed;
       border-radius: 0;
+    }
+
+    .post-card__category {
+      font-size: 0.75rem;
     }
 
     .post-card__title {
@@ -107,40 +104,24 @@
 }
 
 .post-card--hero {
-  gap: 10px;
-
-  .post-card__img {
-    border-radius: 16px;
-  }
-
-  .post-card__category {
-    font-size: 1rem;
-  }
-
-  .post-card__title {
-    @media ( min-width: $md ) {
-      font-size: 2.375rem;
-      line-height: 1.2;
-    }
-  }
-
-  .post-card__date {
-    font-size: 1.0625rem;
-  }
-
-  @media ( max-width: $md-max ) {
-    gap: 8px;
+  @media ( min-width: $md ) {
+    gap: 10px;
 
     .post-card__img {
-      border-radius: 0;
+      border-radius: 16px;
     }
 
     .post-card__category {
-      font-size: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .post-card__title {
+      font-size: 2.375rem;
+      line-height: 1.2;
     }
 
     .post-card__date {
-      font-size: 0.8125rem;
+      font-size: 1.0625rem;
     }
   }
 }

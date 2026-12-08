@@ -1,6 +1,7 @@
 @import "breakpoints";
 @import "colors";
 @import "post_card_row";
+@import "post_type";
 
 .post-card {
   display: flex;
@@ -28,15 +29,7 @@
 }
 
 .post-card__category {
-  font-size: 0.8125rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: $inat-green-text;
-
-  @media ( max-width: $md-max ) {
-    font-size: 0.6875rem;
-  }
+  @include post-eyebrow( 0.8125rem, 0.6875rem );
 }
 
 .post-card__title {
