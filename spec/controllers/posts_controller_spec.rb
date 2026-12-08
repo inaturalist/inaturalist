@@ -1225,6 +1225,22 @@ describe PostsController, "show for a blog post" do
       expect( html.at_css( ".post-article__hero figcaption" ).text.squish ).to eq "Photo © seastarya"
     end
 
+    it "keeps emphasis in the caption, as the post form's images panel allows it" do
+      add_cover( blog_post, caption: "Riverweed (<em>Marathrum</em>)", attribution: "Photo © seastarya" )
+      show
+      caption = html.at_css( ".post-article__hero figcaption" )
+      expect( caption.css( "em" ).map( &:text ) ).to eq ["Marathrum"]
+      expect( caption.text.squish ).to eq "Riverweed (Marathrum). Photo © seastarya"
+    end
+
+    it "keeps no other HTML from the caption" do
+      add_cover( blog_post, caption: "<em onclick=\"x()\">Marathrum</em> <a href=\"/x\">link</a><script>x()</script>" )
+      show
+      caption = html.at_css( ".post-article__hero figcaption" )
+      expect( caption.css( "*" ).map( &:name ) ).to eq ["em"]
+      expect( caption.at_css( "em" ).attributes ).to be_empty
+    end
+
     it "has no caption when caption and attribution are empty" do
       add_cover( blog_post )
       show
