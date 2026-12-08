@@ -37,15 +37,11 @@ class PostsController < ApplicationController
     per_page = params[:per_page].to_i
     per_page = 10 if per_page <= 0
     per_page = 200 if per_page > 200
-    @posts = scope.not_flagged_as_spam.published.page( params[:page] ).
-      per_page( per_page ).order( "published_at DESC" )
-
-    if !params[:newer_than].blank? && ( newer_than_post = Post.find_by_id( params[:newer_than] ) )
-      @posts = @posts.where( "posts.published_at > ?", newer_than_post.published_at )
+    @posts = scope.not_flagged_as_spam.published
+    if ActiveModel::Type::Boolean.new.cast( params[:mobile_featured] )
+      @posts = @posts.mobile_featured
     end
-    if !params[:older_than].blank? && ( older_than_post = Post.find_by_id( params[:older_than] ) )
-      @posts = @posts.where( "posts.published_at < ?", older_than_post.published_at )
-    end
+    @posts = @posts.order( "published_at DESC" ).page( params[:page] ).per_page( per_page )
     if @parent.is_a?( Site )
       @posts = @posts.includes( :blog_category, :cover_image )
       if request.format.json? && params[:category].present? && params[:category] != "all"
@@ -62,14 +58,15 @@ class PostsController < ApplicationController
 
     pagination_headers_for( @posts )
 
-    # TODO: Rails 5 - pleary 06/30/21: I removed :site_name_short from methods as Rails 5 throws
-    # an error for missing methods. We should only use methods shared by all post parent classes
     respond_to do | format |
       format.html do
         render_blog_index if @parent.is_a?( Site ) && FeatureFlagging.enabled?( :blog_v2, current_user )
       end
       format.atom
-      format.json { render json: posts_json( @posts, skip_body: params[:skip_body].yesish? ) }
+      format.json do
+        Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
+        render json: posts_json( @posts, skip_body: params[:skip_body].yesish? )
+      end
     end
   end
 
@@ -328,6 +325,7 @@ class PostsController < ApplicationController
     @blog_categories = @parent.blog_categories.
       where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
       order( :position, :label )
+    Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
     @blog_payload = {
       posts: posts_json( @posts, skip_body: true ),
       categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
@@ -337,8 +335,12 @@ class PostsController < ApplicationController
     render :blog_index
   end
 
+  # Lists should preload Post::POSTS_JSON_PRELOADS first
   def posts_json( posts, skip_body: false )
-    json = posts.as_json( except: skip_body ? [:body] : [], include: {
+    posts_by_id = posts.index_by( &:id )
+    # acts-as-taggable-on makes tag_list an attribute, which as_json would load
+    # with 2 queries per post; it's rebuilt from the preloaded tags below
+    posts.as_json( except: skip_body ? [:tag_list, :body] : [:tag_list], include: {
       user: {
         only: [:id, :login],
         methods: [:user_icon_url, :medium_user_icon_url]
@@ -348,16 +350,18 @@ class PostsController < ApplicationController
         methods: [:icon_url]
       },
       blog_category: { only: [:id, :label, :slug] }
-    } )
-    json.each_with_index do | post, i |
-      ar_post = posts.detect {| p | p.id == post["id"].to_i }
-      json[i]["cover_image_url"] = ar_post.cover_image&.file&.url( :large )
-      json[i]["cover_image_alt"] = ar_post.cover_image&.alt
-      json[i]["path"] = site_post_path( ar_post ) if ar_post.parent_type == "Site"
+    } ).each do | post_json |
+      ar_post = posts_by_id[post_json["id"].to_i]
+      post_json["cover_image"] = ar_post.cover_image&.cover_json
+      post_json["cover_image_url"] = ar_post.cover_image&.file&.url( :large )
+      post_json["cover_image_alt"] = ar_post.cover_image&.alt
+      post_json["tag_list"] = ar_post.tags.map( &:name )
+      post_json["link"] = post_link( ar_post )
+      post_json["path"] = site_post_path( ar_post ) if ar_post.parent_type == "Site"
       next if skip_body
 
-      json[i]["body"] = helpers.formatted_user_text(
-        json[i]["body"],
+      post_json["body"] = helpers.formatted_user_text(
+        post_json["body"],
         scrubber: PostScrubber.new(
           tags: Post::ALLOWED_TAGS,
           attributes: Post::ALLOWED_ATTRIBUTES
@@ -365,7 +369,11 @@ class PostsController < ApplicationController
         skip_simple_format: ( ar_post.preferred_formatting == Post::FORMATTING_NONE )
       )
     end
-    json
+  end
+
+  def post_link( post )
+    base = ( post.parent.is_a?( Site ) && post.parent.url.presence ) || root_url
+    UrlHelper.uri_join( base, path_for_post( post ) )
   end
 
   def get_archives( _options = {} )
