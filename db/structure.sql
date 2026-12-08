@@ -12134,14 +12134,6 @@ ALTER TABLE ONLY public.posts
 
 
 --
--- Name: feature_flag_settings fk_rails_e7d0c9b1a0; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.feature_flag_settings
-    ADD CONSTRAINT fk_rails_e7d0c9b1a0 FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE SET NULL;
-
-
---
 -- PostgreSQL database dump complete
 --
 

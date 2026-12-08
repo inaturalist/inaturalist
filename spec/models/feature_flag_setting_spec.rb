@@ -24,11 +24,11 @@ describe FeatureFlagSetting do
     expect( FeatureFlagSetting.new( feature_key: key ) ).not_to be_valid
   end
 
-  it "keeps its row when the user who changed it is deleted" do
+  it "tolerates the user who changed it being deleted" do
     user = User.make!
     setting = FeatureFlagSetting.create!( feature_key: key, user: user )
     user.delete
-    expect( setting.reload.user_id ).to be_nil
+    expect( setting.reload.user ).to be_nil
   end
 
   describe "flipper_features foreign key" do

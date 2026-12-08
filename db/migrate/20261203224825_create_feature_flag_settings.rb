@@ -5,7 +5,6 @@ class CreateFeatureFlagSettings < ActiveRecord::Migration[6.1]
     create_table :feature_flag_settings do | t |
       t.string :feature_key, null: false
       t.string :bucket_by, null: false, default: "user"
-      # Who last changed the setting.
       t.integer :user_id
       t.timestamps
     end
@@ -16,6 +15,5 @@ class CreateFeatureFlagSettings < ActiveRecord::Migration[6.1]
     # Deleting a flag in Flipper UI deletes its setting; Disable only clears flipper_gates.
     add_foreign_key :feature_flag_settings, :flipper_features,
       column: :feature_key, primary_key: :key, on_delete: :cascade
-    add_foreign_key :feature_flag_settings, :users, on_delete: :nullify
   end
 end
