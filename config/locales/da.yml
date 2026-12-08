@@ -2160,6 +2160,8 @@ da:
   feature_flags_your_variant: "Din variant i %{experiment}:"
   #Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
   feature_in_the_app: Fremhævet i appen
+  #Checkbox label on the site blog post form; checked posts are featured on the website blog
+  feature_on_the_website: Fremhæv på webstedet
   feature_this_project_: "Fremhæv dette projekt"
   featured: Udvalgte
   #Title for a button or section describing the "featured" status of a project
@@ -8295,6 +8297,23 @@ da:
         coordinates_desc: Du skal angive koordinater, hvis du ikke tegner et omrids eller uploader KML.
         map_instruction: Brug polygonværktøjet til at markere de ydre grænser.
     posts:
+      blog_list:
+        #Number of blog posts in a list, e.g. on a blog category or search page
+        count:
+          one: "%{count} indlæg"
+          other: "%{count} indlæg"
+        #Number of blog posts with a tag; %{tag} is the tag, e.g. "12 posts tagged riverweeds"
+        count_tagged:
+          one: "%{count} indlæg tagget %{tag}"
+          other: "%{count} Indlæg tagget %{tag}"
+        #Label for the group of category buttons that filter a list of blog posts
+        filter_by_category: Filtrér efter kategori
+        #Button under a list of blog posts that loads the next page of posts
+        load_more: Indlæs flere indlæg
+        #Heading above the newest blog posts and their category buttons on the blog home page
+        recent_posts: Seneste indlæg
+        #Label for the blog search input
+        search_label: Søg efter indlæg
       formatting_none_help: "Ingen HTML indsat, bruger blot de tags, du indtaster."
       formatting_simple_help: "Link automatisk webadresser og indsæt linjeskift."
       show_blog:
