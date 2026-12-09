@@ -67,8 +67,6 @@ describe( "buildSnippet", ( ) => {
   } );
 
   it( "escapes quotes, tags and @ in the alt text", ( ) => {
-    // The server links @mentions without looking at attributes, so a bare @
-    // in the alt text would put a link inside it
     expect( buildSnippet( image, fields( { alt: "Heron by @kueda \"wading\" & it's <big>" } ) ) )
       .toContain( " alt=\"Heron by &#64;kueda &quot;wading&quot; &amp; it&#39;s &lt;big&gt;\" " );
   } );

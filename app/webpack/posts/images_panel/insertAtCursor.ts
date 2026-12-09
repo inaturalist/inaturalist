@@ -4,7 +4,6 @@ interface InsertOptions {
   atEnd?: boolean;
 }
 
-// Inserts text on its own line, replacing any selection
 const insertAtCursor = (
   textarea: HTMLTextAreaElement,
   text: string,

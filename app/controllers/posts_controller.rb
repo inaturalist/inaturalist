@@ -137,8 +137,7 @@ class PostsController < ApplicationController
   end
 
   def new
-    # New blog posts are written as HTML (images panel snippets, Claude), so
-    # they start on "no formatting" unless the request chose one
+    # New blog posts are written as HTML (images panel snippets, Claude)
     if @post.parent.is_a?( Site ) && @post.parent.blog_v2? && params.dig( :post, :preferred_formatting ).blank?
       @post.preferred_formatting = Post::FORMATTING_NONE
     end
@@ -408,9 +407,8 @@ class PostsController < ApplicationController
     true
   end
 
-  # ApplicationController#permit_params permits everything, so
-  # post[post_image_ids] would move other posts' images to this one and delete
-  # the ones left out. Post#sync_post_images is the only way to claim an image.
+  # Every param is permitted, so post[post_image_ids] would move other posts'
+  # images to this one and delete the ones left out
   def remove_post_image_ids_param
     [:post, :trip].each do | key |
       params[key].delete( :post_image_ids ) if params[key].respond_to?( :delete )

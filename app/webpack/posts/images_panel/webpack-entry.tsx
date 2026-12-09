@@ -3,7 +3,6 @@ import { render } from "react-dom";
 import ImagesPanel from "./components/ImagesPanel";
 import { PostImage } from "./types";
 
-// PostsHelper#images_panel_payload
 interface Payload {
   images?: PostImage[];
   coverImageId?: number | null;

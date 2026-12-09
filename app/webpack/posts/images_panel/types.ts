@@ -22,9 +22,7 @@ export interface PostImage {
   claimed?: boolean;
 }
 
-// What the writer types for an image. Saved to the PostImage (credit as
-// attribution) only for the cover, with the post; body images keep theirs in
-// the snippet.
+// credit is saved as the PostImage's attribution
 export interface ImageFields {
   caption: string;
   credit: string;
@@ -38,7 +36,6 @@ export interface DescribedImage {
 
 export type RowStatus = "uploading" | "ready" | "error";
 
-// A line in the panel: an upload in progress, a failed one, or an image
 export interface PanelRow {
   key: string;
   name: string;

@@ -7,7 +7,6 @@ const COPIED_MS = 2000;
 
 interface ImageRowProps {
   row: PanelRow;
-  // The N of a draft's [image N] marker; only uploaded images have one
   number?: number;
   isCover: boolean;
   onChange: ( field: keyof ImageFields, value: string ) => void;

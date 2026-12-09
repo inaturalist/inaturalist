@@ -19,7 +19,6 @@ describe( "copyText", ( ) => {
     expect( writeText ).toHaveBeenCalledWith( "snippet" );
   } );
 
-  // navigator.clipboard only exists on https pages
   it( "copies a selection when there is no clipboard API", async ( ) => {
     let selected = "";
     document.execCommand = jest.fn( ( ) => {

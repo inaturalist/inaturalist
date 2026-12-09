@@ -211,10 +211,8 @@ class Post < ApplicationRecord
     @editor || user
   end
 
-  # The cover image's caption, attribution and alt, saved to it when the post
-  # is saved (the post form's images panel sends them with the form). Not
-  # nested attributes: those take any PostImage column, and go to the previous
-  # cover when they come before cover_image_id in the params.
+  # Not nested attributes: those take any PostImage column, and go to the
+  # previous cover when they come before cover_image_id in the params
   attr_reader :cover_image_fields
 
   def cover_image_fields=( fields )
@@ -222,8 +220,7 @@ class Post < ApplicationRecord
     @cover_image_fields = fields.is_a?( Hash ) ? fields.stringify_keys.slice( *COVER_IMAGE_FIELDS ) : nil
   end
 
-  # Before validation, when every attribute has been assigned, so the fields
-  # go to the cover chosen in the same save and publishing sees the new alt
+  # Before validation, so publishing sees an alt sent in the same save
   def assign_cover_image_fields
     return if cover_image_fields.blank? || cover_image.nil?
 

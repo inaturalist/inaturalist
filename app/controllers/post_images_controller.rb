@@ -39,9 +39,7 @@ class PostImagesController < ApplicationController
     render_404 unless ( @post_image = PostImage.find_by_id( params[:id] ) )
   end
 
-  # The uploader, or anyone who can edit the post that claimed the image.
-  # Unlike ApplicationController#require_owner, admins can't edit other
-  # people's unclaimed images
+  # Not require_owner: that lets admins edit other people's unclaimed images
   def editor_required
     return if @post_image.user_id == current_user.id
     return if @post_image.post&.editable_by?( current_user )

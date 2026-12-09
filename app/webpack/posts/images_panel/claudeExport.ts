@@ -1,8 +1,7 @@
 import buildSnippet, { cleanText } from "./snippet";
 import { DescribedImage } from "./types";
 
-// What "Copy for Claude" puts on the clipboard. A draft's [image N] marker
-// refers to `image`; `html` is the snippet to use for it, as is.
+// A draft's [image N] marker refers to `image`; `html` is the snippet for it
 const claudeExport = ( images: DescribedImage[] ) => JSON.stringify(
   images.map( ( { image, fields }, index ) => ( {
     image: index + 1,

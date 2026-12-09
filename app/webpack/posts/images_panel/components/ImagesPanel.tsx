@@ -29,10 +29,8 @@ const usesSimpleFormatting = ( form: HTMLFormElement | null ) => {
 };
 
 interface ImagesPanelProps {
-  // The post's images and the editor's unclaimed uploads, from the server
   images: PostImage[];
   coverImageId: number | null;
-  // The post form the panel is mounted in
   form: HTMLFormElement | null;
 }
 
@@ -207,8 +205,7 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
         </div>
       ) }
       <input type="hidden" name="post[cover_image_id]" value={coverId === null ? "" : coverId} />
-      { /* Only the cover's caption, credit and alt are stored on the PostImage,
-        which the post saves with itself (Post#cover_image_fields) */ }
+      { /* Only the cover's fields are saved; body images keep theirs in the snippet */ }
       { cover && (
         <>
           <input type="hidden" name="post[cover_image_fields][caption]" value={cover.fields.caption} />

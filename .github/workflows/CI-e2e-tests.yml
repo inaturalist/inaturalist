@@ -38,8 +38,7 @@ jobs:
     - name: Install system dependencies
       run: |
         sudo apt-get -qq update --fix-missing
-        # The same list as the rspec job, so the two can't drift apart: image
-        # uploads need exiftool
+        # The rspec job's list: image uploads need exiftool
         xargs sudo apt-get -yqq install < .github/apt-packages.txt
 
     - name: Use Ruby

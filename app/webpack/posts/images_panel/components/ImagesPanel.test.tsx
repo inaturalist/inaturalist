@@ -39,7 +39,6 @@ const deferred = <T, >( ) => {
   return { promise, resolve, reject };
 };
 
-// The post form the panel is mounted in, as posts/_post_form renders it
 const setUpForm = ( formatting = "none" ) => {
   document.body.innerHTML = `
     <form class="post_form">
@@ -73,7 +72,6 @@ const renderPanel = (
     onSubmit,
     body: form.querySelector( "textarea[name='post[body]']" ) as HTMLTextAreaElement,
     coverInput: ( ) => form.querySelector( "input[name='post[cover_image_id]']" ) as HTMLInputElement,
-    // The cover's caption, credit and alt as the form would send them
     coverFields: ( ) => {
       const data = new FormData( form );
       return ["caption", "attribution", "alt"].map( name => data.get( `post[cover_image_fields][${name}]` ) );
@@ -152,8 +150,6 @@ describe( "ImagesPanel", ( ) => {
       expect( within( rows( )[0] ).getByText( `${T}.uploading` ) ).toBeInTheDocument( );
       expect( within( rows( )[0] ).getByText( "one.jpg" ) ).toBeInTheDocument( );
       expect( within( rows( )[1] ).getByText( "two.jpg" ) ).toBeInTheDocument( );
-      // One at a time, so the server numbers the images in the order chosen
-      // and the list keeps that order when the form is shown again
       expect( upload ).toHaveBeenCalledTimes( 1 );
       first.resolve( postImage( 201 ) );
       await waitFor( ( ) => expect( panelImageIds( ) ).toEqual( ["201", "202"] ) );
