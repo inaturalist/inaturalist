@@ -24,4 +24,5 @@ if opts[:cover]
   )
   post.update!( cover_image: cover )
 end
+Post.elastic_index!( ids: [post.id] )
 post

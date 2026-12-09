@@ -42,9 +42,9 @@
             - compact do
               = render partial: "observations/cached_component", collection: observations
       - if post.tag_list.any?
-        %ul.post-article__tags{ "aria-label": t( :tags ) }
+        %ul.post-pills.post-article__tags{ "aria-label": t( :tags ) }
           - post.tag_list.each do | tag |
-            %li= "##{tag}"
+            %li= link_to "##{tag}", "#{blog_root}#{search_site_posts_path( tag: tag )}", class: "post-pill"
       %section.post-comments{ "aria-label": t( :comments ) }
         - if comments.any?
           %details.post-comments__details
