@@ -381,6 +381,27 @@ describe( "BlogPostList", ( ) => {
       expect( browseLinks( ) ).toEqual( ["/blog/1-post"] );
     } );
 
+    it( "shows only the spinner while the first search is pending", ( ) => {
+      mockPendingFetch( );
+      renderSearch( );
+      type( "heron" );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list-empty" ) ).toBeNull( );
+      wait( 300 );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list-empty" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list-loading" ) ).not.toBeNull( );
+    } );
+
+    it( "says nothing matched once the search finds nothing", async ( ) => {
+      mockFetch( [], 0 );
+      renderSearch( );
+      type( "heron" );
+      wait( 300 );
+      expect( await screen.findByText( /views.posts.blog_list.no_posts_match/ ) ).toBeInTheDocument( );
+      expect( screen.getByRole( "status" ) ).toBeInTheDocument( );
+    } );
+
     it( "goes back to the categories without fetching when the query is cleared", async ( ) => {
       mockFetch( makePosts( 1, 70 ), 1 );
       renderSearch( );
