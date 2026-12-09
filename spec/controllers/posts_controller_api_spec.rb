@@ -27,6 +27,22 @@ shared_examples_for "a PostsController" do
       expect( response.response_code ).to eq 200
       expect( json.detect {| post_json | post_json["id"] == post.id } ).not_to be_blank
     end
+
+    it "should return the rendered body" do
+      project = Project.make!
+      post = Post.make!( parent: project, user: project.user, body: "foo\n\nbar" )
+      get :index, format: :json, params: { project_id: project.id }
+      json = JSON.parse( response.body )
+      expect( json.detect {| p | p["id"] == post.id }["body"] ).to include "<p>"
+    end
+
+    it "should not include disallowed tags like figure" do
+      project = Project.make!
+      post = Post.make!( parent: project, user: project.user, body: "<figure>foo</figure>" )
+      get :index, format: :json, params: { project_id: project.id }
+      json = JSON.parse( response.body )
+      expect( json.detect {| p | p["id"] == post.id }["body"] ).not_to match( /<figure>/ )
+    end
   end
 
   describe "show" do
@@ -199,6 +215,179 @@ shared_examples_for "a PostsController" do
         json = JSON.parse( response.body )
         expect( json.detect {| p | p["id"] == p1.id } ).to be_blank
       end
+    end
+  end
+
+  describe "Blog V2 fields" do
+    let( :site ) { Site.default }
+    let( :author ) { User.make! }
+    let( :category ) { BlogCategory.make!( site: site, label: "Frogs" ) }
+    let( :cover ) do
+      PostImage.make!( user: author, width: 2048, height: 1536, caption: "Cap", attribution: "Photo by A", alt: "Alt" )
+    end
+    let( :blog_post ) do
+      Post.make!(
+        parent: site,
+        user: author,
+        cover_image: cover,
+        blog_category: category,
+        tag_list: "frogs, toads",
+        locale: "es",
+        mobile_featured_at: 1.day.ago
+      )
+    end
+    let( :plain_post ) { Post.make!( parent: site, user: author ) }
+
+    def json_for( action, post, params = {} )
+      params = params.merge( id: post.id ) if action == :show
+      get action, format: :json, params: params
+      json = JSON.parse( response.body )
+      json.is_a?( Array ) ? json.detect {| p | p["id"] == post.id } : json
+    end
+
+    %i[index show for_user].each do | action |
+      describe action.to_s do
+        it "includes the cover image" do
+          json = json_for( action, blog_post )["cover_image"]
+          expect( json.keys ).to contain_exactly(
+            *%w(original_url large_url medium_url small_url width height caption attribution alt)
+          )
+          %w(original large medium small).each do | style |
+            expect( json["#{style}_url"] ).to match %r{\Ahttps?://[^/]+/.*post_images/#{cover.id}/#{style}\.jpg\z}
+          end
+          expect( json.values_at( *%w(width height caption attribution alt) ) ).
+            to eq [2048, 1536, "Cap", "Photo by A", "Alt"]
+        end
+
+        it "includes tag_list, category, locale and mobile_featured_at" do
+          json = json_for( action, blog_post )
+          expect( json["tag_list"] ).to match_array %w(frogs toads)
+          expect( json["blog_category"] ).to eq( { "id" => category.id, "slug" => category.slug, "label" => "Frogs" } )
+          expect( json["locale"] ).to eq "es"
+          expect( Time.parse( json["mobile_featured_at"] ).to_i ).to eq blog_post.mobile_featured_at.to_i
+        end
+
+        it "has nil cover and category and no tags when the post has none" do
+          json = json_for( action, plain_post )
+          expect( json["cover_image"] ).to be_nil
+          expect( json["blog_category"] ).to be_nil
+          expect( json["tag_list"] ).to eq []
+        end
+
+        it "links a site post to its blog page on the site's URL" do
+          json = json_for( action, plain_post )
+          expect( json["link"] ).to eq "#{site.url.chomp( '/' )}/blog/#{plain_post.to_param}"
+        end
+      end
+    end
+
+    it "links a journal post on the current site's URL" do
+      post = Post.make!( parent: author, user: author )
+      expect( json_for( :show, post )["link"] ).
+        to eq "#{site.url.chomp( '/' )}#{journal_post_path( author.login, post )}"
+    end
+
+    it "links a project post on the current site's URL" do
+      project = Project.make!
+      post = Post.make!( parent: project, user: project.user )
+      expect( json_for( :index, post, project_id: project.id )["link"] ).
+        to eq "#{site.url.chomp( '/' )}#{project_journal_post_path( project.slug, post )}"
+    end
+
+    it "doesn't link to the host the request came in on" do
+      post = Post.make!( parent: author, user: author )
+      request.host = "internal.example"
+      expect( json_for( :show, post )["link"] ).
+        to eq "#{site.url.chomp( '/' )}#{journal_post_path( author.login, post )}"
+    end
+
+    it "links a post of a site without a URL on the current site's URL" do
+      post = Post.make!( parent: Site.make!( url: nil ), user: author )
+      expect( json_for( :show, post )["link"] ).
+        to eq "#{site.url.chomp( '/' )}/blog/#{post.to_param}"
+    end
+  end
+
+  describe "query count" do
+    def make_blog_post
+      author = User.make!
+      Post.make!(
+        parent: Site.default,
+        user: author,
+        cover_image: PostImage.make!( user: author, alt: "Alt" ),
+        blog_category: BlogCategory.make!,
+        tag_list: "frogs, #{author.login}"
+      )
+    end
+
+    def queries_for( action )
+      count = 0
+      counter = lambda do | *, payload |
+        count += 1 unless payload[:name] == "SCHEMA" || payload[:cached]
+      end
+      ActiveSupport::Notifications.subscribed( counter, "sql.active_record" ) do
+        get action, format: :json, params: { inat_site_id: Site.default.id, per_page: 200 }
+      end
+      expect( response ).to be_successful
+      count
+    end
+
+    %i[index for_user].each do | action |
+      it "doesn't grow with page size for #{action}" do
+        2.times { make_blog_post }
+        # The first request warms caches every later request reuses
+        queries_for( action )
+        small_page = queries_for( action )
+        4.times { make_blog_post }
+        large_page = queries_for( action )
+        expect( JSON.parse( response.body ).size ).to eq 6
+        expect( large_page ).to eq small_page
+      end
+    end
+  end
+
+  describe "index with mobile_featured=true" do
+    let( :site ) { Site.default }
+
+    def site_post( mobile_featured_at, published_at: 1.day.ago )
+      Post.make!( parent: site, mobile_featured_at: mobile_featured_at, published_at: published_at )
+    end
+
+    def index_ids( params )
+      get :index, format: :json, params: params
+      JSON.parse( response.body ).map {| p | p["id"] }
+    end
+
+    it "returns only the site's published, non-spam, app-featured posts" do
+      featured = site_post( 1.hour.ago )
+      site_post( nil )
+      site_post( 1.hour.ago, published_at: nil )
+      spam = site_post( 1.hour.ago )
+      Flag.make!( flaggable: spam, flag: Flag::SPAM )
+      # Blog V2 fields only validate on the default site
+      other_site_post = Post.make!( parent: Site.make! )
+      other_site_post.update_column( :mobile_featured_at, 1.hour.ago )
+      expect( index_ids( inat_site_id: site.id, mobile_featured: true ) ).to eq [featured.id]
+    end
+
+    it "orders by newest featured, not newest published" do
+      featured_first = site_post( 1.hour.ago, published_at: 3.days.ago )
+      featured_later = site_post( 2.days.ago, published_at: 1.hour.ago )
+      expect( index_ids( inat_site_id: site.id, mobile_featured: true ) ).
+        to eq [featured_first.id, featured_later.id]
+    end
+
+    it "returns every published post when mobile_featured is false" do
+      featured = site_post( 1.hour.ago )
+      unfeatured = site_post( nil )
+      expect( index_ids( inat_site_id: site.id, mobile_featured: false ) ).
+        to include( featured.id, unfeatured.id )
+    end
+
+    it "returns nothing for a project journal" do
+      project = Project.make!
+      Post.make!( parent: project, user: project.user )
+      expect( index_ids( project_id: project.id, mobile_featured: true ) ).to eq []
     end
   end
 end

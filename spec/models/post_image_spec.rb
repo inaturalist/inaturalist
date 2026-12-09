@@ -96,6 +96,19 @@ describe PostImage do
     end
   end
 
+  describe "cover_json" do
+    it "has the URLs, size and metadata but not the id or dimensions" do
+      post_image = PostImage.make!( width: 2048, height: 1536, caption: "Cap", attribution: "Me", alt: "A heron" )
+      json = post_image.cover_json
+      expect( json.keys ).to contain_exactly(
+        :original_url, :large_url, :medium_url, :small_url, :width, :height, :caption, :attribution, :alt
+      )
+      expect( json[:small_url] ).to eq post_image.absolute_url( :small )
+      expect( json.values_at( :width, :height, :caption, :attribution, :alt ) ).
+        to eq [2048, 1536, "Cap", "Me", "A heron"]
+    end
+  end
+
   describe "dimensions" do
     it "is empty when the original's size is unknown" do
       expect( PostImage.make.dimensions ).to eq( {} )
