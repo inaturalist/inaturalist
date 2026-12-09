@@ -6,6 +6,7 @@ import { PostImage } from "./types";
 interface Payload {
   images?: PostImage[];
   coverImageId?: number | null;
+  removedImageIds?: number[];
 }
 
 const el = document.querySelector<HTMLElement>( "#PostImagesPanel" );
@@ -15,6 +16,7 @@ if ( el ) {
     <ImagesPanel
       images={payload.images || []}
       coverImageId={payload.coverImageId ?? null}
+      removedImageIds={payload.removedImageIds || []}
       form={el.closest( "form" )}
     />,
     el

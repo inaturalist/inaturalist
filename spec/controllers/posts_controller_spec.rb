@@ -711,7 +711,7 @@ describe PostsController, "post form images panel" do
 
   it "is on a new default site post, with its script and styles" do
     get :new, params: { inat_site_id: site.id }
-    expect( panel_payload ).to eq( "images" => [], "coverImageId" => nil )
+    expect( panel_payload ).to eq( "images" => [], "coverImageId" => nil, "removedImageIds" => [] )
     expect( response.body ).to include "posts-images-panel-webpack"
     expect( response.body ).to match %r{posts/images_panel[^"]*\.css}
   end
@@ -737,7 +737,9 @@ describe PostsController, "post form images panel" do
         parent_type: "Site",
         parent_id: site.id,
         cover_image_id: cover.id,
-        cover_image_fields: { caption: "A <em>heron</em>", attribution: "Photo © seastarya", alt: "A heron" }
+        image_fields: {
+          cover.id => { caption: "A <em>heron</em>", attribution: "Photo © seastarya", alt: "A heron" }
+        }
       }
     }
     expect( Post.last ).to have_attributes( cover_image: cover, published?: true )
@@ -746,21 +748,27 @@ describe PostsController, "post form images panel" do
     )
   end
 
-  it "keeps an unsaved cover, its fields and the panel's unused uploads on preview" do
+  it "keeps an unsaved cover, the panel's fields, unused uploads and removals on preview" do
     p = Post.make!( :draft, parent: site, user: editor )
+    removed = PostImage.make!( post: p, user: editor )
     cover = PostImage.make!( user: editor )
     unused = PostImage.make!( user: editor )
     put :update, params: {
       id: p.id,
       commit: I18n.t( :preview ),
-      post: { cover_image_id: cover.id, cover_image_fields: { alt: "A heron" } },
-      panel_image_ids: [cover.id, unused.id]
+      post: {
+        cover_image_id: cover.id,
+        image_fields: { cover.id => { alt: "A heron" }, unused.id => { caption: "An egret" } },
+        removed_image_ids: [removed.id]
+      }
     }
-    expect( panel_payload["images"].map {| image | image["id"] } ).to eq [cover.id, unused.id]
-    expect( panel_payload["images"].first["alt"] ).to eq "A heron"
+    expect( panel_payload["images"].map {| image | image.slice( "id", "alt", "caption" ) } ).to eq [
+      { "id" => cover.id, "alt" => "A heron", "caption" => nil },
+      { "id" => unused.id, "alt" => nil, "caption" => "An egret" }
+    ]
     expect( panel_payload["coverImageId"] ).to eq cover.id
     expect( p.reload.cover_image_id ).to be_nil
-    expect( cover.reload.alt ).to be_nil
+    expect( [cover.reload.alt, unused.reload.caption, removed.reload.post_id] ).to eq [nil, nil, p.id]
   end
 
   it "removes the cover when the form sends a blank cover" do

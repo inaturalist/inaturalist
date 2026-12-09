@@ -31,10 +31,13 @@ const usesSimpleFormatting = ( form: HTMLFormElement | null ) => {
 interface ImagesPanelProps {
   images: PostImage[];
   coverImageId: number | null;
+  removedImageIds: number[];
   form: HTMLFormElement | null;
 }
 
-const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
+const ImagesPanel = ( {
+  images, coverImageId, removedImageIds, form
+}: ImagesPanelProps ) => {
   const [rows, setRows] = useState<PanelRow[]>( ( ) => images.map( image => ( {
     key: `image-${image.id}`,
     name: "",
@@ -43,6 +46,7 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
     fields: savedFieldsOf( image )
   } ) ) );
   const [coverId, setCoverId] = useState( coverImageId );
+  const [removedIds, setRemovedIds] = useState( removedImageIds );
   const [simpleFormatting, setSimpleFormatting] = useState( ( ) => usesSimpleFormatting( form ) );
   const [dragging, setDragging] = useState( false );
   const [copied, setCopied] = useState( false );
@@ -116,7 +120,10 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
 
   const removeRow = ( row: PanelRow ) => {
     setRows( current => current.filter( other => other.key !== row.key ) );
-    if ( row.image && row.image.id === coverId ) setCoverId( null );
+    if ( !row.image ) return;
+    const { id } = row.image;
+    setRemovedIds( current => [...current, id] );
+    if ( id === coverId ) setCoverId( null );
   };
 
   const insert = ( snippet: string ) => {
@@ -125,7 +132,6 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
   };
 
   const uploaded = rows.filter( row => row.image );
-  const cover = coverId === null ? undefined : uploaded.find( row => row.image?.id === coverId );
 
   const copyForClaude = async ( ) => setCopied( await copyText( claudeExport(
     uploaded.map( row => ( { image: row.image as PostImage, fields: row.fields } ) )
@@ -205,21 +211,18 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
         </div>
       ) }
       <input type="hidden" name="post[cover_image_id]" value={coverId === null ? "" : coverId} />
-      { /* Only the cover's fields are saved; body images keep theirs in the snippet */ }
-      { cover && (
-        <>
-          <input type="hidden" name="post[cover_image_fields][caption]" value={cover.fields.caption} />
-          <input type="hidden" name="post[cover_image_fields][attribution]" value={cover.fields.credit} />
-          <input type="hidden" name="post[cover_image_fields][alt]" value={cover.fields.alt} />
-        </>
-      ) }
-      { uploaded.map( row => (
-        <input
-          key={row.key}
-          type="hidden"
-          name="panel_image_ids[]"
-          value={( row.image as PostImage ).id}
-        />
+      { uploaded.map( row => {
+        const name = `post[image_fields][${( row.image as PostImage ).id}]`;
+        return (
+          <React.Fragment key={row.key}>
+            <input type="hidden" name={`${name}[caption]`} value={row.fields.caption} />
+            <input type="hidden" name={`${name}[attribution]`} value={row.fields.credit} />
+            <input type="hidden" name={`${name}[alt]`} value={row.fields.alt} />
+          </React.Fragment>
+        );
+      } ) }
+      { removedIds.map( id => (
+        <input key={id} type="hidden" name="post[removed_image_ids][]" value={id} />
       ) ) }
     </div>
   );

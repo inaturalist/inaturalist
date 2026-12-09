@@ -23,8 +23,8 @@ class PostImagesController < ApplicationController
     end
   end
 
-  # Only caption, attribution and alt can change. They're set for the cover;
-  # body images keep theirs in the body HTML.
+  # Only caption, attribution and alt can change. The post form saves them
+  # with the post (Post#image_fields), not through here.
   def update
     if @post_image.update( post_image_params )
       render json: @post_image.upload_json

@@ -18,8 +18,6 @@ export interface PostImage {
   large_url: string;
   medium_url: string;
   small_url: string;
-  // Added by PostsHelper#images_panel_payload: the image belongs to the post
-  claimed?: boolean;
 }
 
 // credit is saved as the PostImage's attribution

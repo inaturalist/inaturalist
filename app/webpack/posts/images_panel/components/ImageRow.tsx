@@ -105,7 +105,7 @@ const ImageRow = ( {
             ? I18n.t( "views.posts.images_panel.remove_cover" )
             : I18n.t( "views.posts.images_panel.use_as_cover" ) }
         </button>
-        { !image.claimed && removeButton }
+        { removeButton }
         { copied && (
           <span role="status" className="post-images-panel__status">{ I18n.t( "copied!" ) }</span>
         ) }
