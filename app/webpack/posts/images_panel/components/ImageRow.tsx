@@ -33,7 +33,7 @@ const ImageRow = ( {
 
   const { image } = row;
   const removeButton = (
-    <button type="button" className="btn btn-link btn-xs" onClick={onRemove}>
+    <button type="button" className="btn btn-default btn-xs btn-danger" onClick={onRemove}>
       { I18n.t( "remove" ) }
     </button>
   );
