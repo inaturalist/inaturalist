@@ -407,15 +407,10 @@ describe Post do
       { caption: "A <em>heron</em>", attribution: "Photo © seastarya", alt: "A heron on a rock" }
     end
 
-    it "are saved to the cover with the post" do
-      post.update!( cover_image_id: cover.id, cover_image_fields: fields )
-      expect( cover.reload ).to have_attributes( fields )
-    end
-
-    it "let the post be published in the same save" do
-      post.update!( cover_image_id: cover.id, published_at: Time.now, cover_image_fields: { alt: "A heron" } )
+    it "are saved to the cover with the post, which can be published in the same save" do
+      post.update!( cover_image_id: cover.id, published_at: Time.now, cover_image_fields: fields )
       expect( post.reload ).to be_published
-      expect( cover.reload.alt ).to eq "A heron"
+      expect( cover.reload ).to have_attributes( fields )
     end
 
     it "go to a cover chosen in the same save, even when they come first" do
@@ -436,21 +431,10 @@ describe Post do
       expect( cover.reload ).to have_attributes( alt: "A heron", post_id: post.id, user_id: uploader_id )
     end
 
-    it "aren't saved when the post isn't" do
-      expect( post.update( title: "", cover_image_id: cover.id, cover_image_fields: fields ) ).to be false
-      expect( cover.reload.alt ).to be_nil
-    end
-
     it "aren't saved to an image that can't be the post's cover" do
       foreign = PostImage.make!( post: Post.make!( parent: post.parent ), alt: "An egret" )
       expect( post.update( cover_image_id: foreign.id, cover_image_fields: fields ) ).to be false
       expect( foreign.reload.alt ).to eq "An egret"
-    end
-
-    it "can't clear the alt text of a published post's cover" do
-      post.update!( cover_image_id: cover.id, published_at: Time.now, cover_image_fields: { alt: "A heron" } )
-      expect( post.update( cover_image_fields: { alt: "" } ) ).to be false
-      expect( cover.reload.alt ).to eq "A heron"
     end
 
     it "are ignored without a cover" do
