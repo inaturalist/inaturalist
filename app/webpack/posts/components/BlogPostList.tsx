@@ -43,7 +43,8 @@ const BlogPostList = ( {
   defaultLayout = "grid",
   showSearch,
   showCount,
-  title
+  title,
+  browseCategories
 }: BlogPostListProps ) => {
   const [selectedCategory, setSelectedCategory] = useState( category );
   const [query, setQuery] = useState( q );
@@ -51,6 +52,7 @@ const BlogPostList = ( {
   const searchedQuery = useRef( q );
   const focusIndex = useRef<number | null>( null );
   const listRef = useRef<HTMLUListElement>( null );
+  const browse = !query && !tag ? browseCategories : undefined;
   const unfilteredOnly = ( slug: string, search: string ) => (
     slug === "all" && !search ? exclude : undefined
   );
@@ -79,7 +81,7 @@ const BlogPostList = ( {
     const timer = setTimeout( ( ) => {
       if ( query === searchedQuery.current ) return;
       searchedQuery.current = query;
-      filter( {
+      if ( !browse ) filter( {
         category: selectedCategory,
         q: query,
         tag,
@@ -172,42 +174,61 @@ const BlogPostList = ( {
           ) ) }
         </div>
       ) }
-      { showCount && (
-        <p className="post-list-count" role="status" aria-live="polite">
-          { tag
-            ? I18n.t( "views.posts.blog_list.count_tagged", { count: total, tag } )
-            : I18n.t( "views.posts.blog_list.count", { count: total } ) }
-        </p>
-      ) }
-      { total === 0 && (
-        <p className="post-list-empty">
-          { searchedQuery.current
-            ? `${I18n.t( "no_results_for" ).trim( )} ${searchedQuery.current}`
-            : I18n.t( "no_results_found" ) }
-        </p>
-      ) }
-      <div className={loading === "filter" ? "post-list-results post-list-results--loading" : "post-list-results"}>
-        <ul ref={listRef} className={`post-list post-list--${layout}`} aria-busy={loading !== null}>
-          { posts.map( post => (
-            <li key={post.id}><PostCard post={post} variant={layout} /></li>
-          ) ) }
-        </ul>
-        { loading === "filter" && (
-          <div className="post-list-loading" aria-hidden="true">
-            <span className="loading_spinner" />
-          </div>
+      { browse ? (
+        <section className="blog-search__browse" aria-labelledby="blog-search-browse">
+          <h2 id="blog-search-browse" className="blog-search__browse-heading">
+            { I18n.t( "views.posts.blog_search.browse_by_category" ) }
+          </h2>
+          <ul className="post-pills">
+            { browse.map( browseCategory => (
+              <li key={browseCategory.slug}>
+                <a className="post-pill post-pill--large" href={`/blog/category/${browseCategory.slug}`}>
+                  { browseCategory.label }
+                </a>
+              </li>
+            ) ) }
+          </ul>
+        </section>
+      ) : (
+        <>
+        { showCount && (
+          <p className="post-list-count" role="status" aria-live="polite">
+            { tag
+              ? I18n.t( "views.posts.blog_list.count_tagged", { count: total, tag } )
+              : I18n.t( "views.posts.blog_list.count", { count: total } ) }
+          </p>
         ) }
-      </div>
-      { error && (
-        <p className="post-list-error" role="alert">
-          { I18n.t( "doh_something_went_wrong" ) }
-        </p>
-      ) }
-      { posts.length < total && (
-        <button type="button" className="inat-button inat-button--neutral post-list-more" disabled={loading !== null} onClick={onLoadMore}>
-          { I18n.t( "views.posts.blog_list.load_more" ) }
-          { loading === "more" && <span className="loading_spinner" aria-hidden="true" /> }
-        </button>
+        { total === 0 && (
+          <p className="post-list-empty">
+            { searchedQuery.current || tag
+              ? I18n.t( "views.posts.blog_list.no_posts_match", { query: searchedQuery.current || tag } )
+              : I18n.t( "no_results_found" ) }
+          </p>
+        ) }
+        <div className={loading === "filter" ? "post-list-results post-list-results--loading" : "post-list-results"}>
+          <ul ref={listRef} className={`post-list post-list--${layout}`} aria-busy={loading !== null}>
+            { posts.map( post => (
+              <li key={post.id}><PostCard post={post} variant={layout} /></li>
+            ) ) }
+          </ul>
+          { loading === "filter" && (
+            <div className="post-list-loading" aria-hidden="true">
+              <span className="loading_spinner" />
+            </div>
+          ) }
+        </div>
+        { error && (
+          <p className="post-list-error" role="alert">
+            { I18n.t( "doh_something_went_wrong" ) }
+          </p>
+        ) }
+        { posts.length < total && (
+          <button type="button" className="inat-button inat-button--neutral post-list-more" disabled={loading !== null} onClick={onLoadMore}>
+            { I18n.t( "views.posts.blog_list.load_more" ) }
+            { loading === "more" && <span className="loading_spinner" aria-hidden="true" /> }
+          </button>
+        ) }
+        </>
       ) }
     </div>
   );

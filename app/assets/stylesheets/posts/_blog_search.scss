@@ -1,0 +1,22 @@
+@import "colors";
+
+.blog-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.blog-search__browse {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blog-search__browse-heading {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text-muted;
+}

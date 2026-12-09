@@ -322,8 +322,76 @@ describe( "BlogPostList", ( ) => {
       type( "zzz" );
       wait( 300 );
       await waitFor( ( ) => expect(
-        screen.getByText( "no_results_for zzz" )
+        screen.getByText( "views.posts.blog_list.no_posts_match {\"query\":\"zzz\"}" )
       ).toBeInTheDocument( ) );
+    } );
+
+    it( "names the tag when nothing has it", ( ) => {
+      renderList( {
+        initialPosts: [], totalEntries: 0, categories: [], tag: "rivers"
+      } );
+      expect( screen.getByText( "views.posts.blog_list.no_posts_match {\"query\":\"rivers\"}" ) )
+        .toBeInTheDocument( );
+    } );
+  } );
+
+  describe( "browse categories", ( ) => {
+    beforeEach( ( ) => jest.useFakeTimers( ) );
+    afterEach( ( ) => jest.useRealTimers( ) );
+
+    const type = ( text: string ) => fireEvent.change( screen.getByRole( "searchbox" ), {
+      target: { value: text }
+    } );
+    const wait = ( ms: number ) => act( ( ) => { jest.advanceTimersByTime( ms ); } );
+    const renderSearch = ( props: Partial<BlogPostListProps> = {} ) => {
+      window.history.replaceState( null, "", "/blog/search" );
+      return renderList( {
+        initialPosts: [],
+        totalEntries: 0,
+        categories: [],
+        browseCategories: categories,
+        showSearch: true,
+        showCount: true,
+        syncUrl: "search",
+        ...props
+      } );
+    };
+    const browseLinks = ( ) => screen.queryAllByRole( "link" )
+      .map( link => link.getAttribute( "href" ) );
+
+    it( "links to each category instead of results when there's no query", ( ) => {
+      mockFetch( [], 0 );
+      renderSearch( );
+      expect( screen.getByRole( "heading", { name: "views.posts.blog_search.browse_by_category" } ) )
+        .toBeInTheDocument( );
+      expect( browseLinks( ) ).toEqual( ["/blog/category/stories", "/blog/category/science"] );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list-empty" ) ).toBeNull( );
+      expect( global.fetch ).not.toHaveBeenCalled( );
+    } );
+
+    it( "shows results instead once there's a query", ( ) => {
+      renderSearch( { q: "heron", initialPosts: makePosts( 1 ), totalEntries: 1 } );
+      expect( browseLinks( ) ).toEqual( ["/blog/1-post"] );
+      expect( screen.getByRole( "status" ) ).toBeInTheDocument( );
+    } );
+
+    it( "shows results for a tag without a query", ( ) => {
+      renderSearch( { tag: "rivers", initialPosts: makePosts( 1 ), totalEntries: 1 } );
+      expect( browseLinks( ) ).toEqual( ["/blog/1-post"] );
+    } );
+
+    it( "goes back to the categories without fetching when the query is cleared", async ( ) => {
+      mockFetch( makePosts( 1, 70 ), 1 );
+      renderSearch( );
+      type( "heron" );
+      wait( 300 );
+      await waitFor( ( ) => expect( cardTitles( ) ).toEqual( ["Post 70"] ) );
+      type( "" );
+      expect( browseLinks( ) ).toEqual( ["/blog/category/stories", "/blog/category/science"] );
+      wait( 300 );
+      expect( global.fetch ).toHaveBeenCalledTimes( 1 );
+      expect( window.location.pathname + window.location.search ).toEqual( "/blog/search" );
     } );
   } );
 

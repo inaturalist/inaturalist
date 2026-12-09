@@ -8944,10 +8944,17 @@ en:
         filter_by_category: Filter by category
         # Button under a list of blog posts that loads the next page of posts
         load_more: Load more posts
+        # Shown when a blog search finds nothing; %{query} is the searched word or tag
+        no_posts_match: No posts match “%{query}”. Try another word.
         # Heading above the newest blog posts and their category buttons on the blog home page
         recent_posts: Recent posts
         # Label for the blog search input
-        search_label: Search posts
+        search_label: Search by species, place or topic
+      blog_search:
+        # Heading above links to each blog category, shown on the blog search page before searching
+        browse_by_category: Browse by category
+        # Title of the blog search page
+        title: Search the blog
       formatting_none_help: "No HTML inserted, just uses the tags you enter."
       formatting_simple_help: "Automatically link URLs and insert line breaks."
       show_blog:

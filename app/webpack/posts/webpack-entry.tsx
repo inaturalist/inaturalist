@@ -28,6 +28,7 @@ if ( el ) {
       showSearch={payload.showSearch}
       showCount={payload.showCount}
       title={payload.title}
+      browseCategories={payload.browseCategories}
     />,
     el
   );
