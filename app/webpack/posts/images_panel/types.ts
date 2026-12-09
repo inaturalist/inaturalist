@@ -23,7 +23,8 @@ export interface PostImage {
 }
 
 // What the writer types for an image. Saved to the PostImage (credit as
-// attribution) only for the cover; body images keep theirs in the snippet.
+// attribution) only for the cover, with the post; body images keep theirs in
+// the snippet.
 export interface ImageFields {
   caption: string;
   credit: string;
@@ -46,7 +47,3 @@ export interface PanelRow {
   fields: ImageFields;
   error?: string;
 }
-
-export type CoverSave =
-  | { state: "idle" | "saving" | "saved" }
-  | { state: "error"; message: string };

@@ -13,8 +13,13 @@ module PostsHelper
     images = PostImage.where( post_id: nil, user_id: user.id, id: referenced_ids.compact.map( &:to_i ) )
     images = images.or( PostImage.where( post_id: post.id ) ) if post.persisted?
     images = images.order( :id ).to_a
+    unsaved_cover_fields = ( post.cover_image_fields || {} ).symbolize_keys
     {
-      images: images.map {| image | image.upload_json.merge( claimed: image.post_id.present? ) },
+      images: images.map do | image |
+        json = image.upload_json.merge( claimed: image.post_id.present? )
+        # What the form sent for the cover, which a preview or a failed save hasn't saved
+        ( image.id == post.cover_image_id ) ? json.merge( unsaved_cover_fields ) : json
+      end,
       # Not a cover the post can't have, e.g. someone else's unclaimed upload
       coverImageId: images.find {| image | image.id == post.cover_image_id }&.id
     }

@@ -792,6 +792,60 @@ describe PostsController, "post form images panel" do
     expect( p.cover_image ).to eq cover
   end
 
+  it "saves the cover's caption, credit and alt text sent with a new post, and publishes it" do
+    cover = PostImage.make!( user: editor )
+    post :create, params: {
+      commit: I18n.t( :publish ),
+      post: {
+        title: "Foo",
+        body: "Bar",
+        parent_type: "Site",
+        parent_id: site.id,
+        cover_image_id: cover.id,
+        cover_image_fields: { caption: "A <em>heron</em>", attribution: "Photo © seastarya", alt: "A heron" }
+      }
+    }
+    expect( Post.last ).to have_attributes( cover_image: cover, published?: true )
+    expect( cover.reload ).to have_attributes(
+      caption: "A <em>heron</em>", attribution: "Photo © seastarya", alt: "A heron", post: Post.last
+    )
+  end
+
+  it "saves the cover's alt text sent with an update, and publishes the post" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    cover = PostImage.make!( user: editor )
+    put :update, params: {
+      id: p.id,
+      commit: I18n.t( :publish ),
+      post: { cover_image_id: cover.id, cover_image_fields: { alt: "A heron" } }
+    }
+    expect( p.reload.published_at ).not_to be_nil
+    expect( cover.reload.alt ).to eq "A heron"
+  end
+
+  it "keeps the cover's unsaved fields on the form when the post can't be saved" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    cover = PostImage.make!( user: editor )
+    put :update, params: {
+      id: p.id,
+      post: { title: "", cover_image_id: cover.id, cover_image_fields: { alt: "A heron" } }
+    }
+    expect( cover.reload.alt ).to be_nil
+    expect( panel_payload["images"].first ).to include( "id" => cover.id, "alt" => "A heron" )
+  end
+
+  it "keeps the cover's unsaved fields on preview" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    cover = PostImage.make!( user: editor )
+    put :update, params: {
+      id: p.id,
+      commit: I18n.t( :preview ),
+      post: { cover_image_id: cover.id, cover_image_fields: { alt: "A heron" } }
+    }
+    expect( cover.reload.alt ).to be_nil
+    expect( panel_payload["images"].first ).to include( "id" => cover.id, "alt" => "A heron" )
+  end
+
   it "keeps the cover and the panel's unused uploads when creating a post fails" do
     cover = PostImage.make!( user: editor )
     unused = PostImage.make!( user: editor )

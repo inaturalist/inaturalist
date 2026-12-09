@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import copyText from "../copyText";
 import buildSnippet from "../snippet";
-import { CoverSave, ImageFields, PanelRow } from "../types";
+import { ImageFields, PanelRow } from "../types";
 
 const COPIED_MS = 2000;
 
@@ -10,9 +10,7 @@ interface ImageRowProps {
   // The N of a draft's [image N] marker; only uploaded images have one
   number?: number;
   isCover: boolean;
-  coverSave: CoverSave;
   onChange: ( field: keyof ImageFields, value: string ) => void;
-  onFieldBlur: ( ) => void;
   onInsert: ( snippet: string ) => void;
   onToggleCover: ( ) => void;
   onRemove: ( ) => void;
@@ -25,7 +23,7 @@ const fieldLabels = ( ): [keyof ImageFields, string][] => [
 ];
 
 const ImageRow = ( {
-  row, number, isCover, coverSave, onChange, onFieldBlur, onInsert, onToggleCover, onRemove
+  row, number, isCover, onChange, onInsert, onToggleCover, onRemove
 }: ImageRowProps ) => {
   const [copied, setCopied] = useState( false );
 
@@ -84,12 +82,9 @@ const ImageRow = ( {
               className="form-control input-sm"
               value={row.fields[field]}
               onChange={e => onChange( field, e.target.value )}
-              onBlur={onFieldBlur}
               onKeyDown={e => {
                 // Enter would submit the post form the panel sits in
-                if ( e.key !== "Enter" ) return;
-                e.preventDefault( );
-                e.currentTarget.blur( );
+                if ( e.key === "Enter" ) e.preventDefault( );
               }}
             />
           </label>
@@ -98,21 +93,6 @@ const ImageRow = ( {
           { I18n.t( "views.posts.images_panel.caption_hint" ) }
           { isCover && ` ${I18n.t( "views.posts.images_panel.cover_alt_hint" )}` }
         </p>
-        { /* Always there on the cover, so the form doesn't move when a field
-          is saved on blur: a click on Publish that moved it would be lost */ }
-        { isCover && (
-          <div className="post-images-panel__cover-save">
-            { coverSave.state === "saving" && (
-              <span className="post-images-panel__status">{ I18n.t( "saving" ) }</span>
-            ) }
-            { coverSave.state === "saved" && (
-              <span className="post-images-panel__status">{ I18n.t( "saved" ) }</span>
-            ) }
-            { coverSave.state === "error" && (
-              <span role="alert" className="post-images-panel__error">{ coverSave.message }</span>
-            ) }
-          </div>
-        ) }
       </div>
       <div className="post-images-panel__actions">
         <button type="button" className="btn btn-default btn-xs" onClick={( ) => onInsert( snippet( ) )}>

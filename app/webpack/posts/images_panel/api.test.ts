@@ -1,4 +1,4 @@
-import { updatePostImage, uploadPostImage } from "./api";
+import uploadPostImage from "./api";
 
 const uploaded = { id: 123, large_url: "https://static.inaturalist.org/post_images/123/large.jpg" };
 
@@ -37,6 +37,15 @@ describe( "post images api", ( ) => {
       await expect( uploadPostImage( file ) ).rejects.toThrow( "File is too big File is not an image" );
     } );
 
+    it( "rejects with the server's single error", async ( ) => {
+      respondWith( {
+        ok: false,
+        status: 401,
+        json: ( ) => Promise.resolve( { error: "You need to sign in" } )
+      } );
+      await expect( uploadPostImage( file ) ).rejects.toThrow( "You need to sign in" );
+    } );
+
     it( "rejects with a general message when the response isn't JSON", async ( ) => {
       respondWith( { ok: false, status: 500, json: ( ) => Promise.reject( new SyntaxError( "not JSON" ) ) } );
       await expect( uploadPostImage( file ) ).rejects.toThrow( "doh_something_went_wrong" );
@@ -45,34 +54,6 @@ describe( "post images api", ( ) => {
     it( "rejects with a general message when the request fails", async ( ) => {
       global.fetch = jest.fn( ( ) => Promise.reject( new TypeError( "offline" ) ) ) as unknown as typeof fetch;
       await expect( uploadPostImage( file ) ).rejects.toThrow( "doh_something_went_wrong" );
-    } );
-  } );
-
-  describe( "updatePostImage", ( ) => {
-    const fields = { caption: "A <em>heron</em>", credit: "Photo © someone", alt: "A heron" };
-
-    it( "patches caption, attribution and alt with the CSRF token", async ( ) => {
-      await expect( updatePostImage( 123, fields ) ).resolves.toEqual( uploaded );
-      const [url, options] = lastCall( );
-      expect( url ).toBe( "/post_images/123.json" );
-      expect( options.method ).toBe( "PATCH" );
-      expect( options.credentials ).toBe( "same-origin" );
-      expect( options.headers ).toMatchObject( {
-        "Content-Type": "application/json",
-        "X-CSRF-Token": "token123"
-      } );
-      expect( JSON.parse( options.body as string ) ).toEqual( {
-        post_image: { caption: "A <em>heron</em>", attribution: "Photo © someone", alt: "A heron" }
-      } );
-    } );
-
-    it( "rejects with the server's single error", async ( ) => {
-      respondWith( {
-        ok: false,
-        status: 403,
-        json: ( ) => Promise.resolve( { error: "You don't have permission to do that" } )
-      } );
-      await expect( updatePostImage( 123, fields ) ).rejects.toThrow( "You don't have permission to do that" );
     } );
   } );
 } );

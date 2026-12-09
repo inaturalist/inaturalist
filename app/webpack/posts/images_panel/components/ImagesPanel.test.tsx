@@ -4,14 +4,13 @@ import {
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ImagesPanel from "./ImagesPanel";
-import { updatePostImage, uploadPostImage } from "../api";
+import uploadPostImage from "../api";
 import buildSnippet from "../snippet";
 import { PostImage } from "../types";
 
 jest.mock( "../api" );
 
 const upload = uploadPostImage as jest.Mock;
-const update = updatePostImage as jest.Mock;
 
 const postImage = ( id: number, overrides: Partial<PostImage> = {} ): PostImage => ( {
   id,
@@ -74,6 +73,11 @@ const renderPanel = (
     onSubmit,
     body: form.querySelector( "textarea[name='post[body]']" ) as HTMLTextAreaElement,
     coverInput: ( ) => form.querySelector( "input[name='post[cover_image_id]']" ) as HTMLInputElement,
+    // The cover's caption, credit and alt as the form would send them
+    coverFields: ( ) => {
+      const data = new FormData( form );
+      return ["caption", "attribution", "alt"].map( name => data.get( `post[cover_image_fields][${name}]` ) );
+    },
     panelImageIds: ( ) => Array.from(
       form.querySelectorAll<HTMLInputElement>( "input[name='panel_image_ids[]']" )
     ).map( input => input.value )
@@ -100,7 +104,6 @@ describe( "ImagesPanel", ( ) => {
     writeText = jest.fn( ( ) => Promise.resolve( ) );
     Object.defineProperty( navigator, "clipboard", { value: { writeText }, configurable: true } );
     upload.mockImplementation( ( ) => Promise.resolve( postImage( 200 ) ) );
-    update.mockImplementation( ( id: number ) => Promise.resolve( postImage( id ) ) );
   } );
 
   describe( "with the post's images", ( ) => {
@@ -127,9 +130,15 @@ describe( "ImagesPanel", ( ) => {
       expect( panelImageIds( ) ).toEqual( ["101", "102"] );
     } );
 
-    it( "submits a blank cover when there is none, so a removed cover is cleared", ( ) => {
-      const { coverInput } = renderPanel( { images } );
+    it( "submits the cover's caption, credit and alt with the form", ( ) => {
+      const { coverFields } = renderPanel( { images, coverImageId: 102 } );
+      expect( coverFields( ) ).toEqual( ["A <em>heron</em>", "Photo © someone", "A heron"] );
+    } );
+
+    it( "submits a blank cover and no fields when there is none, so a removed cover is cleared", ( ) => {
+      const { coverInput, coverFields } = renderPanel( { images } );
       expect( coverInput( ) ).toHaveValue( "" );
+      expect( coverFields( ) ).toEqual( [null, null, null] );
     } );
 
     it( "doesn't offer to remove images the post has claimed", ( ) => {
@@ -243,11 +252,10 @@ describe( "ImagesPanel", ( ) => {
       await waitFor( ( ) => expect( within( rows( )[0] ).getByText( "copied!" ) ).toBeInTheDocument( ) );
     } );
 
-    it( "doesn't save the fields of an image that isn't the cover", async ( ) => {
-      renderPanel( { images: [image] } );
+    it( "doesn't submit the fields of an image that isn't the cover", async ( ) => {
+      const { coverFields } = renderPanel( { images: [image] } );
       await describeImage( rows( )[0] );
-      await userEvent.tab( );
-      expect( update ).not.toHaveBeenCalled( );
+      expect( coverFields( ) ).toEqual( [null, null, null] );
     } );
 
     it( "copies every uploaded image for Claude as JSON, skipping unfinished uploads", async ( ) => {
@@ -273,52 +281,42 @@ describe( "ImagesPanel", ( ) => {
   describe( "cover", ( ) => {
     const images = [postImage( 101 ), postImage( 102 )];
 
-    it( "makes an image the cover and saves its caption, credit and alt", async ( ) => {
-      const { coverInput } = renderPanel( { images } );
+    it( "makes an image the cover and submits its caption, credit and alt with the form", async ( ) => {
+      const { coverInput, coverFields } = renderPanel( { images } );
       await userEvent.type( field( rows( )[1], `${T}.alt_text` ), "A heron" );
       await userEvent.click( button( `${T}.use_as_cover`, rows( )[1] ) );
       expect( coverInput( ) ).toHaveValue( "102" );
-      expect( update ).toHaveBeenCalledWith( 102, { caption: "", credit: "", alt: "A heron" } );
-      await waitFor( ( ) => expect( within( rows( )[1] ).getByText( "saved" ) ).toBeInTheDocument( ) );
+      expect( coverFields( ) ).toEqual( ["", "", "A heron"] );
     } );
 
-    it( "saves the cover's fields again when they change", async ( ) => {
-      renderPanel( { images: [images[0], postImage( 102, { alt: "A heron" } )], coverImageId: 102 } );
+    it( "submits the cover's fields as they're typed, credit as attribution", async ( ) => {
+      const { coverFields } = renderPanel( {
+        images: [images[0], postImage( 102, { alt: "A heron" } )],
+        coverImageId: 102
+      } );
       await userEvent.type( field( rows( )[1], `${T}.caption` ), "Wading" );
-      expect( update ).not.toHaveBeenCalled( );
-      await userEvent.tab( );
-      expect( update ).toHaveBeenCalledTimes( 1 );
-      expect( update ).toHaveBeenCalledWith( 102, { caption: "Wading", credit: "", alt: "A heron" } );
-    } );
-
-    it( "doesn't save a cover whose fields haven't changed", async ( ) => {
-      renderPanel( { images: [postImage( 102, { alt: "A heron" } )], coverImageId: 102 } );
-      await userEvent.click( field( rows( )[0], `${T}.alt_text` ) );
-      await userEvent.tab( );
-      expect( update ).not.toHaveBeenCalled( );
-    } );
-
-    it( "shows the server's error when the cover can't be saved", async ( ) => {
-      update.mockImplementation( ( ) => Promise.reject( new Error( "Alt can't be blank" ) ) );
-      renderPanel( { images: [postImage( 102, { alt: "A heron" } )], coverImageId: 102 } );
-      await userEvent.clear( field( rows( )[0], `${T}.alt_text` ) );
-      await userEvent.tab( );
-      await waitFor( ( ) => expect( within( rows( )[0] ).getByRole( "alert" ) )
-        .toHaveTextContent( "Alt can't be blank" ) );
+      await userEvent.type( field( rows( )[1], `${T}.credit` ), "Photo © someone" );
+      await userEvent.clear( field( rows( )[1], `${T}.alt_text` ) );
+      expect( coverFields( ) ).toEqual( ["Wading", "Photo © someone", ""] );
     } );
 
     it( "moves the cover to another image", async ( ) => {
-      const { coverInput } = renderPanel( { images, coverImageId: 101 } );
+      const { coverInput, coverFields } = renderPanel( {
+        images: [postImage( 101, { alt: "An egret" } ), postImage( 102, { alt: "A heron" } )],
+        coverImageId: 101
+      } );
       await userEvent.click( button( `${T}.use_as_cover`, rows( )[1] ) );
       expect( coverInput( ) ).toHaveValue( "102" );
+      expect( coverFields( ) ).toEqual( ["", "", "A heron"] );
       expect( within( rows( )[0] ).queryByText( `${T}.cover` ) ).toBeNull( );
       expect( button( `${T}.use_as_cover`, rows( )[0] ) ).toBeInTheDocument( );
     } );
 
     it( "removes the cover", async ( ) => {
-      const { coverInput } = renderPanel( { images, coverImageId: 101 } );
+      const { coverInput, coverFields } = renderPanel( { images, coverImageId: 101 } );
       await userEvent.click( button( `${T}.remove_cover`, rows( )[0] ) );
       expect( coverInput( ) ).toHaveValue( "" );
+      expect( coverFields( ) ).toEqual( [null, null, null] );
       expect( rows( ) ).toHaveLength( 2 );
     } );
 
@@ -352,42 +350,12 @@ describe( "ImagesPanel", ( ) => {
       expect( onSubmit ).not.toHaveBeenCalled( );
     } );
 
-    it( "goes straight through when the cover has nothing to save", async ( ) => {
-      const { onSubmit } = renderPanel( { images, coverImageId: 102 } );
+    it( "isn't held back when the cover's fields have just changed", async ( ) => {
+      const { onSubmit, coverFields } = renderPanel( { images, coverImageId: 102 } );
+      await userEvent.type( field( rows( )[0], `${T}.caption` ), "Wading" );
       await userEvent.click( screen.getByDisplayValue( "Publish" ) );
       expect( onSubmit ).toHaveBeenCalledTimes( 1 );
-      expect( update ).not.toHaveBeenCalled( );
-    } );
-
-    it( "waits for the cover's fields to be saved, then submits with the same button", async ( ) => {
-      const save = deferred<PostImage>( );
-      update.mockImplementation( ( ) => save.promise );
-      const { onSubmit } = renderPanel( { images, coverImageId: 102 } );
-      const publish = screen.getByDisplayValue( "Publish" );
-      const clicked = jest.fn( );
-      publish.addEventListener( "click", clicked );
-      await userEvent.type( field( rows( )[0], `${T}.caption` ), "Wading" );
-      await userEvent.click( publish );
-      expect( update ).toHaveBeenCalledWith( 102, { caption: "Wading", credit: "", alt: "A heron" } );
-      expect( onSubmit ).not.toHaveBeenCalled( );
-      save.resolve( postImage( 102 ) );
-      await waitFor( ( ) => expect( onSubmit ).toHaveBeenCalledTimes( 1 ) );
-      // Clicked again rather than form.submit(), so the commit value is sent
-      expect( clicked ).toHaveBeenCalledTimes( 2 );
-      expect( update ).toHaveBeenCalledTimes( 1 );
-    } );
-
-    it( "doesn't submit when the cover can't be saved, but lets a second try through", async ( ) => {
-      update.mockImplementation( ( ) => Promise.reject( new Error( "Alt can't be blank" ) ) );
-      const { onSubmit } = renderPanel( { images, coverImageId: 102 } );
-      const publish = screen.getByDisplayValue( "Publish" );
-      await userEvent.clear( field( rows( )[0], `${T}.alt_text` ) );
-      await userEvent.click( publish );
-      await waitFor( ( ) => expect( within( rows( )[0] ).getByRole( "alert" ) )
-        .toHaveTextContent( "Alt can't be blank" ) );
-      expect( onSubmit ).not.toHaveBeenCalled( );
-      await userEvent.click( publish );
-      expect( onSubmit ).toHaveBeenCalledTimes( 1 );
+      expect( coverFields( ) ).toEqual( ["Wading", "", "A heron"] );
     } );
   } );
 } );

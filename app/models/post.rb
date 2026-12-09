@@ -2,6 +2,7 @@
 
 class Post < ApplicationRecord
   BLOG_V2_ATTRIBUTES = %w(cover_image_id featured_at mobile_featured_at locale blog_category_id).freeze
+  COVER_IMAGE_FIELDS = %w(caption attribution alt).freeze
   POSTS_JSON_PRELOADS = [{ user: :site }, :stored_preferences, :parent, :blog_category, :cover_image].freeze
 
   acts_as_elastic_model
@@ -48,7 +49,8 @@ class Post < ApplicationRecord
   has_many :comments, as: :parent, dependent: :destroy
   has_and_belongs_to_many :observations, -> { distinct }
   has_many :post_images, dependent: :destroy
-  belongs_to :cover_image, class_name: "PostImage", optional: true
+  # autosave: cover_image_fields are saved with the post
+  belongs_to :cover_image, class_name: "PostImage", optional: true, autosave: true
   belongs_to :blog_category, optional: true
 
   # The user saving the post, set by the controller; the author when nothing
@@ -67,10 +69,12 @@ class Post < ApplicationRecord
   validate :cover_image_alt_to_publish
   validate :tag_list_length
 
+  before_validation :assign_cover_image_fields
   before_save :skip_update_for_draft
   after_save :update_user_counter_cache
   after_save :destroy_updates_if_unpublished
   after_save :sync_post_images
+  after_save { @cover_image_fields = nil }
   after_destroy :update_user_counter_cache
 
   scope :published, -> { where( "published_at IS NOT NULL" ) }
@@ -205,6 +209,25 @@ class Post < ApplicationRecord
 
   def editor
     @editor || user
+  end
+
+  # The cover image's caption, attribution and alt, saved to it when the post
+  # is saved (the post form's images panel sends them with the form). Not
+  # nested attributes: those take any PostImage column, and go to the previous
+  # cover when they come before cover_image_id in the params.
+  attr_reader :cover_image_fields
+
+  def cover_image_fields=( fields )
+    fields = fields.to_unsafe_h if fields.respond_to?( :to_unsafe_h )
+    @cover_image_fields = fields.is_a?( Hash ) ? fields.stringify_keys.slice( *COVER_IMAGE_FIELDS ) : nil
+  end
+
+  # Before validation, when every attribute has been assigned, so the fields
+  # go to the cover chosen in the same save and publishing sees the new alt
+  def assign_cover_image_fields
+    return if cover_image_fields.blank? || cover_image.nil?
+
+    cover_image.assign_attributes( cover_image_fields )
   end
 
   def cover_image_belongs_to_post

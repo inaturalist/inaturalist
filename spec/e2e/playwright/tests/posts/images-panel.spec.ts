@@ -7,7 +7,6 @@ const TEST_PASSWORD = "TestPass123!";
 const TITLE = "Riverweeds on the rocks";
 const ALT = "A hen's egg on a white background";
 const IMAGE = path.resolve( __dirname, "../../../../fixtures/files/egg.jpg" );
-const IMAGE_UPDATE = /\/post_images\/\d+\.json/;
 
 let admin: Record<string, unknown>;
 
@@ -17,7 +16,7 @@ test.beforeAll( async () => {
 } );
 
 test.describe( "images panel on the blog post form", () => {
-  test( "saves cover alt text typed just before clicking Publish", async ( { page } ) => {
+  test( "publishes a post with an uploaded cover and the alt text typed for it", async ( { page } ) => {
     await login( page, admin.email as string, TEST_PASSWORD );
     await page.goto( "/blog/new" );
     await page.locator( "#post_title" ).fill( TITLE );
@@ -26,12 +25,6 @@ test.describe( "images panel on the blog post form", () => {
     await page.locator( "#post-images-panel-files" ).setInputFiles( IMAGE );
     const row = page.locator( ".post-images-panel__row" );
     await row.getByRole( "button", { name: "Use as cover" } ).click();
-
-    // Hold the alt text save back, so the post can only publish if the form waits for it
-    await page.route( IMAGE_UPDATE, async route => {
-      await new Promise( resolve => { setTimeout( resolve, 1000 ); } );
-      await route.continue();
-    } );
     await row.getByLabel( "Alt text" ).fill( ALT );
     await page.locator( "form.post_form input[type='submit'][value='Publish']" ).click();
 

@@ -52,6 +52,16 @@ describe PostsHelper do
       expect( payload[:coverImageId] ).to eq cover.id
     end
 
+    it "gives the cover the fields the form sent, which may not be saved yet" do
+      cover = PostImage.make!( post: post, user: user, alt: "An egret", caption: "Saved caption" )
+      body_image = PostImage.make!( post: post, user: user, alt: "A rock" )
+      post.attributes = { cover_image_id: cover.id, cover_image_fields: { "alt" => "A heron", "caption" => "" } }
+      expect( payload[:images].map {| image | image.slice( :id, :alt, :caption ) } ).to eq [
+        { id: cover.id, alt: "A heron", caption: "" },
+        { id: body_image.id, alt: "A rock", caption: nil }
+      ]
+    end
+
     it "has no cover id without a cover" do
       expect( payload[:coverImageId] ).to be_nil
     end

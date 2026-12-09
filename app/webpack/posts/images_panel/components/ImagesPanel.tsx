@@ -1,15 +1,10 @@
-import React, {
-  useEffect, useRef, useState
-} from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ImageRow from "./ImageRow";
-import { updatePostImage, uploadPostImage } from "../api";
+import uploadPostImage from "../api";
 import claudeExport from "../claudeExport";
 import copyText from "../copyText";
-import useSubmitFlush from "../hooks/useSubmitFlush";
 import insertAtCursor from "../insertAtCursor";
-import {
-  CoverSave, ImageFields, PanelRow, PostImage
-} from "../types";
+import { ImageFields, PanelRow, PostImage } from "../types";
 
 // PostImage's own limits, checked here so a writer hears before uploading
 const MAX_MEGABYTES = 20;
@@ -25,10 +20,6 @@ const savedFieldsOf = ( image: PostImage ): ImageFields => ( {
   credit: image.attribution || "",
   alt: image.alt || ""
 } );
-
-const sameFields = ( a: ImageFields, b: ImageFields ) => a.caption === b.caption
-  && a.credit === b.credit
-  && a.alt === b.alt;
 
 const usesSimpleFormatting = ( form: HTMLFormElement | null ) => {
   const checked = form?.querySelector<HTMLInputElement>(
@@ -54,22 +45,10 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
     fields: savedFieldsOf( image )
   } ) ) );
   const [coverId, setCoverId] = useState( coverImageId );
-  const [coverSave, setCoverSave] = useState<CoverSave>( { state: "idle" } );
   const [simpleFormatting, setSimpleFormatting] = useState( ( ) => usesSimpleFormatting( form ) );
   const [dragging, setDragging] = useState( false );
   const [copied, setCopied] = useState( false );
 
-  // Read by the save and submit code, which runs outside of renders
-  const rowsRef = useRef( rows );
-  rowsRef.current = rows;
-  const coverIdRef = useRef( coverId );
-  coverIdRef.current = coverId;
-  // What the server holds for each image's caption, credit and alt
-  const saved = useRef( new Map( images.map( image => [image.id, savedFieldsOf( image )] ) ) );
-  const saving = useRef<Promise<boolean> | null>( null );
-  // After a failed save a second submit goes through, so a save that keeps
-  // failing can't stop the writer from saving the post
-  const submitAnyway = useRef( false );
   const bodyFocused = useRef( false );
   const uploadCount = useRef( 0 );
   // Uploads run one at a time so the server numbers the images in the order
@@ -97,49 +76,6 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
     return ( ) => clearTimeout( timer );
   }, [copied] );
 
-  const coverFields = ( ) => rowsRef.current
-    .find( row => row.image?.id === coverIdRef.current )?.fields;
-
-  const coverNeedsSaving = ( ) => {
-    const fields = coverFields( );
-    const id = coverIdRef.current;
-    return !!fields && id !== null && !sameFields( fields, saved.current.get( id ) || BLANK );
-  };
-
-  // Only the cover's caption, credit and alt are stored on the PostImage
-  const saveCover = ( ) => {
-    const id = coverIdRef.current;
-    const fields = coverFields( );
-    if ( id === null || !fields ) return Promise.resolve( true );
-    setCoverSave( { state: "saving" } );
-    const request: Promise<boolean> = updatePostImage( id, fields ).then(
-      ( ) => {
-        saved.current.set( id, fields );
-        if ( coverIdRef.current === id ) setCoverSave( { state: "saved" } );
-        return true;
-      },
-      ( error: Error ) => {
-        if ( coverIdRef.current === id ) setCoverSave( { state: "error", message: error.message } );
-        return false;
-      }
-    ).then( ok => {
-      if ( saving.current === request ) saving.current = null;
-      return ok;
-    } );
-    saving.current = request;
-    return request;
-  };
-
-  useSubmitFlush( form, {
-    pending: ( ) => !submitAnyway.current && ( saving.current !== null || coverNeedsSaving( ) ),
-    flush: async ( ) => {
-      let ok = saving.current ? await saving.current : true;
-      if ( ok && coverNeedsSaving( ) ) ok = await saveCover( );
-      submitAnyway.current = !ok;
-      return ok;
-    }
-  } );
-
   const updateRow = ( key: string, changes: Partial<PanelRow> ) => setRows(
     current => current.map( row => ( row.key === key ? { ...row, ...changes } : row ) )
   );
@@ -163,10 +99,7 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
         };
       }
       uploads.current = uploads.current.then( ( ) => uploadPostImage( file ) ).then(
-        image => {
-          saved.current.set( image.id, savedFieldsOf( image ) );
-          updateRow( row.key, { status: "ready", image } );
-        },
+        image => updateRow( row.key, { status: "ready", image } ),
         ( error: Error ) => updateRow( row.key, { status: "error", error: error.message } )
       );
       return { ...row, status: "uploading" };
@@ -174,21 +107,14 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
     setRows( current => [...current, ...added] );
   };
 
-  const changeField = ( row: PanelRow, field: keyof ImageFields, value: string ) => {
-    updateRow( row.key, { fields: { ...row.fields, [field]: value } } );
-    if ( row.image?.id !== coverId ) return;
-    submitAnyway.current = false;
-    if ( coverSave.state !== "saving" ) setCoverSave( { state: "idle" } );
-  };
+  const changeField = ( row: PanelRow, field: keyof ImageFields, value: string ) => updateRow(
+    row.key,
+    { fields: { ...row.fields, [field]: value } }
+  );
 
-  const toggleCover = ( row: PanelRow ) => {
-    const id = row.image && row.image.id !== coverId ? row.image.id : null;
-    coverIdRef.current = id;
-    setCoverId( id );
-    setCoverSave( { state: "idle" } );
-    submitAnyway.current = false;
-    if ( coverNeedsSaving( ) ) saveCover( );
-  };
+  const toggleCover = ( row: PanelRow ) => setCoverId(
+    row.image && row.image.id !== coverId ? row.image.id : null
+  );
 
   const removeRow = ( row: PanelRow ) => {
     setRows( current => current.filter( other => other.key !== row.key ) );
@@ -201,6 +127,7 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
   };
 
   const uploaded = rows.filter( row => row.image );
+  const cover = coverId === null ? undefined : uploaded.find( row => row.image?.id === coverId );
 
   const copyForClaude = async ( ) => setCopied( await copyText( claudeExport(
     uploaded.map( row => ( { image: row.image as PostImage, fields: row.fields } ) )
@@ -261,11 +188,7 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
               row={row}
               number={row.image ? uploaded.indexOf( row ) + 1 : undefined}
               isCover={!!row.image && row.image.id === coverId}
-              coverSave={coverSave}
               onChange={( field, value ) => changeField( row, field, value )}
-              onFieldBlur={( ) => {
-                if ( row.image?.id === coverId && coverNeedsSaving( ) ) saveCover( );
-              }}
               onInsert={insert}
               onToggleCover={( ) => toggleCover( row )}
               onRemove={( ) => removeRow( row )}
@@ -284,6 +207,15 @@ const ImagesPanel = ( { images, coverImageId, form }: ImagesPanelProps ) => {
         </div>
       ) }
       <input type="hidden" name="post[cover_image_id]" value={coverId === null ? "" : coverId} />
+      { /* Only the cover's caption, credit and alt are stored on the PostImage,
+        which the post saves with itself (Post#cover_image_fields) */ }
+      { cover && (
+        <>
+          <input type="hidden" name="post[cover_image_fields][caption]" value={cover.fields.caption} />
+          <input type="hidden" name="post[cover_image_fields][attribution]" value={cover.fields.credit} />
+          <input type="hidden" name="post[cover_image_fields][alt]" value={cover.fields.alt} />
+        </>
+      ) }
       { uploaded.map( row => (
         <input
           key={row.key}
