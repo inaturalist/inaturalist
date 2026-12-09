@@ -56,6 +56,7 @@
   @media ( max-width: $md-max ) {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: 32px;
 
     .post-card__img {

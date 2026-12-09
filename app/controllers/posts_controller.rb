@@ -363,6 +363,7 @@ class PostsController < ApplicationController
       post_json["cover_image"] = ar_post.cover_image&.cover_json
       post_json["cover_image_url"] = ar_post.cover_image&.file&.url( :large )
       post_json["cover_image_alt"] = ar_post.cover_image&.alt
+      post_json["fallback_image_url"] = ar_post.fallback_cover_url
       post_json["tag_list"] = ar_post.tags.map( &:name )
       post_json["link"] = post_link( ar_post )
       post_json["path"] = site_post_path( ar_post ) if ar_post.parent_type == "Site"

@@ -5,7 +5,7 @@ $post-gutter: 24px;
 $post-gutter-mobile: 16px;
 
 @mixin post-full-bleed {
-  width: calc( 100% + #{2 * $post-gutter-mobile} );
+  width: auto;
   max-width: none;
   margin-right: -$post-gutter-mobile;
   margin-left: -$post-gutter-mobile;
