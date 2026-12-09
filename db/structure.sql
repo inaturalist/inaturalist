@@ -1658,6 +1658,40 @@ ALTER SEQUENCE public.external_taxa_id_seq OWNED BY public.external_taxa.id;
 
 
 --
+-- Name: feature_flag_settings; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.feature_flag_settings (
+    id bigint NOT NULL,
+    feature_key character varying NOT NULL,
+    bucket_by character varying DEFAULT 'user'::character varying NOT NULL,
+    user_id integer,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT feature_flag_settings_bucket_by_check CHECK (((bucket_by)::text = ANY ((ARRAY['user'::character varying, 'installation'::character varying])::text[])))
+);
+
+
+--
+-- Name: feature_flag_settings_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.feature_flag_settings_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: feature_flag_settings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.feature_flag_settings_id_seq OWNED BY public.feature_flag_settings.id;
+
+
+--
 -- Name: file_extensions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -6850,6 +6884,13 @@ ALTER TABLE ONLY public.external_taxa ALTER COLUMN id SET DEFAULT nextval('publi
 
 
 --
+-- Name: feature_flag_settings id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.feature_flag_settings ALTER COLUMN id SET DEFAULT nextval('public.feature_flag_settings_id_seq'::regclass);
+
+
+--
 -- Name: file_extensions id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -8027,6 +8068,14 @@ ALTER TABLE ONLY public.exploded_atlas_places
 
 ALTER TABLE ONLY public.external_taxa
     ADD CONSTRAINT external_taxa_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: feature_flag_settings feature_flag_settings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.feature_flag_settings
+    ADD CONSTRAINT feature_flag_settings_pkey PRIMARY KEY (id);
 
 
 --
@@ -9622,6 +9671,13 @@ CREATE INDEX index_exploded_atlas_places_on_atlas_id_and_place_id ON public.expl
 --
 
 CREATE INDEX index_exploded_atlas_places_on_place_id ON public.exploded_atlas_places USING btree (place_id);
+
+
+--
+-- Name: index_feature_flag_settings_on_feature_key; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_feature_flag_settings_on_feature_key ON public.feature_flag_settings USING btree (feature_key);
 
 
 --
@@ -12054,6 +12110,14 @@ CREATE INDEX user_index ON public.audits USING btree (user_id, user_type);
 
 
 --
+-- Name: feature_flag_settings fk_rails_34437d8b3c; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.feature_flag_settings
+    ADD CONSTRAINT fk_rails_34437d8b3c FOREIGN KEY (feature_key) REFERENCES public.flipper_features(key) ON DELETE CASCADE;
+
+
+--
 -- Name: announcements fk_rails_7acaf995fb; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -12633,6 +12697,7 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20261111160000'),
 ('20261111160100'),
 ('20261113120000'),
-('20261201220000');
+('20261201220000'),
+('20261203224825');
 
 
