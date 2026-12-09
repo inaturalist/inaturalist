@@ -37,48 +37,33 @@ describe( "buildSnippet", ( ) => {
     );
   } );
 
-  it( "leaves out the caption paragraph when caption and credit are empty", ( ) => {
-    expect( buildSnippet( image, fields( { caption: "  ", alt: "A heron" } ) ) ).toBe(
-      `<div class="post-figure">${IMG} alt="A heron" width="1024" height="683"></div>`
+  it.each( [
+    ["no caption paragraph without a caption or credit", { caption: "  " }, ""],
+    ["a caption without a credit", { caption: "A heron" }, "<p class=\"post-caption\">A heron</p>"],
+    ["a credit without a caption", { credit: "Photo © someone" },
+      "<p class=\"post-caption\"><small class=\"post-credit\">Photo © someone</small></p>"]
+  ] )( "writes %s", ( _, overrides, paragraph ) => {
+    expect( buildSnippet( image, fields( { ...overrides, alt: "A heron" } ) ) ).toBe(
+      `<div class="post-figure">${IMG} alt="A heron" width="1024" height="683">${paragraph}</div>`
     );
   } );
 
-  it( "keeps the paragraph for a caption without a credit", ( ) => {
-    expect( buildSnippet( image, fields( { caption: "A heron" } ) ) )
-      .toContain( "<p class=\"post-caption\">A heron</p></div>" );
-  } );
-
-  it( "keeps the paragraph for a credit without a caption", ( ) => {
-    expect( buildSnippet( image, fields( { credit: "Photo © someone" } ) ) )
-      .toContain( "<p class=\"post-caption\"><small class=\"post-credit\">Photo © someone</small></p></div>" );
-  } );
-
-  it( "always writes an alt attribute", ( ) => {
-    expect( buildSnippet( image, fields( ) ) ).toContain( " alt=\"\" " );
-  } );
-
-  it( "escapes HTML in the caption and credit", ( ) => {
+  it( "escapes HTML in the caption and credit, em too when it's unpaired or in the credit", ( ) => {
     const snippet = buildSnippet( image, fields( {
-      caption: "<b>Bold</b> & <script>alert( 1 )</script>",
-      credit: "<a href=\"#\">me</a>"
+      caption: "<b>Bold</b> & <script>alert( 1 )</script> <em>Marathrum",
+      credit: "<a href=\"#\"><em>me</em></a>"
     } ) );
-    expect( snippet ).toContain( "&lt;b&gt;Bold&lt;/b&gt; &amp; &lt;script&gt;alert( 1 )&lt;/script&gt;" );
-    expect( snippet ).toContain( "<small class=\"post-credit\">&lt;a href=\"#\"&gt;me&lt;/a&gt;</small>" );
+    expect( snippet ).toContain(
+      "&lt;b&gt;Bold&lt;/b&gt; &amp; &lt;script&gt;alert( 1 )&lt;/script&gt; &lt;em&gt;Marathrum"
+    );
+    expect( snippet ).toContain(
+      "<small class=\"post-credit\">&lt;a href=\"#\"&gt;&lt;em&gt;me&lt;/em&gt;&lt;/a&gt;</small>"
+    );
   } );
 
   it( "keeps em in the caption, for taxon names", ( ) => {
     expect( buildSnippet( image, fields( { caption: "Riverweed (<em>Marathrum</em>)" } ) ) )
       .toContain( "<p class=\"post-caption\">Riverweed (<em>Marathrum</em>)</p>" );
-  } );
-
-  it( "escapes em tags that aren't paired", ( ) => {
-    expect( buildSnippet( image, fields( { caption: "Riverweed <em>Marathrum" } ) ) )
-      .toContain( "<p class=\"post-caption\">Riverweed &lt;em&gt;Marathrum</p>" );
-  } );
-
-  it( "doesn't keep em in the credit", ( ) => {
-    expect( buildSnippet( image, fields( { credit: "<em>me</em>" } ) ) )
-      .toContain( "&lt;em&gt;me&lt;/em&gt;" );
   } );
 
   it( "escapes quotes, tags and @ in the alt text", ( ) => {
@@ -97,9 +82,9 @@ describe( "buildSnippet", ( ) => {
     expect( snippet ).toContain( "alt=\"A heron\"" );
   } );
 
-  it( "leaves out the size when the large size is unknown", ( ) => {
-    expect( buildSnippet( { ...image, dimensions: {} }, fields( { alt: "A heron" } ) ) ).toBe(
-      `<div class="post-figure">${IMG} alt="A heron"></div>`
+  it( "leaves out the size when the large size is unknown, and always writes an alt", ( ) => {
+    expect( buildSnippet( { ...image, dimensions: {} }, fields( ) ) ).toBe(
+      `<div class="post-figure">${IMG} alt=""></div>`
     );
   } );
 } );

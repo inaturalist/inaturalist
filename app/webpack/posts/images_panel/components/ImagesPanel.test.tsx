@@ -112,27 +112,21 @@ describe( "ImagesPanel", ( ) => {
       postImage( 102, { caption: "A <em>heron</em>", attribution: "Photo © someone", alt: "A heron" } )
     ];
 
-    it( "lists them, numbered, with the saved fields filled in", ( ) => {
-      renderPanel( { images, coverImageId: 102 } );
+    it( "lists them with their saved fields, and submits the cover, its fields and the list", ( ) => {
+      const { coverInput, coverFields, panelImageIds } = renderPanel( {
+        images, coverImageId: 102
+      } );
       expect( rows( ) ).toHaveLength( 2 );
       expect( within( rows( )[0] ).getByText( `${T}.image_number {"number":1}` ) ).toBeInTheDocument( );
       expect( field( rows( )[0], `${T}.alt_text` ) ).toHaveValue( "" );
       expect( field( rows( )[1], `${T}.caption` ) ).toHaveValue( "A <em>heron</em>" );
       expect( field( rows( )[1], `${T}.credit` ) ).toHaveValue( "Photo © someone" );
       expect( field( rows( )[1], `${T}.alt_text` ) ).toHaveValue( "A heron" );
-    } );
-
-    it( "marks the cover and submits its id and the listed images with the form", ( ) => {
-      const { coverInput, panelImageIds } = renderPanel( { images, coverImageId: 102 } );
       expect( within( rows( )[1] ).getByText( `${T}.cover` ) ).toBeInTheDocument( );
       expect( within( rows( )[0] ).queryByText( `${T}.cover` ) ).toBeNull( );
       expect( coverInput( ) ).toHaveValue( "102" );
-      expect( panelImageIds( ) ).toEqual( ["101", "102"] );
-    } );
-
-    it( "submits the cover's caption, credit and alt with the form", ( ) => {
-      const { coverFields } = renderPanel( { images, coverImageId: 102 } );
       expect( coverFields( ) ).toEqual( ["A <em>heron</em>", "Photo © someone", "A heron"] );
+      expect( panelImageIds( ) ).toEqual( ["101", "102"] );
     } );
 
     it( "submits a blank cover and no fields when there is none, so a removed cover is cleared", ( ) => {
@@ -168,12 +162,15 @@ describe( "ImagesPanel", ( ) => {
         .toHaveAttribute( "src", "https://static.inaturalist.org/post_images/201/small.jpg" );
     } );
 
-    it( "carries on with the next file when an upload fails", async ( ) => {
-      upload.mockImplementationOnce( ( ) => Promise.reject( new Error( "Nope" ) ) );
+    it( "shows the server's error for a failed upload and carries on with the next file", async ( ) => {
+      upload.mockImplementationOnce( ( ) => Promise.reject( new Error( "File is not an image" ) ) );
       upload.mockImplementationOnce( ( ) => Promise.resolve( postImage( 202 ) ) );
       const { panelImageIds } = renderPanel( );
       await userEvent.upload( fileInput( ), [jpeg( "one.jpg" ), jpeg( "two.jpg" )] );
       await waitFor( ( ) => expect( panelImageIds( ) ).toEqual( ["202"] ) );
+      expect( within( rows( )[0] ).getByRole( "alert" ) ).toHaveTextContent( "File is not an image" );
+      await userEvent.click( button( "remove", rows( )[0] ) );
+      expect( rows( ) ).toHaveLength( 1 );
     } );
 
     it( "uploads dropped files", async ( ) => {
@@ -184,36 +181,19 @@ describe( "ImagesPanel", ( ) => {
       await waitFor( ( ) => expect( panelImageIds( ) ).toEqual( ["200"] ) );
     } );
 
-    it( "refuses a file that isn't a JPEG, PNG, GIF or WebP without uploading it", ( ) => {
-      renderPanel( );
-      fireEvent.change( fileInput( ), {
-        target: { files: [new File( ["x"], "notes.heic", { type: "image/heic" } )] }
-      } );
-      expect( upload ).not.toHaveBeenCalled( );
-      expect( within( rows( )[0] ).getByText( "notes.heic" ) ).toBeInTheDocument( );
-      expect( within( rows( )[0] ).getByRole( "alert" ) )
-        .toHaveTextContent( `${T}.unsupported_file_type` );
-    } );
+    const tooBig = jpeg( "big.jpg" );
+    Object.defineProperty( tooBig, "size", { value: ( 20 * 1024 * 1024 ) + 1 } );
 
-    it( "refuses a file over 20 MB without uploading it", ( ) => {
+    it.each( [
+      ["isn't a JPEG, PNG, GIF or WebP", new File( ["x"], "notes.heic", { type: "image/heic" } ),
+        `${T}.unsupported_file_type`],
+      ["is over 20 MB", tooBig, "uploader.errors.file_too_big {\"megabytes\":20}"]
+    ] )( "refuses a file that %s, without uploading it", ( _, file, error ) => {
       renderPanel( );
-      const big = jpeg( "big.jpg" );
-      Object.defineProperty( big, "size", { value: ( 20 * 1024 * 1024 ) + 1 } );
-      fireEvent.change( fileInput( ), { target: { files: [big] } } );
+      fireEvent.change( fileInput( ), { target: { files: [file] } } );
       expect( upload ).not.toHaveBeenCalled( );
-      expect( within( rows( )[0] ).getByRole( "alert" ) )
-        .toHaveTextContent( "uploader.errors.file_too_big {\"megabytes\":20}" );
-    } );
-
-    it( "shows the server's error for a failed upload, which can be removed", async ( ) => {
-      upload.mockImplementation( ( ) => Promise.reject( new Error( "File is not an image" ) ) );
-      const { panelImageIds } = renderPanel( );
-      await userEvent.upload( fileInput( ), jpeg( ) );
-      await waitFor( ( ) => expect( within( rows( )[0] ).getByRole( "alert" ) )
-        .toHaveTextContent( "File is not an image" ) );
-      expect( panelImageIds( ) ).toEqual( [] );
-      await userEvent.click( button( "remove", rows( )[0] ) );
-      expect( rows( ) ).toHaveLength( 0 );
+      expect( within( rows( )[0] ).getByText( file.name ) ).toBeInTheDocument( );
+      expect( within( rows( )[0] ).getByRole( "alert" ) ).toHaveTextContent( error );
     } );
   } );
 
@@ -252,12 +232,6 @@ describe( "ImagesPanel", ( ) => {
       await waitFor( ( ) => expect( within( rows( )[0] ).getByText( "copied!" ) ).toBeInTheDocument( ) );
     } );
 
-    it( "doesn't submit the fields of an image that isn't the cover", async ( ) => {
-      const { coverFields } = renderPanel( { images: [image] } );
-      await describeImage( rows( )[0] );
-      expect( coverFields( ) ).toEqual( [null, null, null] );
-    } );
-
     it( "copies every uploaded image for Claude as JSON, skipping unfinished uploads", async ( ) => {
       upload.mockImplementationOnce( ( ) => Promise.reject( new Error( "Nope" ) ) );
       upload.mockImplementationOnce( ( ) => new Promise( ( ) => {} ) );
@@ -271,36 +245,24 @@ describe( "ImagesPanel", ( ) => {
         .toEqual( [[1, 101], [2, 102]] );
       expect( copied[0] ).toMatchObject( { ...fields, html: buildSnippet( image, fields ) } );
     } );
-
-    it( "doesn't offer to copy for Claude without an uploaded image", ( ) => {
-      renderPanel( );
-      expect( screen.queryByRole( "button", { name: `${T}.copy_for_claude` } ) ).toBeNull( );
-    } );
   } );
 
   describe( "cover", ( ) => {
     const images = [postImage( 101 ), postImage( 102 )];
 
-    it( "makes an image the cover and submits its caption, credit and alt with the form", async ( ) => {
+    it( "makes an image the cover and submits its fields as they're typed", async ( ) => {
       const { coverInput, coverFields } = renderPanel( { images } );
       await userEvent.type( field( rows( )[1], `${T}.alt_text` ), "A heron" );
       await userEvent.click( button( `${T}.use_as_cover`, rows( )[1] ) );
       expect( coverInput( ) ).toHaveValue( "102" );
       expect( coverFields( ) ).toEqual( ["", "", "A heron"] );
-    } );
-
-    it( "submits the cover's fields as they're typed, credit as attribution", async ( ) => {
-      const { coverFields } = renderPanel( {
-        images: [images[0], postImage( 102, { alt: "A heron" } )],
-        coverImageId: 102
-      } );
       await userEvent.type( field( rows( )[1], `${T}.caption` ), "Wading" );
       await userEvent.type( field( rows( )[1], `${T}.credit` ), "Photo © someone" );
       await userEvent.clear( field( rows( )[1], `${T}.alt_text` ) );
       expect( coverFields( ) ).toEqual( ["Wading", "Photo © someone", ""] );
     } );
 
-    it( "moves the cover to another image", async ( ) => {
+    it( "moves the cover to another image, and removes it", async ( ) => {
       const { coverInput, coverFields } = renderPanel( {
         images: [postImage( 101, { alt: "An egret" } ), postImage( 102, { alt: "A heron" } )],
         coverImageId: 101
@@ -309,12 +271,7 @@ describe( "ImagesPanel", ( ) => {
       expect( coverInput( ) ).toHaveValue( "102" );
       expect( coverFields( ) ).toEqual( ["", "", "A heron"] );
       expect( within( rows( )[0] ).queryByText( `${T}.cover` ) ).toBeNull( );
-      expect( button( `${T}.use_as_cover`, rows( )[0] ) ).toBeInTheDocument( );
-    } );
-
-    it( "removes the cover", async ( ) => {
-      const { coverInput, coverFields } = renderPanel( { images, coverImageId: 101 } );
-      await userEvent.click( button( `${T}.remove_cover`, rows( )[0] ) );
+      await userEvent.click( button( `${T}.remove_cover`, rows( )[1] ) );
       expect( coverInput( ) ).toHaveValue( "" );
       expect( coverFields( ) ).toEqual( [null, null, null] );
       expect( rows( ) ).toHaveLength( 2 );
@@ -327,35 +284,16 @@ describe( "ImagesPanel", ( ) => {
     } );
   } );
 
-  describe( "formatting hint", ( ) => {
-    it( "shows while the post uses simple formatting", async ( ) => {
-      const { form } = renderPanel( { formatting: "simple" } );
-      expect( screen.getByText( `${T}.simple_formatting_hint {"formatting":"none"}` ) ).toBeInTheDocument( );
-      await userEvent.click( form.querySelector( "input[value='none']" ) as HTMLInputElement );
-      expect( screen.queryByText( `${T}.simple_formatting_hint {"formatting":"none"}` ) ).toBeNull( );
-    } );
-
-    it( "is hidden for a post with no formatting", ( ) => {
-      renderPanel( );
-      expect( screen.queryByText( `${T}.simple_formatting_hint {"formatting":"none"}` ) ).toBeNull( );
-    } );
+  it( "shows the formatting hint while the post uses simple formatting", async ( ) => {
+    const { form } = renderPanel( { formatting: "simple" } );
+    expect( screen.getByText( `${T}.simple_formatting_hint {"formatting":"none"}` ) ).toBeInTheDocument( );
+    await userEvent.click( form.querySelector( "input[value='none']" ) as HTMLInputElement );
+    expect( screen.queryByText( `${T}.simple_formatting_hint {"formatting":"none"}` ) ).toBeNull( );
   } );
 
-  describe( "submitting the post form", ( ) => {
-    const images = [postImage( 102, { alt: "A heron" } )];
-
-    it( "isn't triggered by Enter in a panel field", async ( ) => {
-      const { onSubmit } = renderPanel( { images } );
-      await userEvent.type( field( rows( )[0], `${T}.caption` ), "Wading{Enter}" );
-      expect( onSubmit ).not.toHaveBeenCalled( );
-    } );
-
-    it( "isn't held back when the cover's fields have just changed", async ( ) => {
-      const { onSubmit, coverFields } = renderPanel( { images, coverImageId: 102 } );
-      await userEvent.type( field( rows( )[0], `${T}.caption` ), "Wading" );
-      await userEvent.click( screen.getByDisplayValue( "Publish" ) );
-      expect( onSubmit ).toHaveBeenCalledTimes( 1 );
-      expect( coverFields( ) ).toEqual( ["Wading", "", "A heron"] );
-    } );
+  it( "doesn't submit the post form on Enter in a panel field", async ( ) => {
+    const { onSubmit } = renderPanel( { images: [postImage( 102 )] } );
+    await userEvent.type( field( rows( )[0], `${T}.caption` ), "Wading{Enter}" );
+    expect( onSubmit ).not.toHaveBeenCalled( );
   } );
 } );

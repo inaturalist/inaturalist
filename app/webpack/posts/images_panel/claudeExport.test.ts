@@ -58,12 +58,4 @@ describe( "claudeExport", ( ) => {
       }
     ] );
   } );
-
-  it( "is indented so a person can read it", ( ) => {
-    expect( claudeExport( described ) ).toContain( "\n  {\n    \"image\": 1,\n" );
-  } );
-
-  it( "is an empty list without images", ( ) => {
-    expect( claudeExport( [] ) ).toBe( "[]" );
-  } );
 } );

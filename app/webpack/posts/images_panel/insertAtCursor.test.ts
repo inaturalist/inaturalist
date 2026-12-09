@@ -13,22 +13,16 @@ describe( "insertAtCursor", ( ) => {
     document.body.innerHTML = "";
   } );
 
-  it( "inserts into an empty textarea, followed by a line break", ( ) => {
-    const textarea = textareaWith( "" );
+  it.each( [
+    ["into an empty textarea, followed by a line break", "", 0, "<div>snippet</div>\n"],
+    ["on its own line when the cursor is inside a line", "<p>One</p><p>Two</p>", 10,
+      "<p>One</p>\n<div>snippet</div>\n<p>Two</p>"],
+    ["without adding line breaks that are already there", "<p>One</p>\n\n<p>Two</p>", 11,
+      "<p>One</p>\n<div>snippet</div>\n<p>Two</p>"]
+  ] )( "inserts %s", ( _, value, cursor, expected ) => {
+    const textarea = textareaWith( value, cursor );
     insertAtCursor( textarea, "<div>snippet</div>" );
-    expect( textarea.value ).toBe( "<div>snippet</div>\n" );
-  } );
-
-  it( "puts the text on its own line when the cursor is inside a line", ( ) => {
-    const textarea = textareaWith( "<p>One</p><p>Two</p>", 10 );
-    insertAtCursor( textarea, "<div>snippet</div>" );
-    expect( textarea.value ).toBe( "<p>One</p>\n<div>snippet</div>\n<p>Two</p>" );
-  } );
-
-  it( "doesn't add line breaks that are already there", ( ) => {
-    const textarea = textareaWith( "<p>One</p>\n\n<p>Two</p>", 11 );
-    insertAtCursor( textarea, "<div>snippet</div>" );
-    expect( textarea.value ).toBe( "<p>One</p>\n<div>snippet</div>\n<p>Two</p>" );
+    expect( textarea.value ).toBe( expected );
   } );
 
   it( "replaces the selection", ( ) => {
@@ -37,26 +31,21 @@ describe( "insertAtCursor", ( ) => {
     expect( textarea.value ).toBe( "<p>One</p>\n<div>snippet</div>\n<p>Two</p>" );
   } );
 
-  it( "leaves the cursor after the inserted text and focuses the textarea", ( ) => {
+  it( "leaves the cursor after the inserted text, focuses the textarea and fires an input event", ( ) => {
     const textarea = textareaWith( "<p>One</p>\n<p>Two</p>", 11 );
+    const onInput = jest.fn( );
+    textarea.addEventListener( "input", onInput );
     insertAtCursor( textarea, "<div>snippet</div>" );
     expect( textarea.selectionStart ).toBe( "<p>One</p>\n<div>snippet</div>\n".length );
     expect( textarea.selectionEnd ).toBe( textarea.selectionStart );
     expect( document.activeElement ).toBe( textarea );
+    expect( onInput ).toHaveBeenCalledTimes( 1 );
   } );
 
   it( "appends at the end when asked to, wherever the cursor is", ( ) => {
     const textarea = textareaWith( "<p>One</p>", 0 );
     insertAtCursor( textarea, "<div>snippet</div>", { atEnd: true } );
     expect( textarea.value ).toBe( "<p>One</p>\n<div>snippet</div>\n" );
-  } );
-
-  it( "fires an input event so other scripts see the change", ( ) => {
-    const textarea = textareaWith( "" );
-    const onInput = jest.fn( );
-    textarea.addEventListener( "input", onInput );
-    insertAtCursor( textarea, "<div>snippet</div>" );
-    expect( onInput ).toHaveBeenCalledTimes( 1 );
   } );
 
   it( "inserts through the browser's own editing when it can, so undo works", ( ) => {
