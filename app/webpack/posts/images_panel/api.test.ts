@@ -28,13 +28,15 @@ describe( "post images api", ( ) => {
       expect( body.get( "authenticity_token" ) ).toBe( "token123" );
     } );
 
-    it( "rejects with the server's error messages", async ( ) => {
+    it( "rejects with the server's distinct error messages", async ( ) => {
       respondWith( {
         ok: false,
         status: 422,
-        json: ( ) => Promise.resolve( { errors: ["File is too big", "File is not an image"] } )
+        json: ( ) => Promise.resolve( {
+          errors: ["File is too big", "File is not an image", "File is too big", "File is not an image"]
+        } )
       } );
-      await expect( uploadPostImage( file ) ).rejects.toThrow( "File is too big File is not an image" );
+      await expect( uploadPostImage( file ) ).rejects.toThrow( /^File is too big; File is not an image$/ );
     } );
 
     it( "rejects with the server's single error", async ( ) => {

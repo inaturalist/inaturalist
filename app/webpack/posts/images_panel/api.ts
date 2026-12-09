@@ -8,7 +8,12 @@ const csrfToken = ( ) => document
 const errorMessage = async ( response: Response ) => {
   try {
     const json = await response.json( );
-    if ( Array.isArray( json.errors ) && json.errors.length > 0 ) return json.errors.join( " " );
+    if ( Array.isArray( json.errors ) && json.errors.length > 0 ) {
+      // Paperclip repeats an attachment error once per style
+      return json.errors
+        .filter( ( message: string, i: number ) => json.errors.indexOf( message ) === i )
+        .join( "; " );
+    }
     if ( typeof json.error === "string" ) return json.error;
   } catch {
     // Not JSON, e.g. a proxy's error page
