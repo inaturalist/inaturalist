@@ -440,7 +440,10 @@ describe Post do
     it "are saved to the post's other images and the editor's uploads it claims" do
       own = PostImage.make!( post: post )
       upload = PostImage.make!( user: post.user )
-      post.update!( image_fields: { own.id => fields, upload.id => { alt: "An egret" } } )
+      post.update!(
+        body: "<img src=\"#{upload.absolute_url( :large )}\">",
+        image_fields: { own.id => fields, upload.id => { alt: "An egret" } }
+      )
       expect( own.reload ).to have_attributes( fields )
       expect( upload.reload ).to have_attributes( alt: "An egret", post_id: post.id )
     end
@@ -573,6 +576,12 @@ describe Post do
       expect( removed.reload.post ).to be_nil
       expect( [in_body, cover].map {| image | image.reload.post } ).to eq [post, post]
       expect( other_posts.reload.post ).not_to be_nil
+    end
+
+    it "doesn't claim an upload the body and cover don't use" do
+      image = PostImage.make!( user: editor )
+      save_as( editor, post, image_fields: { image.id => { alt: "A heron" } } )
+      expect( image.reload ).to have_attributes( post: nil, alt: nil )
     end
 
     it "doesn't claim images from unrelated URLs" do

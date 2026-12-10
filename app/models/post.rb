@@ -264,17 +264,15 @@ class Post < ApplicationRecord
     editor.present? && post_image.post_id.nil? && post_image.user_id == editor.id
   end
 
-  # Claims the editor's unclaimed uploads used in the body, as the cover or in
-  # the images panel, and releases the ones removed in the panel. Nothing else
-  # is released: an image dropped from the body or a replaced cover stays
-  # claimed, so old link previews keep working.
+  # Claims the editor's unclaimed uploads used in the body or as the cover, and
+  # releases the ones removed in the panel.
   def sync_post_images
     return unless editor
 
     in_use = body.to_s.scan( PostImage::BODY_URL_ID ).flatten.map( &:to_i )
     in_use << cover_image_id if cover_image_id
-    claim_ids = ( in_use + image_fields.keys ).uniq
-    PostImage.where( id: claim_ids, post_id: nil, user_id: editor.id ).update_all( post_id: id ) if claim_ids.any?
+    in_use.uniq!
+    PostImage.where( id: in_use, post_id: nil, user_id: editor.id ).update_all( post_id: id ) if in_use.any?
     if image_fields.any?
       post_images.where( id: image_fields.keys ).where.not( id: cover_image_id ).find_each do | image |
         image.update!( image_fields[image.id] )
