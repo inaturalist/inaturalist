@@ -136,7 +136,7 @@ const BlogPostList = ( {
   );
 
   return (
-    <div className={showLayoutToggle ? "post-list-island post-list-island--page" : "post-list-island"}>
+    <div className="post-list-island">
       { ( title || toggle ) && (
         <div className="post-list-header">
           { title && <h1 className="post-list-header__title">{ title }</h1> }

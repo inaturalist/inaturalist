@@ -1,6 +1,5 @@
 @import "breakpoints";
 @import "colors";
-@import "post_card_row";
 @import "post_type";
 
 .post-list-page {
@@ -32,15 +31,6 @@
 
   @media ( max-width: $md-max ) {
     gap: 16px;
-  }
-}
-
-.post-list-island--page {
-  gap: 32px;
-
-  .post-list {
-    padding-top: 32px;
-    border-top: 1px solid var(--inat-light-gray);
   }
 }
 
@@ -233,10 +223,6 @@
 
 .post-list--list > li {
   border-bottom: 1px solid var(--inat-light-gray);
-}
-
-.post-list-island:not( .post-list-island--page ) .post-list--grid {
-  @include post-card-rows-on-mobile;
 }
 
 .post-list-results {
