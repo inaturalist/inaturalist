@@ -38,9 +38,9 @@
         - if @posts.empty?
           %p.post-list-empty= t( "views.posts.blog_list.no_posts_match", query: @q.presence || @tag )
         - else
-          %ul.post-list.post-list--list
+          %ul.post-list{ class: "post-list--#{@layout}" }
             - @posts.each do | post |
-              %li= render "posts/post_card", post: post, variant: "list", blog_root: ""
+              %li= render "posts/post_card", post: post, variant: @layout, blog_root: ""
         - if @posts.next_page
           = link_to t( :next_page ), search_site_posts_path( q: @q.presence, tag: @tag.presence, page: @posts.next_page ),
             class: "inat-button inat-button--neutral post-list-more"

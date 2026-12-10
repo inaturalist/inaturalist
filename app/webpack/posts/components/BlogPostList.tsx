@@ -107,6 +107,11 @@ const BlogPostList = ( {
     if ( syncUrl === "category" ) replaceUrl( `/blog/category/${slug}` );
   };
 
+  const pickLayout = ( value: Layout ) => {
+    setLayout( value );
+    document.cookie = `blog_post_list_layout=${value}; path=/; max-age=31536000; samesite=lax`;
+  };
+
   const onLoadMore = ( ) => {
     focusIndex.current = posts.length;
     loadMore( );
@@ -126,7 +131,7 @@ const BlogPostList = ( {
           className="post-list-toggle__button"
           aria-pressed={layout === option.value}
           aria-label={option.name}
-          onClick={( ) => setLayout( option.value )}
+          onClick={( ) => pickLayout( option.value )}
         >
           <i className={`fa ${option.icon}`} aria-hidden="true" />
           <span className="post-list-toggle__text" aria-hidden="true">{ option.label }</span>

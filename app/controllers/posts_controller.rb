@@ -285,6 +285,7 @@ class PostsController < ApplicationController
     @tag = params[:tag].to_s.strip
     @posts = blog_searching? ? blog_post_search( BLOG_PER_PAGE ) : Post.none.page( 1 ).per_page( BLOG_PER_PAGE )
     @blog_categories = blog_categories
+    @layout = blog_layout( "list" )
     @blog_payload = {
       posts: posts_json( @posts, skip_body: true ),
       totalEntries: @posts.total_entries,
@@ -294,7 +295,7 @@ class PostsController < ApplicationController
       browseCategories: @blog_categories.as_json( only: [:id, :label, :slug] ),
       syncUrl: "search",
       showLayoutToggle: true,
-      defaultLayout: "list",
+      defaultLayout: @layout,
       showSearch: true,
       showCount: true,
       title: t( "views.posts.blog_search.title" )
@@ -369,6 +370,10 @@ class PostsController < ApplicationController
       perPage: @posts.per_page
     }
     render :blog_index
+  end
+
+  def blog_layout( default )
+    %w(grid list).include?( cookies[:blog_post_list_layout] ) ? cookies[:blog_post_list_layout] : default
   end
 
   def blog_categories

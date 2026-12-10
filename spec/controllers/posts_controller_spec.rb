@@ -1562,6 +1562,44 @@ describe PostsController, "blog search" do
     end
   end
 
+  describe "layout cookie" do
+    let!( :match ) { Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" ) }
+
+    it "renders the remembered layout" do
+      cookies[:blog_post_list_layout] = "grid"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "grid" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--grid" ) ).not_to be_nil
+      expect( html.at_css( ".post-card--list" ) ).to be_nil
+    end
+
+    it "ignores an unknown layout" do
+      cookies[:blog_post_list_layout] = "carousel"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "list" )
+      expect( html.at_css( ".post-list.post-list--list .post-card--list" ) ).not_to be_nil
+    end
+  end
+
+  describe "layout cookie" do
+    let!( :match ) { Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" ) }
+
+    it "renders the remembered layout" do
+      cookies[:blog_post_list_layout] = "grid"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "grid" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--grid" ) ).not_to be_nil
+      expect( html.at_css( ".post-card--list" ) ).to be_nil
+    end
+
+    it "ignores an unknown layout" do
+      cookies[:blog_post_list_layout] = "carousel"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "list" )
+      expect( html.at_css( ".post-list.post-list--list .post-card--list" ) ).not_to be_nil
+    end
+  end
+
   describe "with tag" do
     it "lists only posts with that exact tag and names it in the count" do
       tagged = Post.make!( parent: site, published_at: 1.hour.ago, tag_list: "riverweeds" )
