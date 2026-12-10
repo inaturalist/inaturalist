@@ -1,5 +1,6 @@
 @import "breakpoints";
 @import "colors";
+@import "post_card_row";
 @import "post_type";
 
 .blog-landing {
@@ -204,4 +205,8 @@
       font-size: 1rem;
     }
   }
+}
+
+.blog-landing__recent .post-list--grid {
+  @include post-card-rows-on-mobile;
 }

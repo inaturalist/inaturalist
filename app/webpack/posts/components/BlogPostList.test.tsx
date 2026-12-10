@@ -250,6 +250,22 @@ describe( "BlogPostList", ( ) => {
       expect( document.querySelectorAll( ".post-card--list" ) ).toHaveLength( 9 );
     } );
 
+    it( "remembers the chosen layout in a site-wide cookie", async ( ) => {
+      renderList( { showLayoutToggle: true } );
+      await userEvent.click( screen.getByRole( "button", { name: "list_tooltip" } ) );
+      expect( document.cookie ).toContain( "blog_post_list_layout=list" );
+      await userEvent.click( screen.getByRole( "button", { name: "grid_tooltip" } ) );
+      expect( document.cookie ).toContain( "blog_post_list_layout=grid" );
+    } );
+
+    it( "remembers the chosen layout in a site-wide cookie", async ( ) => {
+      renderList( { showLayoutToggle: true } );
+      await userEvent.click( screen.getByRole( "button", { name: "list_tooltip" } ) );
+      expect( document.cookie ).toContain( "blog_post_list_layout=list" );
+      await userEvent.click( screen.getByRole( "button", { name: "grid_tooltip" } ) );
+      expect( document.cookie ).toContain( "blog_post_list_layout=grid" );
+    } );
+
     it( "starts from the default layout", ( ) => {
       renderList( { showLayoutToggle: true, defaultLayout: "list" } );
       expect( screen.getByRole( "button", { name: "list_tooltip" } ) )
