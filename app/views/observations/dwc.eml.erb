@@ -51,7 +51,7 @@
       <% elsif @observations_params[:license] != "any" && ( licenses = @observations_params[:license].to_s.split( "," ) ) && !licenses.blank? %>
       <para>
         * Published under one of the following licenses or waivers:
-        <%=raw licenses.each_with_index.map {|license, i| "#{i+1}) <![CDATA[#{url_for_license( license )}]]>" }.join( ", " ) %>
+        <%=raw licenses.each_with_index.map {|license, i| "#{i+1}) <![CDATA[#{url_for_license( license.upcase )}]]>" }.join( ", " ) %>
       </para>
       <% end %>
       <% if @observations_params[:projects] && project_ids = @observations_params[:projects].to_s.split( "," ) %>
