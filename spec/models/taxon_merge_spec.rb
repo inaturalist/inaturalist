@@ -294,6 +294,18 @@ describe TaxonMerge, "commit_records" do
     expect( ident.previous_observation_taxon ).to eq @output_taxon
   end
   
+  it "should not turn a disagreement between two inputs into a disagreement with the output" do
+    @output_taxon.update( parent: @input_ancestor )
+    o = Observation.make!
+    Identification.make!( observation: o, taxon: @input_taxon1 )
+    ident = Identification.make!( observation: o, taxon: @input_taxon2 )
+    expect( ident ).to be_disagreement
+    @merge.commit_records
+    new_ident = o.identifications.current.by( ident.user ).first
+    expect( new_ident.taxon ).to eq @output_taxon
+    expect( new_ident ).not_to be_disagreement
+  end
+
   it "should replace an inactive previous_observation_taxon with it's current active synonym" do
     other_swap = TaxonSwap.make
     other_swap.add_input_taxon( Taxon.make!( :species, is_active: false, name: "OtherInputSpecies" ) )

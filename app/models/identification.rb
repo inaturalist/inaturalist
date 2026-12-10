@@ -762,11 +762,12 @@ class Identification < ApplicationRecord
         skip_set_disagreement: true,
         skip_indexing: true
       )
-      if ident.disagreement && ident.previous_observation_taxon &&
-          ( current_synonym = ident.previous_observation_taxon.current_synonymous_taxon )
+      if ident.disagreement && ( disagreed_with = taxon_disagreed_with_after_taxon_change( ident, taxon_change ) )
+        # set_disagreement re-checks the new taxon against disagreed_with, e.g. two merged inputs no longer disagree
         new_ident.disagreement = true
+        new_ident.skip_set_disagreement = false
         new_ident.skip_set_previous_observation_taxon = true
-        new_ident.previous_observation_taxon = current_synonym
+        new_ident.previous_observation_taxon = disagreed_with
       end
       new_ident.skip_observation = true
       new_ident.save
@@ -784,7 +785,7 @@ class Identification < ApplicationRecord
           skip_indexing: true
         )
         observation_ids << ident.observation_id
-      elsif taxon_change.is_a?( TaxonSplit )
+      elsif taxon_change.is_a?( TaxonSplit ) && split_resolves_disagreement?( ident, taxon_change )
         ident.update( disagreement: false, skip_indexing: true )
         observation_ids << ident.observation_id
       end
@@ -832,6 +833,29 @@ class Identification < ApplicationRecord
 
     Identification.elastic_index!( ids: ident_ids )
     Observation.elastic_index!( ids: observation_ids )
+  end
+
+  # New identifications made by a split never disagree (inaturalist#1610), unless the previous taxon has its own
+  # active synonym
+  def self.taxon_disagreed_with_after_taxon_change( ident, taxon_change )
+    previous_taxon = ident.previous_observation_taxon
+    return unless previous_taxon
+    return previous_taxon.current_synonymous_taxon if taxon_change.is_a?( TaxonSplit )
+    return taxon_change.output_taxon if taxon_change.input_taxa.include?( previous_taxon )
+    return previous_taxon if previous_taxon.is_active?
+
+    previous_taxon.current_synonymous_taxon
+  end
+
+  # A split only settles a disagreement with its input when the identification now falls in an output's lineage. An
+  # identification of an ancestor of the input still disagrees with every output.
+  def self.split_resolves_disagreement?( ident, taxon_split )
+    return false if ident.previous_observation_taxon.ancestor_ids.include?( ident.taxon_id )
+
+    taxon_split.output_taxa.any? do | output_taxon |
+      output_taxon.self_and_ancestor_ids.include?( ident.taxon_id ) ||
+        ident.taxon.self_and_ancestor_ids.include?( output_taxon.id )
+    end
   end
 
   def self.update_disagreement_identifications_for_taxon( taxon )

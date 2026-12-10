@@ -710,6 +710,19 @@ describe TaxonSwap, "commit_records" do
     expect( new_ident.previous_observation_taxon ).to eq other_swap.output_taxon
   end
 
+  it "should preserve a disagreement with a taxon that is not part of the swap" do
+    species = Taxon.make!( rank: Taxon::SPECIES, parent: Taxon.make!( rank: Taxon::GENUS, parent: @input_taxon ) )
+    o = Observation.make!
+    Identification.make!( observation: o, taxon: species )
+    ident = Identification.make!( observation: o, taxon: @input_taxon, disagreement: true )
+    expect( ident ).to be_disagreement
+    @swap.commit_records
+    new_ident = o.identifications.current.by( ident.user ).first
+    expect( new_ident.taxon ).to eq @output_taxon
+    expect( new_ident ).to be_disagreement
+    expect( new_ident.previous_observation_taxon ).to eq species
+  end
+
   it "should not queue job to generate updates for new identifications" do
     obs = Observation.make!(:taxon => @input_taxon)
     Delayed::Job.delete_all

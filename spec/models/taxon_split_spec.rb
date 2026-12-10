@@ -132,17 +132,32 @@ describe TaxonSplit, "commit_records" do
       expect( new_ident ).not_to be_disagreement
     end
 
-    it "should mark all past disagreements with the input taxon as not disagreements" do
+    it "should preserve past disagreements with the input taxon by taxa outside the outputs" do
+      o1 = Observation.make!
+      Identification.make!( observation: o1, taxon: @input_taxon )
+      ancestor_ident = Identification.make!( observation: o1, taxon: @input_taxon.parent, disagreement: true )
+      o2 = Observation.make!
+      Identification.make!( observation: o2, taxon: @input_taxon )
+      unrelated_taxon = Taxon.make!( rank: Taxon::FAMILY, parent: @input_taxon.parent )
+      unrelated_ident = Identification.make!( observation: o2, taxon: unrelated_taxon )
+      [ancestor_ident, unrelated_ident].each do | ident |
+        expect( ident ).to be_disagreement
+        expect( ident.previous_observation_taxon ).to eq @input_taxon
+      end
+      @split.commit_records
+      expect( ancestor_ident.reload ).to be_disagreement
+      expect( unrelated_ident.reload ).to be_disagreement
+    end
+
+    it "should mark past disagreements with the input taxon by taxa within an output as not disagreements" do
       o = Observation.make!
-      3.times { Identification.make!( observation: o, taxon: @input_taxon ) }
-      g = Taxon.make!( rank: Taxon::GENUS )
-      s = Taxon.make!( rank: Taxon::SPECIES, parent: g )
-      ident = Identification.make!( observation: o, taxon: s )
+      Identification.make!( observation: o, taxon: @input_taxon )
+      output_genus = Taxon.make!( rank: Taxon::GENUS, parent: @output_taxon1 )
+      ident = Identification.make!( observation: o, taxon: output_genus )
       expect( ident ).to be_disagreement
       expect( ident.previous_observation_taxon ).to eq @input_taxon
       @split.commit_records
-      ident.reload
-      expect( ident ).not_to be_disagreement
+      expect( ident.reload ).not_to be_disagreement
     end
   end
 
