@@ -8,6 +8,7 @@ class ExemplarIdentification < ApplicationRecord
   scope :load_for_index, lambda {
     includes(
       :votes_for,
+      :exemplar_identification_score,
       identification: [
         :user,
         :taxon,
@@ -43,6 +44,7 @@ class ExemplarIdentification < ApplicationRecord
       end
       indexes :nominated_at, type: "date"
       indexes :active, type: "boolean"
+      indexes :relevance, type: "float"
       indexes :identification do
         indexes :id, type: "integer" do
           indexes :keyword, type: "keyword"
@@ -129,11 +131,11 @@ class ExemplarIdentification < ApplicationRecord
       id: id,
       created_at: created_at,
       votes: votes_for.map( &:as_indexed_json ),
-      cached_votes_total:
-        votes_for.select( &:vote_flag? ).size - votes_for.reject( &:vote_flag? ).size,
+      cached_votes_total: upvote_count - downvote_count,
       nominated_by_user_id: nominated_by_user_id,
       nominated_at: nominated_at,
       active: active,
+      relevance: relevance,
       identification: {
         id: identification.id,
         uuid: identification.uuid,
