@@ -228,6 +228,16 @@ class Post < ApplicationRecord
     @image_fields || {}
   end
 
+  # prevent overwriting the post's images
+  # sync_post_images handles this
+  def post_image_ids=( _ids ); end
+
+  def referenced_image_ids
+    ids = body.to_s.scan( PostImage::BODY_URL_ID ).flatten.map( &:to_i )
+    ids << cover_image_id if cover_image_id
+    ids.uniq
+  end
+
   def image_fields=( fields )
     fields = fields.to_unsafe_h if fields.respond_to?( :to_unsafe_h )
     fields = {} unless fields.is_a?( Hash )
@@ -269,9 +279,7 @@ class Post < ApplicationRecord
   def sync_post_images
     return unless editor
 
-    in_use = body.to_s.scan( PostImage::BODY_URL_ID ).flatten.map( &:to_i )
-    in_use << cover_image_id if cover_image_id
-    in_use.uniq!
+    in_use = referenced_image_ids
     PostImage.where( id: in_use, post_id: nil, user_id: editor.id ).update_all( post_id: id ) if in_use.any?
     if image_fields.any?
       post_images.where( id: image_fields.keys ).where.not( id: cover_image_id ).find_each do | image |

@@ -576,37 +576,6 @@ describe PostsController, "update" do
   end
 end
 
-describe PostsController, "post_image_ids param" do
-  let( :user ) { User.make! }
-  let( :someone_elses_post ) { Post.make!( parent: Site.make! ) }
-  let!( :someone_elses ) { PostImage.make!( post: someone_elses_post ) }
-
-  before { sign_in user }
-
-  it "doesn't claim other people's images on update" do
-    p = Post.make!( user: user, parent: user )
-    put :update, params: { id: p.id, post: { post_image_ids: [someone_elses.id] } }
-    expect( someone_elses.reload.post ).to eq someone_elses_post
-  end
-
-  it "doesn't delete the post's own images" do
-    p = Post.make!( user: user, parent: user )
-    own = PostImage.make!( post: p, user: user )
-    put :update, params: { id: p.id, post: { post_image_ids: [""] } }
-    expect( PostImage.find_by_id( own.id ) ).not_to be_nil
-  end
-
-  it "doesn't claim other people's images for a trip" do
-    trip = Trip.make!( user: user )
-    put :update, params: {
-      id: trip.id,
-      observations: [Observation.make!( user: user ).id],
-      trip: { post_image_ids: [someone_elses.id] }
-    }
-    expect( someone_elses.reload.post ).to eq someone_elses_post
-  end
-end
-
 describe PostsController, "post form blog fields" do
   render_views
   let( :blog_field_names ) { %w(post[blog_category_id] post[tag_list] post[featured] post[mobile_featured]) }

@@ -457,6 +457,23 @@ describe Post do
     end
   end
 
+  describe "post_image_ids=" do
+    let( :post ) { Post.make!( :draft, parent: Site.make! ) }
+
+    it "doesn't claim other posts' images" do
+      other_post = Post.make!( parent: post.parent )
+      other_posts = PostImage.make!( post: other_post )
+      post.update!( post_image_ids: [other_posts.id] )
+      expect( other_posts.reload.post ).to eq other_post
+    end
+
+    it "doesn't delete the post's own images" do
+      own = PostImage.make!( post: post )
+      post.update!( post_image_ids: [""] )
+      expect( PostImage.find_by_id( own.id ) ).not_to be_nil
+    end
+  end
+
   describe "editor" do
     let( :post ) { Post.make!( :draft, parent: Site.make! ) }
 
