@@ -633,6 +633,169 @@ describe PostsController, "post form blog fields" do
   end
 end
 
+describe PostsController, "post form images panel" do
+  render_views
+  let( :site ) { Site.default }
+  let( :editor ) { SiteAdmin.make!( site: site ).user }
+
+  before { sign_in editor }
+
+  def panel
+    Nokogiri::HTML( response.body ).at_css( "form.post_form #PostImagesPanel" )
+  end
+
+  def panel_payload
+    JSON.parse( panel["data-payload"] )
+  end
+
+  it "is on a new default site post, with its script and styles" do
+    get :new, params: { inat_site_id: site.id }
+    expect( panel_payload ).to eq( "images" => [], "coverImageId" => nil, "removedImageIds" => [] )
+    expect( response.body ).to include "posts-images-panel-webpack"
+    expect( response.body ).to match %r{posts/images_panel[^"]*\.css}
+  end
+
+  it "won't publish with a cover that has no alt text, and keeps the cover on the form" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    cover = PostImage.make!( user: editor )
+    put :update, params: { id: p.id, commit: I18n.t( :publish ), post: { cover_image_id: cover.id } }
+    expect( p.reload.published_at ).to be_nil
+    expect( response.body ).to include(
+      I18n.t( "activerecord.errors.models.post.attributes.cover_image.needs_alt_text_to_publish" )
+    )
+    expect( panel_payload["coverImageId"] ).to eq cover.id
+  end
+
+  it "saves the cover's caption, credit and alt text sent with a new post, and publishes it" do
+    cover = PostImage.make!( user: editor )
+    post :create, params: {
+      commit: I18n.t( :publish ),
+      post: {
+        title: "Foo",
+        body: "Bar",
+        parent_type: "Site",
+        parent_id: site.id,
+        cover_image_id: cover.id,
+        image_fields: {
+          cover.id => { caption: "A <em>heron</em>", attribution: "Photo © seastarya", alt: "A heron" }
+        }
+      }
+    }
+    expect( Post.last ).to have_attributes( cover_image: cover, published?: true )
+    expect( cover.reload ).to have_attributes(
+      caption: "A <em>heron</em>", attribution: "Photo © seastarya", alt: "A heron", post: Post.last
+    )
+  end
+
+  it "keeps an unsaved cover, the panel's fields, unused uploads and removals on preview" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    removed = PostImage.make!( post: p, user: editor )
+    cover = PostImage.make!( user: editor )
+    unused = PostImage.make!( user: editor )
+    put :update, params: {
+      id: p.id,
+      commit: I18n.t( :preview ),
+      post: {
+        cover_image_id: cover.id,
+        image_fields: { cover.id => { alt: "A heron" }, unused.id => { caption: "An egret" } },
+        removed_image_ids: [removed.id]
+      }
+    }
+    expect( panel_payload["images"].map {| image | image.slice( "id", "alt", "caption" ) } ).to eq [
+      { "id" => cover.id, "alt" => "A heron", "caption" => nil },
+      { "id" => unused.id, "alt" => nil, "caption" => "An egret" }
+    ]
+    expect( panel_payload["coverImageId"] ).to eq cover.id
+    expect( p.reload.cover_image_id ).to be_nil
+    expect( [cover.reload.alt, unused.reload.caption, removed.reload.post_id] ).to eq [nil, nil, p.id]
+  end
+
+  it "removes the cover when the form sends a blank cover" do
+    p = Post.make!( :draft, parent: site, user: editor )
+    p.update!( cover_image: PostImage.make!( post: p ) )
+    put :update, params: { id: p.id, post: { cover_image_id: "" } }
+    expect( p.reload.cover_image_id ).to be_nil
+  end
+
+  it "isn't on a post for a site other than the default" do
+    other_site = Site.make!
+    sign_in SiteAdmin.make!( site: other_site ).user
+    get :edit, params: { id: Post.make!( parent: other_site ).id }
+    expect( response ).to be_successful
+    expect( panel ).to be_nil
+    expect( response.body ).not_to include "posts-images-panel-webpack"
+  end
+
+  it "isn't on a journal post" do
+    user = User.make!
+    sign_in user
+    get :edit, params: { id: Post.make!( parent: user, user: user ).id, login: user.login }
+    expect( response ).to be_successful
+    expect( panel ).to be_nil
+  end
+end
+
+describe PostsController, "post form formatting" do
+  render_views
+
+  def checked_formatting
+    Nokogiri::HTML( response.body ).at_css( "input[name='post[preferred_formatting]'][checked]" )["value"]
+  end
+
+  it "defaults to no formatting on a new default site post" do
+    site = Site.default
+    sign_in SiteAdmin.make!( site: site ).user
+    get :new, params: { inat_site_id: site.id }
+    expect( checked_formatting ).to eq Post::FORMATTING_NONE
+  end
+
+  it "keeps a formatting passed for a new default site post" do
+    site = Site.default
+    sign_in SiteAdmin.make!( site: site ).user
+    get :new, params: { inat_site_id: site.id, post: { preferred_formatting: Post::FORMATTING_SIMPLE } }
+    expect( checked_formatting ).to eq Post::FORMATTING_SIMPLE
+  end
+
+  it "defaults to simple formatting on a new post for a site other than the default" do
+    site = Site.make!
+    sign_in SiteAdmin.make!( site: site ).user
+    get :new, params: { inat_site_id: site.id }
+    expect( checked_formatting ).to eq Post::FORMATTING_SIMPLE
+  end
+
+  it "defaults to simple formatting on a new journal post" do
+    user = User.make!
+    sign_in user
+    get :new, params: { login: user.login }
+    expect( checked_formatting ).to eq Post::FORMATTING_SIMPLE
+  end
+end
+
+describe PostsController, "post form buttons" do
+  render_views
+  let( :user ) { User.make! }
+
+  before { sign_in user }
+
+  def buttons
+    Nokogiri::HTML( response.body ).css( "form.post_form input[type='submit']" ).map {| button | button["value"] }
+  end
+
+  it "still offers to publish a draft that couldn't be published" do
+    draft = Post.make!( :draft, user: user, parent: user )
+    put :update, params: { id: draft.id, commit: I18n.t( :publish ), post: { title: "" } }
+    expect( draft.reload.published_at ).to be_nil
+    expect( buttons.first( 2 ) ).to eq [I18n.t( :save_draft ), I18n.t( :publish )]
+  end
+
+  it "still offers to unpublish a published post that couldn't be unpublished" do
+    published = Post.make!( user: user, parent: user )
+    put :update, params: { id: published.id, commit: I18n.t( :unpublish ), post: { title: "" } }
+    expect( published.reload.published_at ).not_to be_nil
+    expect( buttons.first( 2 ) ).to eq [I18n.t( :save ), I18n.t( :unpublish )]
+  end
+end
+
 describe PostsController, "for projects" do
   let( :project ) { Project.make! }
   describe "edit" do
@@ -903,6 +1066,14 @@ describe PostsController, "show for a blog post" do
       add_cover( blog_post, attribution: "Photo © seastarya" )
       show
       expect( html.at_css( ".post-article__hero figcaption" ).text.squish ).to eq "Photo © seastarya"
+    end
+
+    it "keeps emphasis in the caption, and no other HTML" do
+      add_cover( blog_post, caption: "<em onclick=\"x()\">Marathrum</em> <a href=\"/x\">link</a><script>x()</script>" )
+      show
+      caption = html.at_css( ".post-article__hero figcaption" )
+      expect( caption.css( "*" ).map( &:name ) ).to eq ["em"]
+      expect( caption.at_css( "em" ).attributes ).to be_empty
     end
 
     it "has no caption when caption and attribution are empty" do

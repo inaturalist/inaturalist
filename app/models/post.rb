@@ -2,6 +2,7 @@
 
 class Post < ApplicationRecord
   BLOG_V2_ATTRIBUTES = %w(cover_image_id featured_at mobile_featured_at locale blog_category_id).freeze
+  IMAGE_FIELDS = %w(caption attribution alt).freeze
   POSTS_JSON_PRELOADS = [
     { user: :site },
     :stored_preferences,
@@ -55,7 +56,8 @@ class Post < ApplicationRecord
   has_many :comments, as: :parent, dependent: :destroy
   has_and_belongs_to_many :observations, -> { distinct }
   has_many :post_images, dependent: :destroy
-  belongs_to :cover_image, class_name: "PostImage", optional: true
+  # autosave: the cover's image_fields are saved with the post
+  belongs_to :cover_image, class_name: "PostImage", optional: true, autosave: true
   belongs_to :blog_category, optional: true
 
   # The user saving the post, set by the controller; the author when nothing
@@ -74,10 +76,15 @@ class Post < ApplicationRecord
   validate :cover_image_alt_to_publish
   validate :tag_list_length
 
+  before_validation :assign_cover_image_fields
   before_save :skip_update_for_draft
   after_save :update_user_counter_cache
   after_save :destroy_updates_if_unpublished
   after_save :sync_post_images
+  after_save do
+    @image_fields = nil
+    @removed_image_ids = nil
+  end
   after_destroy :update_user_counter_cache
 
   scope :published, -> { where( "published_at IS NOT NULL" ) }
@@ -214,6 +221,47 @@ class Post < ApplicationRecord
     @editor || user
   end
 
+  # { PostImage id => fields } from the images panel. Not nested attributes:
+  # those take any PostImage column, and go to the previous cover when they
+  # come before cover_image_id in the params
+  def image_fields
+    @image_fields || {}
+  end
+
+  # prevent overwriting the post's images
+  # sync_post_images handles this
+  def post_image_ids=( _ids ); end
+
+  def referenced_image_ids
+    ids = body.to_s.scan( PostImage::BODY_URL_ID ).flatten.map( &:to_i )
+    ids << cover_image_id if cover_image_id
+    ids.uniq
+  end
+
+  def image_fields=( fields )
+    fields = fields.to_unsafe_h if fields.respond_to?( :to_unsafe_h )
+    fields = {} unless fields.is_a?( Hash )
+    @image_fields = fields.each_with_object( {} ) do | ( image_id, values ), memo |
+      memo[image_id.to_i] = values.stringify_keys.slice( *IMAGE_FIELDS ) if values.is_a?( Hash )
+    end
+  end
+
+  def removed_image_ids
+    @removed_image_ids || []
+  end
+
+  def removed_image_ids=( ids )
+    ids = [] unless ids.is_a?( Array )
+    @removed_image_ids = ids.grep( String ).map( &:to_i ) + ids.grep( Integer )
+  end
+
+  # Before validation, so publishing sees an alt sent in the same save
+  def assign_cover_image_fields
+    return unless cover_image && ( fields = image_fields[cover_image.id] )
+
+    cover_image.assign_attributes( fields )
+  end
+
   def cover_image_belongs_to_post
     return if cover_image.nil? || ( id && cover_image.post_id == id ) || claimable?( cover_image )
 
@@ -226,20 +274,19 @@ class Post < ApplicationRecord
     editor.present? && post_image.post_id.nil? && post_image.user_id == editor.id
   end
 
-  # Claims the editor's unclaimed uploads used in the body or as the cover.
-  # Never releases: an image the post stops using stays claimed, so old link
-  # previews keep working and editors can switch back to it.
+  # Claims the editor's unclaimed uploads used in the body or as the cover, and
+  # releases the ones removed in the panel.
   def sync_post_images
     return unless editor
 
-    ids = body.to_s.scan( PostImage::BODY_URL_ID ).flatten.map( &:to_i )
-    ids << cover_image_id if cover_image_id
-    ids.uniq!
-    return if ids.empty?
-
-    claimed = PostImage.where( id: ids, post_id: nil, user_id: editor.id ).update_all( post_id: id )
-    return if claimed.zero?
-
+    in_use = referenced_image_ids
+    PostImage.where( id: in_use, post_id: nil, user_id: editor.id ).update_all( post_id: id ) if in_use.any?
+    if image_fields.any?
+      post_images.where( id: image_fields.keys ).where.not( id: cover_image_id ).find_each do | image |
+        image.update!( image_fields[image.id] )
+      end
+    end
+    post_images.where( id: removed_image_ids - in_use ).update_all( post_id: nil ) if removed_image_ids.any?
     association( :cover_image ).reset
     association( :post_images ).reset
   end

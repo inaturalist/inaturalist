@@ -5,7 +5,7 @@
 class PostImagesController < ApplicationController
   before_action :authenticate_user!
   before_action :load_post_image, only: [:update]
-  before_action :uploader_required, only: [:update]
+  before_action :editor_required, only: [:update]
 
   MAX_PER_HOUR = 60
 
@@ -23,8 +23,8 @@ class PostImagesController < ApplicationController
     end
   end
 
-  # Only caption, attribution and alt can change. They're set for the cover;
-  # body images keep theirs in the body HTML.
+  # Only caption, attribution and alt can change. The post form saves them
+  # with the post (Post#image_fields), not through here.
   def update
     if @post_image.update( post_image_params )
       render json: @post_image.upload_json
@@ -39,10 +39,10 @@ class PostImagesController < ApplicationController
     render_404 unless ( @post_image = PostImage.find_by_id( params[:id] ) )
   end
 
-  # Uploader only: unlike ApplicationController#require_owner, admins can't
-  # edit other people's images
-  def uploader_required
+  # Not require_owner: that lets admins edit other people's unclaimed images
+  def editor_required
     return if @post_image.user_id == current_user.id
+    return if @post_image.post&.editable_by?( current_user )
 
     render json: { error: t( :you_dont_have_permission_to_do_that ) }, status: :forbidden
   end

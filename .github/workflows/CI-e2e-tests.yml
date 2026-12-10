@@ -38,7 +38,8 @@ jobs:
     - name: Install system dependencies
       run: |
         sudo apt-get -qq update --fix-missing
-        sudo apt-get -yqq install libpq-dev build-essential libcurl4-openssl-dev gdal-bin proj-bin proj-data libgeos-dev libgeos++-dev libproj-dev ffmpeg
+        # The rspec job's list: image uploads need exiftool
+        xargs sudo apt-get -yqq install < .github/apt-packages.txt
 
     - name: Use Ruby
       uses: ruby/setup-ruby@v1

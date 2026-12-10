@@ -1,8 +1,11 @@
 - post ||= @post
 - observations ||= @observations || @post.observations
+- blog_v2_post = post.parent.is_a?( Site ) && post.parent.blog_v2?
 - content_for(:extrajs) do
   = javascript_include_tag 'jquery/plugins/jquery.labelize', |
     "jquery/plugins/inat/observation_selectors"              |
+  - if blog_v2_post
+    = javascript_include_tag "webpack/posts-images-panel-webpack"
   - unless post.parent_type == 'Project'
     :javascript
       var OBSERVATION_IDS = #{@post.observation_ids.join(',').inspect.html_safe},
@@ -17,6 +20,8 @@
         });
       });
 - content_for(:extracss) do
+  - if blog_v2_post
+    = stylesheet_link_tag "posts/images_panel"
   :css
     a.button.nextlink {float: right;}
 = form_for(post, :builder => BootstrapFormBuilder, :html => {:class => 'post_form'}) do |f|
@@ -38,7 +43,9 @@
             = t :allowed_html
             \:
           = Post::ALLOWED_TAGS.to_a.sort.join(', ')
-      - if post.parent.is_a?( Site ) && post.parent.blog_v2?
+      - if blog_v2_post
+        - panel_payload = images_panel_payload( post ).to_json
+        #PostImagesPanel{ data: { payload: panel_payload } }
         = f.select :blog_category_id,
           post.parent.blog_categories.order( :position, :label ).map {| category | [category.label, category.id] },
           include_blank: true,
@@ -52,7 +59,7 @@
       = f.hidden_field :parent_id
       = f.hidden_field :parent_type
       .actions
-        - if post.published_at
+        - if post.published_at_in_database
           = f.submit t(:save), :id => 'post_save', :class => 'btn btn-primary'
           = f.submit t(:unpublish), :class => 'btn btn-default'
         - else

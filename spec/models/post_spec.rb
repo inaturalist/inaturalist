@@ -400,6 +400,80 @@ describe Post do
     end
   end
 
+  describe "image fields" do
+    let( :post ) { Post.make!( :draft, parent: Site.make! ) }
+    let( :cover ) { PostImage.make!( post: post ) }
+    let( :fields ) do
+      { caption: "A <em>heron</em>", attribution: "Photo © seastarya", alt: "A heron on a rock" }
+    end
+
+    it "are saved to the cover with the post, which can be published in the same save" do
+      post.update!( cover_image_id: cover.id, published_at: Time.now, image_fields: { cover.id => fields } )
+      expect( post.reload ).to be_published
+      expect( cover.reload ).to have_attributes( fields )
+    end
+
+    it "go to a cover chosen in the same save, even when they come first" do
+      old_cover = PostImage.make!( post: post, alt: "An egret" )
+      post.update!( cover_image: old_cover )
+      post.update!( image_fields: { cover.id.to_s => { alt: "A heron" } }, cover_image_id: cover.id )
+      expect( cover.reload.alt ).to eq "A heron"
+      expect( old_cover.reload.alt ).to eq "An egret"
+    end
+
+    it "only change caption, attribution and alt" do
+      other_post = Post.make!( parent: post.parent )
+      uploader_id = cover.user_id
+      post.update!(
+        cover_image_id: cover.id,
+        image_fields: { cover.id => { alt: "A heron", post_id: other_post.id, user_id: other_post.user_id } }
+      )
+      expect( cover.reload ).to have_attributes( alt: "A heron", post_id: post.id, user_id: uploader_id )
+    end
+
+    it "aren't saved to an image that can't be the post's cover" do
+      foreign = PostImage.make!( post: Post.make!( parent: post.parent ), alt: "An egret" )
+      expect( post.update( cover_image_id: foreign.id, image_fields: { foreign.id => fields } ) ).to be false
+      expect( foreign.reload.alt ).to eq "An egret"
+    end
+
+    it "are saved to the post's other images and the editor's uploads it claims" do
+      own = PostImage.make!( post: post )
+      upload = PostImage.make!( user: post.user )
+      post.update!(
+        body: "<img src=\"#{upload.absolute_url( :large )}\">",
+        image_fields: { own.id => fields, upload.id => { alt: "An egret" } }
+      )
+      expect( own.reload ).to have_attributes( fields )
+      expect( upload.reload ).to have_attributes( alt: "An egret", post_id: post.id )
+    end
+
+    it "aren't saved to other posts' images or other users' uploads" do
+      other_posts = PostImage.make!( post: Post.make!( parent: post.parent ), alt: "An egret" )
+      someone_elses = PostImage.make!( alt: "An egret" )
+      post.update!( image_fields: { other_posts.id => fields, someone_elses.id => fields } )
+      expect( [other_posts.reload.alt, someone_elses.reload.alt] ).to eq ["An egret", "An egret"]
+      expect( someone_elses.post_id ).to be_nil
+    end
+  end
+
+  describe "post_image_ids=" do
+    let( :post ) { Post.make!( :draft, parent: Site.make! ) }
+
+    it "doesn't claim other posts' images" do
+      other_post = Post.make!( parent: post.parent )
+      other_posts = PostImage.make!( post: other_post )
+      post.update!( post_image_ids: [other_posts.id] )
+      expect( other_posts.reload.post ).to eq other_post
+    end
+
+    it "doesn't delete the post's own images" do
+      own = PostImage.make!( post: post )
+      post.update!( post_image_ids: [""] )
+      expect( PostImage.find_by_id( own.id ) ).not_to be_nil
+    end
+  end
+
   describe "editor" do
     let( :post ) { Post.make!( :draft, parent: Site.make! ) }
 
@@ -507,6 +581,24 @@ describe Post do
       save_as( editor, post, body: body_with( image ) )
       save_as( editor, post.reload, body: "No more images" )
       expect( image.reload.post ).to eq post
+    end
+
+    it "releases removed images the body and cover don't use" do
+      removed = PostImage.make!( user: editor, post: post )
+      in_body = PostImage.make!( user: editor, post: post )
+      cover = PostImage.make!( user: editor, post: post )
+      other_posts = PostImage.make!( post: Post.make!( parent: post.parent ) )
+      save_as( editor, post, body: body_with( in_body ), cover_image_id: cover.id,
+        removed_image_ids: [removed, in_body, cover, other_posts].map {| image | image.id.to_s } )
+      expect( removed.reload.post ).to be_nil
+      expect( [in_body, cover].map {| image | image.reload.post } ).to eq [post, post]
+      expect( other_posts.reload.post ).not_to be_nil
+    end
+
+    it "doesn't claim an upload the body and cover don't use" do
+      image = PostImage.make!( user: editor )
+      save_as( editor, post, image_fields: { image.id => { alt: "A heron" } } )
+      expect( image.reload ).to have_attributes( post: nil, alt: nil )
     end
 
     it "doesn't claim images from unrelated URLs" do

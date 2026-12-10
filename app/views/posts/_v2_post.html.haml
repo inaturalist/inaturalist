@@ -29,7 +29,7 @@
       %figure.post-article__hero
         = image_tag cover.file.url( :original ), alt: cover.alt.to_s
         - if caption.present?
-          %figcaption= caption
+          %figcaption= sanitize( caption, tags: %w(em), attributes: [] )
     .post-article__body
       .post-article__content
         = formatted_user_text( post.body,
