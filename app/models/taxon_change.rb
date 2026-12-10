@@ -355,6 +355,7 @@ class TaxonChange < ApplicationRecord
         end
       end
     end
+    Identification.update_disagreements_for_taxon_change( self )
     update_counts
     ensure_community_taxa_and_identification_categories_set_correctly
     update_counts

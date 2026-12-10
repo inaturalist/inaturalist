@@ -775,8 +775,36 @@ class Identification < ApplicationRecord
       ident_ids << ident.id
       yield( new_ident ) if block_given?
     end
+    ident_ids += refresh_observations_after_taxon_change( observation_ids )
+
+    if options[:records]
+      Observation.elastic_index!( ids: observation_ids.uniq.compact )
+      Identification.elastic_index!(
+        ids: Identification.where( observation_id: observation_ids.uniq.compact ).pluck( :id )
+      )
+      return
+    end
+
+    # Get observations that may have received new identifications from this
+    # change from a previous attempt to commit records for this change, in case
+    # a previous attempt hit an error and stopped before indexing some records
+    observation_ids += Identification.connection.execute(
+      "SELECT DISTINCT observation_id FROM identifications WHERE taxon_change_id = #{taxon_change.id}"
+    ).map {| r | r["observation_id"].to_i }
+    observation_ids.uniq!
+    ident_ids.uniq!
+
+    Identification.elastic_index!( ids: ident_ids )
+    Observation.elastic_index!( ids: observation_ids )
+  end
+
+  # Runs once per change rather than per batch of identifications of the input taxa, because the disagreements it
+  # updates belong to identifications of other taxa
+  def self.update_disagreements_for_taxon_change( taxon_change )
+    observation_ids = []
+    ident_ids = []
     Identification.current.where( "disagreement AND previous_observation_taxon_id IN (?)",
-      input_taxon_ids ).find_each do | ident |
+      taxon_change.input_taxa.map( &:id ) ).includes( :taxon, :previous_observation_taxon ).find_each do | ident |
       ident.skip_observation = true
       if taxon_change.is_a?( TaxonMerge ) || taxon_change.is_a?( TaxonSwap )
         ident.update(
@@ -784,13 +812,24 @@ class Identification < ApplicationRecord
           previous_observation_taxon: taxon_change.output_taxon,
           skip_indexing: true
         )
-        observation_ids << ident.observation_id
       elsif taxon_change.is_a?( TaxonSplit ) && split_resolves_disagreement?( ident, taxon_change )
         ident.update( disagreement: false, skip_indexing: true )
-        observation_ids << ident.observation_id
+      else
+        next
       end
+      observation_ids << ident.observation_id
       ident_ids << ident.id
     end
+    return if observation_ids.empty?
+
+    ident_ids += refresh_observations_after_taxon_change( observation_ids )
+    Identification.elastic_index!( ids: ident_ids.uniq )
+    Observation.elastic_index!( ids: observation_ids.uniq )
+  end
+
+  # Returns the ids of the refreshed observations' identifications, whose categories may have changed
+  def self.refresh_observations_after_taxon_change( observation_ids )
+    ident_ids = []
     observation_ids.uniq.compact.sort.in_groups_of( 100 ) do | obs_ids |
       obs_ids.compact!
       batch = Observation.where( id: obs_ids )
@@ -813,26 +852,7 @@ class Identification < ApplicationRecord
         ident_ids += obs.identification_ids
       end
     end
-
-    if options[:records]
-      Observation.elastic_index!( ids: observation_ids.uniq.compact )
-      Identification.elastic_index!(
-        ids: Identification.where( observation_id: observation_ids.uniq.compact ).pluck( :id )
-      )
-      return
-    end
-
-    # Get observations that may have received new identifications from this
-    # change from a previous attempt to commit records for this change, in case
-    # a previous attempt hit an error and stopped before indexing some records
-    observation_ids += Identification.connection.execute(
-      "SELECT DISTINCT observation_id FROM identifications WHERE taxon_change_id = #{taxon_change.id}"
-    ).map {| r | r["observation_id"].to_i }
-    observation_ids.uniq!
-    ident_ids.uniq!
-
-    Identification.elastic_index!( ids: ident_ids )
-    Observation.elastic_index!( ids: observation_ids )
+    ident_ids
   end
 
   # New identifications made by a split never disagree (inaturalist#1610), unless the previous taxon has its own
