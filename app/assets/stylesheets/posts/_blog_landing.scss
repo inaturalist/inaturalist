@@ -5,10 +5,15 @@
 .blog-landing {
   display: flex;
   flex-direction: column;
-  gap: 56px;
 
-  @media ( max-width: $md-max ) {
-    gap: 36px;
+  > .blog-landing__featured,
+  > .blog-landing__empty,
+  > .post-list-page__archive {
+    margin-bottom: 56px;
+
+    @media ( max-width: $md-max ) {
+      margin-bottom: 36px;
+    }
   }
 }
 
@@ -18,10 +23,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: -24px;
+  margin-bottom: 32px;
 
   @media ( max-width: $md-max ) {
-    margin-bottom: -16px;
+    margin-bottom: 20px;
   }
 }
 
@@ -123,6 +128,14 @@
 
     .post-card__date {
       font-size: 1.0625rem;
+    }
+  }
+
+  @media ( min-width: $md ) and ( max-width: $lg-max ) {
+    height: 100%;
+
+    .post-card__img {
+      flex: 1 1 auto;
     }
   }
 }

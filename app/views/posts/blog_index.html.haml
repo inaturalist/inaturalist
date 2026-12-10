@@ -18,6 +18,7 @@
         = link_to t( :new_post ), new_site_post_path, class: "inat-button inat-button--neutral"
         - if @site.blog_v2?
           = link_to t( :manage_categories ), blog_categories_path, class: "inat-button inat-button--neutral"
+      -# TODO: use search_site_posts_path once that route exists
       = link_to "/blog/search", class: "inat-button inat-button--neutral" do
         %i.fa.fa-search{ "aria-hidden": "true" }
         = t( :search )
@@ -41,6 +42,7 @@
   - if @hero
     = link_to t( "views.posts.show_blog.view_blog_archive" ), archives_site_posts_path,
       class: "post-list-page__archive"
+  -# TODO: Partner sites have their own posts; revisit iNat newsletter signup when blog v2 ships to them
   - if @site == Site.default
     %section.blog-newsletter{ "aria-labelledby": "blog-newsletter-heading" }
       %h2#blog-newsletter-heading= t( "views.posts.blog_index.newsletter_heading" )
