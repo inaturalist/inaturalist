@@ -179,6 +179,9 @@ const ImagesPanel = ( {
           }}
         />
       </div>
+      <p className="post-images-panel__hint">
+        { I18n.t( "views.posts.images_panel.unused_images_hint" ) }
+      </p>
       { simpleFormatting && (
         <p className="post-images-panel__hint">
           { I18n.t( "views.posts.images_panel.simple_formatting_hint", { formatting: I18n.t( "none" ) } ) }
