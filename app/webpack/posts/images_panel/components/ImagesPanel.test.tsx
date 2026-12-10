@@ -103,8 +103,6 @@ const button = ( name: string, row?: HTMLElement ) => ( row ? within( row ) : sc
   .getByRole( "button", { name } );
 const field = ( row: HTMLElement, name: string ) => within( row ).getByLabelText( name );
 
-const T = "views.posts.images_panel";
-
 describe( "ImagesPanel", ( ) => {
   let writeText: jest.Mock;
 
@@ -128,13 +126,13 @@ describe( "ImagesPanel", ( ) => {
     it( "lists them with their saved fields, and submits the cover and every image's fields", ( ) => {
       const { coverInput, imageFields } = renderPanel( { images, coverImageId: 102 } );
       expect( rows( ) ).toHaveLength( 2 );
-      expect( within( rows( )[0] ).getByText( `${T}.image_number {"number":1}` ) ).toBeInTheDocument( );
-      expect( field( rows( )[0], `${T}.alt_text` ) ).toHaveValue( "" );
-      expect( field( rows( )[1], `${T}.caption` ) ).toHaveValue( "A <em>heron</em>" );
-      expect( field( rows( )[1], `${T}.credit` ) ).toHaveValue( "Photo © someone" );
-      expect( field( rows( )[1], `${T}.alt_text` ) ).toHaveValue( "A heron" );
-      expect( within( rows( )[1] ).getByText( `${T}.cover` ) ).toBeInTheDocument( );
-      expect( within( rows( )[0] ).queryByText( `${T}.cover` ) ).toBeNull( );
+      expect( within( rows( )[0] ).getByText( "Image 1" ) ).toBeInTheDocument( );
+      expect( field( rows( )[0], "Alt text" ) ).toHaveValue( "" );
+      expect( field( rows( )[1], "Caption" ) ).toHaveValue( "A <em>heron</em>" );
+      expect( field( rows( )[1], "Credit" ) ).toHaveValue( "Photo © someone" );
+      expect( field( rows( )[1], "Alt text" ) ).toHaveValue( "A heron" );
+      expect( within( rows( )[1] ).getByText( "Cover" ) ).toBeInTheDocument( );
+      expect( within( rows( )[0] ).queryByText( "Cover" ) ).toBeNull( );
       expect( coverInput( ) ).toHaveValue( "102" );
       expect( imageFields( ) ).toEqual( {
         101: ["", "", ""],
@@ -149,10 +147,10 @@ describe( "ImagesPanel", ( ) => {
 
     it( "submits fields as they're typed", async ( ) => {
       const { imageFields } = renderPanel( { images } );
-      await userEvent.type( field( rows( )[0], `${T}.caption` ), "Wading" );
-      await userEvent.type( field( rows( )[0], `${T}.credit` ), "Photo © someone" );
-      await userEvent.type( field( rows( )[0], `${T}.alt_text` ), "A heron" );
-      await userEvent.clear( field( rows( )[1], `${T}.alt_text` ) );
+      await userEvent.type( field( rows( )[0], "Caption" ), "Wading" );
+      await userEvent.type( field( rows( )[0], "Credit" ), "Photo © someone" );
+      await userEvent.type( field( rows( )[0], "Alt text" ), "A heron" );
+      await userEvent.clear( field( rows( )[1], "Alt text" ) );
       expect( imageFields( ) ).toEqual( {
         101: ["Wading", "Photo © someone", "A heron"],
         102: ["A <em>heron</em>", "Photo © someone", ""]
@@ -175,7 +173,7 @@ describe( "ImagesPanel", ( ) => {
       upload.mockImplementationOnce( ( ) => Promise.resolve( postImage( 202 ) ) );
       const { imageFields } = renderPanel( );
       await userEvent.upload( fileInput( ), [jpeg( "one.jpg" ), jpeg( "two.jpg" )] );
-      expect( within( rows( )[0] ).getByText( `${T}.uploading` ) ).toBeInTheDocument( );
+      expect( within( rows( )[0] ).getByText( "Uploading..." ) ).toBeInTheDocument( );
       expect( within( rows( )[0] ).getByText( "one.jpg" ) ).toBeInTheDocument( );
       expect( within( rows( )[1] ).getByText( "two.jpg" ) ).toBeInTheDocument( );
       expect( upload ).toHaveBeenCalledTimes( 1 );
@@ -199,7 +197,7 @@ describe( "ImagesPanel", ( ) => {
 
     it( "uploads dropped files", async ( ) => {
       const { imageFields } = renderPanel( );
-      fireEvent.drop( screen.getByText( `${T}.drop_hint {"megabytes":20}` ), {
+      fireEvent.drop( screen.getByText( "Drop images here or choose files. JPEG, PNG, GIF or WebP, up to 20 MB each." ), {
         dataTransfer: { files: [jpeg( )] }
       } );
       await waitFor( ( ) => expect( Object.keys( imageFields( ) ) ).toEqual( ["200"] ) );
@@ -210,7 +208,7 @@ describe( "ImagesPanel", ( ) => {
 
     it.each( [
       ["isn't a JPEG, PNG, GIF or WebP", new File( ["x"], "notes.heic", { type: "image/heic" } ),
-        `${T}.unsupported_file_type`],
+        "Only JPEG, PNG, GIF and WebP images can be uploaded."],
       ["is over 20 MB", tooBig, "uploader.errors.file_too_big {\"megabytes\":20}"]
     ] )( "refuses a file that %s, without uploading it", ( _, file, error ) => {
       renderPanel( );
@@ -226,9 +224,9 @@ describe( "ImagesPanel", ( ) => {
     const fields = { caption: "A <em>heron</em>", credit: "Photo © someone", alt: "A heron" };
 
     const describeImage = async ( row: HTMLElement ) => {
-      await userEvent.type( field( row, `${T}.caption` ), fields.caption );
-      await userEvent.type( field( row, `${T}.credit` ), fields.credit );
-      await userEvent.type( field( row, `${T}.alt_text` ), fields.alt );
+      await userEvent.type( field( row, "Caption" ), fields.caption );
+      await userEvent.type( field( row, "Credit" ), fields.credit );
+      await userEvent.type( field( row, "Alt text" ), fields.alt );
     };
 
     it( "inserts the snippet at the cursor in the post body", async ( ) => {
@@ -237,33 +235,33 @@ describe( "ImagesPanel", ( ) => {
       body.focus( );
       body.setSelectionRange( 11, 11 );
       await describeImage( rows( )[0] );
-      await userEvent.click( button( `${T}.insert_at_cursor`, rows( )[0] ) );
+      await userEvent.click( button( "Insert at cursor", rows( )[0] ) );
       expect( body.value ).toBe( `<p>One</p>\n${buildSnippet( image, fields )}\n<p>Two</p>` );
     } );
 
     it( "inserts at the end of a body that was never focused", async ( ) => {
       const { body } = renderPanel( { images: [image] } );
       body.value = "<p>One</p>";
-      await userEvent.click( button( `${T}.insert_at_cursor`, rows( )[0] ) );
+      await userEvent.click( button( "Insert at cursor", rows( )[0] ) );
       expect( body.value ).toBe( `<p>One</p>\n${buildSnippet( image, { caption: "", credit: "", alt: "" } )}\n` );
     } );
 
     it( "copies the snippet", async ( ) => {
       renderPanel( { images: [image] } );
       await describeImage( rows( )[0] );
-      await userEvent.click( button( `${T}.copy_snippet`, rows( )[0] ) );
+      await userEvent.click( button( "Copy snippet", rows( )[0] ) );
       expect( writeText ).toHaveBeenCalledWith( buildSnippet( image, fields ) );
       await waitFor( ( ) => expect( within( rows( )[0] ).getByText( "copied!" ) ).toBeInTheDocument( ) );
     } );
 
-    it( "copies every uploaded image for Claude as JSON, skipping unfinished uploads", async ( ) => {
+    it( "copies every uploaded image's details as JSON, skipping unfinished uploads", async ( ) => {
       upload.mockImplementationOnce( ( ) => Promise.reject( new Error( "Nope" ) ) );
       upload.mockImplementationOnce( ( ) => new Promise( ( ) => {} ) );
       renderPanel( { images: [image, postImage( 102 )] } );
       await userEvent.upload( fileInput( ), [jpeg( "failed.jpg" ), jpeg( "pending.jpg" )] );
       await waitFor( ( ) => expect( upload ).toHaveBeenCalledTimes( 2 ) );
       await describeImage( rows( )[0] );
-      await userEvent.click( button( `${T}.copy_for_claude` ) );
+      await userEvent.click( button( "Copy image details" ) );
       const copied = JSON.parse( writeText.mock.calls[0][0] );
       expect( copied.map( ( entry: { image: number; id: number } ) => [entry.image, entry.id] ) )
         .toEqual( [[1, 101], [2, 102]] );
@@ -276,10 +274,10 @@ describe( "ImagesPanel", ( ) => {
 
     it( "moves the cover to another image, and removes it", async ( ) => {
       const { coverInput } = renderPanel( { images, coverImageId: 101 } );
-      await userEvent.click( button( `${T}.use_as_cover`, rows( )[1] ) );
+      await userEvent.click( button( "Use as cover", rows( )[1] ) );
       expect( coverInput( ) ).toHaveValue( "102" );
-      expect( within( rows( )[0] ).queryByText( `${T}.cover` ) ).toBeNull( );
-      await userEvent.click( button( `${T}.remove_cover`, rows( )[1] ) );
+      expect( within( rows( )[0] ).queryByText( "Cover" ) ).toBeNull( );
+      await userEvent.click( button( "Remove cover", rows( )[1] ) );
       expect( coverInput( ) ).toHaveValue( "" );
       expect( rows( ) ).toHaveLength( 2 );
     } );
@@ -293,14 +291,14 @@ describe( "ImagesPanel", ( ) => {
 
   it( "shows the formatting hint while the post uses simple formatting", async ( ) => {
     const { form } = renderPanel( { formatting: "simple" } );
-    expect( screen.getByText( `${T}.simple_formatting_hint {"formatting":"none"}` ) ).toBeInTheDocument( );
+    expect( screen.getByText( "Image snippets are HTML and work best with formatting set to \"none\"." ) ).toBeInTheDocument( );
     await userEvent.click( form.querySelector( "input[value='none']" ) as HTMLInputElement );
-    expect( screen.queryByText( `${T}.simple_formatting_hint {"formatting":"none"}` ) ).toBeNull( );
+    expect( screen.queryByText( "Image snippets are HTML and work best with formatting set to \"none\"." ) ).toBeNull( );
   } );
 
   it( "doesn't submit the post form on Enter in a panel field", async ( ) => {
     const { onSubmit } = renderPanel( { images: [postImage( 102 )] } );
-    await userEvent.type( field( rows( )[0], `${T}.caption` ), "Wading{Enter}" );
+    await userEvent.type( field( rows( )[0], "Caption" ), "Wading{Enter}" );
     expect( onSubmit ).not.toHaveBeenCalled( );
   } );
 } );

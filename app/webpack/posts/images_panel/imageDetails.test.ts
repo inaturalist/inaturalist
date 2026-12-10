@@ -1,4 +1,4 @@
-import claudeExport from "./claudeExport";
+import imageDetailsJson from "./imageDetails";
 import buildSnippet from "./snippet";
 import { DescribedImage, PostImage } from "./types";
 
@@ -31,9 +31,9 @@ const described: DescribedImage[] = [
   }
 ];
 
-describe( "claudeExport", ( ) => {
+describe( "imageDetailsJson", ( ) => {
   it( "is a JSON list of the images, numbered in order", ( ) => {
-    expect( JSON.parse( claudeExport( described ) ) ).toEqual( [
+    expect( JSON.parse( imageDetailsJson( described ) ) ).toEqual( [
       {
         image: 1,
         id: 123,

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import ImageRow from "./ImageRow";
 import uploadPostImage from "../api";
-import claudeExport from "../claudeExport";
 import copyText from "../copyText";
+import imageDetailsJson from "../imageDetails";
 import insertAtCursor from "../insertAtCursor";
 import { ImageFields, PanelRow, PostImage } from "../types";
 
@@ -90,7 +90,7 @@ const ImagesPanel = ( {
         return {
           ...row,
           status: "error",
-          error: I18n.t( "views.posts.images_panel.unsupported_file_type" )
+          error: "Only JPEG, PNG, GIF and WebP images can be uploaded."
         };
       }
       if ( file.size > MAX_MEGABYTES * 1024 * 1024 ) {
@@ -133,14 +133,14 @@ const ImagesPanel = ( {
 
   const uploaded = rows.filter( row => row.image );
 
-  const copyForClaude = async ( ) => setCopied( await copyText( claudeExport(
+  const copyImageDetails = async ( ) => setCopied( await copyText( imageDetailsJson(
     uploaded.map( row => ( { image: row.image as PostImage, fields: row.fields } ) )
   ) ) );
 
   return (
     <div className="post-images-panel">
       <label htmlFor="post-images-panel-files" className="post-images-panel__title">
-        { I18n.t( "views.posts.images_panel.title" ) }
+        Images
       </label>
       <div
         className={`post-images-panel__drop${dragging ? " post-images-panel__drop--over" : ""}`}
@@ -156,7 +156,7 @@ const ImagesPanel = ( {
         }}
       >
         <span>
-          { I18n.t( "views.posts.images_panel.drop_hint", { megabytes: MAX_MEGABYTES } ) }
+          { `Drop images here or choose files. JPEG, PNG, GIF or WebP, up to ${MAX_MEGABYTES} MB each.` }
         </span>
         <button
           type="button"
@@ -180,11 +180,12 @@ const ImagesPanel = ( {
         />
       </div>
       <p className="post-images-panel__hint">
-        { I18n.t( "views.posts.images_panel.unused_images_hint" ) }
+        Insert images in the post or use one as the cover. Images the post
+        doesn&apos;t use are removed when you save.
       </p>
       { simpleFormatting && (
         <p className="post-images-panel__hint">
-          { I18n.t( "views.posts.images_panel.simple_formatting_hint", { formatting: I18n.t( "none" ) } ) }
+          { `Image snippets are HTML and work best with formatting set to "${I18n.t( "none" )}".` }
         </p>
       ) }
       { rows.length > 0 && (
@@ -205,8 +206,8 @@ const ImagesPanel = ( {
       ) }
       { uploaded.length > 0 && (
         <div className="post-images-panel__footer">
-          <button type="button" className="btn btn-default btn-sm" onClick={copyForClaude}>
-            { I18n.t( "views.posts.images_panel.copy_for_claude" ) }
+          <button type="button" className="btn btn-default btn-sm" onClick={copyImageDetails}>
+            Copy image details
           </button>
           { copied && (
             <span role="status" className="post-images-panel__status">{ I18n.t( "copied!" ) }</span>

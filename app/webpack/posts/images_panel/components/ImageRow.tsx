@@ -15,10 +15,10 @@ interface ImageRowProps {
   onRemove: ( ) => void;
 }
 
-const fieldLabels = ( ): [keyof ImageFields, string][] => [
-  ["caption", I18n.t( "views.posts.images_panel.caption" )],
-  ["credit", I18n.t( "views.posts.images_panel.credit" )],
-  ["alt", I18n.t( "views.posts.images_panel.alt_text" )]
+const FIELD_LABELS: [keyof ImageFields, string][] = [
+  ["caption", "Caption"],
+  ["credit", "Credit"],
+  ["alt", "Alt text"]
 ];
 
 const ImageRow = ( {
@@ -44,7 +44,7 @@ const ImageRow = ( {
         <span className="post-images-panel__name">{ row.name }</span>
         { row.status === "uploading" && (
           <span className="post-images-panel__status">
-            { I18n.t( "views.posts.images_panel.uploading" ) }
+            Uploading...
           </span>
         ) }
         { row.status === "error" && (
@@ -65,14 +65,14 @@ const ImageRow = ( {
       <div className="post-images-panel__thumbnail">
         <img src={image.small_url} alt={row.fields.alt} />
         <span className="post-images-panel__number">
-          { I18n.t( "views.posts.images_panel.image_number", { number } ) }
+          { `Image ${number}` }
         </span>
         { isCover && (
-          <span className="label label-success">{ I18n.t( "views.posts.images_panel.cover" ) }</span>
+          <span className="label label-success">Cover</span>
         ) }
       </div>
       <div className="post-images-panel__fields">
-        { fieldLabels( ).map( ( [field, label] ) => (
+        { FIELD_LABELS.map( ( [field, label] ) => (
           <label key={field} htmlFor={`post-image-${row.key}-${field}`}>
             <span className="post-images-panel__label">{ label }</span>
             <input
@@ -89,21 +89,19 @@ const ImageRow = ( {
           </label>
         ) ) }
         <p className="post-images-panel__hint">
-          { I18n.t( "views.posts.images_panel.caption_hint" ) }
-          { isCover && ` ${I18n.t( "views.posts.images_panel.cover_alt_hint" )}` }
+          { "Use <em> in the caption for scientific names." }
+          { isCover && " A post with a cover image needs alt text to be published." }
         </p>
       </div>
       <div className="post-images-panel__actions">
         <button type="button" className="btn btn-default btn-xs" onClick={( ) => onInsert( snippet( ) )}>
-          { I18n.t( "views.posts.images_panel.insert_at_cursor" ) }
+          Insert at cursor
         </button>
         <button type="button" className="btn btn-default btn-xs" onClick={copySnippet}>
-          { I18n.t( "views.posts.images_panel.copy_snippet" ) }
+          Copy snippet
         </button>
         <button type="button" className="btn btn-default btn-xs" onClick={onToggleCover}>
-          { isCover
-            ? I18n.t( "views.posts.images_panel.remove_cover" )
-            : I18n.t( "views.posts.images_panel.use_as_cover" ) }
+          { isCover ? "Remove cover" : "Use as cover" }
         </button>
         { removeButton }
         { copied && (

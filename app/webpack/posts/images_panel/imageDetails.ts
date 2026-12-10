@@ -2,7 +2,7 @@ import buildSnippet, { cleanText } from "./snippet";
 import { DescribedImage } from "./types";
 
 // A draft's [image N] marker refers to `image`; `html` is the snippet for it
-const claudeExport = ( images: DescribedImage[] ) => JSON.stringify(
+const imageDetailsJson = ( images: DescribedImage[] ) => JSON.stringify(
   images.map( ( { image, fields }, index ) => ( {
     image: index + 1,
     id: image.id,
@@ -18,4 +18,4 @@ const claudeExport = ( images: DescribedImage[] ) => JSON.stringify(
   2
 );
 
-export default claudeExport;
+export default imageDetailsJson;
