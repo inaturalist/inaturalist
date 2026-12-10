@@ -2057,6 +2057,8 @@ de:
   feature_flags_invalid_installation_id: Das ist keine gültige Installations-ID. Installations-IDs sind UUIDs.
   #Button on the admin feature flags page that shows flag values for the entered app installation ID
   feature_flags_preview: Vorschau
+  #Checkbox label on the site blog post form; checked posts are featured on the website blog
+  feature_on_the_website: Feature auf der Website
   feature_this_project_: "Dieses Projekt featuren"
   featured: Erwähnenswert
   #Title for a button or section describing the "featured" status of a project
@@ -7713,6 +7715,23 @@ de:
         coordinates_desc: Du musst Koordinaten angeben, wenn du keine Grenze zeichnest oder keine KML hochlädst.
         map_instruction: Verwende das Polygonwerkzeug um die Gebietsgrenze zu zeichnen.
     posts:
+      blog_list:
+        #Number of blog posts in a list, e.g. on a blog category or search page
+        count:
+          one: "%{count} Beitrag"
+          other: "%{count} Beiträge"
+        #Number of blog posts with a tag; %{tag} is the tag, e.g. "12 posts tagged riverweeds"
+        count_tagged:
+          one: "%{count} Beitrag markiert %{tag}"
+          other: "%{count} Beiträge markiert %{tag}"
+        #Label for the group of category buttons that filter a list of blog posts
+        filter_by_category: Nach Kategorie filtern
+        #Button under a list of blog posts that loads the next page of posts
+        load_more: Mehr Beiträge laden
+        #Heading above the newest blog posts and their category buttons on the blog home page
+        recent_posts: Jüngste Beiträge
+        #Label for the blog search input
+        search_label: Beiträge suchen
       formatting_none_help: "Kein HTML eingefügt, sondern nur die von dir eingegebenen Tags."
       formatting_simple_help: "Verlinke URLs automatisch und füge Zeilenumbrüche ein."
       show_blog:
