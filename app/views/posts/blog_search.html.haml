@@ -13,7 +13,7 @@
     %i.fa.fa-arrow-left{ "aria-hidden": true }
     = t( "views.posts.show_blog.site_blog", site: @site.name )
   #BlogPostList
-    .post-list-island.post-list-island--page
+    .post-list-island
       .post-list-header
         %h1.post-list-header__title= @title
       %form.post-list-search{ role: "search", action: search_site_posts_path, method: "get" }
