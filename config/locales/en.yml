@@ -8922,6 +8922,11 @@ en:
         coordinates_desc: You must specify coordinates if you don't draw a boundary or upload KML.
         map_instruction: Use the polygon tool to draw the place boundary.
     posts:
+      blog_archive:
+        # Title of the blog page that lists a year's posts by month
+        title: Blog archive
+        # Browser tab title of the blog archive page for one year, e.g. "Blog archive 2024"
+        title_year: Blog archive %{year}
       blog_category:
         # Title of the blog page that lists posts from every category
         all_posts: All posts
