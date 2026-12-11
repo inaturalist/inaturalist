@@ -1,6 +1,7 @@
 import React from "react";
 import { render } from "react-dom";
 import BlogPostList from "./components/BlogPostList";
+import enhanceLandingSearch from "./landingSearch";
 import { BlogPostListProps } from "./types";
 
 interface BlogPayload extends Omit<BlogPostListProps, "initialPosts"> {
@@ -8,6 +9,9 @@ interface BlogPayload extends Omit<BlogPostListProps, "initialPosts"> {
 }
 
 declare const SERVER_PAYLOAD: BlogPayload;
+
+const landingSearch = document.querySelector<HTMLFormElement>( ".blog-landing-search" );
+if ( landingSearch ) enhanceLandingSearch( landingSearch );
 
 const el = document.querySelector( "#BlogPostList" );
 if ( el ) {

@@ -31,9 +31,15 @@ test.describe( "blog landing without covers", ( ) => {
     await expect( page.locator( ".blog-landing__side .post-card" ) ).toHaveCount( 2 );
   } );
 
-  test( "links to search and the newsletter", async ( { page } ) => {
+  test( "searches from the header and links to the newsletter", async ( { page } ) => {
     await page.goto( "/blog" );
-    await expect( page.getByRole( "link", { name: "Search" } ) ).toHaveAttribute( "href", "/blog/search" );
+    const searchButton = page.getByRole( "button", { name: "Search" } );
+    await expect( searchButton ).toHaveAttribute( "aria-expanded", "false" );
+    await searchButton.click( );
+    await page.getByRole( "searchbox", { name: "Search" } ).fill( "Featured plain" );
+    await page.keyboard.press( "Enter" );
+    await expect( page ).toHaveURL( /\/blog\/search\?q=Featured\+plain/ );
+    await page.goto( "/blog" );
     const newsletter = page.getByRole( "region", { name: "The Nature Notice" } );
     await expect( newsletter.getByRole( "link", { name: "Sign up" } ) )
       .toHaveAttribute( "href", "/pages/newsletter#subscribe" );
