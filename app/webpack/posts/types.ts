@@ -35,4 +35,5 @@ export interface BlogPostListProps extends BlogFilters {
   showSearch?: boolean;
   showCount?: boolean;
   title?: string;
+  browseCategories?: BlogCategory[];
 }

@@ -2,7 +2,7 @@
 
 class PostsController < ApplicationController
   before_action :doorkeeper_authorize!, only: %i[for_project_user for_user], if: -> { authenticate_with_oauth? }
-  before_action :authenticate_user!, except: %i[index show browse for_user archives search],
+  before_action :authenticate_user!, except: %i[index show browse for_user archives search blog_search],
                 unless: -> { authenticated_with_oauth? }
   load_only = %i[show edit update destroy]
   before_action :load_post, only: load_only
@@ -50,6 +50,7 @@ class PostsController < ApplicationController
       if request.format.json? && params[:exclude].present?
         @posts = @posts.where.not( id: params[:exclude].to_s.split( "," ) )
       end
+      @posts = blog_post_search( per_page ) if request.format.json? && blog_searching?
     end
 
     # Grab the monthly counts of all posts to show archives
@@ -275,6 +276,32 @@ class PostsController < ApplicationController
     end
   end
 
+  def blog_search
+    return render_404 unless FeatureFlagging.enabled?( :blog_v2, current_user )
+
+    @responsive = true
+    @no_bootstrap = true
+    @q = params[:q].to_s.strip
+    @tag = params[:tag].to_s.strip
+    @posts = blog_searching? ? blog_post_search( BLOG_PER_PAGE ) : Post.none.page( 1 ).per_page( BLOG_PER_PAGE )
+    @blog_categories = blog_categories
+    @layout = blog_layout( "list" )
+    @blog_payload = {
+      posts: posts_json( @posts, skip_body: true ),
+      totalEntries: @posts.total_entries,
+      perPage: BLOG_PER_PAGE,
+      q: @q,
+      tag: @tag.presence,
+      browseCategories: @blog_categories.as_json( only: [:id, :label, :slug] ),
+      syncUrl: "search",
+      showLayoutToggle: true,
+      defaultLayout: @layout,
+      showSearch: true,
+      showCount: true,
+      title: t( "views.posts.blog_search.title" )
+    }
+  end
+
   def browse
     @posts = Post.not_flagged_as_spam.published.page( params[:page] || 1 ).order( "published_at DESC" )
     @posts = @posts.where( "posts.id < ?", params[:from] ) unless params[:from].blank?
@@ -333,9 +360,7 @@ class PostsController < ApplicationController
     @side_posts = blog_posts.where.not( id: @hero ).order( published_at: :desc ).limit( 2 )
     exclude = [@hero, *@side_posts].compact.map( &:id )
     @posts = @posts.where.not( id: exclude ).page( 1 ).per_page( BLOG_PER_PAGE )
-    @blog_categories = @parent.blog_categories.
-      where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
-      order( :position, :label )
+    @blog_categories = blog_categories
     Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
     @blog_payload = {
       posts: posts_json( @posts, skip_body: true ),
@@ -345,6 +370,31 @@ class PostsController < ApplicationController
       perPage: @posts.per_page
     }
     render :blog_index
+  end
+
+  def blog_layout( default )
+    %w(grid list).include?( cookies[:blog_post_list_layout] ) ? cookies[:blog_post_list_layout] : default
+  end
+
+  def blog_categories
+    @parent.blog_categories.
+      where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
+      order( :position, :label )
+  end
+
+  def blog_searching?
+    params[:q].present? || params[:tag].present?
+  end
+
+  def blog_post_search( per_page )
+    PostSearch.new(
+      q: params[:q],
+      tags: params[:tag],
+      parent_type: "Site",
+      parent_id: @parent.id,
+      page: params[:page],
+      per_page: per_page
+    ).results
   end
 
   # Lists should preload Post::POSTS_JSON_PRELOADS first

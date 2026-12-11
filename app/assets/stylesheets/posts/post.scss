@@ -11,6 +11,7 @@
 @import "post_card";
 @import "post_list";
 @import "blog_landing";
+@import "blog_search";
 
 $post-column: 720px;
 
@@ -266,23 +267,35 @@ $post-column: 720px;
   }
 }
 
-.post-article__tags {
+.post-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 2rem;
+  margin: 0;
   padding: 0;
   list-style: none;
+}
 
-  li {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 14px;
-    border-radius: 999px;
-    background: $pill-grey-green;
-    font-size: 0.9375rem;
+.post-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: $pill-grey-green;
+  font-size: 0.9375rem;
+  color: $text-black;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: $text-black;
+    text-decoration: underline;
   }
+}
+
+.post-article__tags {
+  margin-bottom: 2rem;
 
   @media ( max-width: $md-max ) {
     margin-bottom: 1.75rem;

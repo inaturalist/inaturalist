@@ -1,0 +1,43 @@
+- content_for :title do
+  = @title = t( "views.posts.blog_search.title" )
+- content_for :extrahead do
+  %meta{ name: "robots", content: "noindex, follow" }
+- content_for :extracss do
+  = stylesheet_link_tag "posts/post"
+- content_for :extrajs do
+  :javascript
+    var SERVER_PAYLOAD = #{ @blog_payload.to_json.html_safe };
+  = javascript_include_tag "webpack/posts-blog-webpack"
+.post-page.post-list-page.post-list-page--subpage
+  = render "posts/blog_back_link"
+  #BlogPostList
+    .post-list-island
+      .post-list-header
+        %h1.post-list-header__title= @title
+      %form.post-list-search{ role: "search", action: search_site_posts_path, method: "get" }
+        %label.post-list-search__label{ for: "post-list-search-input" }= t( "views.posts.blog_list.search_label" )
+        %i.fa.fa-search.post-list-search__icon{ "aria-hidden": true }
+        %input#post-list-search-input.inat-input.post-list-search__input{ type: "search", name: "q", value: @q,
+          placeholder: t( "views.posts.blog_list.search_label" ) }
+        - if @tag.present?
+          %input{ type: "hidden", name: "tag", value: @tag }
+      - if @q.blank? && @tag.blank?
+        %section.blog-search__browse{ "aria-labelledby": "blog-search-browse" }
+          %h2#blog-search-browse.blog-search__browse-heading= t( "views.posts.blog_search.browse_by_category" )
+          = render "posts/blog_chip_links", label: t( "views.posts.blog_search.browse_by_category" ),
+            chips: @blog_categories.map {| category | [category.label, "/blog/category/#{category.slug}"] }
+      - else
+        %p.post-list-count
+          - if @tag.present?
+            = t( "views.posts.blog_list.count_tagged", count: @posts.total_entries, tag: @tag )
+          - else
+            = t( "views.posts.blog_list.count", count: @posts.total_entries )
+        - if @posts.empty?
+          %p.post-list-empty= t( "views.posts.blog_list.no_posts_match", query: @q.presence || @tag )
+        - else
+          %ul.post-list{ class: "post-list--#{@layout}" }
+            - @posts.each do | post |
+              %li= render "posts/post_card", post: post, variant: @layout, blog_root: ""
+        - if @posts.next_page
+          = link_to t( :next_page ), search_site_posts_path( q: @q.presence, tag: @tag.presence, page: @posts.next_page ),
+            class: "inat-button inat-button--neutral post-list-more"

@@ -43,7 +43,8 @@ const BlogPostList = ( {
   defaultLayout = "grid",
   showSearch,
   showCount,
-  title
+  title,
+  browseCategories
 }: BlogPostListProps ) => {
   const [selectedCategory, setSelectedCategory] = useState( category );
   const [query, setQuery] = useState( q );
@@ -51,6 +52,7 @@ const BlogPostList = ( {
   const searchedQuery = useRef( q );
   const focusIndex = useRef<number | null>( null );
   const listRef = useRef<HTMLUListElement>( null );
+  const browse = !query && !tag ? browseCategories : undefined;
   const unfilteredOnly = ( slug: string, search: string ) => (
     slug === "all" && !search ? exclude : undefined
   );
@@ -64,6 +66,8 @@ const BlogPostList = ( {
       category, q, tag, exclude
     }
   }, perPage );
+  const searching = query !== searchedQuery.current || loading === "filter";
+  const noResults = total === 0 && !searching;
 
   useEffect( ( ) => {
     if ( focusIndex.current === null ) return;
@@ -79,12 +83,14 @@ const BlogPostList = ( {
     const timer = setTimeout( ( ) => {
       if ( query === searchedQuery.current ) return;
       searchedQuery.current = query;
-      filter( {
-        category: selectedCategory,
-        q: query,
-        tag,
-        exclude: unfilteredOnly( selectedCategory, query )
-      } );
+      if ( !browse ) {
+        filter( {
+          category: selectedCategory,
+          q: query,
+          tag,
+          exclude: unfilteredOnly( selectedCategory, query )
+        } );
+      }
       if ( syncUrl === "search" ) replaceUrl( searchPath( query, tag ) );
     }, SEARCH_DELAY_MS );
     return ( ) => clearTimeout( timer );
@@ -99,6 +105,11 @@ const BlogPostList = ( {
       exclude: unfilteredOnly( slug, searchedQuery.current )
     } );
     if ( syncUrl === "category" ) replaceUrl( `/blog/category/${slug}` );
+  };
+
+  const pickLayout = ( value: Layout ) => {
+    setLayout( value );
+    document.cookie = `blog_post_list_layout=${value}; path=/; max-age=31536000; samesite=lax`;
   };
 
   const onLoadMore = ( ) => {
@@ -120,7 +131,7 @@ const BlogPostList = ( {
           className="post-list-toggle__button"
           aria-pressed={layout === option.value}
           aria-label={option.name}
-          onClick={( ) => setLayout( option.value )}
+          onClick={( ) => pickLayout( option.value )}
         >
           <i className={`fa ${option.icon}`} aria-hidden="true" />
           <span className="post-list-toggle__text" aria-hidden="true">{ option.label }</span>
@@ -130,7 +141,7 @@ const BlogPostList = ( {
   );
 
   return (
-    <div className={showLayoutToggle ? "post-list-island post-list-island--page" : "post-list-island"}>
+    <div className="post-list-island">
       { ( title || toggle ) && (
         <div className="post-list-header">
           { title && <h1 className="post-list-header__title">{ title }</h1> }
@@ -172,42 +183,63 @@ const BlogPostList = ( {
           ) ) }
         </div>
       ) }
-      { showCount && (
-        <p className="post-list-count" role="status" aria-live="polite">
-          { tag
-            ? I18n.t( "views.posts.blog_list.count_tagged", { count: total, tag } )
-            : I18n.t( "views.posts.blog_list.count", { count: total } ) }
-        </p>
-      ) }
-      { total === 0 && (
-        <p className="post-list-empty">
-          { searchedQuery.current
-            ? `${I18n.t( "no_results_for" ).trim( )} ${searchedQuery.current}`
-            : I18n.t( "no_results_found" ) }
-        </p>
-      ) }
-      <div className={loading === "filter" ? "post-list-results post-list-results--loading" : "post-list-results"}>
-        <ul ref={listRef} className={`post-list post-list--${layout}`} aria-busy={loading !== null}>
-          { posts.map( post => (
-            <li key={post.id}><PostCard post={post} variant={layout} /></li>
-          ) ) }
-        </ul>
-        { loading === "filter" && (
-          <div className="post-list-loading" aria-hidden="true">
-            <span className="loading_spinner" />
+      { browse ? (
+        <section className="blog-search__browse" aria-labelledby="blog-search-browse">
+          <h2 id="blog-search-browse" className="blog-search__browse-heading">
+            { I18n.t( "views.posts.blog_search.browse_by_category" ) }
+          </h2>
+          <nav className="post-list-chips" aria-label={I18n.t( "views.posts.blog_search.browse_by_category" )}>
+            { browse.map( browseCategory => (
+              <a
+                key={browseCategory.slug}
+                className="post-list-chips__chip"
+                href={`/blog/category/${browseCategory.slug}`}
+              >
+                { browseCategory.label }
+              </a>
+            ) ) }
+          </nav>
+        </section>
+      ) : (
+        <>
+          { showCount && !( searching && total === 0 ) && (
+          <p className="post-list-count" role="status" aria-live="polite">
+            { tag
+              ? I18n.t( "views.posts.blog_list.count_tagged", { count: total, tag } )
+              : I18n.t( "views.posts.blog_list.count", { count: total } ) }
+          </p>
+          ) }
+          { noResults && (
+          <p className="post-list-empty">
+            { searchedQuery.current || tag
+              ? I18n.t( "views.posts.blog_list.no_posts_match", { query: searchedQuery.current || tag } )
+              : I18n.t( "no_results_found" ) }
+          </p>
+          ) }
+          <div className={loading === "filter" ? "post-list-results post-list-results--loading" : "post-list-results"}>
+            <ul ref={listRef} className={`post-list post-list--${layout}`} aria-busy={loading !== null}>
+              { posts.map( post => (
+                <li key={post.id}><PostCard post={post} variant={layout} /></li>
+              ) ) }
+            </ul>
+            { loading === "filter" && (
+            <div className="post-list-loading" aria-hidden="true">
+              <span className="loading_spinner" />
+            </div>
+            ) }
           </div>
-        ) }
-      </div>
-      { error && (
-        <p className="post-list-error" role="alert">
-          { I18n.t( "doh_something_went_wrong" ) }
-        </p>
-      ) }
-      { posts.length < total && (
-        <button type="button" className="inat-button inat-button--neutral post-list-more" disabled={loading !== null} onClick={onLoadMore}>
-          { I18n.t( "views.posts.blog_list.load_more" ) }
-          { loading === "more" && <span className="loading_spinner" aria-hidden="true" /> }
-        </button>
+          { error && (
+          <p className="post-list-error" role="alert">
+            { I18n.t( "doh_something_went_wrong" ) }
+          </p>
+          ) }
+          { posts.length < total && (
+          <button type="button" className="inat-button inat-button--neutral post-list-more" disabled={loading !== null} onClick={onLoadMore}>
+            { I18n.t( "views.posts.blog_list.load_more" ) }
+            { loading === "more" && <span className="loading_spinner" aria-hidden="true" /> }
+          </button>
+          ) }
+        </>
       ) }
     </div>
   );

@@ -1,11 +1,16 @@
 @import "breakpoints";
 @import "colors";
-@import "post_card_row";
 @import "post_type";
 
 .post-list-page {
   max-width: 1200px;
   margin: 0 auto;
+}
+
+.post-list-page--subpage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .post-list-page__heading {
@@ -32,15 +37,6 @@
 
   @media ( max-width: $md-max ) {
     gap: 16px;
-  }
-}
-
-.post-list-island--page {
-  gap: 32px;
-
-  .post-list {
-    padding-top: 32px;
-    border-top: 1px solid var(--inat-light-gray);
   }
 }
 
@@ -96,12 +92,23 @@
   font-weight: 700;
   color: $text-black;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   background: white;
   border: 1px solid var(--inat-medium-gray);
   border-radius: 999px;
 
-  &[aria-pressed="true"] {
+  // Link-state selectors must outrank `.post-page a:hover` (0-2-1), and selected must come last.
+  &:any-link,
+  &:any-link:hover,
+  &:any-link:focus {
+    color: $text-black;
+  }
+
+  &[aria-pressed="true"],
+  &[aria-current="page"],
+  &[aria-current="page"]:hover,
+  &[aria-current="page"]:focus {
     color: white;
     background: $inat-green-text;
     border-color: $inat-green-text;
@@ -164,12 +171,7 @@
 }
 
 .post-list-search__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect( 0 0 0 0 );
-  white-space: nowrap;
+  @include post-visually-hidden;
 }
 
 .post-list-search__icon {
@@ -233,10 +235,6 @@
 
 .post-list--list > li {
   border-bottom: 1px solid var(--inat-light-gray);
-}
-
-.post-list-island:not( .post-list-island--page ) .post-list--grid {
-  @include post-card-rows-on-mobile;
 }
 
 .post-list-results {

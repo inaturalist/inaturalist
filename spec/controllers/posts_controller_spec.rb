@@ -280,9 +280,13 @@ describe PostsController, "blog index html" do
       expect( html.at_css( "h1" ).text.strip ).to eq "#{site.name} Blog"
     end
 
-    it "links to search" do
+    it "has a search form that goes to the search page" do
       get :index
-      expect( html.at_css( ".blog-landing__header a[href='/blog/search']" ) ).not_to be_nil
+      form = html.at_css( ".blog-landing__header form.blog-landing-search" )
+      expect( form["action"] ).to eq "/blog/search"
+      expect( form["method"] ).to eq "get"
+      expect( form.at_css( "input[type=search][name=q]" ) ).not_to be_nil
+      expect( form.at_css( "label[for=blog-landing-search-input]" ) ).not_to be_nil
     end
   end
 
@@ -1235,15 +1239,15 @@ describe PostsController, "show for a blog post" do
   end
 
   describe "category and tags" do
-    it "shows the category label and tags as plain text" do
+    it "shows the category label as plain text and tags as links" do
       blog_post.update!(
         blog_category: BlogCategory.make!( site: site, label: "Behind the Observation" ),
         tag_list: "herons, rivers"
       )
       show
       expect( html.at_css( ".post-article__category" ).text.squish ).to eq "Behind the Observation"
-      expect( html.css( ".post-article__tags li" ).map {| li | li.text.squish } ).to match_array %w(#herons #rivers)
-      expect( html.css( ".post-article__tags a, .post-article__category a" ) ).to be_empty
+      expect( html.css( ".post-article__tags li a" ).map {| a | a.text.squish } ).to match_array %w(#herons #rivers)
+      expect( html.css( ".post-article__category a" ) ).to be_empty
     end
 
     it "has no tags row without tags" do
@@ -1440,6 +1444,174 @@ describe PostsController, "show for a blog post" do
       blog_post.observations << Observation.make!
       show
       expect( html.at_css( "#observations" ) ).not_to be_nil
+    end
+
+    it "links each tag to the blog search for that tag" do
+      blog_post.update!( tag_list: "riverweeds" )
+      show
+      link = html.at_css( ".post-article__tags a" )
+      expect( link.text ).to eq "#riverweeds"
+      expect( link["href"] ).to end_with search_site_posts_path( tag: "riverweeds" )
+    end
+  end
+end
+
+describe PostsController, "blog index json search" do
+  elastic_models( Post )
+  let( :site ) { Site.default }
+
+  def json
+    JSON.parse( response.body )
+  end
+
+  it "searches with q" do
+    match = Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" )
+    Post.make!( parent: site, published_at: 1.hour.ago, title: "Snails" )
+    get :index, format: :json, params: { q: "riverweeds" }
+    expect( json.map {| p | p["id"] } ).to eq [match.id]
+    expect( response.headers["X-Total-Entries"].to_i ).to eq 1
+  end
+
+  it "filters by exact tag" do
+    tagged = Post.make!( parent: site, published_at: 1.hour.ago, tag_list: "riverweeds" )
+    Post.make!( parent: site, published_at: 1.hour.ago, tag_list: "riverweeds-of-chile" )
+    get :index, format: :json, params: { tag: "riverweeds" }
+    expect( json.map {| p | p["id"] } ).to eq [tagged.id]
+  end
+
+  it "only searches the site's own posts" do
+    Post.make!( parent: Site.make!, published_at: 1.hour.ago, title: "Pink riverweeds" )
+    journal_author = User.make!
+    Post.make!( parent: journal_author, user: journal_author, published_at: 1.hour.ago, title: "Pink riverweeds" )
+    get :index, format: :json, params: { q: "riverweeds" }
+    expect( json ).to be_empty
+  end
+end
+
+describe PostsController, "blog search" do
+  elastic_models( Post )
+  render_views
+  let( :site ) { Site.default }
+
+  before { Flipper.enable( :blog_v2 ) }
+
+  def html
+    Nokogiri::HTML( response.body )
+  end
+
+  def card_hrefs
+    html.css( "#BlogPostList .post-card" ).map {| a | a["href"] }
+  end
+
+  it "is not found without blog_v2" do
+    Flipper.disable( :blog_v2 )
+    get :blog_search
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "is not indexed by crawlers" do
+    get :blog_search, params: { q: "riverweeds" }
+    expect( html.at_css( "meta[name='robots']" )["content"] ).to eq "noindex, follow"
+  end
+
+  it "links back to the blog and labels the search input" do
+    get :blog_search
+    expect( html.at_css( "a.post-article__back[href$='#{site_posts_path}']" ) ).not_to be_nil
+    expect( html.at_css( "h1" ).text ).to eq "Search the blog"
+    input = html.at_css( "form[role='search'][method='get'] input[name='q']" )
+    expect( html.at_css( "label[for='#{input['id']}']" ).text.strip ).to eq "Search by species, place or topic"
+  end
+
+  describe "without a query" do
+    it "links to each category with posts" do
+      category = BlogCategory.make!( site: site )
+      Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+      get :blog_search
+      expect( html.at_css( ".blog-search__browse a[href='/blog/category/#{category.slug}']" ) ).not_to be_nil
+      expect( card_hrefs ).to be_empty
+      expect( html.at_css( ".post-list-count" ) ).to be_nil
+    end
+  end
+
+  describe "with q" do
+    it "lists matching site posts as list cards with a count" do
+      match = Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" )
+      Post.make!( parent: site, published_at: 1.hour.ago, title: "Snails" )
+      get :blog_search, params: { q: "riverweeds" }
+      expect( card_hrefs ).to eq [site_post_path( match )]
+      expect( html.at_css( ".post-card.post-card--list" ) ).not_to be_nil
+      expect( html.at_css( ".post-list-count" ).text.strip ).to eq "1 post"
+      expect( html.at_css( "input[name='q']" )["value"] ).to eq "riverweeds"
+    end
+
+    it "pages 9 at a time with a next page link" do
+      10.times {| i | Post.make!( parent: site, published_at: i.hours.ago, title: "Riverweeds #{i}" ) }
+      get :blog_search, params: { q: "riverweeds" }
+      expect( card_hrefs.size ).to eq 9
+      expect( html.at_css( ".post-list-count" ).text.strip ).to eq "10 posts"
+      expect( html.at_css( "a[href$='#{search_site_posts_path( q: 'riverweeds', page: 2 )}']" ) ).not_to be_nil
+    end
+
+    it "says when nothing matches" do
+      get :blog_search, params: { q: "pangolin" }
+      expect( html.at_css( ".post-list-empty" ).text.strip ).to eq "No posts match “pangolin”. Try another word."
+    end
+
+    it "seeds the React list with the results" do
+      match = Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" )
+      get :blog_search, params: { q: "riverweeds" }
+      payload = assigns( :blog_payload )
+      expect( payload[:posts].map {| p | p["id"] } ).to eq [match.id]
+      expect( payload ).to include( q: "riverweeds", totalEntries: 1, syncUrl: "search", defaultLayout: "list" )
+    end
+  end
+
+  describe "layout cookie" do
+    let!( :match ) { Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" ) }
+
+    it "renders the remembered layout" do
+      cookies[:blog_post_list_layout] = "grid"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "grid" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--grid" ) ).not_to be_nil
+      expect( html.at_css( ".post-card--list" ) ).to be_nil
+    end
+
+    it "ignores an unknown layout" do
+      cookies[:blog_post_list_layout] = "carousel"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "list" )
+      expect( html.at_css( ".post-list.post-list--list .post-card--list" ) ).not_to be_nil
+    end
+  end
+
+  describe "layout cookie" do
+    let!( :match ) { Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" ) }
+
+    it "renders the remembered layout" do
+      cookies[:blog_post_list_layout] = "grid"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "grid" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--grid" ) ).not_to be_nil
+      expect( html.at_css( ".post-card--list" ) ).to be_nil
+    end
+
+    it "ignores an unknown layout" do
+      cookies[:blog_post_list_layout] = "carousel"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "list" )
+      expect( html.at_css( ".post-list.post-list--list .post-card--list" ) ).not_to be_nil
+    end
+  end
+
+  describe "with tag" do
+    it "lists only posts with that exact tag and names it in the count" do
+      tagged = Post.make!( parent: site, published_at: 1.hour.ago, tag_list: "riverweeds" )
+      Post.make!( parent: site, published_at: 1.hour.ago, title: "Riverweeds", tag_list: "snails" )
+      get :blog_search, params: { tag: "riverweeds" }
+      expect( card_hrefs ).to eq [site_post_path( tagged )]
+      expect( html.at_css( ".post-list-count" ).text.strip ).to eq "1 post tagged riverweeds"
+      expect( html.at_css( "form[role='search'] input[name='tag']" )["value"] ).to eq "riverweeds"
     end
   end
 end
