@@ -1,0 +1,3 @@
+%nav.post-list-chips{ "aria-label": label }
+  - chips.each do | text, path, current |
+    = link_to text, path, class: "post-list-chips__chip", "aria-current": ( "page" if current )

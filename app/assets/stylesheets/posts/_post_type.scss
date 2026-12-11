@@ -52,3 +52,15 @@ $post-gutter-mobile: 16px;
   font-size: 1rem;
   font-weight: 700;
 }
+
+@mixin post-label-heading {
+  font-size: 1.125rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text-muted;
+
+  @media ( max-width: $md-max ) {
+    font-size: 0.9375rem;
+  }
+}

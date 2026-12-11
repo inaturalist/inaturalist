@@ -7,6 +7,12 @@
   margin: 0 auto;
 }
 
+.post-list-page--subpage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .post-list-page__heading {
   @include post-section-heading;
   margin: 0 0 24px;
@@ -86,12 +92,14 @@
   font-weight: 700;
   color: $text-black;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   background: white;
   border: 1px solid var(--inat-medium-gray);
   border-radius: 999px;
 
-  &[aria-pressed="true"] {
+  &[aria-pressed="true"],
+  &[aria-current="page"] {
     color: white;
     background: $inat-green-text;
     border-color: $inat-green-text;

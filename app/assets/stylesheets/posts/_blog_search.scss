@@ -1,10 +1,4 @@
-@import "colors";
-
-.blog-search {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+@import "post_type";
 
 .blog-search__browse {
   display: flex;
@@ -13,10 +7,6 @@
 }
 
 .blog-search__browse-heading {
+  @include post-label-heading;
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: $text-muted;
 }

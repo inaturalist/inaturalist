@@ -8,10 +8,8 @@
   :javascript
     var SERVER_PAYLOAD = #{ @blog_payload.to_json.html_safe };
   = javascript_include_tag "webpack/posts-blog-webpack"
-.post-page.post-list-page.blog-search
-  = link_to site_posts_path, class: "post-article__back" do
-    %i.fa.fa-arrow-left{ "aria-hidden": true }
-    = t( "views.posts.show_blog.site_blog", site: @site.name )
+.post-page.post-list-page.post-list-page--subpage
+  = render "posts/blog_back_link"
   #BlogPostList
     .post-list-island
       .post-list-header
@@ -26,9 +24,8 @@
       - if @q.blank? && @tag.blank?
         %section.blog-search__browse{ "aria-labelledby": "blog-search-browse" }
           %h2#blog-search-browse.blog-search__browse-heading= t( "views.posts.blog_search.browse_by_category" )
-          %ul.post-pills
-            - @blog_categories.each do | category |
-              %li= link_to category.label, "/blog/category/#{category.slug}", class: "post-pill post-pill--large"
+          = render "posts/blog_chip_links", label: t( "views.posts.blog_search.browse_by_category" ),
+            chips: @blog_categories.map {| category | [category.label, "/blog/category/#{category.slug}"] }
       - else
         %p.post-list-count
           - if @tag.present?

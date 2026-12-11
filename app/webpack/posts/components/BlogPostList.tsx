@@ -188,15 +188,17 @@ const BlogPostList = ( {
           <h2 id="blog-search-browse" className="blog-search__browse-heading">
             { I18n.t( "views.posts.blog_search.browse_by_category" ) }
           </h2>
-          <ul className="post-pills">
+          <nav className="post-list-chips" aria-label={I18n.t( "views.posts.blog_search.browse_by_category" )}>
             { browse.map( browseCategory => (
-              <li key={browseCategory.slug}>
-                <a className="post-pill post-pill--large" href={`/blog/category/${browseCategory.slug}`}>
-                  { browseCategory.label }
-                </a>
-              </li>
+              <a
+                key={browseCategory.slug}
+                className="post-list-chips__chip"
+                href={`/blog/category/${browseCategory.slug}`}
+              >
+                { browseCategory.label }
+              </a>
             ) ) }
-          </ul>
+          </nav>
         </section>
       ) : (
         <>
