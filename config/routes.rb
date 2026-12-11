@@ -557,6 +557,7 @@ Rails.application.routes.draw do
         month: /\d{1,2}/,
         year: /\d{1,4}/
       }
+      get "archives/:year" => "posts#blog_archive", as: :archives_by_year, constraints: { year: /\d{4}/ }
       get :archives
       get :search, action: :blog_search
       get "category/:slug" => "posts#blog_category", as: :category

@@ -1,0 +1,25 @@
+- content_for :title do
+  = t( "views.posts.blog_archive.title_year", year: @year )
+- content_for :extracss do
+  = stylesheet_link_tag "posts/post"
+.post-page.post-list-page.blog-archive
+  = link_to site_posts_path, class: "post-article__back" do
+    %i.fa.fa-arrow-left{ "aria-hidden": true }
+    = t( "views.posts.show_blog.site_blog", site: @site.name )
+  .post-list-island.post-list-island--page
+    .post-list-header
+      %h1.post-list-header__title= t( "views.posts.blog_archive.title" )
+    - if @years.empty?
+      %p.blog-landing__empty= t( :no_post_yet )
+    - else
+      %nav.post-list-chips{ "aria-label": t( :year ) }
+        - @years.each do | year |
+          = link_to year, archives_by_year_site_posts_path( year ), class: "post-list-chips__chip",
+            "aria-current": ( "page" if year.to_i == @year )
+      %p.post-list-count= t( "views.posts.blog_list.count", count: @posts.size )
+      - @months.each do | month, posts |
+        %section.blog-archive__month
+          %h2= l( month.to_date, format: :month_year )
+          %ul.post-list.post-list--list
+            - posts.each do | post |
+              %li= render "posts/post_card", post: post, variant: "list", blog_root: ""
