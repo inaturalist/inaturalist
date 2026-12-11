@@ -1239,15 +1239,19 @@ describe PostsController, "show for a blog post" do
   end
 
   describe "category and tags" do
-    it "shows the category label as plain text and tags as links" do
-      blog_post.update!(
-        blog_category: BlogCategory.make!( site: site, label: "Behind the Observation" ),
-        tag_list: "herons, rivers"
-      )
+    it "links the category label to its category page and tags to search" do
+      category = BlogCategory.make!( site: site, label: "Behind the Observation" )
+      blog_post.update!( blog_category: category, tag_list: "herons, rivers" )
       show
-      expect( html.at_css( ".post-article__category" ).text.squish ).to eq "Behind the Observation"
+      link = html.at_css( ".post-article__category a" )
+      expect( link.text.squish ).to eq "Behind the Observation"
+      expect( link["href"] ).to end_with category_site_posts_path( category.slug )
       expect( html.css( ".post-article__tags li a" ).map {| a | a.text.squish } ).to match_array %w(#herons #rivers)
-      expect( html.css( ".post-article__category a" ) ).to be_empty
+    end
+
+    it "has no category label without a category" do
+      show
+      expect( html.at_css( ".post-article__category" ) ).to be_nil
     end
 
     it "has no tags row without tags" do
@@ -1733,5 +1737,150 @@ describe PostsController, "archives" do
   it "offers to add a post on the user's own empty journal month" do
     get :archives, params: { login: user.login, year: 2000, month: 1 }
     expect( response.body ).to include new_post_path( user.login )
+  end
+end
+
+describe PostsController, "blog category" do
+  render_views
+  let( :site ) { Site.default }
+  let( :category ) { BlogCategory.make!( site: site, label: "Behind the Observation" ) }
+
+  before { Flipper.enable( :blog_v2 ) }
+
+  def html
+    Nokogiri::HTML( response.body )
+  end
+
+  def card_hrefs
+    html.css( "#BlogPostList .post-card" ).map {| a | a["href"] }
+  end
+
+  def show_category( slug, params = {} )
+    get :blog_category, params: { slug: slug }.merge( params )
+  end
+
+  it "is not found without blog_v2" do
+    Flipper.disable( :blog_v2 )
+    show_category category.slug
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "lists only that category's published posts, newest first" do
+    older = Post.make!( parent: site, published_at: 2.hours.ago, blog_category: category )
+    newer = Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    Post.make!( parent: site, published_at: 1.hour.ago )
+    Post.make!( parent: site, published_at: nil, blog_category: category )
+    show_category category.slug
+    expect( response ).to render_template( :blog_category )
+    expect( card_hrefs ).to eq [site_post_path( newer ), site_post_path( older )]
+    expect( html.at_css( ".post-list-count" ).text.strip ).to eq "2 posts"
+  end
+
+  it "leaves out spam" do
+    spam = Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    Flag.make!( flaggable: spam, flag: Flag::SPAM )
+    show_category category.slug
+    expect( card_hrefs ).to be_empty
+  end
+
+  it "shows the back link, the category title and the archive link" do
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    show_category category.slug
+    expect( html.at_css( "a.post-article__back[href$='#{site_posts_path}']" ) ).not_to be_nil
+    expect( html.at_css( "h1" ).text.strip ).to eq "Behind the Observation"
+    expect( html.at_css( "title" ).text ).to include "Behind the Observation"
+    expect( html.at_css( "a[href$='#{archives_site_posts_path}']" ) ).not_to be_nil
+  end
+
+  it "links each category chip and marks the current one" do
+    other = BlogCategory.make!( site: site, label: "Identifier Profiles" )
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: other )
+    show_category category.slug
+    chips = html.css( ".post-list-chips a" )
+    expect( chips.map {| a | a["href"] } ).to eq [
+      category_site_posts_path( "all" ),
+      category_site_posts_path( category.slug ),
+      category_site_posts_path( other.slug )
+    ]
+    expect( html.css( ".post-list-chips a[aria-current='page']" ).map {| a | a.text.strip } ).
+      to eq ["Behind the Observation"]
+  end
+
+  it "seeds the post list with the category" do
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    show_category category.slug
+    payload = assigns( :blog_payload )
+    expect( payload ).to include(
+      category: category.slug,
+      syncUrl: "category",
+      showLayoutToggle: true,
+      showCount: true,
+      title: "Behind the Observation",
+      page: 1,
+      totalEntries: 1
+    )
+    expect( payload[:posts].first ).not_to have_key( "body" )
+    expect( payload[:categories].map {| c | c["slug"] } ).to eq [category.slug]
+  end
+
+  describe "all" do
+    it "lists every blog post with the All posts title" do
+      in_category = Post.make!( parent: site, published_at: 2.hours.ago, blog_category: category )
+      uncategorized = Post.make!( parent: site, published_at: 1.hour.ago )
+      Post.make!( parent: User.make!, published_at: 1.hour.ago )
+      show_category "all"
+      expect( card_hrefs ).to eq [site_post_path( uncategorized ), site_post_path( in_category )]
+      expect( html.at_css( "h1" ).text.strip ).to eq "All posts"
+      expect( html.at_css( ".post-list-chips a[aria-current='page']" ).text.strip ).to eq "All"
+    end
+  end
+
+  it "redirects an old slug to the current one" do
+    old_slug = category.slug
+    category.update!( label: "Behind the Lens" )
+    expect( category.reload.slug ).not_to eq old_slug
+    show_category old_slug, page: 2
+    expect( response ).to have_http_status :moved_permanently
+    expect( response ).to redirect_to category_site_posts_path( category.slug, page: 2 )
+  end
+
+  it "redirects an old slug without adding a page" do
+    old_slug = category.slug
+    category.update!( label: "Behind the Lens" )
+    show_category old_slug
+    expect( response ).to redirect_to category_site_posts_path( category.slug )
+  end
+
+  it "is not found for an unknown slug" do
+    show_category "no-such-category"
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "is not found for another site's category" do
+    other_site = Site.make!
+    other = BlogCategory.make!( site: other_site, label: "Elsewhere" )
+    show_category other.slug
+    expect( response ).to have_http_status :not_found
+  end
+
+  describe "paging" do
+    before do
+      10.times {| i | Post.make!( parent: site, published_at: i.hours.ago, blog_category: category ) }
+    end
+
+    it "shows 9 posts and a next page link" do
+      show_category category.slug
+      expect( card_hrefs.size ).to eq 9
+      expect( html.at_css( ".post-list-count" ).text.strip ).to eq "10 posts"
+      expect( html.at_css( "a[href$='#{category_site_posts_path( category.slug, page: 2 )}']" ) ).not_to be_nil
+    end
+
+    it "shows the rest on page 2 without a next page link" do
+      show_category category.slug, page: 2
+      expect( card_hrefs.size ).to eq 1
+      expect( html.at_css( "a[href*='page=3']" ) ).to be_nil
+      expect( assigns( :blog_payload )[:page] ).to eq 2
+    end
   end
 end

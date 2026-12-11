@@ -27,6 +27,7 @@ export interface BlogFilters {
 export interface BlogPostListProps extends BlogFilters {
   initialPosts: BlogPost[];
   totalEntries: number;
+  page?: number;
   perPage?: number;
   categories?: BlogCategory[];
   syncUrl?: "category" | "search";
