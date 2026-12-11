@@ -2,8 +2,9 @@
 
 class PostsController < ApplicationController
   before_action :doorkeeper_authorize!, only: %i[for_project_user for_user], if: -> { authenticate_with_oauth? }
-  before_action :authenticate_user!, except: %i[index show browse for_user archives search blog_search blog_category],
-                unless: -> { authenticated_with_oauth? }
+  before_action :authenticate_user!,
+    except: %i[index show browse for_user archives search blog_search blog_category blog_archive],
+    unless: -> { authenticated_with_oauth? }
   load_only = %i[show edit update destroy]
   before_action :load_post, only: load_only
   blocks_spam only: load_only, instance: :post
@@ -243,6 +244,11 @@ class PostsController < ApplicationController
   end
 
   def archives
+    if @parent.is_a?( Site ) && params[:year].blank? && FeatureFlagging.enabled?( :blog_v2, current_user )
+      get_archives
+      return redirect_to archives_by_year_site_posts_path( @archives.dig( 0, 0 ) || Time.now.year )
+    end
+
     @target_date = begin
       Date.parse( "#{params[:year]}-#{params[:month]}-01" )
     rescue Date::Error
@@ -300,6 +306,24 @@ class PostsController < ApplicationController
       showCount: true,
       title: t( "views.posts.blog_search.title" )
     }
+  end
+
+  def blog_archive
+    return render_404 unless FeatureFlagging.enabled?( :blog_v2, current_user )
+
+    get_archives
+    @years = @archives.map( &:first ).uniq
+    @year = params[:year].to_i
+    year_start = Time.zone.local( @year )
+    @posts = @parent.posts.not_flagged_as_spam.published.
+      where( published_at: year_start...year_start.next_year ).
+      order( published_at: :desc ).
+      includes( :blog_category, :cover_image ).preload( :parent )
+    return render_404 if @posts.empty? && @years.any?
+
+    @months = @posts.group_by {| post | post.published_at.beginning_of_month }
+    @responsive = true
+    @no_bootstrap = true
   end
 
   def blog_category

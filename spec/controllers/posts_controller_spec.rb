@@ -1738,6 +1738,123 @@ describe PostsController, "archives" do
     get :archives, params: { login: user.login, year: 2000, month: 1 }
     expect( response.body ).to include new_post_path( user.login )
   end
+
+  describe "bare site blog archives" do
+    it "keeps the old page without blog_v2" do
+      get :archives
+      expect( response ).to render_template( :archives )
+    end
+
+    it "redirects to the newest year with posts when blog_v2 is on" do
+      Flipper.enable( :blog_v2 )
+      Post.make!( parent: Site.default, published_at: Time.zone.local( 2024, 6, 1 ) )
+      Post.make!( parent: Site.default, published_at: Time.zone.local( 2022, 6, 1 ) )
+      get :archives
+      expect( response ).to redirect_to archives_by_year_site_posts_path( 2024 )
+      expect( response ).to have_http_status :found
+    end
+
+    it "redirects to the current year when there are no posts" do
+      Flipper.enable( :blog_v2 )
+      get :archives
+      expect( response ).to redirect_to archives_by_year_site_posts_path( Time.now.year )
+    end
+  end
+
+  it "keeps the site blog month page when blog_v2 is on" do
+    Flipper.enable( :blog_v2 )
+    get :archives, params: { year: 2000, month: 1 }
+    expect( response ).to render_template( :archives )
+  end
+
+  it "keeps journal archives when blog_v2 is on" do
+    Flipper.enable( :blog_v2 )
+    get :archives, params: { login: user.login }
+    expect( response ).to render_template( :archives )
+  end
+end
+
+describe PostsController, "blog archive" do
+  render_views
+  let( :site ) { Site.default }
+
+  before { Flipper.enable( :blog_v2 ) }
+
+  def html
+    Nokogiri::HTML( response.body )
+  end
+
+  def card_hrefs
+    html.css( ".post-card" ).map {| a | a["href"] }
+  end
+
+  def at( year, month, day = 1 )
+    Time.zone.local( year, month, day, 12 )
+  end
+
+  it "is not found without blog_v2" do
+    Post.make!( parent: site, published_at: at( 2024, 6 ) )
+    Flipper.disable( :blog_v2 )
+    get :blog_archive, params: { year: 2024 }
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "lists that year's blog posts grouped by month, newest first" do
+    june_early = Post.make!( parent: site, published_at: at( 2024, 6, 2 ) )
+    june_late = Post.make!( parent: site, published_at: at( 2024, 6, 20 ) )
+    march = Post.make!( parent: site, published_at: at( 2024, 3, 5 ) )
+    Post.make!( parent: site, published_at: at( 2023, 12, 31 ) )
+    Post.make!( parent: site, published_at: nil, created_at: at( 2024, 5 ) )
+    Post.make!( parent: User.make!, published_at: at( 2024, 4 ) )
+    get :blog_archive, params: { year: 2024 }
+    expect( response ).to render_template( :blog_archive )
+    months = html.css( ".blog-archive__month" )
+    expect( months.map {| m | m.at_css( "h2" ).text.strip } ).to eq ["June 2024", "March 2024"]
+    expect( months[0].css( ".post-card" ).map {| a | a["href"] } ).
+      to eq [site_post_path( june_late ), site_post_path( june_early )]
+    expect( months[1].css( ".post-card" ).map {| a | a["href"] } ).to eq [site_post_path( march )]
+    expect( html.css( ".post-card.post-card--list" ).size ).to eq 3
+    expect( html.at_css( ".post-list-count" ).text.strip ).to eq "3 posts"
+  end
+
+  it "leaves out spam" do
+    Post.make!( parent: site, published_at: at( 2024, 6 ) )
+    spam = Post.make!( parent: site, published_at: at( 2024, 7 ) )
+    Flag.make!( flaggable: spam, flag: Flag::SPAM )
+    get :blog_archive, params: { year: 2024 }
+    expect( card_hrefs ).not_to include site_post_path( spam )
+  end
+
+  it "links a chip to each year with posts, newest first, and marks the current one" do
+    [2021, 2024, 2023].each {| year | Post.make!( parent: site, published_at: at( year, 6 ) ) }
+    get :blog_archive, params: { year: 2023 }
+    chips = html.css( ".post-list-chips a" )
+    expect( chips.map {| a | a.text.strip } ).to eq %w(2024 2023 2021)
+    expect( chips.map {| a | a["href"] } ).
+      to eq( [2024, 2023, 2021].map {| y | archives_by_year_site_posts_path( y ) } )
+    expect( html.css( ".post-list-chips a[aria-current='page']" ).map {| a | a.text.strip } ).to eq ["2023"]
+  end
+
+  it "shows the back link and the title" do
+    Post.make!( parent: site, published_at: at( 2024, 6 ) )
+    get :blog_archive, params: { year: 2024 }
+    expect( html.at_css( "a.post-article__back[href$='#{site_posts_path}']" ) ).not_to be_nil
+    expect( html.at_css( "h1" ).text.strip ).to eq "Blog archive"
+    expect( html.at_css( "title" ).text ).to include "Blog archive 2024"
+  end
+
+  it "is not found for a year without posts" do
+    Post.make!( parent: site, published_at: at( 2024, 6 ) )
+    get :blog_archive, params: { year: 2019 }
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "says there are no posts yet on a blog without posts" do
+    get :blog_archive, params: { year: Time.now.year }
+    expect( response ).to be_successful
+    expect( html.at_css( ".blog-landing__empty" ).text.strip ).to eq I18n.t( :no_post_yet )
+    expect( html.css( ".blog-archive__month" ) ).to be_empty
+  end
 end
 
 describe PostsController, "blog category" do

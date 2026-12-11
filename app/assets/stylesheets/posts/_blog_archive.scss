@@ -1,0 +1,33 @@
+@import "breakpoints";
+@import "colors";
+
+.blog-archive {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.blog-archive__month {
+  display: flex;
+  flex-direction: column;
+
+  h2 {
+    margin: 0;
+    padding-bottom: 12px;
+    font-size: 1.125rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $text-muted;
+    border-bottom: 1px solid var(--inat-light-gray);
+
+    @media ( max-width: $md-max ) {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .post-list {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
