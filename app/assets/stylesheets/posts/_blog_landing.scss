@@ -33,12 +33,50 @@
 
 .blog-landing__actions {
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
+}
+
+.blog-landing-search {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 8px;
+  min-width: 0;
+
+  .inat-button {
+    font-family: inherit;
+
+    @media ( max-width: $xs-max ) {
+      padding: 0 14px;
+    }
+  }
+}
+
+.blog-landing-search__label {
+  @include post-visually-hidden;
+}
+
+.blog-landing-search__button-label {
+  @media ( max-width: $xs-max ) {
+    @include post-visually-hidden;
+  }
+}
+
+.blog-landing-search__input {
+  flex: 1 1 auto;
+  width: 300px;
+  min-width: 0;
+  min-height: 44px;
+  font: inherit;
+  font-size: 1rem;
 }
 
 .blog-landing__title {
   @include post-page-title;
+  // Soaks up a shared line's free space so the search only stretches once it wraps.
+  flex-grow: 9999;
   min-width: 0;
   margin: 0;
 }

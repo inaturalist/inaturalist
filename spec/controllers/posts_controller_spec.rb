@@ -280,9 +280,13 @@ describe PostsController, "blog index html" do
       expect( html.at_css( "h1" ).text.strip ).to eq "#{site.name} Blog"
     end
 
-    it "links to search" do
+    it "has a search form that goes to the search page" do
       get :index
-      expect( html.at_css( ".blog-landing__header a[href='/blog/search']" ) ).not_to be_nil
+      form = html.at_css( ".blog-landing__header form.blog-landing-search" )
+      expect( form["action"] ).to eq "/blog/search"
+      expect( form["method"] ).to eq "get"
+      expect( form.at_css( "input[type=search][name=q]" ) ).not_to be_nil
+      expect( form.at_css( "label[for=blog-landing-search-input]" ) ).not_to be_nil
     end
   end
 
