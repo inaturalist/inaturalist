@@ -1853,7 +1853,7 @@ describe PostsController, "blog archive" do
   it "says there are no posts yet on a blog without posts" do
     get :blog_archive, params: { year: Time.now.year }
     expect( response ).to be_successful
-    expect( html.at_css( ".blog-landing__empty" ).text.strip ).to eq I18n.t( :no_post_yet )
+    expect( html.at_css( ".post-list-empty" ).text.strip ).to eq I18n.t( :no_post_yet )
     expect( html.css( ".blog-archive__month" ) ).to be_empty
   end
 end

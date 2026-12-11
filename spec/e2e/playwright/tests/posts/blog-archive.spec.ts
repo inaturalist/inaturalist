@@ -47,5 +47,5 @@ test.describe( "blog year archive on a phone", () => {
 } );
 
 test.describe( "blog year archive layout", () => {
-  expectNoHorizontalOverflow( `/blog/archives/${YEAR}`, { waitForSelector: ".blog-archive" } );
+  expectNoHorizontalOverflow( `/blog/archives/${YEAR}`, { waitForSelector: ".blog-archive__month" } );
 } );
