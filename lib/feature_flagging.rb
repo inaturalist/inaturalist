@@ -142,6 +142,7 @@ module FeatureFlagging
     # Client flag map for GET /feature_flags.
     def flags_for( actor = nil, installation_id: nil, locale: I18n.locale )
       request = resolve_request( actor, installation_id, locale )
+      preload_exposed_flags
       client_keys.to_h {| key | [key.to_sym, evaluate( key.to_sym, request )] }
     end
 
@@ -160,6 +161,7 @@ module FeatureFlagging
     # Variant map keyed by experiment name for GET /feature_flags.
     def experiments_for( actor = nil, installation_id: nil, locale: I18n.locale )
       request = resolve_request( actor, installation_id, locale )
+      preload_exposed_flags
       experiment_keys.to_h do | key |
         name = experiment_name( key )
         [name, variant_for( name, request )]
@@ -174,6 +176,15 @@ module FeatureFlagging
 
     def register_group( name, & )
       Flipper.register( name, & ) unless Flipper.group_exists?( name )
+    end
+
+    # One batched gate read for both maps instead of one per flag; the second call finds them memoized.
+    # Only while the request Memoizer is on: otherwise nothing keeps the batch. Global preload stays
+    # off so pages that read no flag do no Flipper work.
+    def preload_exposed_flags
+      return unless Flipper.memoizing?
+
+      Flipper.preload( feature_keys.reject {| key | kind_of( key ) == :server } )
     end
 
     def client_keys
