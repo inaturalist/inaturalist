@@ -98,8 +98,17 @@
   border: 1px solid var(--inat-medium-gray);
   border-radius: 999px;
 
+  // Link-state selectors must outrank `.post-page a:hover` (0-2-1), and selected must come last.
+  &:any-link,
+  &:any-link:hover,
+  &:any-link:focus {
+    color: $text-black;
+  }
+
   &[aria-pressed="true"],
-  &[aria-current="page"] {
+  &[aria-current="page"],
+  &[aria-current="page"]:hover,
+  &[aria-current="page"]:focus {
     color: white;
     background: $inat-green-text;
     border-color: $inat-green-text;
