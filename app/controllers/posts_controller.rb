@@ -2,7 +2,7 @@
 
 class PostsController < ApplicationController
   before_action :doorkeeper_authorize!, only: %i[for_project_user for_user], if: -> { authenticate_with_oauth? }
-  before_action :authenticate_user!, except: %i[index show browse for_user archives search blog_search],
+  before_action :authenticate_user!, except: %i[index show browse for_user archives search blog_search blog_category],
                 unless: -> { authenticated_with_oauth? }
   load_only = %i[show edit update destroy]
   before_action :load_post, only: load_only
@@ -302,6 +302,41 @@ class PostsController < ApplicationController
     }
   end
 
+  def blog_category
+    return render_404 unless FeatureFlagging.enabled?( :blog_v2, current_user )
+
+    unless params[:slug] == "all"
+      return render_404 unless ( @category = find_blog_category( params[:slug] ) )
+
+      if @category.slug != params[:slug]
+        return redirect_to category_site_posts_path( @category.slug, page: params[:page].presence ),
+          status: :moved_permanently
+      end
+    end
+
+    @responsive = true
+    @no_bootstrap = true
+    @title = @category&.label || t( "views.posts.blog_category.all_posts" )
+    posts = @parent.posts.not_flagged_as_spam.published
+    posts = posts.in_category( @category.slug ) if @category
+    @posts = posts.order( published_at: :desc ).page( params[:page] ).per_page( BLOG_PER_PAGE )
+    Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
+    @blog_categories = blog_categories
+    @blog_payload = {
+      posts: posts_json( @posts, skip_body: true ),
+      categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
+      category: params[:slug],
+      page: @posts.current_page,
+      totalEntries: @posts.total_entries,
+      perPage: BLOG_PER_PAGE,
+      syncUrl: "category",
+      showLayoutToggle: true,
+      defaultLayout: "grid",
+      showCount: true,
+      title: @title
+    }
+  end
+
   def browse
     @posts = Post.not_flagged_as_spam.published.page( params[:page] || 1 ).order( "published_at DESC" )
     @posts = @posts.where( "posts.id < ?", params[:from] ) unless params[:from].blank?
@@ -380,6 +415,12 @@ class PostsController < ApplicationController
     @parent.blog_categories.
       where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
       order( :position, :label )
+  end
+
+  def find_blog_category( slug )
+    @site.blog_categories.friendly.find( slug )
+  rescue ActiveRecord::RecordNotFound
+    nil
   end
 
   def blog_searching?

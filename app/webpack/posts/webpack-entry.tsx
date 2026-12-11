@@ -20,6 +20,7 @@ if ( el ) {
     <BlogPostList
       initialPosts={payload.posts}
       totalEntries={payload.totalEntries}
+      page={payload.page}
       perPage={payload.perPage}
       categories={payload.categories}
       category={payload.category}

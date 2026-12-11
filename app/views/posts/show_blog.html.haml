@@ -30,5 +30,6 @@
   archive_label: t( "views.posts.show_blog.view_blog_archive" ),
   archive_path: "#{blog_root}#{archives_site_posts_path}",
   category: @post.blog_category&.label,
+  category_path: @post.blog_category && "#{blog_root}#{category_site_posts_path( @post.blog_category.slug )}",
   other_heading: t( "views.posts.show_blog.other_posts" ),
   other_posts: @other_posts

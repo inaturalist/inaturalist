@@ -15,7 +15,11 @@
         %i.fa.fa-arrow-left{ "aria-hidden": true }
         = back_label
       - if category.present?
-        %p.post-article__category= category
+        %p.post-article__category
+          - if local_assigns[:category_path]
+            = link_to category, category_path
+          - else
+            = category
       .post-article__title-row
         %h1#post-title= post.title
         - if post.editable_by?( current_user )

@@ -559,6 +559,7 @@ Rails.application.routes.draw do
       }
       get :archives
       get :search, action: :blog_search
+      get "category/:slug" => "posts#blog_category", as: :category
     end
   end
   resources :trips, constraints: { id: id_param_pattern } do
