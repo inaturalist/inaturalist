@@ -1,0 +1,182 @@
+{
+  "offset": 0,
+  "limit": 50,
+  "total": 2,
+  "result": [
+    {
+      "id": "5VCR",
+      "classification": [
+        {
+          "id": "CS5HF",
+          "name": "Eukaryota",
+          "rank": "domain",
+          "status": "accepted",
+          "authorship": "(Chatton, 1925) Whittaker & Margulis, 1978"
+        },
+        {
+          "id": "N",
+          "name": "Animalia",
+          "rank": "kingdom",
+          "status": "accepted"
+        },
+        {
+          "id": "CH2",
+          "name": "Chordata",
+          "rank": "phylum",
+          "status": "accepted"
+        },
+        {
+          "id": "8V4V3",
+          "name": "Vertebrata",
+          "rank": "subphylum",
+          "status": "accepted"
+        },
+        {
+          "id": "8V4V5",
+          "name": "Gnathostomata",
+          "rank": "infraphylum",
+          "status": "accepted"
+        },
+        {
+          "id": "8VVWB",
+          "name": "Osteichthyes",
+          "rank": "parvphylum",
+          "status": "accepted"
+        },
+        {
+          "id": "9CK8W",
+          "name": "Tetrapoda",
+          "rank": "megaclass",
+          "status": "accepted"
+        },
+        {
+          "id": "V2",
+          "name": "Aves",
+          "rank": "class",
+          "status": "accepted"
+        },
+        {
+          "id": "46J",
+          "name": "Suliformes",
+          "rank": "order",
+          "status": "accepted"
+        },
+        {
+          "id": "626M3",
+          "name": "Sulidae",
+          "rank": "family",
+          "status": "accepted",
+          "authorship": "Reichenbach, 1849"
+        },
+        {
+          "id": "5VCR",
+          "name": "Morus",
+          "rank": "genus",
+          "status": "accepted",
+          "authorship": "Vieillot, 1816"
+        }
+      ],
+      "usage": {
+        "datasetKey": 317052,
+        "id": "5VCR",
+        "status": "accepted",
+        "parentId": "626M3",
+        "name": {
+          "id": "5VCR",
+          "scientificName": "Morus",
+          "authorship": "Vieillot, 1816",
+          "rank": "genus",
+          "uninomial": "Morus",
+          "genus": null,
+          "specificEpithet": null,
+          "infraspecificEpithet": null,
+          "code": "zoological",
+          "notho": []
+        }
+      }
+    },
+    {
+      "id": "5VCQ",
+      "classification": [
+        {
+          "id": "CS5HF",
+          "name": "Eukaryota",
+          "rank": "domain",
+          "status": "accepted",
+          "authorship": "(Chatton, 1925) Whittaker & Margulis, 1978"
+        },
+        {
+          "id": "P",
+          "name": "Plantae",
+          "rank": "kingdom",
+          "status": "accepted"
+        },
+        {
+          "id": "CMQ8S",
+          "name": "Pteridobiotina",
+          "rank": "subkingdom",
+          "status": "accepted",
+          "authorship": "Britton & Brown"
+        },
+        {
+          "id": "TP",
+          "name": "Tracheophyta",
+          "rank": "phylum",
+          "status": "accepted"
+        },
+        {
+          "id": "MG",
+          "name": "Magnoliopsida",
+          "rank": "class",
+          "status": "accepted"
+        },
+        {
+          "id": "3Z6",
+          "name": "Rosales",
+          "rank": "order",
+          "status": "accepted",
+          "authorship": "Bercht. & J.Presl"
+        },
+        {
+          "id": "CXM",
+          "name": "Moraceae",
+          "rank": "family",
+          "status": "accepted",
+          "authorship": "Gaudin"
+        },
+        {
+          "id": "KVK2V",
+          "name": "Moreae",
+          "rank": "tribe",
+          "status": "accepted",
+          "authorship": "Dumort."
+        },
+        {
+          "id": "5VCQ",
+          "name": "Morus",
+          "rank": "genus",
+          "status": "accepted",
+          "authorship": "L."
+        }
+      ],
+      "usage": {
+        "datasetKey": 317052,
+        "id": "5VCQ",
+        "status": "accepted",
+        "parentId": "KVK2V",
+        "name": {
+          "id": "5VCQ",
+          "scientificName": "Morus",
+          "authorship": "L.",
+          "rank": "genus",
+          "uninomial": "Morus",
+          "genus": null,
+          "specificEpithet": null,
+          "infraspecificEpithet": null,
+          "code": "botanical",
+          "notho": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "offset": 0,
+  "limit": 50,
+  "total": 1,
+  "result": [
+    {
+      "id": "CS33N",
+      "classification": [
+        {
+          "id": "CRRY6",
+          "name": "Bacteria",
+          "rank": "domain",
+          "status": "accepted",
+          "authorship": "Woese et al., 2024"
+        },
+        {
+          "id": "CTJJY",
+          "name": "Pseudomonadati",
+          "rank": "kingdom",
+          "status": "accepted",
+          "authorship": "(Gibbons & Murray, 1978) Oren & Göker 2024"
+        },
+        {
+          "id": "CSWBG",
+          "name": "Pseudomonadota",
+          "rank": "phylum",
+          "status": "accepted",
+          "authorship": "Garrity et al., 2021"
+        },
+        {
+          "id": "BQ",
+          "name": "Gammaproteobacteria",
+          "rank": "class",
+          "status": "accepted",
+          "authorship": "Garrity et al., 2005"
+        },
+        {
+          "id": "CRYW5",
+          "name": "Enterobacterales",
+          "rank": "order",
+          "status": "accepted",
+          "authorship": "Adeolu et al., 2016"
+        },
+        {
+          "id": "CRYWR",
+          "name": "Enterobacteriaceae",
+          "rank": "family",
+          "status": "accepted",
+          "authorship": "Rahn, 1937 (Approved Lists 1980)"
+        },
+        {
+          "id": "CS33H",
+          "name": "Escherichia",
+          "rank": "genus",
+          "status": "accepted",
+          "authorship": "Castellani & Chalmers, 1919 (Approved Lists 1980)"
+        },
+        {
+          "id": "CS33N",
+          "name": "Escherichia coli",
+          "rank": "species",
+          "status": "accepted",
+          "authorship": "(Migula, 1895) Castellani & Chalmers 1919 (Approved Lists 1980)"
+        }
+      ],
+      "usage": {
+        "datasetKey": 317052,
+        "id": "CS33N",
+        "status": "accepted",
+        "parentId": "CS33H",
+        "name": {
+          "id": "CS33N",
+          "scientificName": "Escherichia coli",
+          "authorship": "(Migula, 1895) Castellani & Chalmers 1919 (Approved Lists 1980)",
+          "rank": "species",
+          "uninomial": null,
+          "genus": "Escherichia",
+          "specificEpithet": "coli",
+          "infraspecificEpithet": null,
+          "code": "bacterial",
+          "notho": []
+        }
+      }
+    }
+  ]
+}

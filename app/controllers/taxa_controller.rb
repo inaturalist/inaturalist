@@ -1262,7 +1262,7 @@ class TaxaController < ApplicationController
   def graft
     begin
       ratatosk.graft( @taxon )
-    rescue Timeout::Error, RatatoskGraftError => e
+    rescue Timeout::Error, RatatoskGraftError, NameProviderError => e
       @error_message = e.message
     end
     @taxon.reload

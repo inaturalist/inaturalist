@@ -3607,6 +3607,8 @@ en:
   name_entered: Name entered
   name_or_slug: "Name or URL slug, e.g. my-project"
   name_of_the_place_you: Name of the place you made the observation
+  # Error when an external database of taxon names fails. name_provider is its name, e.g. Catalogue of Life
+  name_provider_request_failed: "Could not get a response from %{name_provider}. Please try again later."
   name_providers:
     col: Catalogue of Life
     ubio: uBio
