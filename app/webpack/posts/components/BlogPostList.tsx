@@ -133,6 +133,10 @@ const BlogPostList = ( {
     { slug: "all", label: I18n.t( "all" ) },
     ...categories
   ];
+  const categoryTitle = selectedCategory === "all"
+    ? I18n.t( "views.posts.blog_category.all_posts" )
+    : categories.find( chip => chip.slug === selectedCategory )?.label;
+  const heading = syncUrl === "category" ? categoryTitle || title : title;
 
   const toggle = showLayoutToggle && (
     <div role="group" aria-label={I18n.t( "view" )} className="post-list-toggle">
@@ -154,9 +158,9 @@ const BlogPostList = ( {
 
   return (
     <div className="post-list-island">
-      { ( title || toggle ) && (
+      { ( heading || toggle ) && (
         <div className="post-list-header">
-          { title && <h1 className="post-list-header__title">{ title }</h1> }
+          { heading && <h1 className="post-list-header__title">{ heading }</h1> }
           { toggle }
         </div>
       ) }

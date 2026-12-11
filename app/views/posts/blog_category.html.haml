@@ -1,0 +1,34 @@
+- content_for :title do
+  = @title
+- content_for :extracss do
+  = stylesheet_link_tag "posts/post"
+- content_for :extrajs do
+  :javascript
+    var SERVER_PAYLOAD = #{ @blog_payload.to_json.html_safe };
+  = javascript_include_tag "webpack/posts-blog-webpack"
+- current_slug = @category&.slug || "all"
+- chips = [["all", t( :all )], *@blog_categories.map {| category | [category.slug, category.label] }]
+.post-page.post-list-page.blog-category
+  = link_to site_posts_path, class: "post-article__back" do
+    %i.fa.fa-arrow-left{ "aria-hidden": true }
+    = t( "views.posts.show_blog.site_blog", site: @site.name )
+  #BlogPostList
+    .post-list-island.post-list-island--page
+      .post-list-header
+        %h1.post-list-header__title= @title
+      %nav.post-list-chips{ "aria-label": t( "views.posts.blog_list.filter_by_category" ) }
+        - chips.each do | slug, label |
+          = link_to label, category_site_posts_path( slug ), class: "post-list-chips__chip",
+            "aria-current": ( "page" if slug == current_slug )
+      %p.post-list-count= t( "views.posts.blog_list.count", count: @posts.total_entries )
+      - if @posts.empty?
+        %p.post-list-empty= t( :no_results_found )
+      - else
+        %ul.post-list.post-list--grid
+          - @posts.each do | post |
+            %li= render "posts/post_card", post: post, blog_root: ""
+      - if @posts.next_page
+        = link_to t( :next_page ), category_site_posts_path( current_slug, page: @posts.next_page ),
+          class: "inat-button inat-button--neutral post-list-more"
+  = link_to t( "views.posts.show_blog.view_blog_archive" ), archives_site_posts_path,
+    class: "post-list-page__archive"
