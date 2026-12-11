@@ -191,32 +191,33 @@ describe PostsController, "blog index html" do
 
     let!( :posts ) { 5.times.map {| i | Post.make!( parent: site, published_at: i.hours.ago ) } }
 
-    it "leads with the newest featured post" do
-      Post.make!( parent: site, published_at: 2.days.ago, featured_at: 2.days.ago )
-      featured = Post.make!( parent: site, published_at: 1.day.ago, featured_at: 1.day.ago )
+    it "leads with the most recently featured posts" do
+      featured = 3.times.map {| i | Post.make!( parent: site, published_at: 1.day.ago + i.hours, featured_at: 1.day.ago + i.hours ) }.sort_by( &:featured_at ).reverse
       get :index
-      expect( assigns( :hero ) ).to eq featured
-      expect( html.at_css( ".blog-landing__featured .post-card--hero" )["href"] ).to eq site_post_path( featured )
+      expect( assigns( :hero ) ).to eq featured.first
+      expect( html.at_css( ".blog-landing__featured .post-card--hero" )["href"] ).to eq site_post_path( featured.first )
+      expect( assigns( :side_posts ) ).to eq featured.last( 2 )
+      expect( html.css( ".blog-landing__side .post-card" ).map {| a | a["href"] } ).
+        to eq( featured.last( 2 ).map {| p | site_post_path( p ) } )
     end
 
-    it "leads with the newest post when none is featured" do
+    it "leads with the newest posts when none is featured" do
       get :index
       expect( assigns( :hero ) ).to eq posts[0]
+      expect( assigns( :side_posts ) ).to eq posts[1..2]
     end
 
-    it "lists the 2 newest other posts as latest stories" do
-      featured = Post.make!( parent: site, published_at: 1.day.ago, featured_at: 1.day.ago )
+    it "mixes in most recent posts when there aren't enough featured posts" do
+      featured = 2.times.map {| i | Post.make!( parent: site, published_at: 1.day.ago + i.hours, featured_at: 1.day.ago + i.hours ) }.sort_by( &:featured_at ).reverse
       get :index
-      expect( assigns( :hero ) ).to eq featured
-      expect( assigns( :side_posts ) ).to eq posts[0..1]
-      expect( html.css( ".blog-landing__side .post-card" ).map {| a | a["href"] } ).
-        to eq( posts[0..1].map {| p | site_post_path( p ) } )
+      expect( assigns( :hero ) ).to eq featured.first
+      expect( assigns( :side_posts ) ).to eq [featured.last, posts[0]]
     end
 
-    it "leaves the featured stories out of recent posts" do
+    it "leaves the top stories out of recent posts" do
       get :index
       expect( assigns( :posts ) ).to eq posts[3..]
-      expect( assigns( :blog_payload )[:exclude] ).to eq posts[0..2].map( &:id ).join( "," )
+      expect( assigns( :blog_payload )[:exclude] ).to eq posts.first( 3 ).map( &:id ).join( "," )
       expect( assigns( :blog_payload )[:totalEntries] ).to eq 2
     end
   end

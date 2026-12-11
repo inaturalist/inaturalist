@@ -415,8 +415,11 @@ class PostsController < ApplicationController
     @responsive = true
     @no_bootstrap = true
     blog_posts = @parent.posts.not_flagged_as_spam.published.includes( :blog_category, :cover_image ).preload( :parent )
-    @hero = blog_posts.featured.first || blog_posts.order( published_at: :desc ).first
-    @side_posts = blog_posts.where.not( id: @hero ).order( published_at: :desc ).limit( 2 )
+    featured = blog_posts.featured.limit( 3 ).to_a
+    not_featured = blog_posts.where.not( id: featured ).order( published_at: :desc ).limit( 3 - featured.size )
+    top_posts = featured + not_featured
+    @hero = top_posts.first
+    @side_posts = top_posts.drop( 1 )
     exclude = [@hero, *@side_posts].compact.map( &:id )
     @posts = @posts.where.not( id: exclude ).page( 1 ).per_page( BLOG_PER_PAGE )
     @blog_categories = blog_categories
