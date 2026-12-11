@@ -197,6 +197,10 @@ class Post < ApplicationRecord
     self.mobile_featured_at = checked ? ( mobile_featured_at || Time.now ) : nil
   end
 
+  def fallback_cover_url
+    parent.shareable_image.url if parent.is_a?( Site ) && parent.shareable_image?
+  end
+
   def user_must_be_on_site_long_enough
     return unless !is_a?( Trip ) && published? && user.created_at > 24.hours.ago
 

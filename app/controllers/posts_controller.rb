@@ -43,9 +43,12 @@ class PostsController < ApplicationController
     end
     @posts = @posts.order( "published_at DESC" ).page( params[:page] ).per_page( per_page )
     if @parent.is_a?( Site )
-      @posts = @posts.includes( :blog_category, :cover_image )
+      @posts = @posts.includes( :blog_category, :cover_image ).preload( :parent )
       if request.format.json? && params[:category].present? && params[:category] != "all"
         @posts = @posts.in_category( params[:category] )
+      end
+      if request.format.json? && params[:exclude].present?
+        @posts = @posts.where.not( id: params[:exclude].to_s.split( "," ) )
       end
     end
 
@@ -325,7 +328,11 @@ class PostsController < ApplicationController
   def render_blog_index
     @responsive = true
     @no_bootstrap = true
-    @posts = @posts.page( 1 ).per_page( BLOG_PER_PAGE )
+    blog_posts = @parent.posts.not_flagged_as_spam.published.includes( :blog_category, :cover_image ).preload( :parent )
+    @hero = blog_posts.featured.first || blog_posts.order( published_at: :desc ).first
+    @side_posts = blog_posts.where.not( id: @hero ).order( published_at: :desc ).limit( 2 )
+    exclude = [@hero, *@side_posts].compact.map( &:id )
+    @posts = @posts.where.not( id: exclude ).page( 1 ).per_page( BLOG_PER_PAGE )
     @blog_categories = @parent.blog_categories.
       where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
       order( :position, :label )
@@ -334,6 +341,7 @@ class PostsController < ApplicationController
       posts: posts_json( @posts, skip_body: true ),
       categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
       totalEntries: @posts.total_entries,
+      exclude: exclude.join( "," ),
       perPage: @posts.per_page
     }
     render :blog_index
@@ -359,6 +367,7 @@ class PostsController < ApplicationController
       post_json["cover_image"] = ar_post.cover_image&.cover_json
       post_json["cover_image_url"] = ar_post.cover_image&.file&.url( :large )
       post_json["cover_image_alt"] = ar_post.cover_image&.alt
+      post_json["fallback_image_url"] = ar_post.fallback_cover_url
       post_json["tag_list"] = ar_post.tags.map( &:name )
       post_json["link"] = post_link( ar_post )
       post_json["path"] = site_post_path( ar_post ) if ar_post.parent_type == "Site"

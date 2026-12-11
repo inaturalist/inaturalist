@@ -21,6 +21,7 @@ if ( el ) {
       category={payload.category}
       q={payload.q}
       tag={payload.tag}
+      exclude={payload.exclude}
       syncUrl={payload.syncUrl}
       showLayoutToggle={payload.showLayoutToggle}
       defaultLayout={payload.defaultLayout}

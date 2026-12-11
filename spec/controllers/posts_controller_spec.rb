@@ -39,23 +39,35 @@ describe PostsController, "site blog index" do
   render_views
   let( :site ) { Site.default }
 
-  it "links site admins to the blog category management page" do
-    sign_in SiteAdmin.make!( site: site ).user
-    get :index, params: { inat_site_id: site.id }
-    expect( Nokogiri::HTML( response.body ).at_css( "a[href='#{blog_categories_path}']" ) ).not_to be_nil
-  end
+  [false, true].each do | blog_v2 |
+    context( blog_v2 ? "with blog_v2" : "without blog_v2" ) do
+      before { Flipper.enable( :blog_v2 ) if blog_v2 }
 
-  it "doesn't link admins of other sites to the blog category management page" do
-    other_site = Site.make!
-    sign_in SiteAdmin.make!( site: other_site ).user
-    get :index, params: { inat_site_id: other_site.id }
-    expect( Nokogiri::HTML( response.body ).at_css( "a[href='#{blog_categories_path}']" ) ).to be_nil
-  end
+      def link?( path )
+        !Nokogiri::HTML( response.body ).at_css( "a[href='#{path}']" ).nil?
+      end
 
-  it "doesn't link normal users to the blog category management page" do
-    sign_in User.make!
-    get :index, params: { inat_site_id: site.id }
-    expect( Nokogiri::HTML( response.body ).at_css( "a[href='#{blog_categories_path}']" ) ).to be_nil
+      it "links site admins to new posts and blog category management" do
+        sign_in SiteAdmin.make!( site: site ).user
+        get :index, params: { inat_site_id: site.id }
+        expect( link?( new_site_post_path ) ).to be true
+        expect( link?( blog_categories_path ) ).to be true
+      end
+
+      it "doesn't link admins of other sites to blog category management" do
+        other_site = Site.make!
+        sign_in SiteAdmin.make!( site: other_site ).user
+        get :index, params: { inat_site_id: other_site.id }
+        expect( link?( blog_categories_path ) ).to be false
+      end
+
+      it "doesn't link normal users to new posts or blog category management" do
+        sign_in User.make!
+        get :index, params: { inat_site_id: site.id }
+        expect( link?( new_site_post_path ) ).to be false
+        expect( link?( blog_categories_path ) ).to be false
+      end
+    end
   end
 end
 
@@ -116,6 +128,23 @@ describe PostsController, "blog index json" do
     expect( json[0]["body"] ).to include "A heron"
   end
 
+  it "leaves out excluded posts" do
+    kept = Post.make!( parent: site, published_at: 1.hour.ago )
+    excluded = 2.times.map {| i | Post.make!( parent: site, published_at: i.minutes.ago ) }
+    get :index, format: :json, params: { exclude: excluded.map( &:id ).join( "," ) }
+    expect( json.map {| p | p["id"] } ).to eq [kept.id]
+    expect( response.headers["X-Total-Entries"].to_i ).to eq 1
+  end
+
+  it "sends the site's shareable image separately from the cover" do
+    site.update_columns( shareable_image_file_name: "share.jpg" )
+    Site.default( refresh: true )
+    Post.make!( parent: site, published_at: 1.hour.ago )
+    get :index, format: :json
+    expect( json[0]["cover_image_url"] ).to be_nil
+    expect( json[0]["fallback_image_url"] ).to include "shareable_image"
+  end
+
   it "keeps the fields existing callers read" do
     post = Post.make!( parent: site, published_at: 1.hour.ago )
     get :index, format: :json
@@ -138,6 +167,7 @@ describe PostsController, "blog index html" do
   it "renders the blog list shell when blog_v2 is on" do
     Flipper.enable( :blog_v2 )
     post = Post.make!( parent: site, published_at: 1.hour.ago )
+    3.times { Post.make!( parent: site, published_at: 1.minute.ago ) }
     get :index
     expect( response ).to render_template( :blog_index )
     expect( html.at_css( "#BlogPostList a.post-card[href$='#{site_post_path( post )}']" ) ).not_to be_nil
@@ -147,17 +177,133 @@ describe PostsController, "blog index html" do
   it "ignores the page and category params" do
     Flipper.enable( :blog_v2 )
     category = BlogCategory.make!( site: site )
-    newest = Post.make!( parent: site, published_at: 1.minute.ago )
-    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    3.times {| i | Post.make!( parent: site, published_at: i.minutes.ago ) }
+    newest = Post.make!( parent: site, published_at: 1.hour.ago )
+    Post.make!( parent: site, published_at: 2.hours.ago, blog_category: category )
     get :index, params: { page: 2, category: category.slug, per_page: 1 }
     expect( assigns( :posts ).first ).to eq newest
     expect( assigns( :posts ).size ).to eq 2
     expect( assigns( :blog_payload )[:perPage] ).to eq PostsController::BLOG_PER_PAGE
   end
 
+  describe "featured stories" do
+    before { Flipper.enable( :blog_v2 ) }
+
+    let!( :posts ) { 5.times.map {| i | Post.make!( parent: site, published_at: i.hours.ago ) } }
+
+    it "leads with the newest featured post" do
+      Post.make!( parent: site, published_at: 2.days.ago, featured_at: 2.days.ago )
+      featured = Post.make!( parent: site, published_at: 1.day.ago, featured_at: 1.day.ago )
+      get :index
+      expect( assigns( :hero ) ).to eq featured
+      expect( html.at_css( ".blog-landing__featured .post-card--hero" )["href"] ).to eq site_post_path( featured )
+    end
+
+    it "leads with the newest post when none is featured" do
+      get :index
+      expect( assigns( :hero ) ).to eq posts[0]
+    end
+
+    it "lists the 2 newest other posts as latest stories" do
+      featured = Post.make!( parent: site, published_at: 1.day.ago, featured_at: 1.day.ago )
+      get :index
+      expect( assigns( :hero ) ).to eq featured
+      expect( assigns( :side_posts ) ).to eq posts[0..1]
+      expect( html.css( ".blog-landing__side .post-card" ).map {| a | a["href"] } ).
+        to eq( posts[0..1].map {| p | site_post_path( p ) } )
+    end
+
+    it "leaves the featured stories out of recent posts" do
+      get :index
+      expect( assigns( :posts ) ).to eq posts[3..]
+      expect( assigns( :blog_payload )[:exclude] ).to eq posts[0..2].map( &:id ).join( "," )
+      expect( assigns( :blog_payload )[:totalEntries] ).to eq 2
+    end
+  end
+
+  it "links to the archive when every post is a featured story" do
+    Flipper.enable( :blog_v2 )
+    3.times {| i | Post.make!( parent: site, published_at: i.hours.ago ) }
+    get :index
+    expect( html.at_css( "#BlogPostList" ) ).to be_nil
+    expect( html.at_css( "a[href$='#{archives_site_posts_path}']" ) ).not_to be_nil
+  end
+
+  it "says there are no posts instead of listing them" do
+    Flipper.enable( :blog_v2 )
+    get :index
+    expect( html.at_css( ".blog-landing__empty" ).text ).to eq I18n.t( :no_post_yet )
+    expect( html.at_css( ".blog-landing__featured" ) ).to be_nil
+    expect( html.at_css( "#BlogPostList" ) ).to be_nil
+  end
+
+  it "leaves out recent posts when every post is a featured story" do
+    Flipper.enable( :blog_v2 )
+    3.times { Post.make!( parent: site, published_at: 1.hour.ago ) }
+    get :index
+    expect( html.at_css( ".blog-landing__featured" ) ).not_to be_nil
+    expect( html.at_css( ".blog-landing__empty" ) ).to be_nil
+    expect( html.at_css( "#BlogPostList" ) ).to be_nil
+  end
+
+  describe "covers" do
+    before { Flipper.enable( :blog_v2 ) }
+
+    it "tint the site's shareable image when a post has none" do
+      site.update_columns( shareable_image_file_name: "share.jpg" )
+      Site.default( refresh: true )
+      Post.make!( parent: site, published_at: 1.hour.ago )
+      get :index
+      expect( html.at_css( ".post-card--hero img" ) ).to be_nil
+      expect( html.at_css( ".post-card--hero .post-card__img--empty" )["style"] ).to include "shareable_image"
+    end
+
+    it "use the placeholder without a shareable image" do
+      Post.make!( parent: site, published_at: 1.hour.ago )
+      get :index
+      expect( html.at_css( ".post-card--hero .post-card__img--empty" ) ).not_to be_nil
+    end
+  end
+
+  describe "header" do
+    before { Flipper.enable( :blog_v2 ) }
+
+    it "shows the site's blog logo as the heading" do
+      site.update_columns( logo_blog_file_name: "logo.svg" )
+      Site.default( refresh: true )
+      get :index
+      expect( html.at_css( "h1 img" )["alt"] ).to eq "#{site.name} Blog"
+    end
+
+    it "shows the blog name as text without a blog logo" do
+      get :index
+      expect( html.at_css( "h1" ).text.strip ).to eq "#{site.name} Blog"
+    end
+
+    it "links to search" do
+      get :index
+      expect( html.at_css( ".blog-landing__header a[href='/blog/search']" ) ).not_to be_nil
+    end
+  end
+
+  it "links to the newsletter" do
+    Flipper.enable( :blog_v2 )
+    get :index
+    expect( html.at_css( ".blog-newsletter a[href='/pages/newsletter#subscribe']" ) ).not_to be_nil
+  end
+
+  it "leaves the newsletter off other sites' blogs" do
+    Flipper.enable( :blog_v2 )
+    other_site = Site.make!( url: "http://network.example.org" )
+    controller.request.host = URI.parse( other_site.url ).host
+    get :index
+    expect( response ).to render_template( :blog_index )
+    expect( html.at_css( ".blog-newsletter" ) ).to be_nil
+  end
+
   it "leaves the body out of the page payload" do
     Flipper.enable( :blog_v2 )
-    Post.make!( parent: site, published_at: 1.hour.ago )
+    4.times { Post.make!( parent: site, published_at: 1.hour.ago ) }
     get :index
     expect( assigns( :blog_payload )[:posts].first ).not_to have_key( "body" )
   end
