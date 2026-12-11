@@ -8,18 +8,14 @@
   = javascript_include_tag "webpack/posts-blog-webpack"
 - current_slug = @category&.slug || "all"
 - chips = [["all", t( :all )], *@blog_categories.map {| category | [category.slug, category.label] }]
-.post-page.post-list-page.blog-category
-  = link_to site_posts_path, class: "post-article__back" do
-    %i.fa.fa-arrow-left{ "aria-hidden": true }
-    = t( "views.posts.show_blog.site_blog", site: @site.name )
+.post-page.post-list-page.post-list-page--subpage
+  = render "posts/blog_back_link"
   #BlogPostList
-    .post-list-island.post-list-island--page
+    .post-list-island
       .post-list-header
         %h1.post-list-header__title= @title
-      %nav.post-list-chips{ "aria-label": t( "views.posts.blog_list.filter_by_category" ) }
-        - chips.each do | slug, label |
-          = link_to label, category_site_posts_path( slug ), class: "post-list-chips__chip",
-            "aria-current": ( "page" if slug == current_slug )
+      = render "posts/blog_chip_links", label: t( "views.posts.blog_list.filter_by_category" ),
+        chips: chips.map {| slug, label | [label, category_site_posts_path( slug ), slug == current_slug] }
       %p.post-list-count= t( "views.posts.blog_list.count", count: @posts.total_entries )
       - if @posts.empty?
         %p.post-list-empty= t( :no_results_found )
