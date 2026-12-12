@@ -12,6 +12,9 @@ bg:
   x_faves:
     one: '1 харесване'
     other: '%{count} харесвания'
+  x_flags_resolved_html:
+    one: "<span class='count'>%{count}</span> маркер е разрешен"
+    other: "<span class='count'>%{count}</span> маркера са разрешени"
   x_identifications:
     one: '1 разпознаване'
     other: '%{count} разпознавания'
@@ -83,6 +86,9 @@ bg:
   x_people:
     one: "%{count} човек"
     other: "%{count} човека"
+  x_people_html:
+    one: '<span class="count">%{count}</span> човек'
+    other: '<span class="count">%{count}</span> човека'
   x_people_helped_user_with_y_ids_html: "<strong>%{x} човека</strong> са помогнали на %{user} със <strong>%{y} разпознавания</strong>"
   x_photos:
     one: "1 снимка"
