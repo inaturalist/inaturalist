@@ -5,37 +5,37 @@ ja:
   x_comments:
     other: '%{count}件のコメント'
   x_comments_html:
-    other: '<span class="count">%{count}</span> コメント'
+    other: '<span class="count">%{count}</span>件のコメント'
   x_faves:
     other: '%{count}件のお気に入り'
   x_flags_resolved_html:
-    other: "<span class='count'>%{count}</span> 件のフラグを解決"
+    other: "<span class='count'>%{count}</span>件のフラグを解決"
   x_identifications:
     other: '%{count} 件の同定'
   x_identifications_html:
     other: '<span class="count">%{count}</span>件の同定'
   x_identifications_:
-    other: '%{count} 同定'
+    other: '%{count}件の同定'
   x_identifications_caps_html:
     other: '<span class="count">%{count}</span> 件の同定'
   #Number of people who have added identifications
   x_identifiers_caps_html:
     #Number of people who have added identifications
-    other: '<span class="count">%{count}</span> 同定者'
+    other: '<span class="count">%{count}</span>人の同定者'
   x_ids_made_for_others_html:
-    other: '<span class="count">%{count}</span> 他者のために作られた同定'
+    other: '他の利用者の観察記録に追加した同定：<span class="count">%{count}</span>件'
   x_languages:
-    other: "%{count} 言語"
+    other: "%{count}言語"
   #Count of number of taxa that represent the first addition to a life list
   x_life_list_firsts:
     #Count of number of taxa that represent the first addition to a life list
-    other: "%{count} ライフリスト初"
+    other: "初記録の分類群：%{count}"
   x_journal_posts_html:
     other: '<span class="count">%{count}</span>件のユーザーブログ'
   x_matching_taxa:
-    other: '%{count}件の該当する分類群'
+    other: '該当する分類群：%{count}件'
   x_matching_taxa_html:
-    other: '<span class="count">%{count}</span>件の該当する分類群'
+    other: '該当する分類群：<span class="count">%{count}</span>件'
   x_misidentifications_of_this_species:
     other: "この種の鑑定に間違いが%{count}件"
   x_misidentifications_of_species_in_this_genus:
@@ -57,24 +57,29 @@ ja:
   x_observations_reviewed_html:
     other: "<span class='count'>%{count}</span>件の観察記録を確認済み"
   x_observers_caps_html:
-    other: '<span class="count">%{count}</span> 観察者'
+    other: '<span class="count">%{count}</span>人の投稿者'
+  #Footer below the scrolling list of flagged taxa on taxonomy details pages.
+  #count is the number of unresolved flags on taxa covered by the taxon
+  #framework; the list itself only shows the most-flagged taxa
+  x_open_flags_scroll_for_more:
+    other: "未解決のフラグ%{count}件・続きはスクロール"
   x_others:
     other: "その他%{count}人"
   x_people:
-    other: "%{count} 人"
+    other: "%{count}人"
   x_people_html:
     other: '<span class="count">%{count}</span>人'
-  x_people_helped_user_with_y_ids_html: "<strong>%{x}人</strong>が%{user}さんを<strong>%{y}判定</strong>で助けました"
+  x_people_helped_user_with_y_ids_html: "<strong>%{x}人</strong>が%{user}さんの観察記録に<strong>%{y}件の同定</strong>を追加しました"
   x_photos:
     other: "%{count}枚の写真"
   x_new_species:
-    other: "%{count}件の新種"
+    other: "%{count}種を新たに記録"
   x_new_users:
-    other: '%{count} 新規ユーザー'
+    other: '新規ユーザー%{count}人'
   x_species:
     other: '%{count}種'
   x_species_caps_html:
-    other: "<span class='count'>%{count}</span> 種"
+    other: "<span class='count'>%{count}</span>種"
   x_species_html:
     other: "<span class='count'>%{count}</span>種"
   x_species_link_html:
@@ -82,29 +87,29 @@ ja:
   x_suggestions_filtered_by_colon:
     other: "%{count}件の提案を検出:"
   x_taxa:
-    other: "%{count} 種"
+    other: "%{count}分類群"
   x_taxa_observed_html:
-    other: "<span class='count'>%{count}</span>件の観察済分類群"
+    other: "観察された分類群数：<span class='count'>%{count}</span>"
   x_research_grade_observations_html:
     other: "<span class='count'>%{count}</span>件の研究用観察記録"
   x_research_grade_observations_to_species_html:
-    other: "<span class='count'>%{count}</span>件の種もしくはそれ以下の研究用観察記録"
+    other: "種以下の分類階級に同定された研究用観察記録<span class='count'>%{count}</span>件"
   x_sounds:
-    other: "%{count} 音声"
+    other: "%{count}件の音声"
   x_taxa_curated_html:
-    other: "<span class='count'>%{count}</span> つの分類群を整理"
+    other: "編集した分類群数：<span class='count'>%{count}</span>"
   x_taxa_matching_current_filters:
-    other: "%{count}件の現在の絞込みに該当する分類群"
+    other: "現在の絞り込み条件に該当する分類群：%{count}件"
   x_taxon_changes_added_html:
     other: "<span class='count'>%{count}</span> 件の分類群変更を追加"
-  _100_day_trends: 100日の傾向
-  _percent_ID_d: "%件判定済み"
+  _100_day_trends: 100日間の推移
+  _percent_ID_d: "同定済みの割合（%）"
   a_community_for_naturalist: ナチュラリストのコミュニティ
   a_default_taxon_name_will_automatically_created: |
-    当分類群の学名がデフォルト名となります。
-    保存が完了しましたら、別の名称（俗名、旧学名など）を追加することができます。
+    この分類群の学名から既定の名称が自動的に作成されます。
+    新しい分類群を保存すると、一般名や以前の学名など、ほかの名称をここで追加できます。
   a_flag_for_x: "%{x}用のフラグ"
-  a_member_of_taxon_html: "%{taxon} のメンバー"
+  a_member_of_taxon_html: "%{taxon}に属する分類群"
   #Ascending alphabetical sort option. Could be alternatively be translated as
   #"Alphabetical (ascending)"
   a_to_z: "アルファベット昇順"
@@ -129,7 +134,7 @@ ja:
   #an overhaul of our notification system.
   activity_snipped_resource_with_indefinite_article: "%{resource}"
   about: 詳細
-  about_charts: 図表について
+  about_charts: グラフについて
   about_community_taxa: コミュニティ分類群について
   about_complete_taxa: 完全な分類群とは
   about_conservation_status: 保全状況について
@@ -137,8 +142,8 @@ ja:
   #Header for a section explaining Establishment Means. See the
   #about_establishment_desc key or
   #https://dwc.tdwg.org/terms/#establishmentMeans for more detail
-  about_establishment_means: 定着方法について
-  about_license_options: ライセンスのオプションについて
+  about_establishment_means: 分布の由来について
+  about_license_options: ライセンスの選択肢について
   about_licenses: ライセンスについて
   #Header for a section describing taxon names
   about_names: 名称について
@@ -146,7 +151,7 @@ ja:
   #should work here
   about_place: "%{place}について"
   about_places: 場所について
-  about_taxon_ranges: 分類群の分布・生息区域について
+  about_taxon_ranges: 分類群の分布域について
   about_taxon_ranges_desc: |
     分類群生息域は分類群の世界的な分布を示すものです。通常これらはIUCNレッドリストのデータを使用しています。
   about_the_network: ネットワークについて
@@ -171,7 +176,7 @@ ja:
     <p>
     対象種リストに含まれる種のうち、調査範囲内かつ調査期間中に観察できた種は「在（presence）」と判定されます。一方、対象種リストに含まれているものの、観察できなかった種は「不在（absence）」と判定されます。「Tabulate Presence-Absence Data From Trips（Tripsから在・不在データを集計）」をクリックすると、Tripsとそれに関連付けられた観察記録から、種ごとの在・不在データの表を生成できます。<a href='%{url}'>詳細はこちら</a>
     </p>
-  about_trusting_projects: Trust Projectsについて
+  about_trusting_projects: プロジェクトへの非公開座標の閲覧許可について
   about_trusting_projects_options_any: このプロジェクトのあなたのすべての観察記録
   about_trusting_projects_options_any_desc: |-
     あなた自身が位置情報の公開設定を「マスキング」または「非公開」にした観察記録についても、プロジェクトのキュレーターは正確な位置情報を閲覧できます。自宅の庭や他の利用者に知られたくない場所での観察記録も含まれます。
@@ -184,12 +189,12 @@ ja:
   #Header for a section listing all the project managers (admins and curators)
   #of a project
   about_trusting_projects_project_managers_are: |-
-    非表示の座標にアクセスできるプロジェクトマネージャーは次のとおりです。
+    非公開座標を閲覧できるプロジェクトの管理者は次のとおりです。
   about_trusting_projects_warning: |-
     プロジェクトマネージャーは、あなたの観察記録を含むようにプロジェクトパラメータを変更することができ、いつでもプロジェクトマネージャーを追加または削除することができることに注意してください。このような変更に関する通知は届きますが、あなたは基本的にこのプロジェクトにあなたの個人的な位置情報を託すことになるので、注意が必要です。
   #Header for a section listing the different ways you can trust a project
   about_trusting_projects_you_can_choose: |-
-    非表示の座標を共有するか選択できます
+    非公開座標の閲覧を許可する対象を選択できます
   #Header for a section describing unintended disagreements
   about_unintended_disagreements: 意図せず起こった同定の不同意について
   #Abbreviated form of "accuracy in meters", where "accuracy" is the
@@ -205,9 +210,9 @@ ja:
   account: アカウント
   account_creation: アカウント作成
   account_settings: アカウント設定
-  accept_community_identifications: コミュニティ同定を承諾
+  accept_community_identifications: コミュニティ同定を採用する
   accuracy: 精度
-  accuracy_meters: 精度（m）
+  accuracy_meters: 位置精度（m）
   accuracy_of_the_coordinates: |
     座標の誤差、単位はメートル。画面上部の「編集」ボタンを押すか、地図のマーカを押してハンドルを押したまま引くと修正できます。円は大きめにして、自分の現在地がその中に入るようにします。
   #Noun, as in "Ken-ichi's action was not acceptable"
@@ -217,11 +222,11 @@ ja:
   #Status of a complete set that is available for use
   active_complete_set_status: 有効
   #Status of a taxon that is available for use on iNat
-  active_taxon_status: 有効
-  active_users: 活動中の利用者
+  active_taxon_status: 使用中
+  active_users: アクティブユーザー数
   activity: 活動
   activity_on_a_flag_for_x: '%{x} に関するフラグに動きがありました'
-  adapted_by_name_from_a_work_by_original: "%{original}による記載を根拠に%{name}が適用"
+  adapted_by_name_from_a_work_by_original: "%{original}の作品を基に%{name}が改変"
   add: 追加
   add_a_batch_of_observations: 観察記録を一括追加
   add_a_batch_of_taxa: 分類群の一括追加
@@ -231,33 +236,33 @@ ja:
   #Text for a button that links to a page where curators can add new conservation statuses for taxa
   add_a_conservation_status: 保全状況を追加
   add_a_field: フィールドの追加
-  add_a_flag: フラグを追加
+  add_a_flag: フラグを付ける
   #Tool tip for a button that adds a link to a text area
   add_a_link: リンクを追加
-  add_a_name: 名前を追加
+  add_a_name: 名称を追加
   add_a_note: ノートを追加
   add_a_new_change_group: 新しい変更セットを追加
   #Tool tip for a button that adds a numbered list to a text area
   add_a_numbered_list: 番号付き箇条書きにする
   #Placeholder for a project autocomplete field
   add_a_project: プロジェクトを追加する
-  add_a_single_observation: 1件の観測記録を追加。
+  add_a_single_observation: 観察記録を1件追加。
   add_a_taxon: 分類群を追加
   add_a_taxon_swap_if_you_want_to_change_the_name_html: |
-    名前を変更したい場合は、<a target="_blank" href="%{url}">分類群の入れ替え</a>を追加します。
-  add_an_assessment: 評定を追加
+    学名を変更したい場合は、<a target="_blank" href="%{url}">分類群の入れ替え</a>を作成してください。
+  add_an_assessment: 評価を追加
   add_an_identification: 同定を追加
   add_an_observation: 観察記録の追加
   add_an_observation_of: "%{taxon}の観察記録を追加"
-  add_an_observation_to_project_html: 観察記録を%{project} に追加
-  add_annotations_for_x: '「%{x}」の詳細情報を追加'
+  add_an_observation_to_project_html: '%{project}に観察記録を追加'
+  add_annotations_for_x: '「%{x}」の補足データを追加'
   add_annotations_for_controlled_attribute:
-    sex: '「性別」の詳細情報を追加'
-    plant_phenology: '「植物の季節変化」の詳細情報を追加'
-    flowers_and_fruits: '「花と果実」の詳細情報を追加'
-    leaves: '「葉」の詳細情報を追加'
-    life_stage: 詳細情報「成長段階」を追加
-    evidence_of_presence: 詳細情報「生息の証拠」を追加
+    sex: '「性別」の補足データを追加'
+    plant_phenology: '「植物の季節変化」の補足データを追加'
+    flowers_and_fruits: '「花と果実」の補足データを追加'
+    leaves: '「葉」の補足データを追加'
+    life_stage: '「成長段階」の補足データを追加'
+    evidence_of_presence: '「生息の証拠」の補足データを追加'
   add_another_flag: フラグをさらに追加
   add_another_photo: 写真をもう1枚追加
   add_another_section: セクションを追加
@@ -268,33 +273,33 @@ ja:
   add_blocked_users: ブロックするユーザーを追加
   #Tool tip for a button that adds bold text to a text area
   add_bold_text: 太字にする
-  add_comma_separated_tags: "カンマ区切りタグを追加"
+  add_comma_separated_tags: "タグをカンマで区切って追加"
   add_comment: コメントを追加
   add_conservation_status: 保全状況を追加
-  add_custom_project_fields: プロジェクト専用フィールドを追加
+  add_custom_project_fields: プロジェクトのカスタマイズ設定を追加
   add_edit_flags: フラグの追加・編集
   add_editor: 編集者を追加
   add_description: "%{description_name}を追加"
-  add_from_your_observations: 自分の観測記録から追加
+  add_from_your_observations: 自分の観察記録から追加
   add_link: リンクを追加
   add_higher_level_taxon: より高い階級の分類群を追加（例：鳥類）
   add_id: 同定を追加
   #Tool tip for a button that adds italic text to a text area
   add_italic_text: 斜体にする
   add_muted_users: ミュートするユーザーを追加
-  add_new_lexicon: 新しい言語を追加
-  add_new_photos_by_their_ids: Flickr IDを検索して画像を追加（Creative Commonsを遵守すること）
+  add_new_lexicon: 新しい名称区分を追加
+  add_new_photos_by_their_ids: FlickrのIDを指定して写真を追加（クリエイティブ・コモンズのライセンスが必要）
   add_new_place: 新しい場所を追加
   add_new_rule: 新しいルールを追加
-  add_new_source: "新規ソースを追加..."
-  add_new_taxon_name: 新規タクソン(分類群)名を追加
-  add_notes_about_this_taxon: この場所におけるこの分類群についての記述（例：どこで、いつ確認できるのか）
-  add_obs_from_a_link: "次のリストから観測記録を追加：%{link}"
-  add_obs_from_a_list: リストから観測記録を追加
+  add_new_source: "新しい出典を追加..."
+  add_new_taxon_name: 新しい分類群名を追加
+  add_notes_about_this_taxon: この場所でのこの分類群に関するメモ（例：どこで、いつ見られるか）を追加
+  add_obs_from_a_link: "次のリストから観察記録を追加：%{link}"
+  add_obs_from_a_list: リストから観察記録を追加
   add_observation_fields: カスタム項目を追加
   add_observations: 観察記録を追加
   add_observations_by_checking_off: リストから削除した種に観察記録を追加
-  add_observations_project: このプロジェクトに観測記録を追加
+  add_observations_project: このプロジェクトに観察記録を追加
   #Used for buttons to add observations where the words "Add"
   #and "Observations" need to be styled differently
   add_observations_split_html: "<span>観察記録</span>を<span>追加</span>"
@@ -304,58 +309,58 @@ ja:
   #"one" refers to a photo
   add_one_now: 今すぐ追加
   add_place: 場所を追加
-  add_alive_or_dead_alive_annotation: '詳細情報「生死：生存」を追加'
-  add_alive_or_dead_cannot_be_determined_annotation: '詳細情報「生死：判別不能」を追加'
-  add_alive_or_dead_dead_annotation: '詳細情報「生死：死亡」を追加'
+  add_alive_or_dead_alive_annotation: '補足データ「生死：生存」を追加'
+  add_alive_or_dead_cannot_be_determined_annotation: '補足データ「生死：判別不能」を追加'
+  add_alive_or_dead_dead_annotation: '補足データ「生死：死亡」を追加'
   add_plant_phenology_budding_annotation: '詳細情報「植物の季節変化：つぼみ」を追加'
   add_plant_phenology_flower_budding_annotation: '詳細情報「植物の季節変化：花芽（つぼみ）が見られる」を追加'
-  add_plant_phenology_flowering_annotation: '詳細情報「植物の季節変化：開花中」を追加'
-  add_plant_phenology_fruiting_annotation: '詳細情報「植物の季節変化：結実中」を追加'
+  add_plant_phenology_flowering_annotation: '補足データ「植物の季節変化：開花中」を追加'
+  add_plant_phenology_fruiting_annotation: '補足データ「植物の季節変化：結実中」を追加'
   add_plant_phenology_no_evidence_of_flowering_annotation: '詳細情報「植物の季節変化：開花の証拠なし」を追加'
   add_flowers_and_fruits_flower_buds_annotation: '詳細情報「花と果実：花芽（つぼみ）」を追加'
-  add_flowers_and_fruits_flowers_annotation: '詳細情報「花と果実：花」を追加'
+  add_flowers_and_fruits_flowers_annotation: '補足データ「花と果実：花」を追加'
   add_flowers_and_fruits_fruits_and_seeds_annotation: '詳細情報「花と果実：果実・種子」を追加'
-  add_flowers_and_fruits_no_flower_or_fruits: '詳細情報「花と果実：花・果実・種子が見られない」を追加'
-  add_leaves_breaking_leaf_buds: '詳細情報「葉：芽吹き」を追加'
+  add_flowers_and_fruits_no_flower_or_fruits: '補足データ「花と果実：花・果実・種子が見られない」を追加'
+  add_leaves_breaking_leaf_buds: '補足データ「葉：芽吹き」を追加'
   add_leaves_green_leaves: '詳細情報「葉：緑色の葉」を追加'
   add_leaves_colored_leaves: '詳細情報「葉：紅葉・黄葉・水分不足による変色」を追加'
-  add_leaves_no_live_leaves: '詳細情報「葉：生きた葉が見られない」を追加'
-  add_life_stage_adult_annotation: '詳細情報「成長段階：成体・成虫」を追加'
-  add_life_stage_teneral_annotation: '詳細情報「成長段階：羽化直後」を追加'
-  add_life_stage_subimago_annotation: '詳細情報「成長段階：亜成虫」を追加'
-  add_life_stage_pupa_annotation: '詳細情報「成長段階：蛹」を追加'
-  add_life_stage_nymph_annotation: '詳細情報「成長段階：幼虫・若虫（不完全変態）」を追加'
-  add_life_stage_larva_annotation: '詳細情報「成長段階：幼虫（完全変態）」を追加'
-  add_life_stage_juvenile_annotation: '詳細情報「成長段階：幼体・幼生・幼虫」を追加'
+  add_leaves_no_live_leaves: '補足データ「葉：生きた葉が見られない」を追加'
+  add_life_stage_adult_annotation: '補足データ「成長段階：成体・成虫」を追加'
+  add_life_stage_teneral_annotation: '補足データ「成長段階：羽化直後」を追加'
+  add_life_stage_subimago_annotation: '補足データ「成長段階：亜成虫」を追加'
+  add_life_stage_pupa_annotation: '補足データ「成長段階：蛹」を追加'
+  add_life_stage_nymph_annotation: '補足データ「成長段階：幼虫・若虫（不完全変態）」を追加'
+  add_life_stage_larva_annotation: '補足データ「成長段階：幼虫（完全変態）」を追加'
+  add_life_stage_juvenile_annotation: '補足データ「成長段階：幼体・幼生・幼虫」を追加'
   add_life_stage_egg_annotation: '詳細情報「成長段階：卵」を追加'
-  add_evidence_of_presence_organism_annotation: '詳細情報「生息の証拠：生物本体」を追加'
-  add_evidence_of_presence_feather_annotation: '詳細情報「生息の証拠：羽毛」を追加'
+  add_evidence_of_presence_organism_annotation: '補足データ「生息の証拠：生物本体」を追加'
+  add_evidence_of_presence_feather_annotation: '補足データ「生息の証拠：羽毛」を追加'
   add_evidence_of_presence_gall_annotation: '詳細情報「生息の証拠：虫こぶ」を追加'
-  add_evidence_of_presence_scat_annotation: '詳細情報「生息の証拠：糞」を追加'
-  add_evidence_of_presence_track_annotation: '詳細情報「生息の証拠：足跡」を追加'
-  add_evidence_of_presence_bone_annotation: '詳細情報「生息の証拠：骨」を追加'
-  add_evidence_of_presence_molt_annotation: '詳細情報「生息の証拠：脱皮殻」を追加'
-  add_evidence_of_presence_leafmine_annotation: '詳細情報「生息の証拠：潜葉痕」を追加'
-  add_evidence_of_presence_hair_annotation: '詳細情報「生息の証拠：体毛」を追加'
-  add_evidence_of_presence_egg_annotation: '詳細情報「生息の証拠：卵」を追加'
-  add_evidence_of_presence_construction_annotation: '詳細情報「生息の証拠：構造物」を追加'
-  add_established_not_established: '詳細情報「定着状況：未定着の個体群」を追加'
+  add_evidence_of_presence_scat_annotation: '補足データ「生息の証拠：糞」を追加'
+  add_evidence_of_presence_track_annotation: '補足データ「生息の証拠：足跡などの圧痕」を追加'
+  add_evidence_of_presence_bone_annotation: '補足データ「生息の証拠：骨」を追加'
+  add_evidence_of_presence_molt_annotation: '補足データ「生息の証拠：脱皮殻」を追加'
+  add_evidence_of_presence_leafmine_annotation: '補足データ「生息の証拠：潜葉痕」を追加'
+  add_evidence_of_presence_hair_annotation: '補足データ「生息の証拠：体毛」を追加'
+  add_evidence_of_presence_egg_annotation: '補足データ「生息の証拠：卵」を追加'
+  add_evidence_of_presence_construction_annotation: '補足データ「生息の証拠：構造物」を追加'
+  add_established_not_established: '補足データ「定着状況：定着個体群に属さない」を追加'
   #As in a Taxon Framework Relationship
-  add_relationship: '新規関連'
+  add_relationship: '対応関係を追加'
   #As in a Guide Section
-  add_section: 新規セクション
+  add_section: セクションを追加
   add_several_observations_at_once: 同時に複数の観察記録を追加する。
-  add_sex_female_annotation: '詳細情報「性別：メス」を追加'
-  add_sex_male_annotation: '詳細情報「性別：オス」を追加'
-  add_sex_cannot_be_determined_annotation: '詳細情報「性別：判別不能」を追加'
+  add_sex_female_annotation: '補足データ「性別：メス」を追加'
+  add_sex_male_annotation: '補足データ「性別：オス」を追加'
+  add_sex_cannot_be_determined_annotation: '補足データ「性別：判別不能」を追加'
   add_some_now: 今すぐ追加する
-  add_tag: 新規タグ
+  add_tag: タグを追加
   add_tags: タグを追加
   add_tags_to_selected_taxa: 選択されている分類群にタグを追加
   add_taxa: 分類群を追加
   add_taxon_batch_to: "分類群を一括で%{list}に追加"
-  add_taxon_range: 分類群の分布・生息区域を追加
-  add_taxonomic_tags_to: "選択されたFlickr写真に分類群タグを付ける &raquo;"
+  add_taxon_range: 分類群の分布域を追加
+  add_taxonomic_tags_to: "選択したFlickrの写真に分類群タグを付ける &raquo;"
   add_to_a_scheme: スキームに追加
   add_to_a_project: プロジェクトに追加
   add_to_calendar: カレンダーに追加
@@ -367,8 +372,8 @@ ja:
   add_your_email_to_get: |
     メールを追加すると、コミュニティから観察のフィードバックを得ることができます。
     共有したくない方は、すぐにチェックしてみてください！
-  add_your_own_observations_at: "自分が観察したものを%{site_name}に追加しましょう"
-  added: 追加されました
+  add_your_own_observations_at: "%{site_name}に自分の観察記録を投稿しよう"
+  added: 追加日
   added!: 追加されました！
   added_as_a_part_of_a_taxon_change_html: |
     <a target="%{target}" class="%{class}" href="%{url}">分類群の変更</a>の一部として追加されました
@@ -381,11 +386,11 @@ ja:
   added_as_a_part_of_a_taxon_swap_html: |
     追加先：
     <a target="%{target}" class="%{class}" href="%{url}">分類群の入れ替え</a>
-  added_by: '追加者:'
+  added_by: 追加者：
   added_by_user_on_date_html: "%{user}さんが%{date}に追加しました"
-  added_on_datetime: "追加日時%{datetime}"
+  added_on_datetime: "追加日時：%{datetime}"
   #Message displayed after a project user changes role, e.g. they become a manager or a curator
-  added_role: 追加されたロール：
+  added_role: 役割を付与しました
   added_to_favorites_html: |
     <a href="%{url}">お気に入り</a>に追加しました
   adding: "追加しています..."
@@ -410,46 +415,46 @@ ja:
   all_comments: すべてのコメント
   all_flags_must_be_resolved: すべてのフラグを解決する必要があります
   all_life: すべての生き物
-  all_media_must_be_unhidden: すべてのメディアを非表示にする必要があります
-  all_names: すべての名前
+  all_media_must_be_unhidden: すべてのメディアの非表示を解除する必要があります
+  all_names: すべての名称
   all_observations: すべての観察記録
   all_photos: すべての写真
   all_places: "すべての場所"
   all_projects: すべてのプロジェクト
   all_rank_added_to_the_database:
-    phylum: データベースに追加した門の合計
-    subphylum: データベースに追加した亜門の合計
-    superclass: データベースに追加した上綱の合計
-    class: データベースに追加した綱の合計
-    subclass: データベースに追加した亜綱の合計
-    infraclass: データベースに追加した下綱の合計
-    superorder: データベースに追加した上目の合計
-    order: データベースに追加した目の合計
-    suborder: データベースに追加した亜目の合計
-    infraorder: データベースに追加した下目の合計
-    superfamily: データベースに追加した上科の合計
-    epifamily: データベースに追加されたすべての外科
-    family: データベースに追加した科の合計
-    subfamily: データベースに追加した亜科の合計
-    supertribe: データベースに追加した上族/上連の合計
-    tribe: データベースに追加した族/連の合計
-    subtribe: データベースに追加した亜族/亜連の合計
-    genus: データベースに追加した属の合計
-    genushybrid: データベースに追加された属間雑種の合計
-    subgenus: データベースに追加した亜属の合計
-    section: データベースに追加した節の合計
-    subsection: データベースに追加した亜節の合計
-    complex: データベースに追加されたすべての種群
-    species: データベースに追加した種の合計
-    hybrid: データベースに追加した交雑種の合計
-    subspecies: データベースに追加した亜種の合計
-    variety: データベースに追加した変種の合計
-    form: データベースに追加した形態の合計
-  all_rights_reserved: 著作権を全て留保する
+    phylum: すべての門がデータベースに登録済み
+    subphylum: すべての亜門がデータベースに登録済み
+    superclass: すべての上綱がデータベースに登録済み
+    class: すべての綱がデータベースに登録済み
+    subclass: すべての亜綱がデータベースに登録済み
+    infraclass: すべての下綱がデータベースに登録済み
+    superorder: すべての上目がデータベースに登録済み
+    order: すべての目がデータベースに登録済み
+    suborder: すべての亜目がデータベースに登録済み
+    infraorder: すべての下目がデータベースに登録済み
+    superfamily: すべての上科がデータベースに登録済み
+    epifamily: すべての外科がデータベースに登録済み
+    family: すべての科がデータベースに登録済み
+    subfamily: すべての亜科がデータベースに登録済み
+    supertribe: すべての上族/上連がデータベースに登録済み
+    tribe: すべての族/連がデータベースに登録済み
+    subtribe: すべての亜族/亜連がデータベースに登録済み
+    genus: すべての属がデータベースに登録済み
+    genushybrid: すべての属間雑種がデータベースに登録済み
+    subgenus: すべての亜属がデータベースに登録済み
+    section: すべての節がデータベースに登録済み
+    subsection: すべての亜節がデータベースに登録済み
+    complex: すべての種複合体がデータベースに登録済み
+    species: すべての種がデータベースに登録済み
+    hybrid: すべての雑種がデータベースに登録済み
+    subspecies: すべての亜種がデータベースに登録済み
+    variety: すべての変種がデータベースに登録済み
+    form: すべての品種がデータベースに登録済み
+  all_rights_reserved: すべての権利を留保
   all_taxa:
     amphibians: 両生類
     animals: 動物
-    arachnids: クモ綱
+    arachnids: クモガタ綱
     birds: 鳥類
     chromista: クロミスタ
     fungi: 菌類
@@ -462,45 +467,45 @@ ja:
     protozoans: 原生動物
     ray_finned_fishes: 条鰭綱
     reptiles: 爬虫類
-    life: 生命
+    life: 生物
     x_plantae:
-      other: "%{count}件の植物"
+      other: "植物：%{count}分類群"
     x_animalia:
-      other: "%{count}件の動物"
+      other: "動物：%{count}分類群"
     x_mollusca:
-      other: "%{count}件の軟体動物"
+      other: "軟体動物：%{count}分類群"
     x_amphibia:
-      other: "%{count} 両生類"
+      other: "両生類：%{count}分類群"
     x_mammalia:
-      other: "%{count}件の哺乳類"
+      other: "哺乳類：%{count}分類群"
     x_actinopterygii:
-      other: "側棘鰭上目%{count}種"
+      other: "条鰭綱：%{count}分類群"
     x_reptilia:
-      other: "%{count}件の爬虫類"
+      other: "爬虫類：%{count}分類群"
     x_aves:
-      other: "%{count}羽の鳥"
+      other: "鳥類：%{count}分類群"
     x_insecta:
-      other: "%{count}頭の昆虫類"
+      other: "昆虫類：%{count}分類群"
     x_arachnida:
-      other: "%{count}匹のクモ類"
+      other: "クモガタ綱：%{count}分類群"
     x_fungi:
-      other: "%{count}種の菌類"
+      other: "菌類：%{count}分類群"
     x_chromista:
-      other: "クロミスタ%{count}類"
+      other: "クロミスタ：%{count}分類群"
     x_protozoa:
-      other: "%{count}件の原生動物"
+      other: "原生動物：%{count}分類群"
     x_other_animals:
-      other: "%{count}件のその他の動物"
+      other: "その他の動物：%{count}分類群"
   all_taxa_: すべての分類群
   all_taxa_in_this_guide: このガイド内のすべての分類群
   all_taxonomic_groups: "&laquo; すべての分類群"
   all_updates: すべての更新情報
-  allow_curator_access: キュレーター管理者アクセスを許可
-  allow_project_curators_to_view_your_private_coordinates: プロジェクトのキュレーター管理者に非表示の位置情報の閲覧を許可
-  allowed_establish_means_values: 使用可能な定着状況の値
+  allow_curator_access: キュレーターに座標の閲覧を許可
+  allow_project_curators_to_view_your_private_coordinates: プロジェクトのキュレーターに非公開座標の閲覧を許可
+  allowed_establish_means_values: 分布の由来に指定できる値
   allowed_html: 使用可能なHTML
-  allowed_occurrence_status_values: 使用可能な分布状況の値
-  allowed_values: 許可される値
+  allowed_occurrence_status_values: 出現状況に指定できる値
+  allowed_values: 入力可能な値
   almost_there_: もう少しです
   alphabetical: アルファベット順
   alphabetical_order: アルファベット順
@@ -511,12 +516,12 @@ ja:
   #as disagreements with existing IDs of the thinned descendant.
   analyze_clashes: 意図せず起こった同定の不同意について検討する
   analyze_ids: 分析ID
-  ancestor_taxon: 祖先の分類群
+  ancestor_taxon: 上位分類群
   and_other_taxa: "&amp; その他の分類群"
   android: Android
   animals: 動物
-  annotation: 詳細情報
-  annotations: 詳細情報
+  annotation: 補足データ
+  annotations: 補足データ
   announcement_was_successfully_created: お知らせは無事作成されました
   announcement_was_successfully_updated: お知らせは無事更新されました
   announcements: お知らせ
@@ -596,35 +601,35 @@ ja:
   #Apps or services the user has authorized to access their iNat account, e.g.
   #the iNaturalist Android app or Flickr
   applications: アプリケーション
-  apply_app_owner: 適用
+  apply_app_owner: 申請する
   #Button label and section header when submitting a form to request to be a
   #curator
-  apply_curator: 適用
-  apply_to_be_an_app_owner: アプリの所持者になるための申請
-  apply_to_create_applications_title: アプリケーションの作成に適用
-  apply_to_selected: 選択された項目に適応
-  apply_captive_cultivated: "飼育/栽培として付ける"
+  apply_curator: 申請する
+  apply_to_be_an_app_owner: アプリ所有者になるための申請
+  apply_to_create_applications_title: アプリケーション作成の申請
+  apply_to_selected: 選択した項目に適用
+  apply_captive_cultivated: "飼育・栽培に設定"
   apply_fields: フィールドを適用する
   apply_geoprivacy: 位置情報の公開設定を適用
   apply_darr: "適用 &darr;"
-  apply_establishment_means_to_descendant_places: "定着状況を下級場所にも適用"
+  apply_establishment_means_to_descendant_places: "分布の由来を下位の場所にも適用"
   apply_these_settings_to_all: この設定を以下の観測記録すべてに適用する
   appropriate?: 適切？
-  arachnids: クモ綱
+  arachnids: クモガタ綱
   archives: アーカイブ
-  are_you_really_sure_want_delete_this_user: このユーザーとそのコンテンツを削除して本当によろしいですか？
+  are_you_really_sure_want_delete_this_user: 本当にこのユーザーとそのすべてのコンテンツを削除してよろしいですか？
   are_you_sure?: 本当によろしいですか？
-  are_you_sure_no_undo: 本当によろしいですか？このアクションは取り消しできません。
+  are_you_sure_no_undo: 本当によろしいですか？この操作は取り消せません。
   are_you_sure_delete_conservation_status: |
     本当にこの保全状況を削除しますか？この操作によって、この分類群と下位分類群の観察記録の場所の公開ステータスが変わる可能性があります。
   are_you_sure_delete_post: この投稿を削除して本当によろしいですか？
   are_you_sure_delete_taxon_move_associates: "%{taxonname} (%{taxonid}) を削除して分類群に関連するすべての事柄（名称、写真など）を移動してもよろしいですか？"
   are_you_sure_delete_this_place: この場所を削除して本当によろしいですか？
   are_you_sure_leave_this_project: このプロジェクトを退会して本当によろしいですか？
-  are_you_sure_merge_these_places: この場所を統合して本当によろしいですか？この操作は元に戻すことができません。
+  are_you_sure_merge_these_places: これらの場所を統合してもよろしいですか？ この操作は元に戻せません。
   are_you_sure_remove_photo: "この写真を本当に削除してよろしいですか？"
   are_you_sure_remove_relationship: このリレーションシップを削除してもよろしいですか? これにより、このユーザーのフォローが解除され、非表示の座標へのアクセスが有効になっていた場合は無効になります。
-  are_you_sure_remove_taxon_from_list: "リストからこの分類群を削除して本当によろしいですか？"
+  are_you_sure_remove_taxon_from_list: "この分類群をリストから削除してもよろしいですか？"
   are_you_sure_this_will_reload_the_page_and_you_may_lose_changes: |
     本当によろしいですか？ページを再読み込みし、変更が失われる可能性があります。
   are_you_sure_unresolve_flag?: |
@@ -662,42 +667,42 @@ ja:
     この分類群を削除してもよろしいですか? 観察記録があります。
   are_you_sure_want_delete_taxon_link: この分類群リンクを削除して本当によろしいですか？
   are_you_sure_want_delete_this_name: この名前を削除して本当によろしいですか？
-  are_you_sure_want_delete_this_range: この分布・生息区域を削除して本当によろしいですか？
+  are_you_sure_want_delete_this_range: この分布域の登録を削除してもよろしいですか？
   are_you_sure_you_want_to_commit_this_change: この変更を確定させて本当によろしいですか？後で取り消すことができません。
   are_you_sure_you_want_to_delete_this: この項目を本当に削除してよろしいですか？
-  are_you_sure_you_want_to_delete_this_assessment?: この評定を削除して本当によろしいですか？
+  are_you_sure_you_want_to_delete_this_assessment?: この評価を削除してもよろしいですか？
   are_you_sure_you_want_to_delete_this_photo?: この写真を本当に削除してよろしいですか？
   are_you_sure_you_want_to_delete_this_post: この投稿を削除して本当によろしいですか？
   #A confirmation message after a user initially presses the delete button for a sound to ensure they want to proceed with deletion.
-  are_you_sure_you_want_to_delete_this_sound?: この音を削除してもよろしいですか?
+  are_you_sure_you_want_to_delete_this_sound?: この音声を削除してもよろしいですか？
   are_you_sure_you_want_to_delete_this_taxon_change: この分類群の変更を削除してもよいですか？
-  are_you_sure_you_want_to_remove_all_tags: すべてのタグを外して本当によろしいですか？
+  are_you_sure_you_want_to_remove_all_tags: すべてのタグを削除してもよろしいですか？
   are_you_sure_you_want_to_remove_curator: '%{user}さんからキュレーター管理の権限を取消しても本当によろしいですか？'
   are_you_sure_you_want_to_remove_from_project: このプロジェクトから%{user}さんを退会させて本当によろしいですか？
   are_you_sure_you_want_to_remove_manager: '%{user}さんから管理の権限を取消しても本当によろしいですか？'
   are_you_sure_you_want_to_remove_spammer: |
     このユーザーを信用して本当によろしいですか。これまで付いていたスパムフラグは解消されます。
-  are_you_sure_you_want_to_remove_these_x_taxa?: "この%{x}個の分類群を削除して本当によろしいですか？"
+  are_you_sure_you_want_to_remove_these_x_taxa?: "選択した%{x}件の分類群をガイドから削除してもよろしいですか？"
   are_you_sure_you_want_to_remove_this_observation_from_project: |
     %{project} からこの観測記録を削除して本当によろしいですか？
-  are_you_sure_you_want_to_remove_this_taxon_from_checklist: "%{place}のチェックリストからこの分類群を削除して本当によろしいですか？"
+  are_you_sure_you_want_to_remove_this_taxon_from_checklist: "この分類群を%{place}のチェックリストから削除してもよろしいですか？"
   are_you_sure_you_want_to_flag_as_spammer: このユーザーにスパムメールのフラグを立ててもよろしいですか？
-  artificially_generated_content: 人工的に生成されたコンテンツ
-  artificially_generated_content_desc: ほとんどまたは完全に人工知能によって生成されたコンテンツが含まれています。
+  artificially_generated_content: 人工知能で生成されたコンテンツ
+  artificially_generated_content_desc: 大部分または全部が人工知能によって生成されたコンテンツを含んでいます。
   associated_observations: 関連している観測記録
   associated_taxa: 関連する分類群
   attention: 注意
-  you_sure_delete_list: このリストを削除して本当によろしいですか？
-  you_sure_delete_taxon_from_list?: "リストから%{taxon}を削除して本当によろしいですか？"
+  you_sure_delete_list: このリストを削除してもよろしいですか？
+  you_sure_delete_taxon_from_list?: "%{taxon}をリストから削除してもよろしいですか？"
   asc: 昇順
   ascending: 昇順
   assessment: 評価
-  assessment_has_benn_completed: 評価は完了しました
-  assessment_sections: 評定欄
+  assessment_has_benn_completed: 評価が完了している
+  assessment_sections: 評価セクション
   assessment_was_deleted: 評価は削除されました
-  assessment_was_successfully_created: 評価は無事作成されました
-  assessment_was_successfully_updated: 評価は変更されました
-  assessment_x: "%{assessment}評定"
+  assessment_was_successfully_created: 評価が作成されました
+  assessment_was_successfully_updated: 評価が更新されました
+  assessment_x: "%{assessment}の評価"
   assessments: 評価
   associations: 関連情報
   atlased: 分布域追加済み
@@ -710,7 +715,7 @@ ja:
   #Noun form, as in a property of something. Generally used to describe the
   #name of an attribute available for annotation, e.g. "Life Stage"
   attribute: 項目
-  attribution: 帰属
+  attribution: クレジット表記
   #Shows photo attribution along with who uploaded the photo. %
   #{attribution} will be one of the copyright.* keys, like
   #copyright.all_rights_reserved. @vow_or_con refers to %{user}
@@ -735,7 +740,7 @@ ja:
   #translated.
   authorize_with_pkce_desc_html: |
     (<code>%{code_challenge}</code>を<code>%{code_verifier_param}</code>として使う）注：これは基本的な例である。本番コードでは、<code>%{code_challenge_method}</code>を使用し、<code>%{code_challenge_param}</code>を正しくハッシュしなければならない。
-  authorize_permissions_from_provider: "%{provider}の権限を承認"
+  authorize_permissions_from_provider: "%{provider}でアクセスを許可する"
   automatic_short: 自動
   automatically_add_observations_to_this_project: このプロジェクトに観察記録を自動的に追加する
   automatically_update_my_content_for_taxon_changes: 分類群の変更を自分のデータに自動的に反映
@@ -747,7 +752,7 @@ ja:
   back_to_all_species: すべての種に戻る
   back_to_editing_observation: 観測記録の編集に戻る
   back_to_friends: 友人に戻る
-  back_to_lists: "%{name}リストに戻る"
+  back_to_lists: "%{name}のリストに戻る"
   back_to_observation: 観測記録に戻る
   back_to_observation_fields: カスタム項目に戻る
   back_to_people: ユーザー一覧に戻る
@@ -763,7 +768,7 @@ ja:
   back_to_users_lists: "%{user}のリストに戻る"
   back_to_viewing: "<i>%{taxon}</i>に戻る"
   back_to_x: "%{noun}に戻る"
-  back_to_x_assessment: "%{project}の評定に戻る"
+  back_to_x_assessment: "%{project}の評価に戻る"
   back_to_x_history: "%{x}の履歴へ戻る"
   back_to_x_journal: "%{user}さんのユーザーブログへ戻る"
   back_to_x_blog: "%{x}のブログに戻る"
@@ -802,7 +807,7 @@ ja:
   bg_color: 背景色
   bio: プロフィール
   bio_description: iNaturalistで他のユーザーに自分のことを伝えよう！
-  bioblitz: バイオビリッツ（生物観察会）
+  bioblitz: バイオブリッツ（生物観察会）
   birds: 鳥類
   birthday: 誕生日
   block: ブロック
@@ -833,7 +838,7 @@ ja:
   browse_all_projects: すべてのプロジェクトを閲覧
   browse_all_species: すべての種を見る
   browse_observations: 観察記録を見る
-  browse_people: ユーザーを見る
+  browse_people: ユーザー一覧を見る
   browse_projects: プロジェクト一覧
   browse_species_that_occur_near_this_observation: この観察記録近隣の種を表示
   built_with_site_guides_html: "<a href='%{url}'>%{site_name}ガイド</a>で作成されました"
@@ -846,7 +851,7 @@ ja:
   callback_url: コールバックURL
   cancel: キャンセル
   cant_edit_or_delete_hidden_content: サイト管理者によって非表示にされているコンテンツを編集または削除することはできません。
-  cant_flag_an_object_that_doesnt_exist: 存在しないオブジェクトはフラグ付けできません
+  cant_flag_an_object_that_doesnt_exist: 存在しない項目にはフラグを付けられません
   cant_merge_a_taxon_with_itself: 同じ分類群と統合できません
   captive: 飼育
   captive_cultivated: 飼育／栽培
@@ -861,7 +866,7 @@ ja:
   casual_tooltip_html2: '「カジュアル」の観察記録は、写真・音声、位置情報、観察日のいずれかが欠けているか、その他の理由で「研究用グレード」または「要同定」の品質基準を満たしていない記録です。<a href="https://help.inaturalist.org/support/solutions/articles/151000169936">品質グレードについて詳しくはこちら</a>'
   categories: カテゴリ
   #Label for the dropdown that files a site blog post under one of the site's blog categories
-  category: カテゴリー
+  category: カテゴリ
   cc_0_description: "このライセンスはあなたの著作物をパブリックドメインに解放するため、他の人たちはあなたの著作物を、たとえ営利目的であっても、許可を得ることも信用を与えることもなく、コピー、変更、配布、実行することができます。これは、提供されるライセンスの中で最も融通の利くものです。認可された材料の最大限の普及と使用のために推奨されます。"
   cc_0_name: 著作権なし(CC0)
   cc_attribution_license: クリエイティブ・コモンズ 表示ライセンス
@@ -880,10 +885,10 @@ ja:
   cc_used_under_a: "クリエイティブ・コモンズ："
   change_admin: 管理者を変更
   #Button to change the cover (or banner) image for a project
-  change_cover: カバーを変更
+  change_cover: カバー画像を変更
   change_descriptions:
     split: 古い分類群が複数の新しい分類群に分割されます
-    merge: いくつかの古い分類群が一つの新しい分類群にまとめる
+    merge: 複数の旧分類群が一つの新しい分類群に統合されます
     swap: 入力分類群を出力分類群に置き換え
     drop: 完全に無効とされたタクソンコンセプトを、履歴の保存や連携先との互換性のために残します
     stage: 変更セットの一部として、使用停止中の分類群の使用開始に向けて準備します
@@ -894,17 +899,17 @@ ja:
   #Message shown after you change your email address
   change_to_email_requested_html: <strong>%{email}</strong> への変更がリクエストされました。変更を確認するには、メールアドレスを確認してください。
   change_types:
-    activated_soon: 準備中
+    activated_soon: まもなく使用開始
     change_types: 変更の種類
     split: 分割
     merge: 統合
-    swap: 差し替え
+    swap: 入れ替え
     stage: 段階
     drop: 削除
     #Used on https://www.inaturalist.org/taxon_changes between two complex representations of the taxa this change affected
-    split_from: 次から分割する
+    split_from: 分割元
     #Used on https://www.inaturalist.org/taxon_changes between two complex representations of the taxa this change affected
-    split_into: 次に分割する
+    split_into: 分割先
     #Used on https://www.inaturalist.org/taxon_changes between two complex representations of the taxa this change affected
     merged_into: 次に統合された
     #Used on https://www.inaturalist.org/taxon_changes between two complex representations of the taxa this change affected
@@ -916,7 +921,7 @@ ja:
     input_taxon_was_dropped_html: "%{input_taxon} は削除されました"
     input_taxon_will_be_dropped_html: "%{input_taxon} は削除されます"
     input_taxon_will_be_activated_soon_html: "%{input_taxon} はまもなく有効になります"
-    input_taxon_was_replaced_by_output_taxon_html: "%{input_taxon}は%{output_taxon}と置き換えられました"
+    input_taxon_was_replaced_by_output_taxon_html: "%{input_taxon}は%{output_taxon}に置き換えられました"
     input_taxon_will_be_replaced_by_output_taxon_html: "%{input_taxon}は%{output_taxon}に置き換えられます"
     input_taxa_were_merged_into_output_taxon_html: "%{input_taxa}は%{output_taxon}に統合されました"
     input_taxa_will_be_merged_into_output_taxon_html: "%{input_taxa}は%{output_taxon}に統合されます"
@@ -954,10 +959,10 @@ ja:
   choose_file: ファイルを選択
   choose_files: ファイルを選択
   choose_from_your_lists: 自分のリストから選択
-  choose_photos_for_this_taxon: 分類群の写真を選択
+  choose_photos_for_this_taxon: この分類群の写真を選択
   choose_photos_to_tag_from_photostream: フォトストリームの中からタグする写真を選択
   choose_rule: ルールを選択
-  choose_subjects: 対象を選択
+  choose_subjects: 項目を選択
   choose_tags: タグを選択
   choose_taxon: 分類群を選択してください
   choose_what_kind_of_change_youre_creating: "変更の種類を選択してください"
@@ -973,7 +978,7 @@ ja:
   clear: クリア
   clear_filters: 検索条件をクリア
   clear_search: 検索フィルターを解除
-  click_the_map: "場所を追加するには、<strong>マップをクリック</strong>"
+  click_the_map: "場所を追加するには<strong>地図をクリック</strong>してください。"
   close: 閉じる
   code: コード
   #People who have contributed code to iNat open-source software projects
@@ -992,7 +997,7 @@ ja:
   comment: コメント
   #Verb, generally a label on a button that allows the user to add a comment
   comment_: コメント
-  comment_deleted: コメント削除されました
+  comment_deleted: コメントが削除されました
   #Notice when a comment has been hidden by moderators
   comment_hidden: コメントを非表示
   #Notice when a comment has been unhidden by moderators
@@ -1000,8 +1005,8 @@ ja:
   comments: コメント
   comments_by_me: 自分のコメント
   comments_have_been_disabled: コメントが無効になっています
-  comments_on_my_observations: 自分の観察記録のコメント
-  commercial_solicitation: セールス、どこにも繋がらないリンクなど。
+  comments_on_my_observations: 自分の観察記録へのコメント
+  commercial_solicitation: 商業目的の勧誘、無効なリンクなど。
   #Second person verb to commit a taxon change, i.e. the change has been executed
   commit: 確定
   #Adjective describing a taxon change that has been committed
@@ -1025,18 +1030,18 @@ ja:
   community_id_is_precise: コミュニティ分類群は正確である
   community_moderation_settings: コミュニティモデレーション設定
   community_supported_id: コミュニティが支持する分類ですか？
-  community_taxon_matches_observation_taxon: コミュニティ分類群が観測分類群に一致する
+  community_taxon_matches_observation_taxon: コミュニティ分類群が観察分類群と一致する
   compare: 比較
   compare_with: 次と比較する：
   comparing: 比較しています
-  comparing_list_to_list: "%{list1} と%{list2}を比較しています"
-  comparing_versions_x_and_y: "バージョン%{x}とバージョン %{y}を比較しています"
+  comparing_list_to_list: "%{list1}と%{list2}の比較"
+  comparing_versions_x_and_y: "バージョン%{x}と%{y}の比較"
   compiled_by_name: "編集者：%{name}"
   #Adjective, e.g. "this Taxon Framework is complete"
   complete: 完了
   complete_set_for_taxon_in_place_html: "地域別全種リスト：%{place}の%{taxon}"
   completed: 完了
-  completed_at: 完了
+  completed_at: 完了日時
   #As in whether or not a check list is comprehensive, i.e. it contains all the
   #species in the taxon and place it purports to
   comprehensive?: 完全？
@@ -1076,7 +1081,7 @@ ja:
   #Label for a button to connect your iNat account to another account, e.g.
   #connecting to Flickr
   connect: 接続
-  connect_to_provider: "%{provider}に接続"
+  connect_to_provider: "%{provider}と連携する"
   connected_accounts_description: 関連づけられたアカウントは、サインイン、写真のインポート、その他の機能をサポートするためにiNaturalistにアクセスを許可した他のアプリやウェブサイトのアカウントです。
   connected_accounts_titlecase: 関連づけられたアカウント
   connecting_flickr: "Flickrに接続中..."
@@ -1101,7 +1106,7 @@ ja:
   conservation_status_geoprivacy_desc: |
     この地域における、この分類群のすべての観察記録に適用される位置情報の公開設定の初期値。
   contact_support: サポートへのお問い合わせ
-  contain_all_descendants?: リストにはこの場所で生息する当分類群のすべての種が含まれていますか？
+  contain_all_descendants?: このチェックリストにはこの場所で見られる当該分類群のすべての下位分類群が含まれていますか？
   #Noun, e.g. a header in a table showing flags for a column containing the content that was flagged.
   content: 内容
   content_and_display: コンテンツと表示
@@ -1121,10 +1126,10 @@ ja:
   continue: 続行
   continue_to_site: '%{site_name} に進む'
   #e.g. "With iNaturalist, you can contribute to real science"
-  contribute: 貢献
+  contribute: 貢献する
   #e.g. "Contribute to iNaturalist"
-  contribute_cta: 貢献
-  contributor_cannot_be_found: 提供者が見つかりません
+  contribute_cta: 貢献する
+  contributor_cannot_be_found: プロジェクトの貢献者が見つかりません
   contributors_to_project: "%{project}への貢献者"
   controlled_term_labels:
     #Value displayed when a filter is not filtering by a specific value for this attribute
@@ -1235,7 +1240,7 @@ ja:
     track: 地面や雪面に残された生物の圧痕
   controls: 設定
   convert: 変換
-  coordinate_systems: 座標システム
+  coordinate_systems: 座標系
   coordinates: 緯度経度
   #A filter option that only shows observations for which the viewer has
   #permission to see the "true" or "hidden" coordinates for observations in a
@@ -1245,18 +1250,18 @@ ja:
   coords_viewable_for_proj_desc: |
     現在閲覧中のプロジェクトに含まれる観察記録のうち、正確な位置情報を閲覧できるもののみを表示します。位置情報が公開されている観察記録に加え、投稿者があなた個人またはこのプロジェクトの管理者に正確な位置情報の閲覧を無条件で許可している観察記録も対象となります。また、投稿者が絶滅のおそれがある分類群の保護を理由にマスキングされた位置情報のみ閲覧を許可している場合は、その条件に該当する観察記録も表示されます。
   copy: コピー
-  copy_and_paste_the_following_code_to: この評価を別のウェブページに埋め込めるには、以下のコードをコピーし、貼り付けてください。
-  copy_and_paste_this_into_your_own_html: こちらをコピーし、自分のHTMLの中に貼り付けしてご利用ください。
-  copy_guide_taxon_to: ガイド分類群を次の場所にコピーする：
+  copy_and_paste_the_following_code_to: この評価を別のウェブページに埋め込むには、以下のコードをコピーして貼り付けてください。
+  copy_and_paste_this_into_your_own_html: このコードをコピーして、ご自分のHTMLに貼り付けてください。
+  copy_guide_taxon_to: ガイドの分類群をコピーする先を選択…
   copy_to_clipboard: クリップボードにコピー
   copied!: コピーしました！
   copyright:
-    some_rights_reserved: いくつかの権利を保有
-    some_rights_reserved_by: "(c) %{name}, いくつかの権利を保有 (%{license_short})"
-    all_rights_reserved: "(c) %{name}, 全ての権利を保有"
-    no_known_copyright_restrictions: "%{name}, 著作権の制限は報告されていない (%{license_name})"
+    some_rights_reserved: 一部の権利を留保
+    some_rights_reserved_by: "(c) %{name}、一部の権利を留保（%{license_short}）"
+    all_rights_reserved: "(c) %{name}、すべての権利を留保"
+    no_known_copyright_restrictions: "%{name}、既知の著作権上の制約なし（%{license_name}）"
     no_known_copyright_restrictions_text: "著作権の制限は報告されていません"
-    no_rights_reserved: 何の権利も保有しない
+    no_rights_reserved: 権利を留保しない
     no_rights_reserved_by: "%{name}, 何の権利も保有しません %{license_name}"
     anonymous: 匿名
     public_domain: パブリックドメイン
@@ -1269,7 +1274,7 @@ ja:
     attribution_sharealike_license: 表示 - 継承
     attribution_noderivs_license: 表示 - 改変禁止
     gnu_free_documentation_license: GNUフリー文書利用許諾契約書
-  copyright_holder: 著作権保持者
+  copyright_holder: 著作権者
   copyright_info: 著作権情報
   copyright_info_and_more: 著作権情報など
   copyright_infringement: 著作権侵害
@@ -1286,9 +1291,9 @@ ja:
   create: 作成
   create_a_guide: ガイドを作成
   create_a_new_field: 新規フィールドを作成
-  create_a_new_place: 新規場所を作成
+  create_a_new_place: 新しい場所を作成
   create_a_new_taxon: 新規分類群を作成
-  create_a_query: クエリーを作成
+  create_a_query: 検索条件を作成
   #Button on announcement show page to duplicate the announcement as a linked targeted variant
   create_a_targeted_variant: 特定のユーザー向けにお知らせを複製
   create_an_account: アカウント作成
@@ -1302,18 +1307,18 @@ ja:
   created_on: '作成日:'
   creative_commons_flickr_tagged: Flickrにタグ付けされたクリエイティブ・コモンズの写真があります
   creative_commons_unless_otherwise_noted: "特に明記されていない限り、クリエイティブ・コモンズです。"
-  critically_endangered: 絶滅危惧IA類
+  critically_endangered: 深刻な危機
   css_description: 他のCSSより後にページに挿入されます
   csv: CSV
   csv_file: CSVファイル
-  csv_should_not_contain_a_header_row: ヘッダー行のないCSVでお願いします
+  csv_should_not_contain_a_header_row: CSVにはヘッダー行を含めないでください。
   cumulative_ids: "累積ID:%{total} 件中%{count} 件"
-  curate_observations: 観察記録を管理
+  curate_observations: 観察記録のキュレーション
   curate_taxa: 分類群を管理
   curate_user: キュレーター管理者
-  curating: キュレーター管理中
-  curation: キュレーター管理
-  curator: キュレーター管理者
+  curating: キュレーション
+  curation: キュレーション
+  curator: キュレーター
   curators_with_most_ids_of_the_input_taxon: "変更対象の分類群の同定件数が多いキュレーター"
   #A paragraph summarizing what curators are
   curator_application_about_site_curators_desc_html: |
@@ -1429,9 +1434,9 @@ ja:
   #Label for a menu item linking to a help page aimed at curators
   curator_guide: キュレーターガイド
   curators_changed_for_x_html: "%{x}のキュレーターが変わりました"
-  curators: キュレーター管理者
+  curators: キュレーター
   curators_can_remove_observations_from: キュレーターは、プロジェクトから観察記録を除外できます。プロジェクト専用の画面では、観察記録とともにキュレーターによる同定が表示されます。また、このプロジェクトに追加された観察記録は、位置情報がマスキングまたは非公開に設定されていても、キュレーターが正確な位置情報を閲覧できます。
-  curator_coordinate_access: キュレーターコーディネートアクセス
+  curator_coordinate_access: キュレーターの座標閲覧権限
   curator_coordinate_access_desc: |
     手動プロジェクトでは、キュレーターが観察記録の正確な位置情報を閲覧できるかどうかは、誰がその記録をプロジェクトに追加したかによって決まります。ただし、キュレーターによる位置情報の閲覧権限は初期設定にすぎず、観察者は記録ごとに変更できます。
   curator_identification: キューレータによるID
@@ -1440,7 +1445,7 @@ ja:
   current_flags: 現在のフラグ
   #Label for a custom boundary for an observation search
   custom_boundary: カスタムの境界線
-  custom_project_fields: プロジェクト専用フィールド
+  custom_project_fields: プロジェクトのカスタマイズ設定
   custom_project_was_successfully_created: カスタムプロジェクトは無事作成されました。
   custom_project_was_successfully_updated: カスタムプロジェクトは無事更新されました。
   #Button to customize projects that appear in the header
@@ -1458,19 +1463,19 @@ ja:
     #link to a blog post
     pilot_read_more: "詳しくは当ブログをご覧ください。"
     #title for a pilot asking users to help fill species gaps by identifiying needs_id observations of species not in the computer vision model
-    gaps_id_pilot_title: "識別ギャップパイロット:IDが必要な種を指名手配"
+    gaps_id_pilot_title: "同定データの不足を補う試験的機能：同定が必要な対象種"
     #description of a pilot explaining the instructions introducing 2 conditions for observations to be included in the list
     gaps_id_pilot_intro: "同定が不足している観察記録を減らすため、この取り組みに参加しませんか？参加すると、以下の条件を満たす観察記録へのリンクが毎日届きます。"
     #description of a pilot explaining the instructions, the first condition for observations to be included in the list
-    gaps_id_pilot_condition_1: "まだコンピュータビジョンモデルには含まれていません"
+    gaps_id_pilot_condition_1: "コンピュータビジョンモデルにまだ含まれていない種の観察記録"
     #description of a pilot explaining the instructions, the second condition for observations to be included in the list
     gaps_id_pilot_condition_2: "あなたが同定できると考えられるもの"
     #instructions once people have participated explaining the list of observations
-    gaps_id_pilot_current_intro: "こちらは、まだコンピュータビジョンモデルに含まれていない種の観察記録へのリンクで、あなたが特定できると考えています。"
+    gaps_id_pilot_current_intro: "コンピュータビジョンモデルにまだ含まれていない種のうち、あなたが同定できると考えられる観察記録へのリンクです。"
     #description of a pilot explaining the instructions, the first condition for observations to be included in the list
-    gaps_obs_pilot_condition_1: "まだコンピュータビジョンモデルには含まれていません"
+    gaps_obs_pilot_condition_1: "まだコンピュータビジョンモデルに含まれていない種"
     #instructions once people have participated explaining the list of observations introducing 2 conditions for observations in the list
-    gaps_obs_pilot_current_intro: "現在の種のリストは以下の通りです:"
+    gaps_obs_pilot_current_intro: "現在のリストには、次の条件を満たす種が含まれています："
     #instructions once people have participated explaining the list of observations, the first condition for observations in the list
     gaps_obs_pilot_current_condition_1: "まだコンピュータビジョンモデルでは非対応"
     #label of link to explore species view
@@ -1481,7 +1486,7 @@ ja:
   data_quality: データ品質
   data_quality_assessment: データ品質評価
   data_used: "使用データ："
-  datatype: データタイプ
+  datatype: データ型
   date_: 日付
   date_added: 投稿日
   date_authorized: 承認日
@@ -1538,7 +1543,7 @@ ja:
   #Express a single date with a time range. Better to use a flexible form
   #here, e.g. not something like "start_time to end_time" if "to" might be
   #translated differently for different values of start_time and end_time
-  date_time_to_time: "%{date}, %{start_time} - %{end_time}"
+  date_time_to_time: "%{date} %{start_time} - %{end_time}"
   date_updated: 更新日
   day: 日
   decrease_brightness: 輝度を下げる
@@ -1553,10 +1558,10 @@ ja:
   default_search_place: デフォルトの検索場所
   default_search_place_description: |
     これは、探索と同定でのすべての検索のデフォルトの場所になります。
-  default_sound_license: 規定音声ライセンス
+  default_sound_license: 音声の既定のライセンス
   default_time_zone_desc: |
     これがデフォルトのタイムゾーンです。観察記録の最終的なタイムゾーンは観察場所によってそれぞれ決定されます。
-  defaults_to_your_name_or_username: デフォルトとして自分の名前またユーザ名になります
+  defaults_to_your_name_or_username: 初期値にはあなたの名前またはユーザー名が使われます
   #As in the definition of a word
   definition: 定義
   defines_a_taxon_framework_for: '%{taxon_name} のタクソン・フレームワークを定義する'
@@ -1566,21 +1571,21 @@ ja:
   delete_all: すべて削除
   delete_conversation: このやりとりを削除
   #Button to delete the cover (or banner) image for a project
-  delete_cover?: 表紙を削除しますか？
-  delete_icon?: アイコンを削除？
+  delete_cover?: カバー画像を削除しますか？
+  delete_icon?: アイコンを削除しますか？
   delete_photo: 写真を削除
   delete_project: このプロジェクトを削除
   #Label for a button to delete a taxon range
   delete_range: 分布域を削除
-  delete_selected: 選択された項目を削除
+  delete_selected: 選択した項目を削除
   #Label for a button to delete a sound file
-  delete_sound: サウンドを削除する
+  delete_sound: 音声を削除
   delete_taxon_and_merge_most_data_html: |
     <i>%{taxon}</i>を削除し、そのデータの大部分を別の分類群にマージします。このツールは<strong>重複した分類群の削除</strong>に使用します。シノニムを削除したい場合は、タクソンスワップを作成してください。<strong>注意してください！</strong>分類群の削除は非常に破壊的です。詳細は<a href="%{curator_url}">キュレーターガイド</a>をご覧ください。
   delete_user: ユーザー削除
   delete_your_account: このアカウントを削除
   deleted_synonyms: 削除されたシノニム
-  deleted_user: ユーザー削除されました
+  deleted_user: 削除されたユーザー
   deleted_vote: 削除された投票
   deleting: 削除しています...
   deleting_verb: 削除しています
@@ -1588,15 +1593,15 @@ ja:
   desc: 降順
   descending: 降順
   describe_purpose: このプロジェクトの目的を説明してください
-  describe_your_interest_in_nature: 自然への関心を説明してください
+  describe_your_interest_in_nature: 自然のどんなことに関心があるか教えてください
   description: 説明
-  description_from: 説明提供先：
+  description_from: 説明の出典：
   description_sections: 説明セクション
   description_slash_tags: 説明／タグ
   description_tags_more: "説明／タグ／その他情報"
   desription: 説明
   destination: エクスポート先
-  destroy: 破棄
+  destroy: 削除
   details: 詳細
   deviation: 逸脱
   devise:
@@ -1616,9 +1621,9 @@ ja:
       unconfirmed: |
         当サイトからのメールのリンクをクリックしてアカウントを認証してください。
       user:
-        suspended: あなたのアカウントは使用停止されました。
+        suspended: アカウントの利用が停止されました。
       #Error message seen when using attempting to reset a password using an invalid reset token
-      reset_password_token_invalid: リセットされたパスワード トークンが無効です。最近送信されたパスワードリセットメールのリンクを使用してください。 <a href="%{url}">新しいものをリクエストします</a>.
+      reset_password_token_invalid: パスワード再設定用のトークンが無効です。最後に送信されたパスワード再設定メールのリンクを使うか、<a href="%{url}">新しい再設定メールをリクエスト</a>してください。
     sessions:
       signed_in: '正常にログインしました。'
       signed_out: '正常にログアウトしました。'
@@ -1679,25 +1684,25 @@ ja:
     アカウントのロックを解除するには、下のリンクをクリックしてください
   devise_unlock_instructions_unlock: アカウントのロックを解除
   #e.g. "With iNaturalist, you can discover nature nearby"
-  discover: 発見
+  discover: 発見する
   discover_nature_around_you: 周囲の自然を発見しましょう
   discoveries: 発見
   did_you_mean: 'もしかして:'
-  did_you_photos_flickr?: Flickrに写真をアップしていませんか？
+  did_you_photos_flickr?: Flickrに写真をアップロードしましたか？
   disable: 無効
   disable_comments: コメントの無効化
   disable_comments_desc: 新しいコメントを追加できないようにする
   disagree_: 同意しない
   #Checkbox controlling whether to show observations that have disagreeing
   #identifications or not
-  disagreements: 不一致
+  disagreements: 不同意
   #Title / tooltip for the disagreements checkbox
-  disagreements_show_observations_that: 識別が一致しない観測値を表示する
+  disagreements_show_observations_that: 不同意の同定がある観察記録を表示する
   #Label for a button to disconnect your iNat account from another account,
   #e.g. disconnecting your Flickr account
   disconnect: 接続解除
   disconnect_caps: 接続が解除されました
-  disconnect_provider: "%{provider}とリンク解除"
+  disconnect_provider: "%{provider}との連携を解除"
   #Label for a button that dismisses an alert or popup
   dismiss: 表示しない
   display: 表示
@@ -1769,14 +1774,14 @@ ja:
   edit_moderator_note: モデレーターノートを編集する
   edit_a_batch_of_observations: 観察記録の一括編集
   edit_account_settings_and_profile: "アカウント設定・プロフィール編集"
-  edit_assessment: 評定を編集
+  edit_assessment: 評価を編集
   edit_atlas: 地図を編集
   edit_atlas_for_taxon_html: '%{taxon} の地図を編集'
   edit_body: 本文を編集
   edit_comment: コメントを編集
   edit_complete_set_for_taxon_in_place_html: "地域別全種リスト（%{place}の%{taxon}）を編集"
   edit_conservation_status: 保全状況を編集
-  edit_custom_project_fields: プロジェクト専用フィールドを編集
+  edit_custom_project_fields: プロジェクトのカスタマイズ設定を編集
   edit_field: フィールドを編集
   edit_license: ライセンスを編集
   edit_multiple_dates: 複数の日付を編集
@@ -1786,7 +1791,7 @@ ja:
   edit_notes: メモを編集
   edit_observations: 観察記録を編集
   edit_photos: 写真を編集
-  edit_photos_for_observation_id: "%{obs_id}観測記録の写真を編集"
+  edit_photos_for_observation_id: "観察記録%{obs_id}の写真を編集"
   edit_place: 場所を編集
   edit_project: プロジェクトを編集
   edit_remove: 編集／削除
@@ -1796,11 +1801,11 @@ ja:
   edit_taxon: 分類群を編集
   edit_taxon_framework: 分類群フレームワークを編集
   edit_taxon_link: 分類群リンクを編集
-  edit_taxon_range: 分類群の分布・生息区域を編集
+  edit_taxon_range: 分類群の分布域を編集
   edit_the_observation: 観察記録を編集
   edit_this_taxon_after_you_create_it_to_add_conservation_statuses: |
     保全状況はこの分類群を作成した後に編集することで追加できます。
-  edit_your_account_and_profile_html: "個人設定とプロフィールを編集"
+  edit_your_account_and_profile_html: "アカウント設定とプロフィールを編集"
   edit_your_default_settings: "既定の設定を編集"
   edit_your_global_project_settings: プロジェクトのグローバル設定を変更
   edit_your_identification: 同定を編集
@@ -1810,7 +1815,7 @@ ja:
     編集者:%{name} 、いくつかの権利を保有(%{license})
   editing: 編集中
   #Title for a page to edit an announcement
-  editing_announcement_x: アナウンスの編集 %{id}
+  editing_announcement_x: お知らせ %{id} の編集
   editing_custom_project_fields_for: プロジェクト専用フィールド編集中：
   editing_observation_field: カスタム項目の編集
   editing_observation_id: "%{obs_id}の観測記録を編集中"
@@ -1828,10 +1833,10 @@ ja:
   editors: 編集者
   #Label for a menu item linking to a help page aimed at educators that want to learn how to use iNaturalist
   educators_guide: 教育活動での使い方
-  either_that_user_doesnt_exist_or: "そのユーザーは存在しないか、もしくは、もうすでにフォローしている可能性があります。"
+  either_that_user_doesnt_exist_or: "そのユーザーは存在しないか、すでにフォロー済みです。"
   eligible_for_research_grade: 研究用候補
   email: メールアドレス
-  email_address_for_comments_and_other_feedback: コメントやフィードバックの送信先のEメールアドレス
+  email_address_for_comments_and_other_feedback: コメントやその他のフィードバックを受け取るメールアドレス
   #Introductory form of address in an email. %{user} could be a username or a
   #name, and the gender is unknown. @vow_or_con should work.
   email_dear_user: '%{user} さんへ'
@@ -1842,27 +1847,27 @@ ja:
   email_notifications: メール通知
   embed: '埋め込む'
   embed_place_widget: 場所ウィジェットを埋め込む
-  embed_this_assessment: 評定を埋め込む
-  embed_widget_project: プロジェクトのウィジェットをホームページに掲載しましょう
+  embed_this_assessment: この評価を埋め込む
+  embed_widget_project: このプロジェクトのウィジェットを自分のウェブサイトに埋め込む
   enable_offline_access: オフラインアクセスを有効にする
   enable_offline_access_for_mobile: モバイル用にオフラインアクセスを有効にする
   encompassing_places: 観察記録の属する場所
   end: 終了
   end_date_time: 終了日時
-  endangered: 絶滅危惧IB類
-  endemic: 固有種
-  endemic_to_x: "%{x}の固有種"
+  endangered: 危機
+  endemic: 固有
+  endemic_to_x: "%{x}に固有"
   #Abbreviation for the Encyclopedia of Life (https://eol.org/)
   eol: EOL
   eol_collection_url: "EOLコレクションURL"
-  error_updating_photo: "写真更新にエラーが発生しました：%{photo_errors}"
+  error_updating_photo: "写真の更新エラー：%{photo_errors}"
   #The text response for when a sound file's data (i.e. creative commons licensing information) failed to update in our database.
-  error_updating_sound: "サウンドの更新エラー: %{sound_errors}"
+  error_updating_sound: "音声の更新エラー：%{sound_errors}"
   establishment:
-    endemic: 固有種
-    establishment: 定着
+    endemic: 固有
+    establishment: 分布の由来
     introduced: 外来種
-    invasive: 外来種
+    invasive: 侵略的外来種
     managed: 管理種
     native: 在来種
     naturalised: 帰化種
@@ -1885,9 +1890,9 @@ ja:
   everyone_journal_posts: みんなのユーザーブログ
   everywhere: すべての場所
   exact: 完全一致
-  exact_date: 正確な日付
+  exact_date: 日付を指定
   #Taxonomic rank, e.g. "genus," "subfamily", "kingdom", etc.
-  exact_rank: 階級指定
+  exact_rank: 指定の分類階級のみ
   except: を除いて
   #Label for a button that filters an observation search so it does not
   #include observations of a specific taxon
@@ -1907,8 +1912,8 @@ ja:
   expected_nearby: 近隣で期待される種
   explore: 探索
   export: エクスポート
-  export_observations: 観測記録をエクスポート
-  export_with_private_coordinates: 非公開位置情報付きのエきクスポート
+  export_observations: 観察記録をエクスポート
+  export_with_private_coordinates: 非公開座標を含めてエクスポート
   #Notice about when a batch of observations was exported, e.g. Exported at
   #2025-03-06T19:18:56Z
   exported_at_datetime: '%{datetime}にエクスポート'
@@ -1921,14 +1926,14 @@ ja:
   external_taxon_including_children: 外部データベースの分類群（下位分類群を含む）
   extinct: 絶滅
   extinct_in_the_wild: 野生絶滅
-  provisional_taxon: 暫定的
-  extra_properties: その他のプロパティー
-  evidence_accurately_depicts_organism_or_scene: 生物やシーンを正確に描写する証拠
+  provisional_taxon: 暫定
+  extra_properties: 追加設定
+  evidence_accurately_depicts_organism_or_scene: 証拠が生物や観察時の状況を正確に示している
   evidence_of_organism: 生物の証拠
   evidence_related_to_single_subject: 全く無関連な画像が混じっていないこと（例：ドバトの観察記録内に理由もなくルリビタキの画像が混じっている）※複数画像が含まれる観察記録でのみ有効
   facebook: Facebook
   failed_to_find_your_location: 現在地を特定できませんでした。
-  failed_to_repair_photo: "写真の修復作業は失敗しました: %{errors}"
+  failed_to_repair_photo: "写真を修復できませんでした：%{errors}"
   failed_to_save_record: "記録の保存に失敗しました。しばらくしてからもう一度お試しください。"
   failed_to_save_record_with_errors: "記録の保存に失敗しました: %{errors}"
   failed_to_unlink_your_account: アカウントとの連携を解除できませんでした
@@ -1942,10 +1947,10 @@ ja:
   favorite_projects_desc: |
     ヘッダーにリンクとして表示されるプロジェクトを最大 7 つ選択します。最新情報
     ページを更新すると表示されます。
-  favorite_taxa: お気に入り分類群
+  favorite_taxa: お気に入りの分類群
   favorites: "お気に入り"
   #Heading of the admin feature flags page and the admin nav link to it
-  feature_flags: 特徴フラグ
+  feature_flags: 機能フラグ
   #Button on the admin feature flags page that empties the app installation ID field and its preview column
   feature_flags_clear: クリア
   #Kind label on the admin feature flags page for a flag that gates enrollment in an A/B experiment
@@ -1957,7 +1962,7 @@ ja:
   #Button on the admin feature flags page that shows flag values for the entered app installation ID
   feature_flags_preview: プレビュー
   #Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
-  feature_in_the_app: アプリの機能
+  feature_in_the_app: アプリで注目記事として掲載する
   #Checkbox label on the site blog post form; checked posts are featured on the website blog
   feature_on_the_website: ブログの注目記事にする
   feature_this_project_: "このプロジェクトを紹介"
@@ -1984,7 +1989,7 @@ ja:
   file_url: ファイルURL
   file_should_be_in_the_following_format: "ファイルは次のフォーマットでなければなりません: taxon name, description"
   fill_out_project_observation_fields: プロジェクトのカスタム項目に入力してください
-  fill_out_your_profile: あなたのプロフィールを完成しましょう
+  fill_out_your_profile: プロフィールを記入する
   #The name of a computer file
   filename: ファイル名
   filter: 絞り込む
@@ -1993,7 +1998,7 @@ ja:
   filter_by_species: 種で絞り込む
   filter_by_taxon: 分類群で検索
   filter_by_place_taxon_and_color: 場所や分類群等で検索
-  filter_list_by_this_taxon: この分類群でリストをフィルター
+  filter_list_by_this_taxon: この分類群でリストを絞り込む
   filtering: フィルター中
   filters: フィルター
   find: 検索
@@ -2003,22 +2008,22 @@ ja:
   find_guides: ガイドを探す
   find_posts_for: "%{journal_name} の投稿を検索"
   find_new_place_to_explore: 新しい場所を探してみよう！
-  find_observations: 観測記録を探す
+  find_observations: 観察記録を探す
   find_photos: 写真を探す
   find_places: 場所を探す
   find_some_people_to_follow: "フォローするユーザーを探す"
   find_species: 種を探す
-  find_suitable_observations: 適切な観察記録を検索
-  find_unsuitable_observations: 不適切な観察記録を検索
+  find_suitable_observations: プロジェクトの条件に合う観察記録を検索
+  find_unsuitable_observations: プロジェクトの条件に合わない観察記録を検索
   find_your_current_location: 現在地を取得
   finished: 完了
   finished_with_page: ページを見終わりました
   first_confirmed_inat_observation: "%{site_name}で初めて確認された観察記録"
-  first_connect_your_provider_account_to_your_site: "まず、%{provider}のアカウントを%{site_name}と接続しましょう。"
+  first_connect_your_provider_account_to_your_site: "まず、%{provider}のアカウントを%{site_name}と連携してください："
   first_inat_observation: "初めての%{site_name}観察記録"
   first_observer: 初観測者
   #Verb form, as in "Flag this item"
-  flag: フラグ
+  flag: フラグを付ける
   flag_as_inappropriate: 不適切なフラグ
   flag_an_item: 項目をフラグ
   flag_as_spammer: 荒らしのフラグを付ける
@@ -2032,7 +2037,7 @@ ja:
     チェックリストのフラグ: %{title}
   flag_for_comment_id_html: <a href="%{url}">コメント%{id}</a>のフラグ
   flag_for_comment_id_deleted: コメント %{id} のフラグ (削除済み)
-  flag_for_curation: 要キュレーター管理のフラグを付ける
+  flag_for_curation: キュレーション依頼のフラグを付ける
   flag_for_guide_title_html: |
     ガイド %{title}のフラグ
   flag_for_identification_id_html: <a href="%{url}">同定%{id}</a>のフラグ
@@ -2064,31 +2069,31 @@ ja:
   flag_saved: フラグが保存されました
   flag_saved_thanks_html: フラグを保存しました。ありがとう! <a href="%{url}" class="readmore">フラグを見る</a>
   flag_this_observation: この観察記録にフラグ
-  flag_this_photo: この写真にフラグ付け
+  flag_this_photo: この写真にフラグを付ける
   flag_this_place: この場所にフラグを立てる
   flag_this_sound: このサウンドにフラグを付ける
   flagged_: フラグ付き
-  flagged_for_curation: 要キュレーター管理としてフラグ付け済み
+  flagged_for_curation: キュレーション依頼のフラグ付き
   flagged_taxon: フラグ付き分類群
   flagged_thing_explanation: "次の理由により、この%{thing}にフラグが付けられました："
   flagging_desc: |
     フラグを付けることで、ボランティアのサイト管理者に知らせることができます。
     同定、データ品質評価、またはコンテンツ作成者との会話によって対処できる問題にはフラグを付けないでください。
-  flagger: フラグ付けたユーザー：
+  flagger: フラグを付けたユーザー
   flags: フラグ
   flags_with_count: フラグ (%{count})
   flags_explanation: "%{site_name} ユーザーはキュレーター管理者やスタッフに注意が必要であることをフラグを通して伝えることができます。"
   flags_for_x_html: '%{x} へのフラグ'
   flags_on_users_content: "%{user}さんのコンテンツに付けられたフラグ"
   flickr_account_information: あなたのFlickrアカウント情報
-  flickr_has_no_creative_commons: Flickrにはこの場所からのクリエイティブ・コモンズライセンス写真がありません
+  flickr_has_no_creative_commons: Flickrにはこの場所で撮影されたクリエイティブ・コモンズのライセンス付き写真がありません。
   flickr_identity: Flickrアイデンティティー
   flickr_needs_to_confirm: "Flickrは、アカウントを %{site_name} に接続したいかどうかを確認する必要があります。"
-  flickr_photo: Flickr写真
-  flickr_photos: Flickr写真
-  flickr_style: Flickr式
-  flickr_tagger: Flickrタグ付け機能
-  flickr_tags: Flickrタグ
+  flickr_photo: Flickrの写真
+  flickr_photos: Flickrの写真
+  flickr_style: Flickr形式
+  flickr_tagger: Flickrのタグ付け機能
+  flickr_tags: Flickrのタグ
   fluid_layout: 可変レイアウト
   #Adjective, as in a fluid layout of images
   fluid: 可変
@@ -2102,7 +2107,7 @@ ja:
   following: フォロー中
   following_x_people:
     other: '%{count}人をフォロー中'
-  for_a_taxon: 分類群用
+  for_a_taxon: 分類群別
   formatting: フォーマット
   forgot_your_password: パスワードを忘れた場合
   forum: フォーラム
@@ -2118,8 +2123,8 @@ ja:
     フォーラムはヘルプやサポートを含め、iNatそのものについて議論する場です。
     機能のリクエスト、バグ報告、アナウンスなど。
   frequency: 出現頻度
-  from_a_place: 場所から
-  from_eol_collection: EOLコレクションより
+  from_a_place: 場所別
+  from_eol_collection: EOLコレクションから
   from_flickr_etc: Flickrなどから
   from_list: リストから
   from_photos: 写真から
@@ -2129,7 +2134,7 @@ ja:
   fungi:
     other: 菌類
   gbif: GBIF
-  gbif_occurrences: GBIF発生データ
+  gbif_occurrences: GBIFの出現記録
   generate_taxonomic_tags_for_flickr: あなたのFlickr写真のための分類群タグを作成
   generate_widget: ウィジェットを作成
   generate_your_stats: 統計を生成
@@ -2152,23 +2157,23 @@ ja:
   get_started: 始めよう
   #Label for a menu item linking to a help page about how to get started using iNaturalist
   getting_started: はじめに
-  getting_started_guide: 初めてのユーザーガイド
+  getting_started_guide: 入門ガイド
   #Prompt to donate money on a montly basis
   give_monthly_caps: 毎月の寄付
   #Prompt to donate money once
   give_now_caps: 今すぐ寄付
-  global_names: グローバル名
-  globally: 世界中
+  global_names: 全体での名称の優先順位
+  globally: 世界全体
   go: 実行
   go_back: 戻る
-  going_to_your_observations: あなたの観察記録へ移行中
-  good_choice_for_sharing: 科学者にデータ共有できるのでオススメ
+  going_to_your_observations: 自分の観察記録へ移動中…
+  good_choice_for_sharing: 科学者との共有に適しています
   google: Google
   google_maps_not_loaded_error: |
     Googleマップが初期化されませんでした。ブラウザの拡張機能またはファイアーウォールによってGoogleマップへのアクセスがブロックされているか、インターネットサービスプロバイダなど他の何かがアクセスをブロックしている可能性があります。
   got_it!: 了解
-  got_your_data_somewhere_else?: 別のところでデータを保存していますか？お手伝いできます。
-  graft: 融合
+  got_your_data_somewhere_else?: ほかの場所にデータを保存していますか？ お手伝いできます。
+  graft: 分類体系に組み込む
   graft_taxon: '%{taxon}を結びつける'
   grafting_attemps_to_insert_this_taxon: この操作では既存の親分類群を探すか、既存の上位分類群に接続するために必要な中間の分類群をすべて作成し、この分類群を分類体系に組み込もうとします。
   grid: グリッド
@@ -2182,7 +2187,7 @@ ja:
   guides: ガイド
   guide_compiled_by: ガイド作成者
   guide_deleted: ガイドは削除されました
-  guide_will_be_deleted: 後ほどガイドは削除されます。大きなガイドの場合、多少時間かかることがあります。
+  guide_will_be_deleted: ガイドは削除されます。規模の大きいガイドは削除に時間がかかる場合があります。
   guide_taxon: ガイドの分類群
   guide_was_successfully_created: ガイドは無事作成されました
   guide_was_successfully_published: ガイドは無事公開されました
@@ -2197,7 +2202,7 @@ ja:
   has_photos_or_sounds: 写真または音声あり
   has_sound: 音声あり
   has_sounds: 音声あり
-  hasnt_contributed_any_observations: はまだこのプロジェクトに観察記録を提供していません
+  hasnt_contributed_any_observations: の観察記録はこのプロジェクトに1件もありません。
   header_your_observations: 自分の観察記録
   header_your_calendar: 自分のカレンダー
   header_your_favorites: お気に入り
@@ -2206,7 +2211,7 @@ ja:
   header_your_identifications: あなたの同定
   header_your_projects: あなたのプロジェクト
   header_your_profile: あなたのプロフィール
-  heads_up: お知らせ
+  heads_up: 注意
   heads_up_automatable_draft_split_notice_html: |
     <strong>警告：</strong>この変更をコミットすると、同定はアトラスに基づいて出力分類群に再割り当てされます。出力の一部または全部にアトラスがない場合、あるいはあるレコードでアトラスが重複している場合、同定は最も近い共通祖先分類群（%{taxon}）の同定に置き換えられます。
   heads_up_non_automatable_draft_split_notice_html: |
@@ -2226,10 +2231,10 @@ ja:
   help: ヘルプ
   help_confirm_observations!: 観測を記録しましょう！
   help_translate!: 翻訳を手伝ってください!
-  here_are_3_examples: 質の高いデータの例として次の３つをご覧ください
+  here_are_3_examples: 正しい形式のデータの例を3つご紹介します
   here_are_our_top_suggestions: これらが上位の提案です
   here_are_our_top_species_suggestions: 最も優れた種の提案は次のとおりです
-  hex_color_eg: 16進色、例：65644F
+  hex_color_eg: 16進数のカラーコード（例：65644F）
   hi_user: "こんにちは、%{user}さん"
   #Verb, usually a button to hide an interface element
   hide: 非表示
@@ -2245,10 +2250,10 @@ ja:
   #Label for a button to hide the running total of an accumulation chart
   hide_running_total: 現在の総計を非表示
   hide_uncountable_species: 数えられない種を非表示
-  high: 高
+  high: 最大
   #Highest taxonomic rank to filter by, where the "highest" possible rank is
   #kingdom
-  highest_rank: 最高位階級
+  highest_rank: 最上位の階級
   highlights_and_stats_from_year_on_site: "%{year} の%{site} のハイライトと統計"
   history: 履歴
   home: ホーム
@@ -2329,7 +2334,7 @@ ja:
   identotron: らくらく同定
   identotron_for: らくらく同定
   identotron_help: らくらく同定ヘルプ
-  ids: "ID"
+  ids: "同定"
   ids_made_for_others__title: 他のユーザーの観察に追加した同定数
   if_for_some_reason_a_user_doesnt_agree: |
     何らかの理由でコミュニティ分類群に同意しない場合はそれを拒否することができます。これは、あなたの同定が他の観察記録へのリンクや生物リストの更新などに使用される同定であることを意味します。また、あなたの観察記録は、コミュニティがあなたに同意した場合にのみ、研究用として使用可能になります。
@@ -2353,21 +2358,21 @@ ja:
   #NatureServe G2 "Imperiled" conservation status for taxa: https://www.natureserve.org/conservation-tools/conservation-status-assessment
   imperiled: 危機に瀕している
   import: インポート
-  import_all_photos_as_observations: すべての写真を観測記録としてインポート
-  import_as_an_observation: 観測記録としてインポート
-  import_as_another_observation: 新しい観測記録としてインポートしますか？
+  import_all_photos_as_observations: すべての写真を観察記録としてインポート
+  import_as_an_observation: 観察記録としてインポート
+  import_as_another_observation: 別の観察記録としてインポートしますか？
   import_date_time_location_taxonomic: "この写真から日付、時間、場所、説明、分類群情報を読み込む。"
   import_from_csv: CSVからインポート
   import_from_other_photo_sites: 他の写真ウェブサイトからインポート
-  import_observations: 観測記録をインポート
-  import_observations_from_a_photo: 写真共有サイト及びパソコンの写真ファイルから観察記録をインポート
+  import_observations: 観察記録をインポート
+  import_observations_from_a_photo: 写真提供サービスやお使いのコンピューター上のファイルから、観察記録をインポートします。
   import_photos: 写真をインポート
   import_ranges: 範囲の読み込み
   import_sections: セクションのインポート
   import_tags_from_csv: CSVからタグをインポート
   importing: "インポート中..."
-  improving: 改善
-  in_n: "%{n}に"
+  improving: 改善同定
+  in_n: "%{n}後"
   in_place_x: '%{place} で'
   #As in a reason to flag something
   inappropriate: 不適切
@@ -2380,7 +2385,7 @@ ja:
   #Chart series and legend label on the stats page
   inat_next_ios: iOS
   inaturalist_network: iNaturalistネットワーク
-  inaturalist_network_affiliation: iNaturalistネットワーク所属
+  inaturalist_network_affiliation: iNaturalistネットワークの所属先
   #Label for messages you've received
   inbox: 受信箱
   #Label for a button that filters an observation search so it only includes
@@ -2399,14 +2404,14 @@ ja:
   include_users: ユーザーを含む
   including: 次を含む：
   increase_brightness: 輝度を上げる
-  in_progress: 処理中
+  in_progress: 開催中
   in_the_past: ここ
   in_the_past_week: 最近1週間以内
   inactive: 廃止
   #Status of a complete set that is not available for general use on iNat, e.g.
   #a draft
   inactive_complete_set_status: 無効
-  inactive_taxon: 無効な分類群
+  inactive_taxon: 使用停止中の分類群
   #Status of a taxon that is not available for general use on iNat, e.g. an
   #output taxon in a split that hasn't been committed
   inactive_taxon_status: 無効
@@ -2418,7 +2423,7 @@ ja:
   inaturalist_activity_notifications: "%{site_name} 件のアクティビティ通知"
   #Software developed by iNaturalist, like Seek or the iNaturalist iPhone app
   inaturalist_applications: "iNaturalist アプリケーション"
-  inaturalist_places: "%{site_name} 場所"
+  inaturalist_places: "%{site_name}の場所"
   info: 情報
   #Title for a preference to control whether you receive notifications about
   #infraspecies IDs, i.e. identifications of taxa below the species level,
@@ -2429,7 +2434,7 @@ ja:
   #like subspecies
   infraspecies_ids_description: |
     これをオフにすると，「あなたの同定に種レベルで同意しているものの亜種以下のみで異なる同定」が追加された場合，通知されません．（あなたの同定に対して不同意であるか，追加の説明がある場合には，変わらず通知されます）
-  input_taxon: 分類群を入力
+  input_taxon: 変更元の分類群
   insects: 昆虫類
   insect_life_stage: 昆虫の成長段階
   instagram: Instagram
@@ -2447,13 +2452,13 @@ ja:
   invalid_time: 無効な時間
   invitation: 招待
   invite: 招待する
-  invite_people: ユーザーを紹介する
-  invite_people_to_project: "%{project}にメンバーを招待"
+  invite_people: ユーザーを招待する
+  invite_people_to_project: "%{project}にユーザーを招待"
   #Type of project where people can only join after they have been invited
-  inviteonly: 招待のみ
+  inviteonly: 招待制
   invited_x: "%{x}を招待しました"
   iphone: iPhone
-  is_not_following_anyone: 誰もフォローしていません
+  is_not_following_anyone: は誰もフォローしていません。
   is_the_evidence_provided_enough_to_confirm_this_is_taxon: この観察記録には%{taxon} であると同定するのに十分な情報がありますか？
   is_this_offensive_html: 'この内容は<a href="/help#inappropriate">不適切</a>、迷惑、不愉快ですか？'
   is_this_place_a_duplicate: この場所は重複していますか？
@@ -2476,7 +2481,7 @@ ja:
   join_the_largest_group_of_naturalists_in_the_world: 世界最大のナチュラリストグループに参加してみませんか？
   join_this_project: このプロジェクトに参加
   'joined!': 参加しました！
-  joined_projects: 参加したプロジェクト
+  joined_projects: 参加しているプロジェクト
   joined_with_date: "登録日: %{date}"
   journal: ユーザーブログ
   journal_archives_for: ユーザーブログのアーカイブ：
@@ -2485,11 +2490,11 @@ ja:
   journal_post_deleted: ユーザーブログが削除されました
   journal_posts: ユーザーブログ
   jpg_png_or_gif: "JPG、PNG、またはGIF"
-  jump_to_letter: 次の文字に移動
+  jump_to_letter: 文字を指定して移動
   just_a_reminder: このプロジェクトの観察情報の非表示座標を表示する権限がプロジェクト管理者に与えられている可能性があるため、念のためにお知らせします。
   just_added!: 新しく追加！
   keep_editing: 編集を続行
-  keyboard_shortcuts: キーボード ショートカット
+  keyboard_shortcuts: キーボードショートカット
   kml: KML
   kml_file_size_error: "1MBより少ないKMLでなければなりません"
   label_colon: "%{label}"
@@ -2527,9 +2532,9 @@ ja:
   #As in map layers, i.e. layers of data that might be overlayed on a map
   layers: レイヤー
   layout: レイアウト
-  leaderboard: リーダーボード
-  leaderboard_for_x: "%{x}の達人"
-  leaderboards: リーダーボード
+  leaderboard: ランキング
+  leaderboard_for_x: "%{x}のランキング"
+  leaderboards: ランキング
   leaderboard_most:
     species_in_month_year: '%{month_year}において最も多数の種を観察'
     species_in_year: '%{year}において最も多数の種を観察'
@@ -2537,19 +2542,19 @@ ja:
     observations_in_year: '%{year}において最も多数の観察記録を投稿'
     identifications_in_month_year: '%{month_year}において最も多数の同定を追加'
     identifications_in_year: '%{year}において最も多数の同定を追加'
-  leading: 未支持の詳細な同定
+  leading: 先行同定
   #e.g. "With iNaturalist, you can learn from a global community of naturalists"
   learn: 学習
   learn_about_the_species_live_in: 次の場所で生息する生き物について学ぶ：
   learn_more: もっと詳しく
   learn_more_raquo: "もっと詳しく &raquo;"
   learn_what_these_licenses_mean: 各種ライセンスについて
-  least_concern: 低危険種/<br />軽度懸念
+  least_concern: 低懸念
   leave: 退会する
   leave_a_comment: コメントする
   leave_this_project: このプロジェクトを退会
   #Terminal nodes in a taxonomic tree
-  leaves: 末端ノード
+  leaves: 末端分類群
   legacy_authentication_notice_html: |
     このWebサイトの古いバージョンのパスワードを使用しているようです。
     新しいバージョンのパスワードを忘れずに<a href="%{url}">変更してください</a>。
@@ -2579,8 +2584,8 @@ ja:
     chinese_simplified: 中国語 (簡体字)
     chinese_traditional: 中国語 (繁体字)
     chuvash: チュヴァシュ語
-    creole_french: クレオール語（フランス語）
-    creole_portuguese: クレオール語（ポルトガル語）
+    creole_french: フランス語系クレオール語
+    creole_portuguese: ポルトガル語系クレオール語
     croatian: クロアチア語
     czech: チェコ語
     danish: デンマーク語
@@ -2676,14 +2681,14 @@ ja:
     xhosa: コサ語
     zapoteco: サポテカ語
     zulu: ズールー語
-  less: より少なく
+  less: 表示を減らす
   #Button show less text
   less__context_text: 少なく表示
-  licensed_site_photos: "ライセンス付の%{site_name}写真"
+  licensed_site_photos: "ライセンス付きの%{site_name}の写真"
   license: ライセンス
   licensing: ライセンス
   licensing_your_content_gives_others_legal: "あなたのコンテンツにライセンスを付与することで、ライセンス条件を守れば、他者がそれを使用する法的権利が与えられます。%{site_name} は、クリエイティブ・コモンズ・ライセンスを取得したコンテンツを、以下のようなデータ・パートナーと共有するために使用します。 "
-  life: 生命
+  life: 生物
   life_list: "%{user}さんのライフリスト"
   linear_scale_label: 線形
   link: リンク
@@ -2692,7 +2697,7 @@ ja:
   #a noun.
   link_to_authorization_code: 認証コードへのリンク
   link_your_flickr_account: Flickrアカウントと連携させる
-  linked_flickr: "現在あなたの%{site_name}アカウントはFacebookアカウントと連携されています"
+  linked_flickr: "現在、あなたの%{site_name}アカウントはFlickrアカウントと連携されています。"
   linked_flickr_automatically: "また、Flickrから%{site_name} にログインすると、%{site_name} とFlickrのアカウントが自動的に再リンクされます。Flickrを使っている人は、Flickrの写真をインポートできるようにしたいと思うでしょう。"
   linked_flickr_description: "%{site_name} のアカウントをFlickrアカウントとリンクさせておくことで、複数の写真をオブザベーションに追加することができます。 もちろん、%{site_name} のアカウントとFlickrアカウントを分離したい場合は、写真を追加できなくなるだけです。新しいFlickrアカウントを作成し、%{site_name} とリンクさせたい場合など、この方法が最善である場合もあります。"
   linked_flickr_password_html: "<strong>Flickrのパスワードをお尋ねすることはありません</strong>（ただし、Flickrがお尋ねすることはありますので、ボタンがあなたに送信するURLを確認し、Flickr.comであることをご確認ください）。"
@@ -2700,25 +2705,25 @@ ja:
   linked_text: リンクのテキスト
   linkedin: LinkedIn
   list: リスト
-  list_deleted: リスト削除されました
-  list_saved: リスト保存されました
-  list_tooltip: リストを表示
+  list_deleted: リストが削除されました。
+  list_saved: リストが保存されました。
+  list_tooltip: 一覧表示
   list_updated: リストを更新しました
   list_views:
     plain: 一覧表示
     taxonomic: 分類
-    photo: 写真
+    photo: 写真表示
   list_was_successfully_created: リストは無事作成されました
   #Template for a comma-separated list of items. We'll use this to generate
   #lists of this form for an arbitrary number of items, not just three.
   list_with_n_items: "%{one}、 %{two}、 および %{three}"
   list_with_two_items: "%{one} と %{two}"
   listed_taxa: 分類群一覧
-  listed_taxon: リストの分類群
+  listed_taxon: リスト掲載分類群
   #Adjective describing addition of a taxon to a list
-  listed_taxon_alteration_action_listed: 上場
+  listed_taxon_alteration_action_listed: 掲載
   #Adjective describing removal of a taxon from a list
-  listed_taxon_alteration_action_unlisted: 未公開
+  listed_taxon_alteration_action_unlisted: 掲載解除
   listed_taxon_updated: リスト掲載分類群が更新されました
   listing_lists: リスト一覧
   listing_project_assets: プロジェクトアセット一覧
@@ -2730,21 +2735,21 @@ ja:
       login: '%{login}のリスト'
   load: 読み込む
   loading: "読み込み中..."
-  loading_flickr_photos: "Flickr写真を読み込み中..."
+  loading_flickr_photos: "Flickrの写真を読み込み中..."
   loading_images: 画像を読み込み中...
-  loading_metadata: メタデータを読込中...
+  loading_metadata: メタデータを読み込み中...
   loading_preview_and_code: プレビュー及びコードを読み込み中...
   loading_suggestions: 提案を読み込み中…
   loading_tags: "タグを読み込み中..."
   loading_taxa_from_your: "観察記録から分類群を読み込み中..."
-  loading_wikipedia_description: "ウィキペディアより情報を読み込み中..."
+  loading_wikipedia_description: "Wikipediaの説明文を読み込み中..."
   locales_: 地域
   locales:
     ar: アラビア語
     be: ベラルーシ語
     bg: ブルガリア語
     br: ブルトン語
-    ca: カタルーニャ語
+    ca: カタロニア語
     cs: チェコ語
     da: デンマーク語
     de: ドイツ語
@@ -2798,9 +2803,9 @@ ja:
     th: タイ語
     tr: トルコ語
     uk: ウクライナ語
-    zh-CN: 中国語 (簡体字)
-    zh-TW: 中国語 (繁体字)
-  locality_notes: 地域メモ
+    zh-CN: 中国語（簡体字）
+    zh-TW: 中国語（繁体字）
+  locality_notes: 地点に関するメモ
   localized_species_accounts: 地域の種の説明
   location: 場所
   location_is_accurate: 正確な位置
@@ -2821,17 +2826,17 @@ ja:
   log_out_of_application: "%{site_name} からログアウトしますか？"
   log_scale_label: ログ
   #Adjectival phrase describing state of being logged in
-  logged_in: ログイン
+  logged_in: ログイン済み
   #Adjectival phrase describing state of being logged out
-  logged_out: ログアウトしました
+  logged_out: 未ログイン
   #Status message shown while logging in
   logging_in: ログインしています...
   logo:
     logo: ロゴ
-    white_bg_gif: 白背景色GIF
-    transparent_png: 透明PNG
-    white_text_transparent_png: 白い文字の透明PNG
-    none: なし
+    white_bg_gif: 白背景のGIF
+    transparent_png: 背景が透明なPNG
+    white_text_transparent_png: 白文字・透明背景のPNG
+    none: ロゴなし
   long: '経度:'
   longitude: 経度
   longitude_in_decimal: '経度（10進表記）（例：-122.123）'
@@ -2841,53 +2846,53 @@ ja:
   looks_like_neither_have!: どちらにも分類群がないようです
   looks_like_no_species_in_guide: ガイドにはまだ種が入っていないようです
   lookup: 調べる
-  low: 低
+  low: 最小
   #Lowest taxonomic rank to filter by, where the "lowest" possible rank is
   #subspecies or variety
-  lowest_rank: 最下位階級
+  lowest_rank: 最下位の階級
   #Name of a website showing geologic maps around the world: https://macrostrat.org
   Macrostrat: Macrostrat.org
-  make_admin: 管理者権限を付与
+  make_admin: 管理者にする
   #Header for main content section of the project detail page when editing custom project data.
   main_content: メインコンテンツ
   #Stub text for the main content section when editing custom project data
   main_content_description: 主なコンテンツはこちら
-  make_a_new_place: 新規場所を作成
+  make_a_new_place: 新しい場所を作成
   make_a_taxon_swap_instead?: 代わりに分類群の入れ替えをしますか？
-  make_curator: キューレータ管理者の権限を付与
-  make_manager: 管理権を与える
+  make_curator: キュレーターにする
+  make_manager: マネージャーにする
   #Label for checkbox used to allow admin users to mark content as private when hiding. Private
   #content is hidden from normal users, but also from curators, allowing only admins to view it
   make_private: プライベートにする
   make_sure_the_default_photo_looks_good: デフォルトにする写真は大きなサイズで表示してもきれいであることを確認してください
-  make_this_your_default_license: "デフォルの%{type}トライセンスにする"
-  make_this_the_primary_listing: "主要記載にする"
+  make_this_your_default_license: "これを%{type}の既定のライセンスにする"
+  make_this_the_primary_listing: "主となる掲載項目に設定"
   make_your_app_confidential: アプリの認証に使用する秘密情報（クライアントシークレット）を安全に保管できる場合は、「機密クライアント」に設定してください。逆コンパイルによって秘密情報を取り出せるような、一般に公開されている実行ファイルなどに保存する場合は、安全に保管できるとはみなされません。秘密情報を安全に保管できず、PKCE方式で認証する場合は、このチェックを外してください。
   mammals: 哺乳類
   manage_all_your_subscriptions: すべてのフォローを管理
   manage_names: 名称を管理
   manage_your_projects: プロジェクトを管理する
   manage_your_relationships: ユーザーとの関係の管理
-  manager: 管理者
-  managers: 管理者
+  manager: マネージャー
+  managers: マネージャー
   managers_can_do: マネージャーは、キュレーターができることはもちろん、プロジェクトの設定の編集やプロジェクトのニュースを書くことができます。
   managing_projects: プロジェクトの管理
   map: マップ
-  map_legend: 地図記号一覧
-  map_marker_size: 地図マーカー大きさ
+  map_legend: 地図の凡例
+  map_marker_size: 地図のマーカーの大きさ
   map_of_observations: 観察マップ
   maps:
     overlays:
       all_observations: すべての観察記録
-      every_publicly_visible_observation: iNaturalistネットワーク上のすべての公開中観察記録
+      every_publicly_visible_observation: iNaturalistネットワークで作成された、一般に閲覧できるすべての観察記録
       featured_observations: 注目の観察記録
       gbif_network: GBIFネットワーク
       gbif_network_description2: GBIFが公開している博物館やその他の生物記録プロバイダーからの記録
       observations: 観察記録
-      place_boundary: 場所範囲
-      checklist_places: チェックリスト場所
-      checklist_places_description: この分類群がリストされている場所
-      range: 分布・生息区域
+      place_boundary: 場所の境界線
+      checklist_places: この分類群がチェックリストに登録されている場所
+      checklist_places_description: この分類群がチェックリストに登録されている場所
+      range: 分布域
   map_tooltip: マップを表示
   mark_as_reviewed: 確認済みにする
   #Note that "Identify" is https://www.inaturalist.org/observations/identify
@@ -2896,8 +2901,8 @@ ja:
     デフォルトの同定モードでは見えなくなります。 これは自分だけに有効で、他の人には変わらず表示されます。
   mark_all_as_reviewed: このページすべてを確認済みにする
   mark_all_as_unreviewed: すべてを未読にする
-  matching_species_will_shown_up_here: 該当する種はここに表示されます。%{place}におけるその種の棲息区域情報があれば、マップに表示されます。
-  maverick: 少数派の同定
+  matching_species_will_shown_up_here: 該当する種はここに表示されます。%{place}にその種の分布域の情報が登録されていれば、地図に表示されます。
+  maverick: 相反同定
   maximum_positional_accuracy: 最大位置精度
   maximum_positional_accuracy_including_unknown: |
     位置精度のない観測を含む最大位置精度
@@ -2911,7 +2916,7 @@ ja:
   member_of_the_inaturalist_network_html: |
     <a href="%{url}">iNaturalistネットワーク</a>のメンバーサイトです。
   #As in members of a project
-  members: メンバー一覧
+  members: メンバー
   membership_model: 会員制モデル
   mentioned_you_in_noun_html: "%{user} さんが %{noun} であなたにメンションしました"
   mentioned_you_in_noun_by_html: "%{user}さんは%{by}の%{noun} であなたにメンションしました"
@@ -2930,7 +2935,7 @@ ja:
   merge_two_places_together: 2つの場所を結合します。チェックリストに載っているすべての種と地理データが統合されます。
   merge_observation_field_x_into: 'カスタム項目「%{x}」の統合先…'
   merging: 統合しています
-  merging_places: 場所を統合しています
+  merging_places: 場所の統合
   message: メッセージ
   message_deleted: メッセージを削除しました
   message_from_user_at_time: '%{user} さんから %{time} に'
@@ -3040,7 +3045,7 @@ ja:
   more_fields: 追加フィールド
   more_filters: その他のフィルター
   more_from_x: '%{x}さんの観察記録'
-  more_import_options: その他のインポート設定
+  more_import_options: その他のインポート方法
   more_info: 詳しく見る
   more_info_title: 詳しく見る
   more_journal_posts: ユーザーブログをもっと表示する
@@ -3052,10 +3057,10 @@ ja:
   most_agree: 大半が賛成
   most_browser_print_pdf: "Note: ほとんどのブラウザにはPDFを出力するオプションがあります。"
   most_disagree: 大半が不賛成
-  most_comments_and_faves: 最多のコメント・いいね数
-  most_observations: 最多の観察記録
+  most_comments_and_faves: コメント・お気に入りが多い観察記録
+  most_observations: 観察記録数が最多
   most_recent_observation_by_date_observed: 観測された日付による最新の検証可能な観測
-  most_species: 最多の種
+  most_species: 観察種数が最多
   most_observed_species: 最も観察された種
   most_observed_introduced_species: 最も多く観察された外来種
   most_observed_threatened_species: 最も多く観察された絶滅危惧種
@@ -3063,9 +3068,9 @@ ja:
   moving_child_out_of_old_parent_would_narrow_html: |
     %{child} から %{old_parent} を移動すると、%{old_parent} の意味を狭めることになります。%{old_parent} の観察記録は %{id_count} 件あります。
   multiple: 複数
-  multiple_select_option: '--複数--'
+  multiple_select_option: '-- 異なる設定 --'
   multiple_taxa_for_taxon_change: "複数の分類群（スワップ/マージの入力、分割の出力）"
-  multiple_taxon_ids_separated_by_commas: 'カンマ区切りで複数の分類群のID（例：123,654）'
+  multiple_taxon_ids_separated_by_commas: '複数の分類群IDをカンマで区切って入力（例：123,654）'
   #Project rule for an umbrella project. %{project} is the title of the project
   #the observation must be in
   must_be_in_project: このプロジェクト %{project} に入っている必要があります
@@ -3083,7 +3088,7 @@ ja:
   #Grades is a comma separated list of quality grades
   must_have_quality_grades: "対象となる品質グレード：%{grades}"
   must_have_sounds: 観察記録に音声が含まれていることが必要です
-  must_have_x: "%{x}がなければなりません"
+  must_have_x: "%{x}があること"
   #Imperative verb, label for a button that lets you mute another user
   mute: ミュート
   #Mute is a noun here
@@ -3108,15 +3113,15 @@ ja:
   names_for_taxon_html: "%{taxon}の名称一覧"
   native: 在来種
   native_page_url: 元のページのURL
-  native_to_place: "%{place}の在来種"
+  native_to_place: "%{place}では在来"
   #Short for "navigation," used to describe a navigational component on the
   #project detail page when editing custom project data
-  nav: ナビ
+  nav: ナビゲーション
   #Stub text to show where the nav section of the project detail page is.
   nav_description: プロジェクトのナビゲーションはこちら
   ne_lat: 北東緯度
   ne_lon: 北東経度
-  near_threatened: 近危急種/準絶滅危惧種
+  near_threatened: 準絶滅危惧
   nearby_observations_: 近隣の観察記録
   needs_id: 要同定
   needs_id_: 要同定
@@ -3137,22 +3142,22 @@ ja:
   network_member: ネットワークメンバー
   new: 新規
   new_and_noteworthy: 注目すべき新機能
-  new_announcement: 新着お知らせ
+  new_announcement: お知らせを作成
   new_application: アプリケーションを新規登録
-  new_assessment: 新規評定
+  new_assessment: 新しい評価
   #Button and page title for creating a new blog category
   new_blog_category: 新しいカテゴリー
   new_check_list: 新規チェックリスト
   new_check_list_for: "%{place}&raquo; の新しいチェックリストを作成"
   new_check_list_record: "対象となる分類群の全種を網羅したリストとして設定するには、まずリストを作成して分類群を追加してください。その後、リストの編集画面を開くと、ここでその設定ができるようになります。"
-  new_comment_on_a_parent_by_user_link: '%{user_link}さんから@vow_or_con{vow:an|a} %{parent}に新規コメントがあります'
+  new_comment_on_a_parent_by_user_link: '%{user_link}さんの%{parent}に新しいコメントがあります'
   new_conservation_status: 新しい保全状況
   new_flag_for: 新規フラグ：
   new_guide: 新規ガイド
   new_journal_post: 最近投稿されたユーザーブログ
   new_lexicon: 新規言語
   new_list: 新規リスト
-  new_members: "新規メンバー"
+  new_members: "新規メンバー数"
   new_message: 新規メッセージ
   new_observation_field: 新しいカスタム項目
   new_observations: 新規観測記録
@@ -3172,9 +3177,9 @@ ja:
   new_taxon_change: 分類群の変更を新規作成
   new_taxon_link: 新規分類群リンク
   new_taxon_name_for: 新規分類群名称の追加先：
-  new_taxon_range: 新規分類群生息区域
+  new_taxon_range: 分類群の分布域の新規登録
   new_taxonomic_change: 新しい分類群の変更案
-  new_trip: 新規旅行
+  new_trip: 新しい調査記録
   new_updates_in_the_last_24_hours_from: "%{site_name}からの過去24時間の新着情報"
   new_users: 新規ユーザ
   new_users_in_year: "%{year} の新規ユーザ"
@@ -3183,7 +3188,7 @@ ja:
   newly_added_species: 新たに追加された種
   newly_observed_species: 新たに観察された種
   newly_observed_species_in_year: "%{year} に新たに追加された種"
-  next: 次
+  next: 次へ
   next_date_short: 次へ
   next_observation: 次の観察記録
   next_page: 次のページ
@@ -3200,9 +3205,9 @@ ja:
   no_blog_categories_yet: まだカテゴリーはありません
   no_but_it_is_a_member_of_taxon: "同定に十分な情報が無いか、 %{taxon} の別の分類群です。"
   no_comments_yet: まだコメントはありません
-  no_creative_commons_flickr_photos_tagged_x: 'Flickrには「%{x}」とタグ付けられたクリエイティブ・コモンズの写真がありません'
-  no_curators_set: キュレーター管理者が設定されていません
-  no_curators_yet: キューレータ管理者はまだいません！
+  no_creative_commons_flickr_photos_tagged_x: 'Flickrには「%{x}」のタグが付いたクリエイティブ・コモンズのライセンス付き写真がありません。'
+  no_curators_set: キュレーターが指定されていません
+  no_curators_yet: キュレーターはまだいません！
   no_description: 説明はありません
   no_flags: 今はフラグがありません
   no_flickr_photos_tagged: タグ付けされたFlickr写真がありません
@@ -3215,29 +3220,29 @@ ja:
   no_interaction_data_available: 相互作用データはありません
   no_its_as_good_as_it_can_be: いいえ、このままで適切です。
   no_favorites_added:
-    current_user: お気に入りに登録されている項目がありません
+    current_user: まだお気に入りに登録した観察記録がありません。
     user: "%{user}さんはお気に入りに登録されている項目がありません"
   no_journal_posts_yet: ユーザーブログはまだ投稿されていません
-  no_license_all_rights_reserved: ライセンスなし（著作権を全て留保する）
-  no_managers_set: 管理者が指定されていません
-  no_matching_article_from_x: "%{x}に一致する記事がありません"
+  no_license_all_rights_reserved: ライセンスなし（すべての権利を留保）
+  no_managers_set: マネージャーが指定されていません
+  no_matching_article_from_x: "%{x}には該当する記事がありません。"
   no_matching_observations: 一致する観察記録がありません
   no_matching_places: 一致する場所がありません
   no_matching_projects: 一致するプロジェクトがありません
   no_matching_species: 一致する種がありません
   no_matching_taxa: 一致する分類群がありません
-  no_matching_users: 一致するユーザーありません
+  no_matching_users: 一致するユーザーがありません
   no_members_yet: "メンバーはまだありません。"
   no_messages_yet: メッセージはまだありません。
   no_misidentifications_yet: 誤った同定がまだありません
-  no_more_mail_from_site: "%{site_name}からのメール配信停止ご希望ですか？配信設定はこちらで変更できます："
+  no_more_mail_from_site: "%{site_name}からのメールを受け取りたくない場合は、こちらでメール設定を変更してください："
   no_more_taxa_to_load: 未読の分類群がありません
-  no_more_results_found: これ以上結果がありません
+  no_more_results_found: これ以上検索結果はありません
   no_new_messages: 新着メッセージはありません
   no_new_parent_specified: 新しい上位分類群が指定されていません。
   no_observations: 観察記録なし
   no_observations_from_this_place_yet: この場所からの観測記録はまだありません
-  no_observations_matching_those_ids: 同定に該当する観察記録がありません
+  no_observations_matching_those_ids: 指定した観察記録IDに該当する観察記録がありません。
   no_observations_submitted: "観察記録がありません。"
   no_observations_yet: 観測記録はまだありません
   no_one_has_added_any: この場所に関するメモはありません。
@@ -3246,15 +3251,15 @@ ja:
   no_photo: 写真なし
   no_photos: 写真がありません
   no_photos_of_that_size: そのサイズの写真はありません。
-  no_places_available: 有効な場所がありません
+  no_places_available: 該当する場所がありません
   no_post_yet: 投稿がまだありません
   no_project_selected: プロジェクトは選択されていません
   no_project_to_admin_current_user: "あなたが管理するプロジェクトはありません"
   no_project_to_admin_login: "%{login}が管理するプロジェクトはありません"
   no_projects_yet: プロジェクトはまだありません
   no_attached_range: 生息範囲は追加されていません
-  no_range_data_available: 分布・生息区域データありません
-  no_recent_activity: 新着情報がありません
+  no_range_data_available: 分布図データがありません
+  no_recent_activity: 最近のアクティビティはありません
   no_relevant_annotations: 該当する補足データはありません。
   no_reply_yet: 返事はまだありません
   no_results_found: 該当するものはありません
@@ -3270,18 +3275,18 @@ ja:
   no_such_wiki_page: そのようなページはありません
   no_such_wiki_page_html: そのようなページは存在しません. <a href="%{new_url}">作成</a>しますか?
   no_suggestions_available: 提案はありません
-  no_summary_from_wikipedia: ウィキペディアに記述ありません
+  no_summary_from_wikipedia: Wikipediaの概要がありません。
   no_summary_has_been_set: 概要が指定されていません
   no_taxa: 分類群がありません
-  no_taxa_listed: リストされた分類群がありません
+  no_taxa_listed: 掲載されている分類群はありません
   no_taxa_selected: 分類群は選択されていません
   no_taxa_with_unknown_relationships: 関係が不明な分類群はありません
   no_taxonomic_changes_match_those_criteria: 指定の条件に一致する分類群の変更がありません
   no_users_found_with_those_filters: これらの検索条件ではユーザーは見つかりませんでした
-  no_wikipedia_page_for_taxon: ウィキペディアにこのタクソンに関するページがありません。
-  noble_curators: "%{site}のキュレーター管理者の紹介"
+  no_wikipedia_page_for_taxon: Wikipediaにこの分類群の記事がありません。
+  noble_curators: "%{site}のキュレーター紹介"
   #A user who is not a curator
-  non_curator: ノンキュレーター
+  non_curator: キュレーター以外
   #Title for a preference to control whether you receive notifications about
   #non-disagreeing ancestor IDs, e.g. if your ID is of Homo sapiens and
   #someone else adds an ID of Mammalia but does not make it a disagreement.
@@ -3295,14 +3300,14 @@ ja:
 
     例：あなたが「カブトムシ」という同定を追加した後，誰かがそこに「昆虫綱」という同定を追加しても，この設定をオフにしていると通知されません．
     （この設定がオフになっていたとしても，その同定者が不同意の選択肢を選択した場合は，変わらず通知されます）
-  non_human?: 非人間？
+  non_human?: ヒト以外？
   #A user who does not admin any projects
   non_project_admin: プロジェクト管理者以外
   none: 該当する項目がありません
   none_found: 見つかりません
   normal: 通常
   not_atlased: 分布域がまだ地図上にプロットされていません
-  not_completed: 未完成
+  not_completed: 未完了
   not_confident: 信頼性のある提案ができません
   not_confident_top_suggestions: 信頼性は高くありませんが、これらが上位の提案です
   not_covered_by_any_taxon_frameworks: どの分類群フレームワークでもカバーされていない
@@ -3310,7 +3315,7 @@ ja:
   #Geo Model does not expect the observation taxon to be nearby the observation location
   not_expected_nearby: 周辺では期待できません
   not_evaluated: 未評価
-  not_findig_what_you_want: お探しのもの見つかりませんか？
+  not_findig_what_you_want: お探しのものが見つかりませんか？
   not_finding_place_you_want?: お探しの場所は見つかりませんか？
   not_found: 見つかりません
   #Filter for observations not in a particular place
@@ -3319,14 +3324,14 @@ ja:
   not_on_this_list: このリストに含まれていません
   not_recorded: 記録されていません
   not_resolved: 未解決
-  not_seeing_what_looking_for: お探しのもの見つかりませんか？
-  note: メモ
+  not_seeing_what_looking_for: お探しのものが見つかりませんか？
+  note: 注記
   notes: メモ
   note_you_can_modify_the_height_attribute: "ウェブページに合うように、'height'属性を調整することができます"
   notifications: 通知
-  notify_me_of_mentions: 私についての投稿（例@username)の通知を受け取る
+  notify_me_of_mentions: メンションの通知を受け取る（例：@username）
   notify_me_of_mentions_description: "これをオフにすると、%{site_name}で誰かが自分宛てに@コメントしても通知が届かなくなります。"
-  number_of_observations: 観測記録数
+  number_of_observations: 観察記録数
   number_of_observers_value: "投稿者数：%{number}"
   number_of_observers: "投稿者数"
   number_selected: "# 選択済み"
@@ -3397,7 +3402,7 @@ ja:
     観察記録と同じ (A) か、それよりも細かい同定 (B) は「同意」としてカウントされます。
   observation_accuracy_validator_email_with_gratitude: 感謝の気持ちを込めて、
   observation_accuracy_validator_email_the_inaturalist_team: iNaturalistチーム
-  observation_added_to_the_project: "観察記録が「%{project}」というプロジェクトに追加されました"
+  observation_added_to_the_project: "観察記録をプロジェクト「%{project}」に追加しました"
   observation_aggregation: 観察記録の集合体
   #Attributes an observation to a user. %{user} can be a username or a full
   #name. @vow_or_con will work here and use the first letter of the name used
@@ -3466,12 +3471,12 @@ ja:
   #Help text to show what kind of values you can enter for the date an observation was observed
   observation_observed_on_examples: |
     例：2019-10-29 13:12:21
-  observation_removed_from_the_project: "観察記録は「%{project}」から除去されました"
+  observation_removed_from_the_project: "観察記録をプロジェクト「%{project}」から除外しました"
   observation_requirements: 観察記録の要件
   #Label for a field showing the date when the observation requirements for a
   #project were last updated
   observation_requirements_updated_at: 観察記録の要件が更新されました：
-  observation_rules: 観測記録ルール
+  observation_rules: 観察記録のルール
   observation_rules_description: |
     あなたは、観察記録を特定の場所または分類群に制限するように、このプロジェクトに追加できる観察記録を決定するルールを選択できます。ルールのタイプに複数のルールがある場合、どちらかのルールが通れば観察記録は有効になります。たとえば、「両生類でなければならない」と「爬虫類でなければならない」というルールがある場合、 プロジェクトは爬虫類または両生類の観察記録を受け入れます。
   observation_was_deleted: 観察記録が削除されました
@@ -3489,25 +3494,25 @@ ja:
   observations_from_this_place: この場所からの観察記録
   observations_from_this_project: このプロジェクトの観察記録
   observations_in_this_project_must: このプロジェクトの観察記録は、次の基準を満たしている必要があります。
-  observations_map: 観測記録 / マップ
+  observations_map: 観察記録 / マップ
   observation_must_dotdotdot: 観察記録の必要条件：
   observations_near_a_place_are: |
     ある場所の「近く」での観測は、その場所の境界線を囲むように描かれた長方形の中にあり、長方形に似ていない場所では不正確な結果になる可能性があります。これはデータベースの制限によるもので、現在解決に向けて取り組んでいます。
-  observations_needing_curation: キュレーター管理者の手入れが必要な観察記録
+  observations_needing_curation: キュレーションが必要な観察記録
   observations_of_relatives: 近縁種の観察記録
   observations_of_taxon: "%{taxon_name}の観測記録"
-  observations_per_month: 観測記録件数 / 月
-  observations_removed_from_the_project: "「%{project}」というプロジェクトから観察記録が削除されました"
+  observations_per_month: 月あたりの観察記録数
+  observations_removed_from_the_project: "観察記録をプロジェクト「%{project}」から除外しました"
   observations_saved: 観測記録が保存されました！
   observations_specifying_this_field: このフィールドを使用している観察記録
   observations_specifying_this_field_with_value: このフィールドを「%{value}」で指定した観察記録
   observations_text_search_warning: |
     テキスト検索では、他のフィルタと組み合わせると、奇妙な結果になることがあります。特定の種の観察記録を探したい場合は、分類群フィルタを使用してください。
   observations_this_year_vs_last_year: 今年と昨年の観察記録
-  observations_total: 観察記録合計
+  observations_total: 観察記録の総数
   observations_w: 次を含む観察記録：
   observations_w_field: 次のフィールドを含む観察記録：
-  observations_was_successfully_updated: 観察記録が無事更新されました
+  observations_was_successfully_updated: 観察記録が更新されました。
   observations_widget: 観察記録ウィジェット
   observations_with_this_field: このフィールドを使用している観察記録
   observations_with_this_field_and_value: このフィールドと値を含む観察記録
@@ -3530,20 +3535,20 @@ ja:
     doubtful: 発生したと推定されるが、その証拠は疑わしい
     present: エリア内で発生
     uncommon: 定期的に発生するが、発生数は少ない; 適切な生息地を注意深く探す必要がある
-  occurrence_status_establishment_means: 分布状況、定着
+  occurrence_status_establishment_means: 出現状況、分布の由来
   occurrence_status_levels:
     present: 生息
     common: 一般
     uncommon: 希少
     irregular: イレギュラー
-    doubtful: 不在疑惑
+    doubtful: 出現に疑い
     absent: 不在
   of_places: 場所
   of_this_taxon: この分類群
   offensive_inappropriate: 不快／不適切
   off_caps: "OFF"
   official_blog: 公式ブログ
-  offline_access_enabled: オフラインアクセス対応
+  offline_access_enabled: オフラインアクセスが有効
   old_observation_form: 旧観察記録記入フォーム（非推奨）
   ok: "OK"
   on_caps: "ON"
@@ -3552,7 +3557,7 @@ ja:
     observe_panel_body_p1_local: 何を投稿すればいいのかわからない？近隣で観察されている生き物を見てみましょう...
     observe_panel_body_p1_global: 何を投稿すればいいのかわからない？観察されている生き物を見ましょう...
     observe_panel_body_p2: 外に出て、生き物の個体を観察します。野生のものを選び、鮮明で画面一杯の写真を撮ります。既に野生生物の写真がある場合は、<a href="%{new_observation_path}">今すぐ投稿しましょう</a>。また、モバイルアプリ%{site_name} を使用して観察を記録することもできます。
-    observe_panel_body_p3: 同定を公開すると、コミュニティによる更新をこのページにコメントや同定の形で表示します。これからどんな発見をするか楽しみです！
+    observe_panel_body_p3: 観察記録を投稿すると、コミュニティから寄せられたコメントや同定がこのページに表示されます。どんな発見があるか楽しみですね！
     follow_panel_title_local: 近くのナチュラリストをフォローしましょう
     follow_panel_title_global: 活発なナチュラリストをフォローしましょう
     follow_panel_body: プロフィールを訪問してフォローボタンをクリックすると、彼らが観察記録を投稿したときに更新されます。
@@ -3563,7 +3568,7 @@ ja:
     comments_panel_body: "<p>%{site_name}は生き物の観察記録を公開し話し合う場です。以下のとおり、現在も議論が進行中です（注記：議論にコメントを投稿したり同定を記入すると、自動でフォローに設定されます。右欄の「フォロー」欄で更新通知を管理できます。)</p>"
     updates_by_you_panel_title: このタブを使用すると、あなたのコンテンツの更新のみをすばやくフィルタで除外することができます。
     updates_by_you_panel_body: '「すべての更新」タブには、自分のコンテンツに限らず、画面右手の「フォローツール」を使ってフォローした相手やフォローした分類群･場所すべてから更新情報が集まります。'
-    youve_got_updates_panel_title: 新着情報あります！
+    youve_got_updates_panel_title: 新着情報があります！
     youve_got_updates_panel_body_p1: 以下の最新情報をご確認ください。
     youve_got_updates_panel_body_p2: |
       <ul>
@@ -3575,14 +3580,14 @@ ja:
   one_by_one: "１個ずつ"
   #Header for a list of project observation requirements
   one_of_the_following_must_be_true: "以下のいずれかが真でなければならない："
-  one_of_your_lists: "自分のリストに"
+  one_of_your_lists: "自分のリストを選択…"
   one_or_more_input_taxa_have_more_than_1000_alt: |
     1つ以上の入力分類群が1000以上の観察記録に関連付けられているため、処理に時間がかかることがあります。この分類群の変更は本当に必要ですか？分類群の変更は元に戻せないことに注意してください。
   only_a_project_manager_can_add: プロジェクトキュレーター権限を付与できるのはプロジェクト管理者のみです
-  only_administrators_may_access_that_page: このページはサイト管理者以外の方はアクセスできません。
-  only_an_admin_can_remove_project_users: プロジェクトユーザーを削除するのは、管理者のみです。
-  only_curators_can_add_edit_scientific_names: 学名の追加・変更ができるのはキュレーター管理者のみです。
-  only_curators_can_access_that_page: このページにアクセスできるのは、キュレーター管理者のみです。
+  only_administrators_may_access_that_page: 管理者のみがこのページにアクセスできます。
+  only_an_admin_can_remove_project_users: プロジェクトからユーザーを除外できるのは管理者のみです
+  only_curators_can_add_edit_scientific_names: 学名を追加・編集できるのはキュレーターのみです。
+  only_curators_can_access_that_page: このページにアクセスできるのはキュレーターのみです。
   only_files_with_10000_rows_at_a_time: 行数が10,000未満のファイルを選択してください。
   only_one_coordinate_system_per_file: |
     1つのファイルで使用できる座標系は1つだけです。そうしないと、変換や表示が正しく行われません。
@@ -3611,22 +3616,22 @@ ja:
   #Usually used to separate buttons or functional areas of the interface, e.g.
   #sign in with Apple OR Google
   or_all_caps: または
-  or_choose_high_level_taxa: "... もしくは上級の分類群から選択"
+  or_choose_high_level_taxa: "…または上位分類群から選択"
   order: 目
-  order_by: '並び順:'
+  order_by: 並び順：
   organism_is_wild: 生物は野生である
   organisms: 生物
   original: オリジナル
-  originally_flagged_by: 最初にフラグ付けしたユーザー：
+  originally_flagged_by: 最初にフラグを付けたユーザー：
   originally_imported_from_url_html: "インポート元：<a href='%{url}'>%{url}</a>"
-  original_page_url_for_this_photo: "この写真のオリジナルページURL"
-  original_rights_holder: 元の権利保持者
+  original_page_url_for_this_photo: "この写真の元のページのURL"
+  original_rights_holder: 元の権利者
   original_url_for_this_map: この地図の元URL
-  organism_appears_captive_cultivated: 飼育/栽培と推定
+  organism_appears_captive_cultivated: 飼育・栽培と推定
   other: その他
   other_animals: その他の動物
   other_lexicons: その他の言語
-  other_listings_of_this_taxon_for_this_place: この場所で同じ分類群の他の観察記録
+  other_listings_of_this_taxon_for_this_place: この場所におけるこの分類群の他の掲載項目
   other_names: 別名
   other_species_commonly_misidentified_as_this_species: この種とよく間違われる種
   other_species_commonly_misidentified_as_this_species_in_place_html: <a href="%{url}">%{place}</a>において本種と誤同定されている種
@@ -3650,7 +3655,7 @@ ja:
   other_taxa_commonly_misidentified_as_this_subsection_in_place_html: <a href="%{url}">%{place}</a>でこの亜節と間違われることが多い分類群
   outside_of_all_atlases: 登録されているどの生息域にも不該当
   our_blog: iNaturalistブログ
-  output_taxon: 出力分類群
+  output_taxon: 変更先の分類群
   overview: 概要
   overlapping_atlases: 生息域に重複して該当
   overlapping_downstream_taxon_frameworks_html: "下位の分類群フレームワークの重複：%{count}"
@@ -3658,7 +3663,7 @@ ja:
   #One level up in a hierarchy, e.g. the genus Homo is the parent of the species Homo sapiens, or the state of California is the parent of Alameda County
   parent: 親
   #Name of the entity one level up in a hierarchy, generally used for a parent taxon
-  parent_name: 親名称
+  parent_name: 直接の上位分類群の名称
   parental_consent:
     must_specify_email: メールアドレスを入力してください。
     invalid_email: Eメールアドレスの形式が正しくありません。
@@ -3668,7 +3673,7 @@ ja:
   password_change_logout_warning: パスワードを変更すると、あなたは強制的にログアウトされ、新しいパスワードで再度ログインする必要があります。
   password_change_observations_warning: また、iNaturalistモバイルアプリや、iNaturalistに代わって投稿するその他のアプリやウェブサイトからも強制的にログアウトされます。 そのため、保留中の観察記録がある場合はアップロードを行ってください。 アップロードされていない（入力途中の）観察記録は、ログアウトされた場合すべて失われます。
   paste: 貼り付け
-  paste_in_a_bunch_of_names: たくさんの名称を、行ごとに一つずつを貼り付けた後、ボトンを押すとバッチで処理します
+  paste_in_a_bunch_of_names: 名称を1行に1つずつ貼り付け、ボタンを押してください！
   people: ユーザー
   people_following_user: "%{user}さんのフォロワー"
   people_user_follows: "%{user}さんがフォローしているユーザー"
@@ -3681,15 +3686,15 @@ ja:
       #Text shown on /people when the person has added an observation. Follows a header with the username, so the text looks like
       #kueda
       #added an ID to an observation by loarie
-      with_observation: が%{user_link}の%{observation_link}に<strong>ID</strong>を追加しました
+      with_observation: が%{user_link}の%{observation_link}に<strong>同定</strong>を追加しました
       #The same as people_added.identification.with_observation, except it
       #covers the rare situation in which we have an update for an
       #identification but the observation has been deleted
-      without_observation: <strong>同定</strong>を追加
-    post: '%{post_link}を作成しました'
+      without_observation: が<strong>同定</strong>を追加しました
+    post: が%{post_link}を作成しました
     comment:
-      with_by: '%{by_link}さんによる@vow_or_con{vow:an|a} %{comment_subject_link}にコメントしました'
-      without_by: '@vow_or_con{vow:an|a} %{comment_subject_link}にコメントしました'
+      with_by: が%{by_link}の%{comment_subject_link}にコメントしました
+      without_by: が%{comment_subject_link}にコメントしました
   per_day: 1日あたり
   per_month: 1か月あたり
   per_week: 1週間あたり
@@ -3704,11 +3709,11 @@ ja:
   photo_destroyed_because_it_was_deleted_from: "外部サイトから削除されたため、または%{site_name} に表示する権限がないため、写真は破棄されました"
   #Message displayed after a photo has been hidden
   photo_hidden: 写真を非表示
-  photo_licensing: 写真ライセンス
+  photo_licensing: 写真のライセンス
   photo_type: 写真の種類
   #Message displayed after a photo has been unhidden, i.e. made visible again.
   photo_unhidden: 写真は非表示
-  photo_urls_repaired: 写真のURLは復元できました
+  photo_urls_repaired: 写真のURLを修復しました
   photos_chosen_for_this_taxon: この分類群に選択された写真
   photos_from: からの写真
   #Displayed when photos have been "locked" for a taxon, which means that only staff can edit the default photos for that taxon
@@ -3716,13 +3721,13 @@ ja:
   photos_locked_desc: スタッフのみがこの分類群のデフォルトの写真を変更できます
   photos_of_taxon_html: "%{taxon}の写真"
   photos_or_sounds: 写真または音声
-  photos_or_sounds?: 写真もしくは音声？
+  photos_or_sounds?: 写真または音声？
   photos_size:
     small: 小
     medium: 中
     large: 大
-    original: 元サイズ
-  photos_updated: 写真は更新されました
+    original: 元のサイズ
+  photos_updated: 写真を更新しました
   pi_consent_desc_title: 個人情報について
   pi_consent_desc_html: |
     <p>
@@ -3878,17 +3883,17 @@ ja:
       unknown: 不明
       Zone: ゾーン
       zone: ゾーン
-  place_guess: 場所の推測
+  place_guess: 地点に関するメモ
   place_imported: 場所がインポートされました！
   #message describing a delay between importing a place and observations appearing in it
-  place_imported_delay: 観測がこの場所に関連付けられるまでには、最大で 1 日かかる場合があります。
+  place_imported_delay: 観察記録がこの場所に関連付けられるまで、最大1日かかる場合があります。
   place_must_have_a_boundary_defined: 境界を指定しなければなりません
   place_name: 地名
-  place_notes: 場所メモ
+  place_notes: 場所に関するメモ
   place_too_big_for_check_list: |
     この場所は広大すぎるなため、チェックリストに対応していません。チェックリストの計算に膨大な費用がかかりますので、サイト管理者が追加した場合を除き、広域な場所では許可されていません。しかし、この場所はプロジェクトの境界設定と観察クエリ用にご利用いただけます。
   place_updated: 場所が更新されました！
-  placement: 配置
+  placement: 掲載位置
   places: 場所
   places_added_by_members_of_the_community: コミュニティのメンバーによって追加された場所
   places_maintained_by_site_admins: サイト管理者によって管理されている場所
@@ -3903,7 +3908,7 @@ ja:
     angola: アンゴラ
     anguilla: アンギラ
     antarctica: 南極大陸
-    antigua_and_barbuda: アンティグアバーブーダ
+    antigua_and_barbuda: アンティグア・バーブーダ
     argentina: アルゼンチン
     armenia: アルメニア
     aruba: アルバ
@@ -3923,7 +3928,7 @@ ja:
     bhutan: ブータン
     bolivia: ボリビア
     bonaire_saint_eustatius_and_saba: ボネール島、シント ・ ユースタティウス島、サバ島
-    bosnia_and_herzegovina: ボスニアヘルツェゴビナ
+    bosnia_and_herzegovina: ボスニア・ヘルツェゴビナ
     botswana: ボツワナ
     bouvet_island: ブーベ島
     brazil: ブラジル
@@ -4098,7 +4103,7 @@ ja:
     saint_vincent_and_the_grenadines: セントビンセントおよびグレナディーン諸島
     samoa: サモア
     san_marino: サンマリノ
-    sao_tome_and_principe: サントメプリンシペ
+    sao_tome_and_principe: サントメ・プリンシペ
     saudi_arabia: サウジアラビア
     senegal: セネガル
     serbia: セルビア
@@ -4121,7 +4126,7 @@ ja:
     suriname: スリナム
     svalbard_and_jan_mayen: スヴァールバル諸島およびヤンマイエン島
     swaziland: スワジランド
-    sweden: スェーデン
+    sweden: スウェーデン
     switzerland: スイス
     syria: シリア
     taiwan: 台湾
@@ -4131,7 +4136,7 @@ ja:
     togo: トーゴ
     tokelau: トケラウ
     tonga: トンガ
-    trinidad_and_tobago: トリニダードトバゴ
+    trinidad_and_tobago: トリニダード・トバゴ
     tunisia: チュニジア
     turkey: トルコ
     turkmenistan: トルクメニスタン
@@ -4141,7 +4146,7 @@ ja:
     ukraine: ウクライナ
     united_arab_emirates: アラブ首長国連邦
     united_kingdom: イギリス
-    united_states: アメリカ
+    united_states: アメリカ合衆国
     united_states_minor_outlying_islands: 合衆国領有小離島
     united_states_virgin_islands: アメリカ領ヴァージン諸島
     uruguay: ウルグアイ
@@ -4157,8 +4162,8 @@ ja:
     yemen: イエメン
     zambia: ザンビア
     zimbabwe: ジンバブエ
-  places_of_interest: 注目の場所
-  places_merged_successfully: 場所は無事統合できました！
+  places_of_interest: 周辺の場所
+  places_merged_successfully: 場所が統合されました！
   places_warning_export_complex_boundary_html: |
     複雑な境界から観察記録をエクスポートしようとしている場合は、<a href="https://www.gbif.org/occurrence/search?dataset_key=50c9509d-22c7-4a22-a47d-8c48425ef4a7">代わりにGBIFからダウンロードする</a>ことを検討してください。iNatから既存の場所や境界線を使用してエクスポートし、一度ダウンロードしたデータを再度フィルタリングすることもできます。
   places_warning_look_for_existing2_html: |
@@ -4182,33 +4187,33 @@ ja:
     場所は 70,000 平方キロメートルを超えることはできません。
   #user-facing guidance that new places cannot contain too many observations
   places_warning_observation_count: |
-    場所には 200,000 を超える観測値を含めることはできません。
+    場所に含まれる観察記録は200,000件以下でなければなりません。
   #user-facing guidance that new places cannot contain too many observations, with a lower max
   #observat count when we have enable the "content-freeze" mode to reduce processing on the site
   places_warning_observation_count_during_content_freeze: |
-    場所には 10,000 件を超える観測値を含めることはできません。
+    場所に含まれる観察記録は10,000件以下でなければなりません。
   plants: 植物
   play_first_sound: 最初の音声を再生する
-  please_add_a_citation_for_this_change: この変更の参考文献を記入してください
+  please_add_a_citation_for_this_change: この変更の出典を追加してください。
   please_allow_a_few_weeks_for_external_sites: 外部サイトがこの観察記録の変更を同期するのに数週間かかります。 #Request that a known child ask their parents for permission to use this service
   please_ask_your_parents_for_permission: お父さんやお母さんに使っていいか、聞いてみましょう！
   #Title to a section warning a user to exercise caution
   please_be_careful!: 気をつけてください！
   please_complete_the_following_to_add_project: |
     この観察記録をプロジェクトに追加するには、次のことを完了してください：
-  please_confirm_your_inat_username: "%{site_name}のユーザネームをご確認ください"
+  please_confirm_your_inat_username: "%{site_name}のユーザー名を確認してください"
   please_explain_why_you_want_to_hide_this: これを非表示にする理由を説明してください
   please_explain_why_you_want_to_unhide_this: これを表示する理由を説明してください
   please_fix_your_csv_and_try_again: CSVデータを直し、再度お試しください
-  please_hold_on_while_the_file: ファイル作成が完了するまでしばらくお待ちください。たくさんの観察記録があれば数分かかる場合があります。
-  please_hold_on_while_the_file_is_generated: ファイルが生成されるまでしばらくお待ちください。長いリストの場合、数分かかることがあります。
+  please_hold_on_while_the_file: ファイルの作成が完了するまでお待ちください。観察記録が多い場合は数分かかることがあります。
+  please_hold_on_while_the_file_is_generated: ファイルの作成が完了するまでお待ちください。リストの項目数が多い場合は数分かかることがあります。
   popular: 人気
-  position: 位置
+  position: 並び順
   #Post is a noun
   post_from_journal_by_parent_html: <a href="%{url}">%{parent}さんのブログ</a>の記事
   #Post is a noun
   post_from_your_journal_html: <a href="%{url}">あなたのブログ</a>の記事
-  post_published: 投稿されました！
+  post_published: 記事が公開されました！
   posted_by: 投稿者
   #Shows the date a journal post was published
   posted_on_date_html: '投稿日: %{date}'
@@ -4216,9 +4221,9 @@ ja:
   posted_on_date_by_user_html: '投稿日: %{date}、投稿者 - %{user}'
   posts: 投稿
   potential_disagreement: 不一致の可能性
-  powered_by: 搭載ソフト：
-  powered_by_inaturalist_open_source_software_html: '<a href="https://github.com/inaturalist/inaturalist" target="_new" >iNaturalistオープンソースソフト</a>搭載'
-  present: 生息
+  powered_by: 提供：
+  powered_by_inaturalist_open_source_software_html: '<a href="https://github.com/inaturalist/inaturalist" target="_new" >iNaturalistのオープンソースソフトウェア</a>で動作しています'
+  present: 出現あり
   press: プレスリリース
   preview: プレビュー
   preview_observations_with_these_observation_requirements: これらの観察条件で観察記録をプレビューする
@@ -4246,7 +4251,7 @@ ja:
   profile_picture: プロフィール写真
   #A user may attempt to upload a profile picture with an unsupported content type, and this
   #text will be the first part of an error message displayed to the user describing that error
-  profile_picture_file_type: プロフィール画像ファイルの種類
+  profile_picture_file_type: プロフィール写真のファイル形式
   profile_visibility_desc: |
     %{site_name} のスパムを防ぐため、ユーザのプロフィールはいくつかの研究用グレードの観測を投稿した後にのみ公開されます。
   project: プロジェクト
@@ -4256,7 +4261,7 @@ ja:
     other: プロジェクト管理者
   project_aggregator_filter_error: |
     プロジェクトが適度な規模の場所と関連しているか、特定の分類群またはリスト上の分類群の観察記録のみを許可していない限り、プロジェクトは自動的な観察記録を集計することはできません。
-  project_assessments: プロジェクト評定
+  project_assessments: プロジェクトの評価
   project_assets: プロジェクトアセット
   project_coordinate_access_enabled: |
     メンバーを信頼することで、観察記録の非表示座標を見ることができるようになります。
@@ -4264,17 +4269,17 @@ ja:
     %{datetime} まで非表示の座標にアクセスできません
   project_coordinate_access_warning: |
     位置情報のアクセスは科学者にとって重要ですが、密猟者に悪用される可能性もあります。このプロジェクトを信頼する前に、すべてのプロジェクトキュレーターを信頼するようにしてください。
-  project_cover: プロジェクトカバー
+  project_cover: プロジェクトのカバー画像
   project_created_on: が%{date}にこのプロジェクトを作成しました
-  project_curator_id: プロジェクトキュレーターID
+  project_curator_id: プロジェクトキュレーターによる同定
   project_curator_tools: プロジェクトキュレーターツール
   project_curators: プロジェクトキュレーター
   project_group_label: グループ
   project_group_description: プロジェクトが属するグループ
   project_home: プロジェクトホーム
-  project_icon: プロジェクトアイコン
+  project_icon: プロジェクトのアイコン
   project_journal: プロジェクトのブログ
-  project_id_or_url_slug: プロジェクトIDまたはURL,例：333、my-project
+  project_id_or_url_slug: プロジェクトIDまたはURLスラッグ（例：333、my-project）
   project_list: プロジェクトリスト
   project_list_defaults:
     title: "%{owner_name}のチェックリスト"
@@ -4284,17 +4289,17 @@ ja:
   project_members: "%{project}のメンバー"
   project_members_only: プロジェクトメンバー限定
   project_membership_model_description: このプロジェクトは誰にでも公開されていますか？それとも、招待した人にのみ公開されていますか？
-  project_observations: プロジェクトの観測記録
-  project_post: プロジェクト投稿
+  project_observations: プロジェクトの観察記録
+  project_post: プロジェクトのブログ記事
   project_requirements: プロジェクトの必要条件
   project_rules: プロジェクトルール
   project_settings: プロジェクト設定
   project_start_time_datetime: "開始時刻：%{datetime}"
-  project_that_does_not_contain_these_observations: これらの観察を含んでいないプロジェクト
+  project_that_does_not_contain_these_observations: これらの観察記録を含まないプロジェクト
   project_type_description: |
     アセスメントとは、通常、保全上の重要性を評価するために、一連の種の評価を共同で行うことです。
-  project_user_cannot_be_found: プロジェクトユーザーが見つかりません
-  project_user_was_invalid: "プロジェクトユーザーは無効です：%{project_user}"
+  project_user_cannot_be_found: プロジェクトのメンバー情報が見つかりません
+  project_user_was_invalid: "プロジェクトのメンバー情報が無効です：%{project_user}"
   project_was_successfully_created: プロジェクトは無事作成されました
   project_was_successfully_updated: プロジェクトは無事更新されました
   project_x_was_delete: "%{project}は削除されました (ウェブサイト上から削除されるまで数分を要する場合があります)"
@@ -4318,25 +4323,25 @@ ja:
     Googleはこれに必要なアカウントのメールアドレスを提供していません。Google経由でない方法でアカウントを作成してください。
   public_domain: パブリックドメイン
   publish: 公開
-  quality_grade: データ品質
+  quality_grade: 品質区分
   quality_grade_: データ品質
-  quality_grade_colon: "データ品質："
+  quality_grade_colon: "品質区分："
   queued: 待機中
   query: クエリ
   radius: 半径 (m)
   radius_km: 半径 (km)
   radius_value: "半径 (m): %{radius}"
   random: ランダム
-  range: 分布・生息区域
+  range: 分布域
   #Taxonomic rank, e.g. "genus," "subfamily", "kingdom", etc.
   rank: 階級
   rank_levels:
     #Label when displaying genus level, which is the same for genus and
     #genushybrid
-    genus: 属 / Genushybrid
+    genus: 属 / 属間雑種
     #Label when displaying species level, which is the same for species and
     #hybrid
-    species: 種族/ハイブリッド
+    species: 種 / 雑種
     #Label when displaying infraspecies level, which is the same for all the
     #infraspecies ranks
     subspecies: 亜種・品種・形態
@@ -4371,7 +4376,7 @@ ja:
     zoosection: 節
     zoosubsection: 亜節
     superfamily: 上科
-    epifamily: 上科
+    epifamily: 外科
     family: 科
     x_families:
       other: 科
@@ -4397,7 +4402,7 @@ ja:
     variety: 変種
     form: 品種
     infrahybrid: 交雑種
-    leaves: 末端ノード
+    leaves: 末端分類群
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the state of matter X"
   ranks_lowercase_stateofmatter: 物質の状態
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the kingdom X"
@@ -4477,7 +4482,7 @@ ja:
   re_order_photos: "写真の並べ替え &raquo;"
   read_more: 続きを読む
   read_our_getting_started_guide: '「はじめてのユーザーガイド」をお読みください'
-  read_the_full_wikipedia: ウィキペディア記事の全部を読む
+  read_the_full_wikipedia: Wikipediaの記事全文を読む
   real_time_discussions: リアルタイムディスカッション
   reason: 理由
   reason_you_are_flagging_this_item: フラグ付けの理由
@@ -4486,7 +4491,7 @@ ja:
   receive_email_notifications_description: "これをオフにすると、 %{site_name} からの通知に関するメールが届かなくなります。"
   receive_project_journal_notifications?: プロジェクトのブログ記事の通知を受け取りますか？
   receive_updates_from_this_project: このプロジェクトより新着情報を受信する
-  recent: 新着
+  recent: 最近
   recent_evidence_of_organism: 生物の最近の証拠
   recent_exports: 最近のエクスポート
   recent_new_users: 最近の新規ユーザー
@@ -4494,12 +4499,12 @@ ja:
   recent_observations_: 最近の観察記録
   recent_post: 新着投稿
   #Atom is a syndication format: https://en.wikipedia.org/wiki/Atom_(Web_standard)
-  recent_atom_observations_by: "%{login}の最新観察記録"
+  recent_atom_observations_by: "%{login}の最近の観察記録（Atom）"
   recent_observations_by: "%{login}の新着観察記録"
   recently_active: 最近の活動
   recently_added: 最近の追加順
-  recently_created: 最近作成された
-  recently_finished: 最近完成
+  recently_created: 最近作成されたプロジェクト
+  recently_finished: 最近終了したプロジェクト
   recently_observed: 最近の観察記録
   recently_resolved: 最近解決済み
   #Record as a noun, as in "According to our records, you love whales"
@@ -4524,13 +4529,13 @@ ja:
     error: エラー
   relationships_user_settings: ユーザーとの関係
   relationship_html: "関係性：%{link}"
-  reload_from_observations: 観察記録から再度読み込みします
+  reload_from_observations: 観察記録から再読み込み
   reload_timed_out: '再読み込みがタイムアウトしました。しばらくしてから再度お試しください。'
   remarks_optional: '備考<span class="small description">(オプション)</span>'
   remember_me: ログイン状態を保持
   remove: 削除
   remove_all_tags: すべてのタグを削除
-  remove_comma_separated_tags: "カンマ区切りタグを削除"
+  remove_comma_separated_tags: "削除するタグをカンマで区切って入力"
   remove_conservation_status: 保全状況を削除
   remove_from: 次から取り除く：
   remove_curator: キュレーター管理者を除去
@@ -4538,11 +4543,11 @@ ja:
   remove_from_featured: フィーチャーから削除
   remove_from_guide: ガイドから取り除く
   remove_from_list: リストから外す
-  remove_from_project: プロジェクトから除去
+  remove_from_project: プロジェクトから除外
   remove_this_section: このセクションを削除
   remove_manager: マネージャーの削除
   remove_observations:
-    other: '%{count}件の観察記録を除去しますか？'
+    other: '%{count}件の観察記録をアップロード対象から外しますか？'
   remove_photo: 写真を削除
   remove_place: 場所を取り除く
   remove_range: 範囲の削除
@@ -4551,15 +4556,15 @@ ja:
   remove_relationship_question: フォローを解除しますか？
   remove_section: セクションを削除
   remove_selected: 選択された項目を取り除く
-  remove_tags: タブを削除
+  remove_tags: タグを削除
   removed: 取り除きました
-  removed_project_user: プロジェクトユーザーを取り除きました
+  removed_project_user: プロジェクトからメンバーを除外しました
   removing: "除去中..."
-  reorder_by_taxonomy: 分類群の順番で並び替える
+  reorder_by_taxonomy: 分類体系順に並べ替える
   repair_broken_urls: 壊れたURLの修復
-  repair_doesnt_work_for_that_kind_of_photo: この種類の写真を修復できません
-  repair_external_photos: 外部写真を修復
-  replace_boundary_with_kml: 境界線をKMLと差し替え
+  repair_doesnt_work_for_that_kind_of_photo: この種類の写真には修復機能を使用できません
+  repair_external_photos: 外部サイトの写真を修復
+  replace_boundary_with_kml: 境界線をKMLファイルで置き換える
   replace_parentesis: '（置換）'
   reply: 返信
   reptiles: 爬虫類
@@ -4567,7 +4572,7 @@ ja:
   request_timed_out: リクエストがタイムアウトしました
   required: 必須
   required_: 必須
-  required_field: 必須フィールド
+  required_field: 必須項目
   research: 研究
   research_: 研究用
   research_grade: 研究用
@@ -4585,10 +4590,10 @@ ja:
   reset_filters_short: リセット
   reset_brightness: 明るさをリセット
   reset_search_filters: 検索フィルターを解除
-  resolve: 解決済にする
+  resolve: 解決済みにする
   resolve_this_flag: このフラグを解決済にする
-  resolved: 解決済
-  resolved_by: 解決済にしたユーザー：
+  resolved: 解決済み
+  resolved_by: フラグを解決したユーザー：
   resolved_by_user_on_date_html: '%{user}さんによって %{date} に解決済み'
   restart: やり直す
   restore: 復元
@@ -4614,20 +4619,20 @@ ja:
   #as "You have joined..."
   rtl_test_joined_status: 右から左へのレイアウトのテストに参加しました
   rules_and_formatting: "ルールとフォーマット"
-  rules_for_adding_observations: 観測記録の追加に関するルール
-  rules_for_becoming_a_member: 新規メンバーに関するルール
+  rules_for_adding_observations: 観察記録の追加に関するルール
+  rules_for_becoming_a_member: プロジェクトへの参加に関するルール
   rules_types:
     must_be_captive: 飼育または栽培されていること
-    must_be_georeferenced: 位置情報が必要です
-    must_be_identified: 同定済みでなければなりません
-    must_be_on_list: リストに入っていなければなりません
-    must_be_observed_in_place: 次の場所で観察されなければなりません
-    must_be_in: 分類群に含まれなければなりません
+    must_be_georeferenced: 座標が記録されていること
+    must_be_identified: 同定されていること
+    must_be_on_list: 分類群がプロジェクトのリストに掲載されていること
+    must_be_observed_in_place: 指定した場所で観察されていること
+    must_be_in: 指定した分類群に属すること
     must_be_coordinates_shareable_by_project_curators: プロジェクトメンバーに対して、プロジェクト管理者に正確な位置情報を開示することを強制する
     must_be_verifiable: 研究用グレードか要同定グレードでなければなりません
     must_be_wild: 野生である必要があります
   running_total: 現在の総計
-  satellite: 航空写真
+  satellite: 衛星画像
   save: 保存
   save_all: すべて保存
   save_and_add_another: 保存し、さらにもう一つを追加
@@ -4638,7 +4643,7 @@ ja:
   save_draft: 下書きを保存
   save_fields: フィールドを保存
   save_flag: フラグを保存
-  save_guide_taxon: ガイド分類群を保存
+  save_guide_taxon: ガイド内の分類群を保存
   save_identification: 同定を保存
   save_observation: 観察記録を保存
   save_photos: 写真を保存
@@ -4662,7 +4667,7 @@ ja:
   search_by_taxon_name_or_flickr_photo_id: 分類群名やFlickrの写真IDで検索
   search_catalogue_of_life: '<a href="http://www.catalogueoflife.org">Catalogue of Life</a>を検索'
   search_catalogue_of_life_raquo: "Catalogue of Lifeを検索 &raquo;"
-  search_external_name_providers: 外部の名称提供データを検索
+  search_external_name_providers: 外部の名称提供元を検索
   search_for_a_location: 場所を検索
   search_for_species: 種を検索
   search_list: リストを検索
@@ -4675,10 +4680,10 @@ ja:
   search_remote: リモート検索
   search_species: 種を検索
   search_species_: 種を検索...
-  search_the_map: 地図を検索
+  search_the_map: 場所を検索
   search_this_taxon: この分類群を検索
   search_ubio_raquo: "次のデータベースを検索：uBio &raquo;"
-  search_your_photos: あなたの写真の中から検索
+  search_your_photos: 自分の写真を検索
   searching: "検索中..."
   seasonality: 季節性
   #This is a fallback translation for posessive phrases. It could be used on
@@ -4724,12 +4729,12 @@ ja:
   share: 共有
   share_caps: 共有
   share_colon: "共有:"
-  short_code_for_this_place: この場所の省略名称、例：アメリカの場合、US
+  short_code_for_this_place: この場所を表す短いコード（例：米国の場合はUS）
   short_or_abbreviated_title_for_display: スペースの限られた領域に表示するための簡潔なタイトル。最大10文字。
   #Form field label for setting a common name as the default common name in a language for a taxon
   should_this_common_name_be_shown_by_default: この分類群ではこの一般名をデフォルトで表示すべきですか？
   show: 表示
-  show_active_and_inactive_taxa: 新旧（廃止）分類群を表示
+  show_active_and_inactive_taxa: 使用中・使用停止中の分類群を表示
   show_hidden_content: 非表示コンテンツを表示
   show_history_by_this_user: このユーザーの履歴を表示
   show_history_for_this_kind_of_action: この種のアクションの履歴を表示
@@ -4768,8 +4773,8 @@ ja:
   sign_in_with_google: Googleでサインイン
   sign_out: ログアウト
   sign_up: ユーザー登録
-  sign_up_sentence_case: サインアップ
-  similar_species: 近縁種
+  sign_up_sentence_case: 新規登録
+  similar_species: 類似種
   similar_taxa: 類似分類群
   #Journal post formatting option
   simple: 簡易
@@ -4782,7 +4787,7 @@ ja:
   site_admin_tools: サイト管理ツール
   #People who administrate a particular iNaturalist Network partner
   site_admins: サイト管理者
-  site_name_place: "%{site_name} 場所"
+  site_name_place: "%{site_name}の場所"
   site_observations_export_from_date: "%{date}の%{site_name}観察記録を書き出す"
   site_site_admin: "%{site_name} サイト管理者"
   site_staff: "%{site_name} スタッフ"
@@ -4840,16 +4845,16 @@ ja:
     あなたの追加したい種名がiNaturalistにまだ登録されていない場合は、その上位分類群の同定を仮に追加しておき、その上位分類群にフラグを立ててください。
   some_observations_failed_to_be_added: いくつかの観察記録がプロジェクトへの追加に失敗しました
   some_observations_failed_to_save: 保存に失敗した観察記録があります
-  some_of_those_photos_couldnt_be_saved: "いくつかの写真は保存できませんでした：%{error}"
+  some_of_those_photos_couldnt_be_saved: "一部の写真を保存できませんでした：%{error}"
   some_other_reason: 他にもいくつか理由がありますが、以下に説明します。
   duplicate_observation_flag_warning: |
     サイト管理者は観察記録を削除できないため、重複した観察記録についてはフラグを追加するのではなく、投稿者に問題への対処を依頼してください。
-  some_rights_reserved: いくつかの権利を保有
+  some_rights_reserved: 一部の権利を留保
   something: 何か
   something_: 何か
   something_went_wrong_adding: 種をリストに追加する際に問題が発生しました
-  something_went_wrong_deleting_the_taxon_name: "分類群名称の%{taxon_name}を削除する際に問題が発生しました"
-  somewhere_on_earth: 地球のどこかで
+  something_went_wrong_deleting_the_taxon_name: "分類群名「%{taxon_name}」の削除中に問題が発生しました！"
+  somewhere_on_earth: 地球のどこか
   somewhere: '（どこかで…）'
   sorry_flickr_isnt_responding_at_the_moment: "申し訳ありません。現在Flickrから応答がありません。"
   sorry_how_about_we_try_repeat: "ごめんなさい! 他の種名のデータベースを検索してみてはどうでしょう? 何か見つかったら、今度見つけられるように保存しておきます。"
@@ -4857,8 +4862,8 @@ ja:
   sorry_that_photo_provider_isnt_responding: "申し訳ありませんが、その写真提供者は現在応答していません。後でもう一度試してください。"
   sorry_that_service_is_not_responding: "申し訳ありません。サービスの応答がありません。しばらくしてからもう一度お試しください。"
   sorry_there_were_problems_with_your_request: "要求に問題がありました：%{project_user}"
-  sorry_we_didnt_find_that_photo: "申し訳ありません、お探しの写真が見つかりません。"
-  sorry_we_dont_have_any_metadata_for_that_photo: "申し訳ありません。写真に観察記録にインポートできるメタデータが見つかりませんでした。"
+  sorry_we_didnt_find_that_photo: "申し訳ありません。その写真が見つかりませんでした。"
+  sorry_we_dont_have_any_metadata_for_that_photo: "申し訳ありません。この写真には観察記録の情報を設定するために利用できるメタデータがありません。"
   sorry_x_is_not_responding: "申し訳ありません。%{x}から応答がありません。しばらくしてからもう一度お試しください。"
   sorry_you_can_only_add_1000_at_a_time: "一度に1000項までしか追加できません"
   sorry_you_need_to_be_signed_in_and: 申し訳ありませんが、Flickrに直接タグを投稿するには、サインインしてFlickrアカウントにリンクする必要があります。
@@ -4874,21 +4879,21 @@ ja:
     import_from_sounds: 音声データーをインポート
     import_sounds: 音声データをインポート
     listen: 試聴
-    no_photos_sounds: 写真及び音声データはありません
+    no_photos_sounds: 写真も音声もありません
     photos_sounds: 写真 / 音声
     request_timed_out: SoundCloudへのリクエストがタイムアウトしました。しばらくしてからまたお試しください。
     select_one_or_more_sounds: 音声データを選択（複数可）
     selected_sounds: 選択された音声データ
     sound: 音声
     #The title to an uploaded sound file. Id is typically a number, and Attribution is the name of the uploader plus creative licensing information i.e. "all rights reserved"
-    sound_by_id_attribution: 音 %{id}, %{attribution}
+    sound_by_id_attribution: 音声%{id}、%{attribution}
     #Message that notifies a user that their sound was successfully deleted
-    sound_deleted: 音が削除されました
+    sound_deleted: 音声が削除されました
     sound_has_been_flagged: このサウンドにはフラグが設定されています。
     #Notifies an admin/curator that they successfully censored a sound from the website
-    sound_hidden: 音の隠し
+    sound_hidden: 音声を非表示にしました
     #Notifies an admin/curator that they successfully UNcensored a sound -- the sound can now be listened to by everyone
-    sound_unhidden: 音が隠されていない
+    sound_unhidden: 音声の非表示を解除しました
     soundcloud_replied_with_an_error: SoundCloudからエラーが報告されました。しばらくしてから再度お試しください。
     sounds: 音声
     your_soundcloud_account: あなたのSoundCloudアカウント
@@ -4936,12 +4941,12 @@ ja:
   standard: 標準
   start: 開始
   start_a_new_project: 新規プロジェクト作成
-  start_a_project: 新規プロジェクト作成
+  start_a_project: プロジェクトを作成
   start_date_time: 開始日時
-  start_one_now: 今すぐ始める！
+  start_one_now: 今すぐ作成する！
   start_typing_field_name: フィールド名を入力
   start_typing_place_name: 場所名を入力
-  start_typing_taxon_name: 分類群を入力
+  start_typing_taxon_name: 分類群名を入力...
   start_typing_someones_name: "ユーザーの名前を入力"
   stats: 統計
   stats_for_this_year_have_not_been_generated: 今年の統計は作成されていません。
@@ -4968,14 +4973,14 @@ ja:
   stuff_just_added: "あなたの新着追加項目"
   subject_resolved_noun_html: "%{subject}が%{noun}を解決しました"
   submission_model: 投稿機種
-  submission_model_description: プロジェクトに観察記録を追加できる対象は？
+  submission_model_description: 誰があなたのプロジェクトに観察記録を追加できますか？
   submit: 送信
   submit_observations:
     other: '%{count}件の観察記録を投稿'
-  submitted: 投稿済
+  submitted: 投稿日時
   #Label for a button that subscribes the user to updates on a resource, e.g.
   #comments on a journal post
-  subscribe: 購読する
+  subscribe: フォローする
   subscribe_to_a_taxon: 分類群をフォロー
   subscribe_to_a_place: 場所をフォロー
   subscribe_to_comments_on_this_flag_html: "フラグのコメントを%{tag_start} フォローする%{tag_end}"
@@ -4993,11 +4998,12 @@ ja:
   subscriptions_arent_available_for: 境界線のない場所のフォローはできません
   successfully_changed_your_password: パスワードを無事変更できました。
   suggest_an_identification: 同定を提案
-  suggest_or_require_that: ユーザーがプロジェクトに観察記録を追加する際に推奨／必須のフィールドを指定
+  suggest_or_require_that: プロジェクトに観察記録を追加する人に、これらのカスタム項目への入力を推奨または必須にすることができます。
   suggestions: 提案
+  suitable_for_the_global_biodiversity_information_facility: GBIF（地球規模生物多様性情報機構）での利用に適したライセンス
   suitable_for_wikipedia_and_other_wikimedia_foundation_projects: ウィキペディアや他のウィキメディア財団のプロジェクトに適している
   summary: 概要
-  supporting: サポート
+  supporting: 支持同定
   #a select form option indicating a user will be suspended for one day
   suspension_duration_1_day: 1日間
   #a select form option indicating a user will be suspended for three days
@@ -5033,7 +5039,7 @@ ja:
     sockpuppet_accounts: 偽アカウント
     #reason displayed to users who have been suspended for intentionally posting false IDs or DQA votes
     #REPLACED with intentionally_adding_false_data below
-    false_ids_or_dqa_votes: 意図的に偽IDやDQA投票を追加すること
+    false_ids_or_dqa_votes: 意図的に虚偽の同定やデータ品質評価への投票を追加すること
     #reason displayed to users who have been suspended for posting machine generated content
     #REPLACED with adding_machine_generated_content below
     machine_generated_content: AI生成の画像や録音、観察記録、同定、コメントの投稿
@@ -5066,7 +5072,7 @@ ja:
   taxa_with_unknown_relationships: 関係性が不明な分類
   taxa_info: 分類群データベース
   taxa_needing_curation: 管理待ちの分類群
-  taxa_observed: 観察された分類群
+  taxa_observed: 分類群を観察
   taxa_to_include: 対象分類群
   taxon: 分類群
   taxon_autocomplete_placeholder: 鳥綱、オオカバマダラなど。
@@ -5111,12 +5117,12 @@ ja:
   taxonomy: 分類
   taxon_change_must_be_committed_to_update_records: 記録を更新するには分類群の変更をコミットする必要があります
   taxon_deleted: 分類群（taxon）が削除されました
-  taxon_doesnt_have_a_range: 分類群には分布・生息区域がありません
+  taxon_doesnt_have_a_range: この分類群の分布域は登録されていません
   taxon_drop: 分類群の無効化
   taxon_id: 分類群のID
   taxon_ids: 分類群のID
   taxon_map:
-    gbif_occurrences: GBIF分布記録
+    gbif_occurrences: GBIFの出現記録
     data_url: データURL
   taxon_changes: 分類群の変更
   taxon_curators: 分類群キュレーター
@@ -5129,8 +5135,8 @@ ja:
   taxon_observed_by_html: |
     によって観察された<a href="%{url}">%{taxon}</a>
   taxon_observed_by_user: "%{user}さんによって観察された%{taxon}"
-  taxon_photos_updated: 分類群写真が更新されました！
-  taxon_range: 分類群分布
+  taxon_photos_updated: 分類群の写真が更新されました！
+  taxon_range: 分類群の分布域
   taxon_range_created_notice: 分類範囲が正常に作成されました。マップに表示されるまで数分お待ちください。
   taxon_range_for_taxon_html: '%{taxon}の分布域'
   taxon_range_iucn_relationship_this_is_an_iucn_red_list_range_map: これはIUCNレッドリストからの分布マップです
@@ -5146,12 +5152,12 @@ ja:
   taxon_removed_from_list: リストから分類群が削除されました
   taxon_search: 分類群検索
   taxon_search_results_for: 分類群検索結果を表示中ー検索された分類群：
-  taxon_split: 分類群分割
+  taxon_split: 分類群の分割
   #A Taxon Stage is a a kind of Taxon Change that stages a taxon for activation
   taxon_stage: 分類群ステージ
   taxon_swap: 分類群の入れ替え
-  taxon_swap_only_has_one_input: 入れ替えするために一つのインプットしか認められていません
-  taxon_swap_has_inputs_and_outputs: 入れ替えするにはインプットとアウトプットが必要です
+  taxon_swap_only_has_one_input: 入れ替えでは変更元の分類群は一つに限られます
+  taxon_swap_has_inputs_and_outputs: 入れ替えには変更元と変更先の分類群が必要です
   taxon_name_was_deleted: 分類群名は削除されました
   taxon_name_was_successfully_updated: 分類群名の更新に成功しました
   taxon_was_successfully_created: 分類群は無事作成されました
@@ -5160,7 +5166,7 @@ ja:
   taxonomic_changes: 分類群の変更
   taxonomic_groups: 分類群グループ
   taxonomic_order: 分類順
-  taxonomic_status: 分類群ステータス
+  taxonomic_status: 分類群の使用状態
   taxonomic_tags_for_flickr: Flickr用のタクソンタグ付け
   taxonomy_details: 分類の詳細
   taxonomy_details_for: 分類の詳細
@@ -5172,7 +5178,7 @@ ja:
   #and limitations of the service provided to users
   terms: 規約
   terms_and_rules_html: "規約及び規則"
-  terms_new_users: "新規項目の追加をするには、新規ユーザーはプロジェクトに参加する前提条件として、規約に同意しなければならなりません。"
+  terms_new_users: "規約を追加すると、新たに参加するユーザーは参加前にその規約に同意する必要があります。"
   terms_service: 利用規約
   terrain: 地形
   text: テキスト
@@ -5182,11 +5188,11 @@ ja:
   that_photo_doesnt_exist: お探しの写真は存在しません。
   that_observation_doesnt_exist: お探しの観察記録は存在しません。
   that_observation_doesnt_have_any_photos: "この観察記録には写真がありません"
-  that_observation_hasnt_been_added_this_project: お探しの観察記録はもう存在しません。
+  that_observation_hasnt_been_added_this_project: この観察記録はこのプロジェクトに追加されていません。
   that_observation_no_longer_exists: お探しの観測記録はもう存在しません
   that_project_doesnt_exist: "お探しのプロジェクトは存在しません。"
   that_role_doesnt_exist: その役割は存在しません
-  that_was_the_last_observation_matching_the_current_filters: 現在のフィルター設定に該当する最後の観察記録です
+  that_was_the_last_observation_matching_the_current_filters: 現在のフィルターに一致する最後の観察記録でした。
   thats_not_a_real_date: 入力した日付は無効です
   the_admin_is_the_person_who: |
     管理者はプロジェクトを作成した人です。管理者やキュレーターができることはすべてできますし、プロジェクトを削除することもできます。
@@ -5208,7 +5214,7 @@ ja:
     <code>http://en.wikipedia.org/wiki/Bird</code>の場合、この値は<code>Bird</code>となります。空欄の場合は、この分類群の学名を使用します（通常はこれで大丈夫です）。
   the_user_x_has_been_suspended: "ユーザー%{user}は凍結されました"
   the_user_x_has_been_unsuspended: "ユーザー%{user}は凍結解除されました"
-  the_world: 世界中
+  the_world: 全世界
   the_world_is_full_of_interesting_places: |
     世界には面白い場所がいっぱいあり、どれにも珍しく素晴らしい生き物が生きています。世界の反対側でも、近所でも、どこでも面白い生き物を見つけることができます。%{site_name}の「場所」機能で世界中の生き物を探すことができます。ぜひ探してみてください！
   then_keybord_sequence: 次に
@@ -5252,7 +5258,7 @@ ja:
     分類群IDを探すのに便利な方法です。実際に保存されるのはこの分類群IDです。この検索はアクティブな分類群に対してのみ機能します。
   this_is_how_taxon_names_will_be_displayed: '%{site_name} 全体でこの形式によって分類群名を表示します'
   this_is_taking_forever: 予想以上に時間がかかっています。後ほどまたお試しください。
-  this_is_the_primary_listing: 主要記載です
+  this_is_the_primary_listing: 主となる掲載項目です
   this_is_your_observation: これはあなたの観察記録です
   this_is_your_observation_desc: 自分の観測した座標をいつでも見ることができます。
   this_job_failed_to_run: 実行できませんでした。%{email}にご連絡ください。
@@ -5261,10 +5267,10 @@ ja:
   this_list_only_accepts_taxa_that_are_species_or_lower: このリストでは、種以下の分類群のみを受け付けています。
   this_observation: この観察記録
   this_observation_is_featured_on_x_sites:
-    other: この観察はウェブサイト %{count}箇所に掲載されています
+    other: この観察記録は%{count}のウェブサイトに掲載されています
   this_observation_is_research_grade: この観察記録は研究用グレードです！
   this_observation_was_created_using: "この観察記録は以下を使用して作成されました："
-  this_photo_is_already_associated: この写真はすでに別の観察記録で使用されています。
+  this_photo_is_already_associated: この写真はすでにあなたの観察記録のいずれかに関連付けられています。
   this_place_has_no_check_list: "この場所にはチェックリストがありません。"
   this_taxon_change_has_been_commited: |
     <strong>この分類群の変更は確定済みです！</strong> 変更元・変更先の分類群は変更しないでください。その他の項目は編集してかまいません。
@@ -5272,10 +5278,10 @@ ja:
   this_taxon_has_more_than_1000_alt: |
     この分類群は1000件以上の観察記録をもつため、これらの
     変更には処理に時間がかかる場合があります。 その変更が無駄なものではないか再考してください。
-  this_taxon_has_no_default_photo: この分類群のデファルト写真がありません
+  this_taxon_has_no_default_photo: この分類群には既定の写真がありません！
   this_taxon_is_inactive_this_means: |
     この分類群は<strong>使用停止中</strong>です。%{site_name}のキュレーターがより新しい分類学的知見に基づくタクソンコンセプトに置き換えたことを意味します。
-  this_taxon_name_was_originally_imported: "この分類群は次の外部名称提供データベースよりインポートされたものです："
+  this_taxon_name_was_originally_imported: "この分類群名はもともと次の外部名称提供元から取り込まれました："
   this_taxon_was_originally_imported_from: "この分類群は外部名称提供データベースよりインポートされたものです"
   this_user_has_been_suspended: この利用者は利用停止されました
   this_user_has_been_suspended_message: |
@@ -5418,9 +5424,9 @@ ja:
   too_many_taxa_to_render: |
     検索条件に該当する分類群が多すぎるため、一度に表示できません。フィルターを追加して絞り込んでください。 
   tools: ツール
-  top_contributors: トップ協力者
+  top_contributors: 貢献者ランキング
   top_identifier_caps: トップ同定者
-  top_identifiers: 同定の達人
+  top_identifiers: 同定数ランキング
   top_identifiers_of_taxon: '%{taxon}のトップ同定者'
   top_observer_caps: トップ観察者
   top_observers: トップ投稿者
@@ -5430,20 +5436,20 @@ ja:
   totals: 合計
   total_ids_on_input_taxon: "入力された分類群として追加された同定の総数："
   total_members: メンバー人数
-  total_observations: 合計観察記録数
+  total_observations: 観察記録の総数
   total_observations_caps: 合計観察記録数
   total_species_observed_caps: 合計観察種数
   total_unique_observers: 総投稿者数
   #e.g. "With iNaturalist, you can track species you've seen worldwide"
-  track: 陸上競技
+  track: 記録する
   translated_languages: 翻訳言語：
-  'true': '真'
+  'true': 'はい'
   trending: トレンド入り：
   trends: トレンド
   #Noun
   trust: 信用設定
   trusted: 信用済み
-  trusted_project?: 信頼できるプロジェクト？
+  trusted_project?: 信頼するプロジェクト
   trust_this_person_with_your_private_coordinates: このユーザーを信頼して正確な位置情報を共有する
   trust_this_project_with_your_private_coordinates?: このプロジェクトを信頼して管理者と正確な位置情報を共有しますか？
   trust_with_private_coordinates: 信頼して正確な位置情報を共有する
@@ -5453,20 +5459,20 @@ ja:
   #As in a category, not as in a keyboard
   type: 種類
   type_authority: 出典先を入力...
-  type_one_name_per_line: 1行あたり1つの名称
+  type_one_name_per_line: 名称を1行に1つずつ入力
   type_place_name: 場所名を入力
   type_source_name: ソース名を入力
   type_source_title: "ソース名を入力"
   type_species_name: "種名を入力"
   type_taxon_name: "分類群名を入力"
-  uicn_red_list_status: "IUCNレッドリスト状況:"
+  uicn_red_list_status: "IUCNレッドリストのカテゴリー："
   umbrella_projects: 親プロジェクト
   unable_to_save_comment: 残念ながらコメントを保存できませんでした。
   unblock: ブロックを解除
   unclassified: 未分類
   #Label for a menu item linking to a help page describing how iNaturalist Projects work
   understanding_projects: プロジェクトについて
-  ungrafted_taxa: 未融合の分類群
+  ungrafted_taxa: 分類体系に組み込まれていない分類群
   unhide_content: 非表示を解除する
   unhide_desc: |
     非表示を解除すると、この内容は再び公開されます。キュレーターは
@@ -5474,28 +5480,28 @@ ja:
   unique_observers: 総投稿者数
   unknown: 不明
   unknown_error: 不明なエラー
-  unknown_rank: '(階級不明）'
+  unknown_rank: '（階級不明）'
   #Text for a button to stop following updates on an observation
   unfollow_observation: 観察記録のフォローを解除
   #Text for a button to stop following updates from a user
   unfollow_user: ユーザーのフォローを解除
   unlink_your_flickr_account: "Flickrアカウントとの連携を解除"
   unmute: ミュート解除
-  updates_notification_email_subject: "%{prefix}新着情報%{date}"
+  updates_notification_email_subject: "%{prefix} 新着情報 %{date}"
   updates_suspension_email_subject: "あなたの%{prefix}フォローが保留中です"
   updating: 更新中...
   unprocessable: 処理不可
-  unpublish: 未公開
+  unpublish: 非公開にする
   #Undo the action of resolving a flag
   unresolve: 未解決に戻す
   unreview_all: すべての観察記録を未確認に戻す
   unsubscribe: フォロー解除
   unsubscribe_from_emails_like_this: メール配信を停止する
-  unsuspend_user: ユーザー利用停止を解除
+  unsuspend_user: ユーザーの利用停止を解除
   unsuspend_user_html: '%{user} の利用停止を解除'
   unsuspend_user_reason_instructions: |
     このユーザーの利用停止を解除する理由を説明してください。
-  upcoming_bioblitzes: 開催予定のバイオビリッツ（観察会）
+  upcoming_bioblitzes: 開催予定のバイオブリッツ
   update: 更新
   update_existing_observations_with_new_license: 既存の観察記録を新しく選択されたライセンスに更新する
   update_existing_observations_with_new_license_desc: |
@@ -5518,15 +5524,15 @@ ja:
   update_x_selected_taxa:
     other: "選んだ分類群%{count}件を更新"
   update_your_content: 内容を更新
-  update_with_eol_content: EOLデータで更新
-  update_with_site_content: "%{site_name}データで更新"
+  update_with_eol_content: EOLコンテンツで更新
+  update_with_site_content: "%{site_name}のコンテンツで更新"
   updated: 更新済
   updated_by: 更新者
   updated_by_user_on_date_html: 作成者:%{user}さん 作成日:%{date}
   updated_daily: 毎日更新されています
   updated_photo: 写真が更新されました
   #Notifies a user that they were able to successfully change information about a sound file (i.e. creative licensing information)
-  updated_sound: 更新されたサウンド
+  updated_sound: 音声が更新されました
   upload: アップロード
   upload_a_csv_file: CSVファイルをアップロード
   upload_new_photo: 写真をアップロード
@@ -5543,10 +5549,10 @@ ja:
       add: 観察記録を追加
       combine: 選択された観察記録を統合
       duplicate: 選択された観察記録の複製を作成（一枚の画像に複数種が含まれている場合などに使用されます）
-      photo_failed: 写真のアップロードはできませんでした
+      photo_failed: 写真をアップロードできませんでした
       remove: 選択された観察記録を削除
       remove_observation: 観察記録を取り除く
-      remove_photo: 写真を除去
+      remove_photo: 写真を取り除く
       select_all: すべての観察記録を選択
       upload_failed: アップロード失敗
   uploading_num_of_count_photos:
@@ -5556,7 +5562,7 @@ ja:
   usage_stats: 利用状況
   use_name_as_a_placeholder: |
     <span class='ac-placeholder'>「%{name}」</span> をプレースホルダーとして使用します。
-  use_unique_file_names_for_separate_uploads: 個別のアップロードの場合、一意のファイル名をご使用ください
+  use_unique_file_names_for_separate_uploads: 別々にアップロードするファイルには、それぞれ異なる名前を付けてください
   use_well_formed_csv: |
     整形式CSVを使用してください。つまり、カンマを含むテキストはダブルクォーテーションで囲む必要があります。ほとんどの表計算アプリケーションはこの形式でCSVをエクスポートすることができるはずです。
   used_x_times:
@@ -5635,7 +5641,7 @@ ja:
     ユーザーは、観測の非表示座標が追加されたプロジェクトキュレーターを信頼します
     オブザーバーによってプロジェクトに。
   user_trusts_this_project_when_added_by_none: |
-    ユーザーは、非表示の座標を持つプロジェクトキュレーターを信頼しません。
+    投稿者はプロジェクトのキュレーターに非公開座標の閲覧を許可していません。
   user_trusts_you_with_their_private_coordinates: "%{user} はあなたを信頼して位置情報を公開しています。"
   user_trusts_you_with_their_private_coordinates_desc: |
     この観察者は、全ての観察記録について、あなたを信頼して隠された座標を表示することを選択しました。
@@ -5679,15 +5685,15 @@ ja:
   view_all_flags: すべてのフラグを表示
   view_all_members: メンバーをすべて表示
   view_all_observations: すべての観察記録を表示
-  view_all_photocount_photos: "写真%{photo_count}枚すべてを表示"
-  view_assessment: 評定を表示
+  view_all_photocount_photos: "%{photo_count}枚の写真をすべて表示"
+  view_assessment: 評価を表示
   view_check_list_page: チェックリストページを表示
   view_contributions: 投稿を表示
   view_details: 詳細を表示
   view_dynamic_lifelist_: ダイナミックライフリストを表示
   view_field_options: フィールドオプションを表示
   view_flag: フラグを表示
-  view_flags: フラッグを表示
+  view_flags: フラグを表示
   view_flags_for_x_html: "%{x}のフラグを表示"
   view_full_observation: 観察記録の全体表示
   view_full_size_photo: フルサイズの写真を表示
@@ -5698,8 +5704,8 @@ ja:
   view_site_year_in_review: '%{site} での %{year} 年を振り返る'
   view_site_year_in_review_caps: '%{site} での %{year} 年を振り返る'
   view_journal: ブログを見る
-  view_leaderboard_from_last_month: 先月の達人ランキングを表示
-  view_leaderboard_from_last_year: 昨年の達人ランキングを表示
+  view_leaderboard_from_last_month: 先月のランキングを表示
+  view_leaderboard_from_last_year: 昨年のランキングを表示
   view_license: ライセンスを表示
   view_lists: リストを表示
   view_listing: リストを表示
@@ -5710,7 +5716,7 @@ ja:
   view_more_observations_from_this_place: この場所からの観察記録をさらに見る
   view_more_unreviewed: "さらに未レビューの観察記録を見る"
   #Link to view identifications affected by a taxon change
-  view_your_affected_ids: 影響を受ける ID を表示する
+  view_your_affected_ids: 影響を受ける自分の同定を表示
   view_observation: 観察記録を表示
   view_observations: 観測記録を表示
   view_observation_flags: 観測記録フラグを表示
@@ -5744,30 +5750,30 @@ ja:
   view_your_personal_year_in_review: "個人的な %{year} 年を振り返る"
   view_your_personal_year_in_review_caps: "個人的な %{year} 年を振り返る"
   view_yours: 自分のを表示
-  view_all_of_your_observations_from_x: "%{x}から自分のすべての観察記録を表示"
+  view_all_of_your_observations_from_x: "プロジェクト「%{x}」に追加された自分の観察記録をすべて見る"
   visually_similar: 視覚的に似ている
-  vulnerable: 危急種/絶滅危惧II類
-  w00t_no_ungrafted_taxa: やった！未合体の分類群がありません！
+  vulnerable: 危急
+  w00t_no_ungrafted_taxa: やった！分類体系に組み込まれていない分類群はありません！
   w_photos_only: 写真あり
   w_sounds: 音声あり
   wait_file_generation: ファイルが生成されるまでしばらくお待ちください。長いリストの場合、数分かかることがあります。
   #Species that are "wanted," e.g. we know they exist but haven't been observed
   wanted: 指名手配中
-  was_it_captive_cultivated?: "飼育/栽培？"
+  was_it_captive_cultivated?: "飼育・栽培？"
   we_also_support3: |
-    また、写真のインポートもサポートしています。 <a href="http://flickr.com">フリッカー</a>.
-  we_can_only_understand_csv_in: 以下のフォーマットのCSVデータしか認識できません：
+    <a href="http://flickr.com">Flickr</a>からの写真のインポートにも対応しています。
+  we_can_only_understand_csv_in: CSVは次の形式にのみ対応しています
   we_couldnt_find_a_user: 指定のメールアドレスで該当するユーザーが見つかりません。
   we_couldnt_find_a_user_with_that_activation_code: "そのアクティベーションコードのユーザーが見つかりませんでした。既にアカウントをアクティベートしている可能性があります。サインインしてみてください。"
-  we_didnt_find_any_photos: 指定の検索項目で該当する写真が見つかりません
+  we_didnt_find_any_photos: 指定された検索語に一致する写真が見つかりませんでした
   we_had_a_problem_flagging_that_item: "その項目にフラグを付ける際に問題が発生しました：%{flag_error}"
-  we_had_trouble_saving_comment: "コメントを保存できませんでした"
+  we_had_trouble_saving_comment: "コメントを保存できませんでした："
   we_have_no_conservation_status_for_this_taxon: この分類群の保護ステータス情報がありません
   we_have_no_establishment_data_for_this_taxon: "こちらの分類群の定着方法情報がありません。"
   we_support_flickr: 現在、画像ホスティング用にはFlickrをサポートしており、今後他の画像ホストも追加したいと考えています。
   weather: 天候
   website: ウェブサイト
-  welcome: ようこそ
+  welcome: 歓迎候補
   welcome_back!: おかえりなさい！
   welcome_to_inat: "%{site_name}へようこそ！"
   welcome_to_guides: "%{site_name}のガイドへようこそ！"
@@ -5810,7 +5816,7 @@ ja:
   why_are_you_making_this_change_cite_source_required: なぜこの変更を行うのですか？可能であれば出典を挙げて説明してください。(必須)
   why_you_can_see_the_coordinates: あなたがこの座標を見ることができる理由
   #e.g. "Who observed it?"
-  who: 誰が
+  who: 投稿者
   who_can_add_observation_fields_to_my_obs: 自分の観察記録にカスタム項目を追加できる人
   who_can_add_observations_to_this_project?: このプロジェクトに観察記録を追加できるのは誰ですか？
   who_can_see_the_coordinates: 正確な座標を見ることができる人
@@ -5841,7 +5847,7 @@ ja:
   #Loading status while an identification is being withdrawn
   withdrawing: 撤回中...
   worldwide: 世界中
-  wondering_what_to_do_next: 自然界の観察と同定の方法を身につけるため、いくつかのステップをお奨めしています。
+  wondering_what_to_do_next: 自然を観察し、生き物を同定するための次のステップをご紹介します。
   would_you_like_to: よかったら
   would_you_prefer_to_view_common_names_used_in_place_html: <strong>%{place}</strong>で使われる習慣的な名称で表示しますか?
   x_blog: "%{x}のブログ"
@@ -5860,7 +5866,7 @@ ja:
   x_site_is_a_social_network_for_naturalist: |
     %{site}はナチュラリストのためのソーシャルネットワークです！植物や動物の観察を記録し、友人と研究者に共有し、自然についてもっと知りましょう！
   x_wrote_a_new_post_html: "%{x}が新しい投稿をしました"
-  x_wrote_y_new_posts_html: "%{x}が%{y}個の新しい投稿をしました"
+  x_wrote_y_new_posts_html: "%{x}が%{y}件の新しい投稿をしました"
   year: 年
   year_in_review: "%{year} 年を振り返る"
   year_in_review2: "%{year} 年を振り返る"
@@ -5872,7 +5878,7 @@ ja:
   #threatened taxa
   yes_but_only_for_threatened: |-
     はい。ただし、絶滅のおそれがある分類群の観察記録のみが共有対象です。投稿者自身が位置情報をマスキングまたは非公開に設定した観察記録は対象外です。
-  yes_find_them!: "はい、見つけてください！"
+  yes_find_them!: "はい、写真を探す！"
   #Used when trusting a project and the user is agreeing to trust the project
   #with access to their hidden coordinates
   yes_for_any_of_my_observations: "はい。私の観察記録の全てについて同意します"
@@ -5946,18 +5952,18 @@ ja:
   you: あなた
   you_: あなた
   you_appear_offline_try_again: |
-    現在はオフラインのようです。インタネットに接続したらまたお試しください。
+    現在はオフラインのようです。インターネットに接続してからもう一度お試しください。
   youre_a_site_curator_which_means: |
     あなたはサイトのキュレーターです。
     私たちのデータをキュレーションし、コンテンツを監視・改善することをお手伝いいただいているということです。もしお時間があれば、これらの問題の改善にぜひご協力ください。
     もしお時間があれば、ぜひご協力ください。もしコンテンツのキュレーションについて質問がある場合は、 %{email}までご連絡ください。
-  you_are_now_following_x: "%{friend_user}をフォローし始めました。"
+  you_are_now_following_x: "%{friend_user}さんをフォローしました。"
   you_are_now_a_curator_for_project_html: |
     <strong>あなた</strong> は %{project} のプロジェクト管理者になりました
   you_are_now_a_manager_for_project_html: |
     <strong>you</strong> は %{project} のプロジェクト管理者になりました
-  you_are_already_a_member_of_this_project: "このプロジェクトはすでに参加しています！"
-  you_are_no_longer_following_x: "%{friend}はもうフォローしていません。"
+  you_are_already_a_member_of_this_project: "このプロジェクトにはすでに参加しています！"
+  you_are_no_longer_following_x: "%{friend}さんのフォローを解除しました。"
   you_are_setting_this_project_to_aggregate: |
     以下のルールに%{rules}マッチするすべての観察記録を集約するように設定されています。
     続行しますか?
@@ -5985,9 +5991,9 @@ ja:
   you_cant_delete_a_project_list: "プロジェクトリストを削除することができません"
   you_cant_delete_observation_fields_that_people_are_using: "利用者が使用中のカスタム項目は削除できません"
   you_cant_do_that_for_the_default_check_list_place: 場所のデフォルトチェックリストにそのアクションはできません！
-  you_cant_flag_that: それをフラグ付けすることができません
+  you_cant_flag_that: この項目にはフラグを付けられません
   you_cant_leave_a_project_you_created: 自分が作成したプロジェクトから退会することはできません
-  you_cant_rotate_photos_hostde_outside: "%{site_name}の外部サイトで保存されている写真は回転することができません。"
+  you_cant_rotate_photos_hostde_outside: "%{site_name}以外のサイトで保存されている写真は回転できません。"
   you_cannot_delete_taxa_involved_in_taxon_changes: 分類群の変更に関与する分類群、またはその上位分類群は削除できません
   you_curate_a_project_that_contains_this_observation_desc: |
     あなたが管理するプロジェクトに含まれる観察記録では、投稿者がそのプロジェクトのキュレーターへの位置情報の共有を許可している場合に限り、マスキングされていても正確な位置情報を閲覧できます。
@@ -6009,7 +6015,7 @@ ja:
   you_must_fill_out_the_required_fields: 必須フィールドを全て入力してください
   you_must_have_a_header_row: 見出し行が必要です。
   you_must_select_a_place_to_merge_with: マージする場所を選択する必要があります。
-  you_must_select_at_least_one_taxon: 一つ以上の分類群を選択しなければなりません
+  you_must_select_at_least_one_taxon: 分類群を1つ以上選択してください。
   you_must_specify_and_confirm_a_new_password: 新しいパスワードを指定して確認する必要があります。
   you_need_to_have_linked_flickr_account: 写真をタグするにはFlickrアカウントと連携している必要があります。
   you_need_to_select_some_observations_first: まずは観察記録を選択する必要があります
@@ -6025,11 +6031,11 @@ ja:
   you_sure_delete_flag?: このフラグを削除して本当によろしいですか？
   you_sure_delete_project?: このプロジェクトを削除して本当によろしいですか？
   you_sure_delete_this_observation: "この観察記録を削除して本当によろしいですか？"
-  you_sure_remove_taxon_from?: "%{list}からこの分類群を削除して本当によろしいですか？"
+  you_sure_remove_taxon_from?: "この分類群を%{list}から削除してもよろしいですか？"
   you_unlinked_your_provider_account: "あなたの%{provider}アカウントとの連携を解除しました。"
   youll_need_to_link: リンクが必要です
   youve_joined_the_x_project: "%{project_invitation} プロジェクトに参加し、観察記録が追加されました"
-  your_account_has_been_activated: あなたのアカウントは無事作成することができました。
+  your_account_has_been_activated: アカウントが有効になりました！
   your_account_has_been_verified: "%{site_name} アカウントが認証されました。続行するにはログインしてください。"
   your_activation_code_was_missing: "アクティベーションコードが見つかりません。メールアドレスのURLに従ってください。"
   #Title for a list of 3rd party applications you control
@@ -6042,21 +6048,21 @@ ja:
   your_email_address: あなたのメールアドレス
   your_favorites: お気に入り
   your_flickr_account: あなたのFlickrアカウント
-  your_flickr_photos_have_been_tagged: あなたのFlickr写真はタグ付けされました！
-  your_hard_drive: マイパソコンから
+  your_flickr_photos_have_been_tagged: Flickrの写真にタグが付けられました！
+  your_hard_drive: この端末から
   your_home: あなたのホーム
   your_id: あなたのID
   your_identification: あなたの同定
   your_membership: 会員の皆様へ
   your_name_was_saved: 名前が保存されました。
   your_observations: 自分の観察記録
-  your_observations_couldnt_be_added_to_that_project: "指定のプロジェクトに観察記録を追加できません：%{errors}"
-  your_photos_have_been_tagged: あなたの写真はタグ付けされました！
+  your_observations_couldnt_be_added_to_that_project: "指定したプロジェクトにあなたの観察記録を追加できませんでした：%{errors}"
+  your_photos_have_been_tagged: 写真にタグが付けられました！
   your_projects: あなたのプロジェクト
   your_google_account: あなたのGoogle アカウント
   your_google_account_info: あなたのGoogleアカウント情報
   your_pinned_locations: 登録済みの地点
-  your_profile_was_successfully_updated: プロフィールは無事更新されました
+  your_profile_was_successfully_updated: プロフィールを更新しました！
   your_recent_projects: あなたの最近のプロジェクト
   your_relationships: ユーザーとの関係
   your_subscriptions_to_this_place: この場所のフォロー
@@ -6066,7 +6072,7 @@ ja:
     あなたはまだ誰もフォローしていません。他のナチュラリストをフォローすることで、最近の観察記録を追跡することができます。みんなが何を<a href="%{observations_path}">観察</a>しているか調べて、新しい<a href="%{people_path}">知り合い</a>を作りましょう。
   youre_not_following_anyone_on_inat: '%{site_name} では誰もフォローしていません'
   youve_linked_your_inaturalist_google_account: "%{site_name} アカウントとGoogleアカウントをリンクしました。これにより、Googleの写真と %{site_name} の観察記録とを関連付けることができます。"
-  youve_successfully_linked_your_provider_account: "あなたの%{provider}アカウントと無事接続できました。"
+  youve_successfully_linked_your_provider_account: "%{provider}アカウントとの連携が完了しました。"
   verifiable: 研究用+要同定
   views:
     views: '閲覧回数'
@@ -6119,13 +6125,13 @@ ja:
       target_users_by_donation_behavior: 寄付行動によるユーザーのターゲティング
       #Description of a group of options for targeting announcements based
       #on identification behavior
-      target_users_by_identification_behavior: 識別行動によるユーザーのターゲティング
+      target_users_by_identification_behavior: 同定の状況で表示対象のユーザーを絞り込む
       #Description of a group of options for targeting announcements based
       #on observation behavior
-      target_users_by_observation_behavior: 観察行動によるユーザーターゲティング
+      target_users_by_observation_behavior: 観察記録の投稿状況で表示対象のユーザーを絞り込む
       #Description of a group of options for targeting announcements based
       #miscellaneous user attributes
-      target_users_by_other_attributes: 他の属性でユーザーをターゲティング
+      target_users_by_other_attributes: その他の属性で表示対象のユーザーを絞り込む
     atlases:
       show:
         #Title for section describing atlases
@@ -6140,12 +6146,12 @@ ja:
         #you wanted to specify that Red Fox only occurs in Belgium and
         #France, you would "explode" Europe so you could choose Belgium and
         #France.
-        explode_this_place: この場所を爆発させる
+        explode_this_place: この場所を細分化
         #Label for a button that reunites places in an atlas into the place
         #that contains them. E.g. if an atlas contains Europe but it has
         #been "exploded" into its constituent countries, this would remove
         #those countries so the atlas would just contain Europe again.
-        unexplode_this_place: この場所を不発弾にしてください
+        unexplode_this_place: この場所の細分化を解除
         #Notice when an atlas has not been altered
         no_alterations_to_this_atlas_yet: このアトラスにはまだ変更はありません
         #Title for a section showing recent alterations to an atlas
@@ -6154,9 +6160,9 @@ ja:
         #list
         recent_listed_taxon_additions: 最近リストされた分類群の変更
         #Label for a button that shows taxa on checklists for a place
-        show_listed_taxa: リストされている分類群を表示
+        show_listed_taxa: リスト掲載分類群を表示
         #Notice when an atlas is not active
-        this_atlas_is_not_currently_active: このアトラスは現在アクティブではありません
+        this_atlas_is_not_currently_active: このアトラスは現在有効ではありません
         #Warning before removing a place from an atlas
         this_will_remove_this_taxon_and_all: |
           これにより、この分類群とそのすべての子孫がチェックリストから削除されます
@@ -6165,7 +6171,7 @@ ja:
         #Warning when there are observations outside of the places defined by
         #the atlas
         warning_there_are_observations_not_represented: |
-          警告:このアトラスで表されていない観測値があります
+          警告：このアトラスの分布範囲外に観察記録があります
     content_freeze:
       we_expect_this_functionality_will_return_by_date: |
         この機能は %{date} までに復帰する予定です。
@@ -6258,22 +6264,22 @@ ja:
       #text displayed before showing a user the email address that we will
       #resend a confirmation email to
       here_is_the_email_colon: |
-        確認を送信するメールアドレスは次のとおりです。
+        確認メールの送信先は次のとおりです。
       #statement introducing suggestions for users that do no receive confirmation emails
       if_you_do_not_receive_the_email_here_are_tips_colon: |
         メールが届かない場合は、次のヒントをご覧ください。
       #statement telling users to contact us if they are not receiving confirmation emails
-      if_you_are_still_not_receiving_email_contact_us_html: それでも確認メールが届かない場合は、お手数ですがお問い合わせください。 <a href="mailto:help+confirmation@inaturalist.org">help@inaturalist.org</a> だから私たちはあなたを助けることができます。
+      if_you_are_still_not_receiving_email_contact_us_html: それでも確認メールが届かない場合は、<a href="mailto:help+confirmation@inaturalist.org">help@inaturalist.org</a>までお問い合わせください。対応いたします。
       please_add_an_email_and_password: アカウントへのアクセスを失わないように、メールアドレスとパスワードを追加してください
-      please_click_the_link_sent_to_email_to_confirm_html: に送信されたリンクをクリックしてください <span class="email">%{email}</span> メールアドレスを確認します。
-      please_confirm_that_email_is_the_best_contact_html: 以下の点をご確認ください。 <span class="email">%{email}</span> あなたに連絡する最良の方法です。 #message requesting users confirm their email address to be able to engage with other users
-      please_confirm_to_interact_and_access: 他のユーザーのコンテンツと対話したり、特定のページにアクセスしたりするには、メールアドレスを確認してください。 #message requesting that a user confirm their email address, displaying the email to confirm
-      please_confirm_your_email_address_html: メールアドレスをご確認ください <span class="email">%{email}</span>. #statement used in areas that might contain a form allowing users to add comments, etc. This # informs users they must confirm their email address if they want to be able to interact
-      please_confirm_to_interact: 他のユーザーのコンテンツと対話するために、メールアドレスを確認してください
+      please_click_the_link_sent_to_email_to_confirm_html: <span class="email">%{email}</span>宛てに送信されたリンクをクリックして、メールアドレスを確認してください。
+      please_confirm_that_email_is_the_best_contact_html: <span class="email">%{email}</span>があなたへの連絡に最も適したメールアドレスであることを確認してください。 #message requesting users confirm their email address to be able to engage with other users
+      please_confirm_to_interact_and_access: 他のユーザーのコンテンツに対して操作（同定やコメントの追加など）をしたり、特定のページにアクセスしたりするには、メールアドレスを確認してください。 #message requesting that a user confirm their email address, displaying the email to confirm
+      please_confirm_your_email_address_html: メールアドレス<span class="email">%{email}</span>を確認してください。 #statement used in areas that might contain a form allowing users to add comments, etc. This # informs users they must confirm their email address if they want to be able to interact
+      please_confirm_to_interact: 他のユーザーのコンテンツに対して操作（同定やコメントの追加など）をするには、メールアドレスを確認してください。
       #statement used on pages that are not functional unless a user has confirmed their email address
       please_confirm_to_use_this_page: このページをご利用いただくには、メールアドレスをご確認ください
       #tip for users who do not receive confirmation emails to check if their email view is filtered
-      tips_check_email_filters: 受信トレイからメールを削除する可能性のあるフィルターがないか確認してください #tip for users who do not receive confirmation emails to check their email spam folder
+      tips_check_email_filters: iNaturalistからのメールが受信トレイから除外されるようなフィルターを設定していないか確認してください。 #tip for users who do not receive confirmation emails to check their email spam folder
       tips_check_your_spam_folder: スパムフォルダを確認する
       your_site_account_has_no_email: あなたの %{site_name} アカウントにはメールアドレスが関連付けられていません。
     geo_model:
@@ -6356,8 +6362,8 @@ ja:
         deprecated_banner: |
           2019年1月現在、ガイド機能は「現状のまま」提示されており、削除する予定はありませんが、これ以上の開発は予定していませんのでご注意ください。
         funding2_html: |
-          Guidesの開発のための資金は、
-          <a href="http://eol.org"><img alt="Encyclopedia of Life" src="%{image_url}"></a>
+          ガイド機能の開発資金は、
+          <a href="http://eol.org"><img alt="Encyclopedia of Life" src="%{image_url}"></a>から提供されました。
         welcome_message_html: |
           ガイドは世界中の生物多様性を学ぶ手助けをします。セレンゲティでも、地元の公園でも（もしかしたらそれがセレンゲティかもしれませんが）、地球上の驚くべき生物多様性を理解するのに役立ちます。
       edit:
@@ -6367,7 +6373,7 @@ ja:
         add_color_tags_help: |
           選択中の分類群に紐付いている色から色タグを追加
         coordinates_desc: |
-          ガイドに位置情報を設定すれば、ユーザーが検索するときに見つかりやすくなります。
+          ガイドに座標を設定すると、場所で検索したときに見つけやすくなります。
         licensing_explanation: |
           あなたのコンテンツにライセンスを設定すると、他の利用者は個別に許可を得ることなく、そのコンテンツを複製したり改変したりできるようになります。これにより、あなたの作品をより簡単に共有できます。また、Wikipediaなど、クリエイティブ・コモンズの継承（ShareAlike）ライセンスが適用された第三者のコンテンツを取り入れる場合は、同様のライセンスを使用する法的義務があります。以下に、クリエイティブ・コモンズの各ライセンスとその意味を示します：
         places_note: |
@@ -6377,7 +6383,7 @@ ja:
         place_choose_taxon_note: |
           検索を絞り込みたい場合は、分類群を選択してください。例えば、"植物" "ヤモリ科" "クロガネダカラ" など。
       eolupdate_notice: |
-        EOLからコンテンツをインポートする場合、数分かかる場合があります。しばらくお待ちください。
+        EOLからコンテンツをインポートするには1～2分かかる場合があります。しばらくお待ちください。
       show:
         draft_desc: |
           このガイドは、公開するまで編集できる人にのみ表示されます。
@@ -6391,15 +6397,15 @@ ja:
         journal: 観察ノート形式
       pdf_layout_notes:
         grid: |
-          説明なしの１枚ずつの写真グリッドです
+          画像を1枚ずつグリッド状に並べます。説明は付きません。
         journal: |
           ページを左右に分割し、左側に種の情報、右側にメモを書き込むスペースを配置します。種の情報がページに収まらない場合は、一部が省略されます。
       pdf_generation_notice: |
         大きなPDFファイルを作成するには数分かかる場合がありますので、ご了承ください。
       sorts:
-        default: ガイドの順番
+        default: ガイドで設定された順番
         alphaname: 学名のアルファベット順
-        alphadisplay: 表示名称のアルファベット順で
+        alphadisplay: 表示名のアルファベット順
     lifelists:
       observed_species: 観察された種
       unobserved_species: 観察されていない種
@@ -6528,9 +6534,9 @@ ja:
           クエリにそれ以上の分類群が含まれている場合、それらの分類群は表示されないか、他のクエリに含まれていても「?」として表示されます。クエリを絞り込んで、表示される分類数が500以下になるようにすると、最適な比較ができます。
         total_taxa: すべての分類群
       export:
-        choose_columns_desc: エキスポート対象の列を選択してください
+        choose_columns_desc: エクスポートする列を選択してください
         ident_by_user_desc_html: |
-          %{user}さんによる現在の同定の記入欄
+          %{user}さんの現在の同定に関する列
         taxon_extras_help_html: "注：これらの列はエクスポートの生成を遅くする可能性があります。"
         be_patient: |
           しばらくお待ちください。しばらくお待ちください。
@@ -6538,7 +6544,7 @@ ja:
         check_back: |
           数分後にこのページを再読み込みすると、ページの下部にあるリストにあなたの作成したエクスポート
           が表示されます。
-        receive_an_email_with_your_data: メールで自分のデータを受信
+        receive_an_email_with_your_data: データをメールで受け取る
         receive_an_email_with_your_data_help: 用意できたら、エキスポートデータが添付されたメールで送られます。
         well_email_you: "準備ができましたらメールでお知らせします．"
         taking_a_while: "しばらく時間がかかります。以下のオプションのいずれかを試してください。"
@@ -6554,11 +6560,11 @@ ja:
         taxon_geoprivacy: "現在の同定に含まれる分類群の保全状況に基づき、位置情報の公開範囲が最も制限される設定が適用されています。"
         coordinates_obscured: "投稿者による位置情報の公開設定、または絶滅のおそれがある分類群の保護を理由に、位置情報がマスキングされているかどうか。"
         created_at: 観察記録の作成日時
-        updated_at: 観察記録の最新更新日時
-        url: 観測記録のURL
+        updated_at: 観察記録の最終更新日時
+        url: 観察記録のURL
         tag_list: カンマ区切りのタグリスト
-        positioning_method: 座標測定方法
-        positioning_device: 座標測定機器
+        positioning_method: 座標の取得方法
+        positioning_device: 座標の取得に使用した機器
         private_place_guess: |
           位置情報がマスキングされている場合の投稿者が記入した観察地点名。
       identify:
@@ -6585,7 +6591,7 @@ ja:
           </p>
           <p class="ui">
           <strong>アルゴリズム：</strong>すべての提案された分類群とそれを含むより上位の分類群 (例：ヒト <i>Homo sapiens</i> とそれを含む分類群であるヒト属 <i>Homo</i>) について・①「一致数」 - その分類群に同意している提案の数・②「不一致数」 - 完全に異なる分類群の提案（すなわち、その分類群に同意しない）の数・③「祖先の不一致数」 - 詳細な（より下位の）分類群に同意しない上位の分類群の提案の数、、、これら３つの数の比としてスコアが計算されます。同定を提案された分類群とそれらを含むより上位の分類群のうち、スコアが2/3を超え、少なくとも２人の同意がある最も下位の分類群がコミュニティ分類群になります。</p>
-        cumulative_count_desc: '単一の分類群とその下位分類に対する同定の総数'
+        cumulative_count_desc: 'ある分類群とそのすべての下位分類群への同定の総数'
         curator_coordinate_access_disabled_desc_html: |
           このプロジェクトでは、プロジェクトのキュレーターが見ることのできない座標を持つ観測記録を許可していません。このプロジェクトのキュレーターとこの観測記録の座標を共有したくない場合は、プロジェクトからこの観測記録を削除してください。
         data_quality_assessment_desc3_html: |
@@ -6613,7 +6619,7 @@ ja:
         #One of a list of reasons for an observation to revert to Casual
         dqa_help_casual_opted_out_maverick_html: |
           コミュニティ分類群が、投稿者自身が同定した分類群の上位分類群にも下位分類群にも該当せず、<em>なおかつ</em>、投稿者がコミュニティ分類群を採用しない設定にしている。
-        identification_count_desc: '単一の分類群に対する同定の件数'
+        identification_count_desc: 'ある分類群への同定の件数'
         score_desc: "スコア ＝ 一致数 ÷ ( 一致数 ＋ 不一致数 + 祖先の不一致数)"
         observation_flagged_notice_html: |
           この観察記録はスパムとしてフラグが立てられ、公開されていません。あなたが見ることができるのは、あなたが作成したか、あなたがサイトのキュレーターだからです。これが間違いであると思われる場合は、<a href="mailto:%{help_email}" class="contact">ご連絡ください</a>。
@@ -6764,13 +6770,13 @@ ja:
         what_would_you_like: |
           プロジェクト内の観察記録をどうしますか
         keep_observations_label: |
-          プロジェクトの観察記録をそのまま残します
+          あなたの観察記録をこのプロジェクトに残す
         keep_observations_desc: |
           観察記録がそのままプロジェクト内に残り、キュレーター管理者が引き続き非公開の位置情報を閲覧できます。
         project_requires_curator_coordinate_access_desc: |
           このプロジェクトでは、プロジェクトのキュレーターが見ることのできない座標での観測記録を許可していません。もしこのプロジェクトのキュレーターと観測記録の座標を共有したくないのであれば、プロジェクトから削除してください。
         remove_observations_label: |
-          このプロジェクトから自分の全ての観察記録を取り除く
+          あなたのすべての観察記録をこのプロジェクトから除外する
         revoke_observations_label: |
           このプロジェクトにあなたの観察記録を残したまま、プロジェクトキュレーターが
           あなたの不明瞭/非公開の座標を閲覧できないようにする
@@ -6823,12 +6829,12 @@ ja:
           has_a_photo: 写真あり
           has_a_sound: 音声あり
           has_media: メディア（写真または音声）あり
-          identified: 判定あり
-          in_taxon: 分類群に含まれている
-          observed_in_place: 場所で観察されている
-          on_list: プロジェクトリストの分類群に含まれている
-          wild: 野生であるか、帰化されている
-        start_time_desc: "バイオビリッツの開始時間。フォーマット：YYYY-MM-DDThh:mm:ss±hh:mm"
+          identified: 同定済み
+          in_taxon: 指定した分類群に属する
+          observed_in_place: 指定した場所で観察されている
+          on_list: プロジェクトリストに含まれる分類群である
+          wild: 野生または帰化
+        start_time_desc: "バイオブリッツの開始日時。形式：YYYY-MM-DDThh:mm:ss±hh:mm"
         submission_models:
           any: 誰でも
           curators: プロジェクトキュレーター
@@ -6964,9 +6970,9 @@ ja:
       spam:
         message_for_owner_and_curators_html: |
           これはスパムとしてフラグが付けられ、公開されていません。作成者自身か、キュレーター管理者のみに表示されます。間違いだと思われる場合は<a href="mailto:%{email}">ご連絡</a>ください。
-        this_has_been_flagged_as_spam: スパムとしてフラグ付けられました
+        this_has_been_flagged_as_spam: スパムとしてフラグが付けられています
       not_found:
-        sorry_that_doesnt_exist: 申し訳ありません。それは存在しません。
+        sorry_that_doesnt_exist: 申し訳ありません。お探しのものが見つかりませんでした。
         even_our_dedicated_search_mole_couldnt: サイトの検索専門モグラでも見つけることができませんでした！
     sounds:
       show:
@@ -6978,7 +6984,7 @@ ja:
           著作権を侵害する。
     stats:
       index:
-        active_desc: 過去30日以内にID作成、観察記録、コメントあるいは投稿をした
+        active_desc: 過去30日間に同定、観察記録、コメント、記事のいずれかを追加したユーザー数
         android_desc_html: Androidの<a href="%{url}">iNaturalistアプリ</a>で作成
         avg_ttcid: TTCIDの平均値
         avg_ttid: TTIDの平均値
@@ -7001,7 +7007,7 @@ ja:
         recent_w_7_obs_desc: 7日以内に登録し、7件以上の観察記録を投稿したユーザー数
         ids_last_7_days_desc: 過去7日間に追加した同定
         TTCID_desc: 誰かにコミュニティ分類群と一致する同定をしてもらう準備ができました
-        TTID_desc: 誰かに同定してもらう準備ができました
+        TTID_desc: 他の人に同定されるまでの時間
         TTID_note: |
           この統計は、1週間前に作成された観察記録に対して作成されています。これは1週間以上経過してから観察記録に追加された同定を見逃してしまうことを意味し、そのため、現在再度計算した場合よりも統計は低く見えますが、コミュニティが1週間でどのくらい同定できるかについては、きちんとした指標を提供するはずです。この統計は写真付きの観察記録に限ることに注意してください。
         website_desc_html: |
@@ -7139,9 +7145,9 @@ ja:
       #an error message when trying to delete a taxon change, param is the integer id of the taxon change
       something_whent_wrong: "分類群の変更「%{id}」の削除中にエラーが発生しました！"
       #a message when a taxon change was deleted
-      taxon_change_deleted: 分類の変更は削除されました。
+      taxon_change_deleted: 分類群の変更が削除されました。
       #a message when a taxon change was successfully updated
-      taxon_change_successfully_update: 分類変更は正常に更新されました。
+      taxon_change_successfully_update: 分類群の変更が更新されました。
       #a message when a taxon change was successfully created
       taxon_change_successfully_created: 分類群の変更案が作成されました。
     taxon_names:
@@ -7184,7 +7190,7 @@ ja:
         by_deleting_your_account_you_will_remove: |
           アカウントを削除することにより、以下を削除することになります
         x_comments_html:
-          other: あなたが追加した<strong class="count">コメントは%{count}件</strong>
+          other: あなたが追加した<strong class="count">%{count}件のコメント</strong>
         settings_and_mute_html: |
           このサイトからの通知が多すぎる場合は、<a href="/users/edit">設定を編集</a> して一部またはすべての通知をオフにすることで、
           通知とメールの受信を停止することができます。
@@ -7219,7 +7225,7 @@ ja:
           ブロッキングの悪用を防止します。さらにブロックする必要があると思われる場合
           人々、お願いします <a href="mailto:%{help_email}">お 問い合わせ</a>.
         block_desc_there_are_two_exceptions: |
-          ブロックしても対話が妨げられない状況は 2 つあります。
+          ブロックしても交流が制限されない場合が2つあります。
         block_desc_unlike_more_personal: |
           観察記録やブログ記事とは異なり、分類群の情報はすべてのユーザーで共有されるものであり、誰でも自由に議論できるべきです。ただし、ユーザーをブロックすると、そのユーザーが分類群の情報に投稿したコメントについても、通知を受け取らなくなります。
         block_desc_if_harassing_html: |
@@ -7243,7 +7249,7 @@ ja:
         errors:
           #error message when a user attempts to update their profile picture using
           #an image that has an unsupported file type
-          unsupported_file_type: ファイルタイプはサポートされていません。JPG、PNG、GIFをご利用いただけます
+          unsupported_file_type: 対応していないファイル形式です。JPG、PNG、GIFに対応しています。
         monthly_supporter_desc_html: |
           iNaturalistのマンスリーサポーターはiNaturalist（アメリカ合衆国 IRS EIN 92-1296468）に毎月自動的に寄付をし、iNaturalistとiNaturalistネットワークサイトの非営利運営をサポートします。<a href="%{url}">マンスリーサポーターになるにはこちらをクリックしてください</a>。ご支援の確認後、このボックスにチェックを入れていただくと、あなたのプロフィールにこのステータスが表示されます。注意：DonorboxとiNaturalistのメールアドレスが正確に一致していないと、マンスリーサポーターであることが確認できません。もし異なる場合は、どちらかを変更してください。
         muting_desc_html: |
@@ -7278,7 +7284,7 @@ ja:
         #Checkbox label for user preference about what to receive in the daily email update
         notification_preferences_taxon_or_place_observations: 私がフォローしている分類群または場所からの観察記録
         project_addition_preferences:
-          joined: 自分の参加しているプロジェクト
+          joined: 自分が参加しているプロジェクト
           none: "許可しない。あなただけがあなたの観察記録をプロジェクトに追加することができます。"
         prefers_community_taxa_desc: |
           %{site_name} は、あなたの観察記録に対するあなた自身やコミュニティによる評価を追跡します。データ提携先と共有する同定情報はコミュニティの同定ですが、もしコミュニティの意見であなた自身の同定を上書きしないほうがよいと考える場合、これを解除できます。人々は引き続き同定情報を追加できても、あなたの意見よりコミュニティの意見が優先されることはありません。これにより、コミュニティ同定に同意しない限り、あなたの観察記録は研究用になりません。
@@ -7350,27 +7356,27 @@ ja:
         record_your_observations: 観察した生き物を記録しよう
         share_with_fellow_naturalists: ナチュラリスト仲間と情報共有しよう
         discuss_your_findings: 見つけたものについて話し合いましょう
-        contribute_to_science: 科学への貢献をする
+        contribute_to_science: 科学に貢献しよう
         science_desc_html: |
           希少な蝶からごくありふれた裏庭の雑草まで、あらゆる観察記録が生物多様性科学に貢献します。私たちは、科学者があなたのデータを見つけて利用できるように、<a href='http://gbif.org/ja' target='_blank'>地球規模生物多様性情報機構</a>のような科学データリポジトリとあなたの発見を共有します。ただ観察さえすればよいのです。
-        nature_at_your_fingertips: 自然の世界があなたの指先で
+        nature_at_your_fingertips: 自然をもっと身近に
         keep_track: 記録を残そう
         record_your_encounters: |
           出会った生物を記録し、ライフリストを作ろう。すべてをクラウドで。
         create_useful_data: 研究に役立つデータを作ろう
-        help_scientists: いつどこで生き物が発生しているかという情報を科学者と資源管理者に提供し、協力しよう
-        crowdsource_identifications: 世界中のユーザーと同定しよう
-        connect_with_experts: 観察した生き物を判定できる専門家と交流しよう
+        help_scientists: 生き物がいつ、どこで見られるかを科学者や自然資源の管理者が把握できるよう協力しましょう。
+        crowdsource_identifications: みんなの力で同定しよう
+        connect_with_experts: 観察した生き物を同定できる専門家と交流しましょう。
         become_a_citizen_scientist: 市民科学者になりましょう
-        find_a_project: "興味があるプロジェクトに参加してみませんか？それとも、新しいプロジェクトを立ち上げてみませんか？"
+        find_a_project: "活動目的に興味を持てるプロジェクトを探すか、自分で立ち上げてみましょう。"
         learn_about_nature: 自然について学ぶ
-        build_your_knowledge: 他のナチュラリストとの交流し、助け合いながら自分の知識を向上させます
-        run_a_bioblitz: バイオブリッツ（自然観察会）を開催
+        build_your_knowledge: 他のナチュラリストと交流し、ほかの人を手助けしながら知識を深めましょう。
+        run_a_bioblitz: バイオブリッツ（生物観察会）を開催
         hold_an_event: 参加者ができるだけ多くの種を観察するイベントを開催する。
         works_on_all_your_devices: すべてのデバイスに対応しています
         install_our_mobile_apps: |
           モバイルアプリをインストールすれば、携帯電話の電波が届かない場所でも、いつでも観察することができます。
-        who_uses_site_name: "誰が%{site_name}を使うのか？"
+        who_uses_site_name: "%{site_name}はどんな人が使っているのでしょうか？"
         what_are_you_waiting_for: 今すぐ始めませんか？
         join_today: 今すぐ新規ユーザー登録を
     welcome_v2:
@@ -7380,11 +7386,11 @@ ja:
           headline: あなたの好奇心が科学に貢献する場所。
           #Hero subheadline describing the core value proposition
           subheadline: >
-            植物、動物、菌類などを特定し、地球上の生きた生命の地図帳に加わりましょう。
+            植物、動物、菌類などを同定しながら、地球上の生き物の地図をみんなで作っていきましょう。
           #Primary call-to-action button in the hero section
           cta_join: コミュニティに参加しよう
           #Tagline displayed beneath the hero CTA, emphasising the app's accessibility
-          tagline: 無料で、非営利で、コミュニティが運営する。
+          tagline: 無料で使える非営利のサービス。コミュニティの力で成り立っています。
         features:
           #Section label introducing the three core user actions
           intro: "iNaturalistを使えば、以下のことができます:"
@@ -7393,45 +7399,45 @@ ja:
           identify_desc: 植物、動物、菌類など
           #Description of what users can Track
           #Read as "{Track} species you've seen worldwide"
-          track_desc: 世界中で見てきた種たち
+          track_desc: 世界各地で観察した種
           #Description of where users can Contribute
           #Read as "{Contribute} to real science"
-          contribute_desc: 真の科学へ
+          contribute_desc: 実際の科学研究に
           #Description of what users can Discover
           #Read as "{Discover} nature nearby"
           discover_desc: 近くの自然
           #Description of what users can Learn
           #Read as "{Learn} from a global community of naturalists"
-          learn_desc: 世界中の自然主義者コミュニティより
+          learn_desc: 世界中のナチュラリストが集うコミュニティから
         stories:
           #Section heading for real-world stories powered by community science
           heading: コミュニティサイエンスの力
           #Photo credit for each community-science story card; %{user} = observer login, %{place} = display place name
-          observation_credit: 見た人 %{user} において %{place}
+          observation_credit: '%{place}で%{user}が観察'
           #Heading for the story about rediscovering an extinct moth species
-          moth_heading: 長らく失われた種の再発見
+          moth_heading: 長年確認されていなかった種の再発見
           #Body text for the moth rediscovery story; %{moth_common_name} = common name of the moth from JSON
           moth_body: >
-            その %{moth_common_name} 蛾は何十年も目撃されておらず、絶滅したと考えられていましたが、ニュージーランドの観光客が偶然発見しました。
+            ガの一種である%{moth_common_name}は何十年も確認されておらず、かつては絶滅したと考えられていましたが、ニュージーランドを訪れた旅行者が偶然発見しました。
           #Heading for the story about a new-to-science mantis species
-          mantis_heading: 科学に新たに登場する種の発見
+          mantis_heading: 新種の発見
           #Body text for the mantis discovery story
           mantis_body_html: >
-            <span class="italic">イニミア・ナット</span> — 略して <span class="italic">I. ナット</span> — はオーストラリアの女性が近所を歩いていた際に発見した、科学に初めて触れたカマキリの種です。
+            <span class="italic">Inimia nat</span>（属名を略すと<span class="italic">I. nat</span>）は、オーストラリアの女性が近所を散歩しているときに発見したカマキリの新種です。
           #Heading for the story about volunteers protecting amphibians
           amphibian_heading: 地域の生態系の保護
           #Body text for the amphibian protection story
           amphibian_body: >
-            カリフォルニアの地元ボランティアグループがiNaturalistを通じて、交通量の多い道路を渡る渡りの両生類を保護するために集まりました。
+            カリフォルニア州では、地元のボランティアがiNaturalistを通じて集まり、移動の途中で交通量の多い道路を横断する両生類の保護に取り組みました。
           #Link below the stories to read more community science stories
-          read_more: さらに多くのストーリーを読む
+          read_more: ほかの事例を読む
         observation:
           #Heading for the sample observation section
-          heading: すべての観察が物語を語っている
+          heading: 一つひとつの観察記録に物語がある
         stats:
           #Description label for the observations statistic
           #Prepended by count, e.g. "350M+ observations contributing to biodiversity science"
-          observations_label: 生物多様性科学に寄与する観察
+          observations_label: 生物多様性の研究に貢献する観察記録
           #Description label for the species statistic
           #Prepended by count, e.g. "550,000+ species documented across the globe"
           species_label: 世界中で記録されている種
@@ -7444,50 +7450,50 @@ ja:
         how:
           #Step 1 description — instructing users to photograph any organism
           step1_body: >
-            アプリを開き、近所や世界中の野生の植物、動物、菌類、その他の生物を撮影してください。
+            アプリを開き、身近な場所でも世界のどこでも、野生の植物、動物、菌類などの生き物を撮影しましょう。
           #Step 2 description — explaining AI and community identification
           step2_body: >
-            アプリは即座に識別を提案し、世界中の自然学者コミュニティがそれを確認または精緻化します。
+            アプリがすぐに同定候補を提案し、世界中のナチュラリストがその同定を確認したり、より適切な同定を行ったりします。
           #Step 3 description — explaining how observations become open scientific data
           step3_body: >
             あなたの観察はオープンデータとなり、世界中の科学者、保全活動家、研究者によって利用されます。
           #Explanatory note below the three steps giving the "why" behind contributing
           why_note_html: >
-            自然はかつてないほど速く変化しているので、私たちは必要としています <span class="underline">お前だ</span> 何がどこに住んでいるかを記録するために。
+            自然はかつてない速さで変化しています。どこにどんな生き物がいるのかを記録するには、<span class="underline">あなた</span>の力が必要です。
         testimonials:
           #Quote from the testimonial author (last name Gube)
           gube_quote: >
-            種の識別にも大いに役立ち、世界中のさまざまな人々と交流する機会も得られました。
+            世界中のさまざまな人々と交流する機会が得られただけでなく、種の同定にも大いに役立ちました。
           #Job title and location of the testimonial author (last name Gube)
           gube_title: 海洋保護活動家および水中写真家、ケニア
           #Quote from the testimonial author (last name Kratzer)
           kratzer_quote: >
-            iNaturalistは、あまり研究されていない分類群に関する多くの新しく刺激的な研究の扉を開きます。私の意見では、このプラットフォームこそが生態学科学の最先端です。
+            iNaturalistは、研究が十分に進んでいない分類群を対象とした数多くの新しい魅力的な研究への道を開きます。私は、このプラットフォームが生態学の最先端を行っていると思います。
           #Job title and location of the testimonial author (last name Kratzer)
           kratzer_title: Owlfly LLCのフィールドガイド著者(米国)
           #Quote from the testimonial author (last name Sumanapala)
           sumanapala_quote: >
-            iNaturalistとその献身的な識別子コミュニティは、私の探求においてかけがえのない資源となりました。それが現在の仕事の基盤を築くのに役立ちました。
+            iNaturalistと熱心に同定に取り組むユーザーのコミュニティは、私の探究に欠かせない存在となりました。現在の仕事の基盤を築くうえでも役立ちました。
           #Job title and location of the testimonial author (last name Sumanapala)
-          sumanapala_title: スリランカ生物多様性研究者
+          sumanapala_title: 生物多様性の研究者（スリランカ）
           #Quote from the testimonial author (last name Fachetti)
           fachetti_quote: >
             iNaturalistは、人々、自然、知識をつなぐ強力なツールです。希少種や、まだ記載されていない種を撮影できますし、同時に自然遺産の保全にも貢献できます。
           #Job title and location of the testimonial author (last name Fachetti)
-          fachetti_title: ブラジルの環境技術者兼趣味写真家
+          fachetti_title: 環境技術者・アマチュア写真家（ブラジル）
           #Quote from the testimonial author (last name Velazco)
           velazco_quote: >
-            世界のどこにいても、博士号を持っている人も、アウトドアが好きな人でも、iNaturalistは自然や多くの仲間とより近づくことを可能にします。
+            世界のどこにいても、博士号を持つ人でも、単にアウトドアが好きな人でも、iNaturalistを使えば自然をより身近に感じ、多くのナチュラリストの仲間とつながることができます。
           #Job title and location of the testimonial author (last name Velazco)
           velazco_title: 生物学者、メキシコ
         everyone:
           #Heading for the broad audience section
-          heading: 誰もが自然主義者です
+          heading: 誰もがナチュラリスト
           #Description inviting anyone who has been curious about a living thing
           body: >
-            生きているものをじっくりと見て、それが何か気になったことがあるなら、iNaturalistはあなたのためのものです。
+            生き物をじっくり観察して、これは何だろうと思ったことがあるなら、iNaturalistはあなたにぴったりです。
           #Heading for the impact sub-section
-          impact_heading: あなたは影響を与えることができます
+          impact_heading: あなたも科学に貢献できる
           #Description of how each photo contributes to the global scientific record
           impact_body: >
             あなたが共有するすべての写真は、世界中の研究者が依存する世界的な科学記録の一部となります。
@@ -7496,33 +7502,33 @@ ja:
           community_heading_2: オンラインで一番素敵な場所
           #Description of the welcoming community aspect
           community_body: >
-            身元確認のために来て、コミュニティと科学への影響のためにここに留まりましょう。
+            生き物の同定をきっかけに参加し、仲間との交流や科学への貢献を楽しみましょう。
         download:
           #Heading prompting users to download the mobile app
           heading: iNaturalistアプリをダウンロードしてください
           #Subheading describing the two core benefits of the app
-          subheading: リアルタイムの識別を手に入れ、科学に貢献しましょう
+          subheading: リアルタイムで同定結果を得て、科学に貢献しましょう
           #Social proof label showing total app downloads
           #%{count} = formatted and rounded number of downloads. The plus (+) reflects there being more than that number.
-          count_label: "%{count}+ ダウンロード"
+          count_label: "%{count}回以上ダウンロード"
         explore:
           #Heading for the explore species section; species cards generated from static JSON exported from iNat
-          heading: 世界中の種を探求しよう
+          heading: 世界中の種を探してみよう
           #Button / link to browse species without downloading
-          button: 今すぐ探検
+          button: 観察記録を見る
         seek:
           #Heading for the Seek app section, aimed at users under 13
-          heading: "13歳未満?ダウンロード:シーク!"
+          heading: "13歳未満の方はSeekをダウンロード！"
           #Description of Seek's badge and challenge features
           body: バッジを獲得し、種を観察するチャレンジに参加しましょう!
           #Review count social proof label for the app
           #%{count} = formatted and rounded number of 5-star reviews. The plus (+) reflects there being more than that number.
-          review_tagline: "%{count}+ 5つ星レビュー"
+          review_tagline: "星5のレビューが%{count}件以上"
         newsletter:
           #Heading inviting users to subscribe to the monthly newsletter
-          heading: 月刊ニュースレターをどうぞ!
+          heading: 月刊ニュースレターを受け取ろう！
           #Description of the newsletter's content
-          body: iNaturalistコミュニティからのストーリーや発見を常にお届けしましょう。
+          body: iNaturalistコミュニティのエピソードや発見をニュースレターでお届けします。
         donate:
           #Heading describing iNaturalist's nonprofit status
           heading: iNaturalistは科学と保全を支援する非営利団体です。
@@ -7537,27 +7543,27 @@ ja:
           upload_existing_question: すでに持っている写真をアップロードできますか?
           #FAQ: uploading existing photos — answer
           upload_existing_answer: >
-            はい!写真がいつどこで撮られたかおおよそのまま分かっていれば、古い写真も歓迎します。
+            はい！ 写真を撮ったおおよその日時と場所が分かっていれば、以前に撮った写真も投稿できます。
           #FAQ: who can use iNaturalist data — question
-          who_can_use_question: iNaturalistの観察で科学を行うことができる人はいますか?
+          who_can_use_question: iNaturalistの観察記録を使って研究できるのはどんな人ですか？
           #FAQ: who can use iNaturalist data — answer
           who_can_use_answer: >
             誰でもいい!iNaturalistの観察はすべて、研究者、保全関係者、好奇心旺盛な個人に公開され、無料で利用可能です。
           #FAQ: research grade definition — question
-          research_grade_question: '「研究等級」とはどういう意味ですか?'
+          research_grade_question: '「研究用」とはどういう意味ですか？'
           #FAQ: research grade definition — answer
           research_grade_answer: >
             コミュニティが同定に合意すると、その観察は「研究等級」となり、世界の科学記録に残ります。どんな識別も、そこに届く手助けになる。
           #FAQ: whether prior knowledge is needed — question
-          no_knowledge_question: 何を見ているのか知っている必要がありますか?
+          no_knowledge_question: 観察する生き物の名前を知っている必要はありますか？
           #FAQ: whether prior knowledge is needed — answer
           no_knowledge_answer: >
-            全然そんなことない!写真を共有すれば、世界中の自然愛好家コミュニティがその特定を手助けしてくれます。
+            いいえ！ 写真を共有して、世界中のナチュラリストに同定を手伝ってもらうことができます。
           #FAQ: whether the app is required — question
           need_app_question: アプリを使う必要がありますか?
           #FAQ: whether the app is required — answer; references both the website and mobile app
           need_app_answer: >
-            デスクトップでは iNaturalist.org 問題なく動作します。モバイル端末では、特に外出先で種を識別する際に最高の体験を提供します。
+            パソコンではiNaturalist.orgを快適に利用できます。モバイル端末ではアプリが最も使いやすく、特に外出先で種を同定するのに便利です。
   date:
     abbr_day_names:
       - 日
@@ -7627,24 +7633,24 @@ ja:
       about_x_hours:
         other: 約%{count}時間
       about_x_months:
-        other: 約%{count}ヶ月
+        other: 約%{count}か月
       about_x_years:
         other: 約%{count}年
       almost_x_years:
-        other: 約%{count}年
+        other: '%{count}年弱'
       half_a_minute: 約30秒
       less_than_x_minutes:
         other: '%{count}分以下'
       less_than_x_seconds:
-        other: '%{count}秒以内'
+        other: '%{count}秒未満'
       over_x_years:
-        other: '%{count}年以上'
+        other: '%{count}年超'
       x_days:
         other: '%{count}日'
       x_minutes:
         other: '%{count}分'
       x_months:
-        other: '%{count}ヶ月'
+        other: '%{count}か月'
       x_seconds:
         other: '%{count}秒'
     countdown_x_days:
@@ -7657,9 +7663,9 @@ ja:
       other: 秒
     prompts:
       day: 日
-      hour: 時間
+      hour: 時
       minute: 分
-      month: か月
+      month: 月
       second: 秒
       year: 年
   helpers:
@@ -7743,46 +7749,46 @@ ja:
       Post: ブログ記事
     attributes:
       announcement:
-        created_at: '作成:'
+        created_at: 作成日時
         #Whether or not the announcement can be dismissed by people who see it
-        dismissible: 閉じ られる
-        updated_at: 'アップデート:'
+        dismissible: 閉じることができる
+        updated_at: 更新日時
         clients: クライアント
         #Start of a date range that the viewer must not have donated in to see the announcement
-        exclude_donor_start_date: 寄付者の開始日を除外する
+        exclude_donor_start_date: 除外する寄付者の寄付期間（開始日）
         #End of a date range that the viewer must not have donated in to see the announcement
-        exclude_donor_end_date: 寄付者の終了日を除外する
-        excludes_non_site: この配置でサイト ID がない他のお知らせを非表示にする
+        exclude_donor_end_date: 除外する寄付者の寄付期間（終了日）
+        excludes_non_site: 同じ表示箇所の全サイト向けのお知らせを非表示にする
         #iNat client applications that the user must not have made an observation
         #with to see the announcement
-        exclude_observation_oauth_application_ids: アプリからオブザーバーを除外する
+        exclude_observation_oauth_application_ids: 指定アプリから観察記録を投稿したユーザーを除外
         #start of a date range that the viewer must have donated in to see the announcement
-        include_donor_start_date: 寄付者の開始日を含める
+        include_donor_start_date: 対象とする寄付者の寄付期間（開始日）
         #End of a date range that the viewer must have donated in to see the announcement
-        include_donor_end_date: 寄付者の終了日を含める
+        include_donor_end_date: 対象とする寄付者の寄付期間（終了日）
         #iNat client applications that the user must have made an observation
         #with to see the announcement
-        include_observation_oauth_application_ids: アプリからのオブザーバーを含める
+        include_observation_oauth_application_ids: 指定アプリから観察記録を投稿したユーザーを対象にする
         #List of countries that the viewer's IP address can come from to see the announcement
-        ip_countries: 知財保有国
+        ip_countries: 対象国（IPアドレスによる判定）
         #Maximum number of identifications the viewer must have added for others to see the announcement
-        max_identifications: 最大識別数
+        max_identifications: 同定数の上限
         #Minimum number of identifications the viewer must have added for others to see the announcement
-        min_identifications: 最小識別
+        min_identifications: 同定数の下限
         #Maximum number of observations the viewer must have added for others to see the announcement
-        max_observations: 最大観測値
+        max_observations: 観察記録数の上限
         #Minimum number of observations the viewer must have added for others to see the announcement
-        min_observations: 最小観測値
+        min_observations: 観察記録数の下限
         #Place in iNat where this announcement will be shown, e.g. web dashboard, mobile home, etc
-        placement: 位置付け
+        placement: 表示箇所
         #Preference for an announcement that is only shown to the user who created the announcement
-        target_creator: ターゲット作成者 (テスト用)
+        target_creator: 作成者のみに表示（テスト用）
         #Whether or not the announcement is shown to logged in users
-        target_logged_in: ログインしたターゲット
+        target_logged_in: ログイン状態による表示対象の指定
         #Earliest date the viewer can have signed up to see the announcement
-        user_created_start_date: 最も早いユーザー登録日
+        user_created_start_date: ユーザー登録日（下限）
         #Latest date the viewer can have signed up to see the announcement
-        user_created_end_date: 最新のユーザー登録日
+        user_created_end_date: ユーザー登録日（上限）
       assessment:
         description: 説明
       assessment_section:
@@ -7806,8 +7812,8 @@ ja:
         #The kind of flag that was made
         flag: フラグ
       guide:
-        source_url: ソースURL
-        published_at: 出版物
+        source_url: 出典URL
+        published_at: 公開
       listed_taxon:
         establishment_means: 定着方法
       observation:
@@ -7817,15 +7823,15 @@ ja:
         value: '選択肢'
       project:
         title: タイトル
-        project_icon: プロジェクトアイコン
+        project_icon: プロジェクトのアイコン
         project_type: プロジェクト種類
         description: 説明
-        end_time: 終了時間
+        end_time: 終了日時
         event_url: イベント参加登録URL
         terms: 規約
         map_type: 地図タイプ
-        zoom_level: ズーム レベル
-        prefers_place_boundary_visible: 場所の境界線をマップで表示
+        zoom_level: ズームレベル
+        prefers_place_boundary_visible: 地図に場所の境界線を表示
         tracking_codes: 追跡コード
         source_url: ソースURL
         start_time: 開始日時
@@ -7833,13 +7839,13 @@ ja:
         user_id: 投稿者
       place:
         code: コード
-        display_name: 表示名称
+        display_name: 表示名
         latitude: 緯度
         longitude: 経度
         name: 場所名
         parent_id: 親
-        place_type: 場所種類
-        prefers_check_lists: チェックリスト許可されている？
+        place_type: 場所の種類
+        prefers_check_lists: チェックリストを許可する？
       source:
         title: タイトル
         url: URL
@@ -7851,17 +7857,17 @@ ja:
         #Boolean attribute stating whether this taxon is active (i.e. available for use)
         is_active: 有効？
         locked: ロック済み
-        name: 名称
+        name: 学名
         parent_id: 親分類群のID
         rank: 階級
         #Boolean attribute that controls whether Wikipedia content is shown for this taxon
         shows_wikipedia: ウィキペディアを表示
         source_url: ソースURL
-        wikipedia_summary: ウィキペディアより概要
+        wikipedia_summary: Wikipediaの概要
         wikipedia_title: ウィキペディアのタイトル
       taxon_name:
         name: 名前
-        name_provider: 名称提供先
+        name_provider: 名称提供元
         source_url: ソースURL
       taxon_link:
         url: URL
@@ -7894,7 +7900,7 @@ ja:
         confirmation: パスワードが一致しませんでした
         equal_to:
           other: は %{count} と等しくなければなりません
-        must_look_like_an_email_address: メールアドレスのように見えなければならない
+        must_look_like_an_email_address: はメールアドレスの形式で入力してください
         even: 偶数でなければなりません
         greater_than:
           other: '%{count}より大きい必要がある'
@@ -8037,7 +8043,7 @@ ja:
         project_fave:
           attributes:
             base:
-              only_seven_projects: お気に入りにできるプロジェクトは7つだけです
+              only_seven_projects: お気に入りに登録できるプロジェクトは最大7件です。
         project_observation:
           attributes:
             user_id:
@@ -8117,11 +8123,11 @@ ja:
             faved_project_ids:
               #Error when a user tries to add more than 7 favorite projects,
               #e.g. "Faved projects cannot include more than 7 projects"
-              cannot_include_more_than_7_projects: 7 つ以上のプロジェクトを含めることはできません
+              cannot_include_more_than_7_projects: は7件以下でなければなりません
               #Error when a user tries to add a project that does not exist
               #to their favorite projects, e.g. "Faved projects must all
               #exist"
-              must_all_exist: すべて存在しなければなりません
+              must_all_exist: はすべて存在する必要があります
             login:
               must_begin_with_a_letter: |
                 文字で始まり、スペースを含まず、アルファベット、数字、ダッシュ、アンダースコアのみを使用すること
