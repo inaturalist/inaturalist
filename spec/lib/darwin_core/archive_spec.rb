@@ -35,6 +35,15 @@ describe DarwinCore::Archive, "make_metadata" do
     abstract = CGI.unescape( xml.at_xpath( "//abstract" ).text )
     expect( abstract ).to include "&license=cc-by,cc-by-nc"
   end
+
+  it "includes the relevant license URLs" do
+    archive = DarwinCore::Archive.new( licenses: ["CC-BY", "CC-BY-NC"] )
+    xml = Nokogiri::XML( File.open( archive.make_metadata ) )
+    abstract = xml.at_xpath( "//abstract" ).text
+    by = Regexp.escape( "1) https://creativecommons.org/licenses/by/4.0/" )
+    by_nc = Regexp.escape( "2) https://creativecommons.org/licenses/by-nc/4.0/" )
+    expect( abstract ).to match( /following licenses or waivers:\s+#{by}, #{by_nc}/ )
+  end
 end
 
 describe DarwinCore::Archive, "make_descriptor" do

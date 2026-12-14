@@ -38,4 +38,13 @@ describe( "PostCard", ( ) => {
     expect( container.querySelector( ".post-card__img--empty" ) ).not.toBeNull( );
     expect( container.querySelector( ".post-card__category" ) ).toBeNull( );
   } );
+
+  it( "tints the fallback image when the post has no cover", ( ) => {
+    const { container } = render(
+      <PostCard post={{ ...post, cover_image_url: null, fallback_image_url: "/share.jpg" }} />
+    );
+    expect( container.querySelector( "img" ) ).toBeNull( );
+    expect( container.querySelector( ".post-card__img--empty" ) )
+      .toHaveStyle( { backgroundImage: "url(/share.jpg)" } );
+  } );
 } );

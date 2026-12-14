@@ -56,6 +56,8 @@ RSpec.configure do | config |
     # Fresh instance resets in-process state; production stack tested separately.
     Flipper.instance = Flipper.new( Flipper::Adapters::Memory.new )
     FeatureFlagging.reset_unknown_key_warnings
+    # The test cache is in-memory and outlives each example's rolled-back rows.
+    Rails.cache.delete( FeatureFlagSetting::CACHE_KEY )
   end
 
   config.after( :each ) do

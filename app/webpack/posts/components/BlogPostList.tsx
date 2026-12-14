@@ -37,6 +37,7 @@ const BlogPostList = ( {
   category = "all",
   q = "",
   tag,
+  exclude,
   syncUrl,
   showLayoutToggle,
   defaultLayout = "grid",
@@ -50,13 +51,18 @@ const BlogPostList = ( {
   const searchedQuery = useRef( q );
   const focusIndex = useRef<number | null>( null );
   const listRef = useRef<HTMLUListElement>( null );
+  const unfilteredOnly = ( slug: string, search: string ) => (
+    slug === "all" && !search ? exclude : undefined
+  );
   const {
     posts, total, loading, error, filter, loadMore
   } = useBlogPosts( {
     posts: initialPosts,
     total: totalEntries,
     page: 1,
-    filters: { category, q, tag }
+    filters: {
+      category, q, tag, exclude
+    }
   }, perPage );
 
   useEffect( ( ) => {
@@ -73,7 +79,12 @@ const BlogPostList = ( {
     const timer = setTimeout( ( ) => {
       if ( query === searchedQuery.current ) return;
       searchedQuery.current = query;
-      filter( { category: selectedCategory, q: query, tag } );
+      filter( {
+        category: selectedCategory,
+        q: query,
+        tag,
+        exclude: unfilteredOnly( selectedCategory, query )
+      } );
       if ( syncUrl === "search" ) replaceUrl( searchPath( query, tag ) );
     }, SEARCH_DELAY_MS );
     return ( ) => clearTimeout( timer );
@@ -81,7 +92,12 @@ const BlogPostList = ( {
 
   const pickCategory = ( slug: string ) => {
     setSelectedCategory( slug );
-    filter( { category: slug, q: searchedQuery.current, tag } );
+    filter( {
+      category: slug,
+      q: searchedQuery.current,
+      tag,
+      exclude: unfilteredOnly( slug, searchedQuery.current )
+    } );
     if ( syncUrl === "category" ) replaceUrl( `/blog/category/${slug}` );
   };
 

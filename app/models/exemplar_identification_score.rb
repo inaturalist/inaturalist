@@ -39,5 +39,33 @@ class ExemplarIdentificationScore < ApplicationRecord
     scored_at
   ).freeze
 
+  # Each axis score goes from 0 to 3
+  MAX_AXIS_SCORE = 3
+  COOL_FACT_BONUS = 1.5
+  # Rollups at or below ROLLUP_FLOOR normalize to 0, and ROLLUP_FLOOR +
+  # ROLLUP_RANGE to 1
+  ROLLUP_FLOOR = 3
+  ROLLUP_RANGE = 7.5
+
   validates :status, inclusion: { in: STATUSES }
+
+  # id_help + readability + self_contained, plus a bonus when a cool fact
+  # also helps with the ID. From 0 to 10.5, nil unless scored
+  def rollup
+    return unless status == SCORED
+
+    axes = [id_help_score, readability_score, self_contained_score, cool_fact_score]
+    return if axes.any?( &:nil? )
+
+    id_help_score + readability_score + self_contained_score +
+      ( COOL_FACT_BONUS * cool_fact_score * id_help_score / ( MAX_AXIS_SCORE**2 ) )
+  end
+
+  # The rollup mapped to [0, 1]. 0 when not scored
+  def normalized_score
+    value = rollup
+    return 0.0 unless value
+
+    ( ( value - ROLLUP_FLOOR ) / ROLLUP_RANGE ).clamp( 0.0, 1.0 )
+  end
 end

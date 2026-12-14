@@ -10,7 +10,8 @@ post = Post.make!( {
   observations: Observation.where( id: opts[:observation_ids] ),
   body: opts[:body],
   tag_list: opts[:tag_list],
-  blog_category_id: opts[:blog_category_id]
+  blog_category_id: opts[:blog_category_id],
+  featured_at: opts[:featured] ? Time.now : nil
 }.compact )
 opts[:comment_count].to_i.times { Comment.make!( parent: post ) }
 if opts[:cover]

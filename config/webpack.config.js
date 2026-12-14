@@ -116,6 +116,10 @@ const config = {
       import: "./posts/webpack-entry",
       dependOn: ["react-main"]
     },
+    "posts-images-panel": {
+      import: "./posts/images_panel/webpack-entry",
+      dependOn: ["react-main"]
+    },
     "users-confirmation-banner": {
       import: "./users/confirmation_banner/webpack-entry",
       dependOn: ["react-main"]

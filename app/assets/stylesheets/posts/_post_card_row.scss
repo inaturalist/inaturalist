@@ -1,5 +1,19 @@
 @import "breakpoints";
 
+@mixin post-card-rows-on-mobile {
+  @media ( max-width: $md-max ) {
+    display: block;
+
+    > li {
+      border-bottom: 1px solid var(--inat-light-gray);
+    }
+
+    .post-card {
+      @include post-card-row;
+    }
+  }
+}
+
 @mixin post-card-row {
   display: grid;
   grid-template-columns: 120px minmax( 0, 1fr );

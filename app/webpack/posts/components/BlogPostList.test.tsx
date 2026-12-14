@@ -199,6 +199,43 @@ describe( "BlogPostList", ( ) => {
     } );
   } );
 
+  describe( "excluded posts", ( ) => {
+    it( "stay excluded when loading more", async ( ) => {
+      mockFetch( makePosts( 3, 10 ), 12 );
+      renderList( { totalEntries: 12, exclude: "1,2,3" } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( global.fetch ).toHaveBeenCalled( ) );
+      expect( fetchedParams( ).get( "exclude" ) ).toEqual( "1,2,3" );
+    } );
+
+    it( "are included when picking a category", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( { exclude: "1,2,3" } );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      await waitFor( ( ) => expect( global.fetch ).toHaveBeenCalled( ) );
+      expect( fetchedParams( ).get( "exclude" ) ).toBeNull( );
+    } );
+
+    it( "are excluded again when going back to all", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( { exclude: "1,2,3" } );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      await userEvent.click( screen.getByRole( "button", { name: "all" } ) );
+      await waitFor( ( ) => expect( global.fetch ).toHaveBeenCalledTimes( 2 ) );
+      expect( fetchedParams( 1 ).get( "exclude" ) ).toEqual( "1,2,3" );
+    } );
+
+    it( "are included when searching", ( ) => {
+      jest.useFakeTimers( );
+      mockFetch( [], 0 );
+      renderList( { exclude: "1,2,3", showSearch: true } );
+      fireEvent.change( screen.getByRole( "searchbox" ), { target: { value: "heron" } } );
+      act( ( ) => { jest.advanceTimersByTime( 300 ); } );
+      jest.useRealTimers( );
+      expect( fetchedParams( ).get( "exclude" ) ).toBeNull( );
+    } );
+  } );
+
   describe( "grid/list toggle", ( ) => {
     it( "switches the layout", async ( ) => {
       renderList( { showLayoutToggle: true } );

@@ -95,6 +95,10 @@ class PostImage < ApplicationRecord
     }.merge( STYLES.to_h {| style | [:"#{style}_url", absolute_url( style )] } )
   end
 
+  def cover_json
+    upload_json.except( :id, :dimensions )
+  end
+
   private
 
   # width and height are the original style's size; the other styles are
