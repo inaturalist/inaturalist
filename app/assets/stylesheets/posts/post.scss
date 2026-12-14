@@ -288,13 +288,21 @@ $post-column: 720px;
   border-radius: 999px;
   background: $pill-grey-green;
   font-size: 0.9375rem;
-  color: $text-black;
-  text-decoration: none;
 
-  &:hover,
-  &:focus {
+  // Link-state selectors must outrank `.post-page a:hover` (0-2-1) and `.post-article__body a`
+  &:any-link {
+    color: $text-black;
+    text-decoration: none;
+  }
+
+  &:any-link:hover,
+  &:any-link:focus {
     color: $text-black;
     text-decoration: underline;
+  }
+
+  @media ( max-width: $md-max ) {
+    min-height: 40px;
   }
 }
 
