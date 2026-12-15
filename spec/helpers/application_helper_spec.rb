@@ -76,6 +76,33 @@ describe ApplicationHelper do
         expect( formatted_user_text( "<p>@#{user.login}</p>" ) ).to include( ">@#{user.login}</a>" )
       end
     end
+    describe "post images panel snippet" do
+      let( :user ) { User.make!( login: "riverwatcher" ) }
+      let( :snippet ) do
+        "<div class=\"post-figure\"><img src=\"https://static.inaturalist.org/post_images/123/large.jpg\" " \
+          "alt=\"Heron by &#64;#{user.login} &quot;wading&quot;\" width=\"1024\" height=\"683\">" \
+          "<p class=\"post-caption\">Riverweed (<em>Marathrum</em>). " \
+          "<small class=\"post-credit\">Photo © @#{user.login}</small></p></div>"
+      end
+      let( :figure ) do
+        Nokogiri::HTML( formatted_user_text( snippet, skip_simple_format: true ) ).at( "div.post-figure" )
+      end
+
+      it "keeps the image, its alt text and size, and the caption markup" do
+        img = figure.at( "img" )
+        expect( img[:src] ).to eq "https://static.inaturalist.org/post_images/123/large.jpg"
+        expect( img[:alt] ).to eq "Heron by @riverwatcher \"wading\""
+        expect( img[:width] ).to eq "1024"
+        expect( img[:height] ).to eq "683"
+        expect( figure.at( "p.post-caption em" ).text ).to eq "Marathrum"
+        expect( figure.at( "p.post-caption small.post-credit" ) ).not_to be_nil
+      end
+
+      it "links a mention in the credit but not in the alt text" do
+        expect( figure.css( "a" ).map( &:text ) ).to eq ["@riverwatcher"]
+        expect( figure.at( "small.post-credit a" ) ).not_to be_nil
+      end
+    end
     it "should not break with nested lists" do
       expect(
         formatted_user_text( "<ul><li><ul><li>foo</li></ul></li></ul>" )

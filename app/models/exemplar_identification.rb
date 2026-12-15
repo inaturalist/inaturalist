@@ -13,6 +13,11 @@ class ExemplarIdentification < ApplicationRecord
   # voting on ExemplarIdentification would invoke auto-subscription to the votable
   SUBSCRIBABLE = false
 
+  # Weight of the normalized score in the relevance, counted as this many
+  # votes. Below this many votes the score weighs more than the votes, above
+  # it the share of upvotes weighs more. Raising it makes votes matter less
+  RELEVANCE_SCORE_WEIGHT = 3
+
   validates_presence_of :identification
   validates_presence_of :nominated_by_user, if: :nominated_by_user_id?
   validate :identification_body_has_text
@@ -96,6 +101,23 @@ class ExemplarIdentification < ApplicationRecord
 
   def unscored_status
     active? ? ExemplarIdentificationScore::PENDING : ExemplarIdentificationScore::ON_HOLD
+  end
+
+  # The normalized score blended with the votes. From 0 to 1: without votes
+  # it's the normalized score, and the more votes, the closer it gets to the
+  # share of upvotes
+  def relevance
+    score = exemplar_identification_score&.normalized_score || 0.0
+    ( ( RELEVANCE_SCORE_WEIGHT * score ) + upvote_count ) /
+      ( RELEVANCE_SCORE_WEIGHT + upvote_count + downvote_count ).to_f
+  end
+
+  def upvote_count
+    votes_for.select( &:vote_flag? ).size
+  end
+
+  def downvote_count
+    votes_for.reject( &:vote_flag? ).size
   end
 
   def votable_callback

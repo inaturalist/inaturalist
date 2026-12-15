@@ -125,17 +125,38 @@ describe PostImagesController do
       expect( post_image.width ).not_to eq 1
     end
 
-    it "is forbidden to other users" do
+    it "is forbidden to other users for an unclaimed image" do
       sign_in User.make!
       patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
       expect( response ).to have_http_status :forbidden
       expect( post_image.reload.alt ).to be_nil
     end
 
-    it "is forbidden to admins who didn't upload the image" do
+    it "is forbidden to admins who didn't upload an unclaimed image" do
       sign_in make_admin
       patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
       expect( response ).to have_http_status :forbidden
+    end
+
+    describe "for an image claimed by a site post" do
+      let( :site ) { Site.make! }
+      let( :site_post ) { Post.make!( :draft, parent: site, user: User.make! ) }
+
+      before { post_image.update!( post: site_post ) }
+
+      it "lets a site admin who didn't upload it update it" do
+        sign_in SiteAdmin.make!( site: site ).user
+        patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
+        expect( response ).to have_http_status :ok
+        expect( post_image.reload.alt ).to eq metadata[:alt]
+      end
+
+      it "is forbidden to users who can't edit the post" do
+        sign_in User.make!
+        patch :update, format: :json, params: { id: post_image.id, post_image: metadata }
+        expect( response ).to have_http_status :forbidden
+        expect( post_image.reload.alt ).to be_nil
+      end
     end
 
     it "returns 404 for an unknown image" do

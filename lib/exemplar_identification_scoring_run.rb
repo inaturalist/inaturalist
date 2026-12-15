@@ -145,11 +145,12 @@ class ExemplarIdentificationScoringRun
       scores = submitted.
         joins( :exemplar_identification ).
         where( exemplar_identifications: { identification_id: lines.map {| line | line["id"].to_i } } ).
-        pluck( "exemplar_identifications.identification_id", :id, :attempts ).
+        pluck( "exemplar_identifications.identification_id", :id, :attempts, :exemplar_identification_id ).
         index_by( &:first )
       rejects = []
+      exemplar_ids_to_index = []
       lines.each do | line |
-        _, score_id, attempts = scores[line["id"].to_i]
+        _, score_id, attempts, exemplar_id = scores[line["id"].to_i]
         unless score_id
           counts[:dropped] += 1
           rejects << [line["id"], :dropped, DROPPED_DETAIL]
@@ -163,12 +164,17 @@ class ExemplarIdentificationScoringRun
           rejects << [line["id"], outcome, attempt_detail( attempts, line["error"] )]
         elsif RESULT_STATUSES.include?( status )
           submitted.where( id: score_id ).update_all( result_attributes( line, now ) )
+          exemplar_ids_to_index << exemplar_id
           counts[status.to_sym] += 1
         else
           raise "Unknown status #{status.inspect} for id #{line['id']} in #{results_path}"
         end
       end
       write_rejects( import_rejects_path, rejects )
+      # The relevance in the index depends on the scores
+      if exemplar_ids_to_index.any?
+        ExemplarIdentification.elastic_index!( ids: exemplar_ids_to_index, batch_size: BATCH_SIZE, delay: true )
+      end
     end
     record_missing( counts )
     counts

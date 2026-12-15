@@ -11,6 +11,7 @@ export interface BlogPost {
   published_at: string;
   cover_image_url?: string | null;
   cover_image_alt?: string | null;
+  fallback_image_url?: string | null;
   blog_category?: BlogCategory | null;
 }
 
@@ -20,6 +21,7 @@ export interface BlogFilters {
   category?: string;
   q?: string;
   tag?: string;
+  exclude?: string;
 }
 
 export interface BlogPostListProps extends BlogFilters {
