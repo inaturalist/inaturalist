@@ -2,7 +2,8 @@
 
 require "spec_helper"
 
-# Memoize on, preload off: a request pays only for the flags it reads, once each.
+# Memoize on, preload off: a page pays only for the flags it reads, once each; GET /feature_flags
+# batches its flags into one read.
 describe "flag reads during a request", type: :request do
   include Devise::Test::IntegrationHelpers
 
@@ -47,25 +48,13 @@ describe "flag reads during a request", type: :request do
       expect( base.count( :features ) ).to eq 1
     end
 
-    it "reads gates once for each exposed flag and never preloads" do
+    it "reads every exposed flag's gates in one batch" do
       get "/feature_flags"
-      expect( base.count( :get ) ).to eq 2
+      expect( base.count( :get_multi ) ).to eq 1
+      expect( base.count( :get ) ).to eq 0
       expect( base.count( :get_all ) ).to eq 0
-      expect( base.count( :get_multi ) ).to eq 0
-    end
-
-    it "does not read gates for a server-only flag" do
-      get "/feature_flags"
-      read_keys = base.type( :get ).map {| operation | operation.args.first.key }
-      expect( read_keys ).to match_array %w(client_smoke_test exp_hello_world)
-    end
-
-    # Anonymous callers are never enrolled, so experiment gates are not worth a read.
-    it "skips experiment gates for an anonymous caller" do
-      sign_out :user
-      get "/feature_flags"
-      read_keys = base.type( :get ).map {| operation | operation.args.first.key }
-      expect( read_keys ).to eq %w(client_smoke_test)
+      batch_keys = base.type( :get_multi ).first.args.first.map( &:key )
+      expect( batch_keys ).to match_array %w(client_smoke_test exp_hello_world)
     end
 
     describe "with an installation id" do
@@ -76,17 +65,11 @@ describe "flag reads during a request", type: :request do
         base.reset
       end
 
-      it "reads installation experiment gates but not user ones when logged out" do
-        sign_out :user
+      # The signed-in user's actor gate check reuses the batch.
+      it "reads no gate outside the batch when signed in" do
         get "/feature_flags", headers: headers
-        read_keys = base.type( :get ).map {| operation | operation.args.first.key }
-        expect( read_keys ).to match_array %w(client_install_smoke_test client_smoke_test exp_install_hello_world)
-      end
-
-      # The signed-in user's actor gate check reuses the memoized gate values.
-      it "still reads each gate once when signed in" do
-        get "/feature_flags", headers: headers
-        expect( base.count( :get ) ).to eq 4
+        expect( base.count( :get_multi ) ).to eq 1
+        expect( base.count( :get ) ).to eq 0
       end
     end
   end
@@ -100,6 +83,22 @@ describe "flag reads during a request", type: :request do
       get "/feature_flags"
       expect( base.count( :features ) ).to eq 1
       expect( base.count( :get ) ).to eq 0
+    end
+  end
+
+  describe "building the flag map outside a request" do
+    let( :base ) { counting_adapter }
+
+    before do
+      install( base: base )
+      add_test_flags
+      base.reset
+    end
+
+    # Without the Memoizer nothing keeps the batch, so it would only add a read.
+    it "does not preload" do
+      FeatureFlagging.flags_for
+      expect( base.count( :get_multi ) ).to eq 0
     end
   end
 
