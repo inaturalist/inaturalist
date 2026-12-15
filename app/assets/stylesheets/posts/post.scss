@@ -162,11 +162,10 @@ $post-column: 720px;
 }
 
 .post-article__body {
-  font-size: 1.25rem;
+  font-size: 1rem;
   line-height: 1.7;
 
   @media ( max-width: $md-max ) {
-    font-size: 1.125rem;
     line-height: 1.65;
   }
 }
