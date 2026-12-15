@@ -181,7 +181,7 @@ const Relationships = ( {
               // eslint-disable-next-line react/no-danger
               dangerouslySetInnerHTML={{
                 __html: I18n.t( "views.users.edit.block_desc_you_can_only_block_html", {
-                  help_email: SITE.help_email
+                  help_email: SITE.moderation_email
                 } )
               }}
             />
@@ -220,7 +220,7 @@ const Relationships = ( {
               dangerouslySetInnerHTML={{
                 __html: I18n.t( "views.users.edit.block_desc_if_harassing_html", {
                   site_name: SITE.name,
-                  help_email: SITE.help_email
+                  help_email: SITE.moderation_email
                 } )
               }}
             />
