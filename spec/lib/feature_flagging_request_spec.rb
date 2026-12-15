@@ -57,6 +57,11 @@ describe "flag reads during a request", type: :request do
       expect( batch_keys ).to match_array %w(client_smoke_test exp_hello_world)
     end
 
+    it "reads the targeting settings once per request, not once per map" do
+      expect( FeatureFlagSetting ).to receive( :bucket_by_map ).once.and_call_original
+      get "/feature_flags"
+    end
+
     describe "with an installation id" do
       let( :headers ) { { "HTTP_X_INSTALLATION_ID" => SecureRandom.uuid } }
 

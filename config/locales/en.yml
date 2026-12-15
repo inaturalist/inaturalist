@@ -2306,8 +2306,6 @@ en:
   favorites: "Favorites"
   # Heading of the admin feature flags page and the admin nav link to it
   feature_flags: Feature flags
-  # Note under a flag's kind on the admin feature flags page when the flag assigns app users by their app installation rather than their account, so logging in does not change it
-  feature_flags_by_installation: Bucketed by app installation
   # Button on the admin feature flags page that empties the app installation ID field and its preview column
   feature_flags_clear: Clear
   # Label shown before the current admin's on/off value for a flag on the admin feature flags page
@@ -2340,6 +2338,20 @@ en:
   feature_flags_page_description: Every feature flag and experiment, resolved for your account. Create, enable, and roll out flags in the management UI.
   # Button on the admin feature flags page that shows flag values for the entered app installation ID
   feature_flags_preview: Preview
+  # Option in the Targets menu on the admin feature flags page
+  feature_flags_targeting_account: Account
+  # Help text above the flag table on the admin feature flags page; Targets, Account and App installation are the menu and its options
+  feature_flags_targeting_help: Targets sets who a client-visible flag or experiment is assigned by. Account follows a user across devices and leaves out logged-out app users. App installation includes logged-out app users, and they keep their result after logging in. Choose before enabling the flag, because changing it afterwards would reassign everyone.
+  # Option in the Targets menu on the admin feature flags page; one install of the mobile app on a device
+  feature_flags_targeting_installation: App installation
+  # Error on the admin feature flags page when the Targets menu is submitted for a flag that cannot have one
+  feature_flags_targeting_invalid: That flag's targeting can't be set.
+  # Label of a menu on the admin feature flags page that sets who a flag is assigned by
+  feature_flags_targeting_label: Targets
+  # Shown on the admin feature flags page when a flag's Targets menu is disabled
+  feature_flags_targeting_locked: Locked while the flag is enabled for anyone. Disable the flag in the management UI to change it.
+  # Confirmation on the admin feature flags page after the Targets menu is saved
+  feature_flags_targeting_saved: Targeting saved.
   # Label shown before the current admin's assigned variant on the admin feature flags page; %{experiment} is the experiment name
   feature_flags_your_variant: "Your variant in %{experiment}:"
   # Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app

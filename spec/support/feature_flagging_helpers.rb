@@ -38,9 +38,14 @@ module FeatureFlaggingHelpers
     %i[client_smoke_test server_smoke_test exp_hello_world].each {| key | flipper.add( key ) }
   end
 
-  # One client flag and one experiment bucketed by installation.
+  # One client flag and one experiment set to bucket by installation. The setting references a
+  # flipper_features row, which the suite's in-memory Flipper never writes.
   def add_install_test_flags( flipper = Flipper )
-    %i[client_install_smoke_test exp_install_hello_world].each {| key | flipper.add( key ) }
+    %w(client_smoke_test_by_install exp_hello_world_by_install).each do | key |
+      flipper.add( key )
+      Flipper::Adapters::ActiveRecord::Feature.find_or_create_by!( key: key )
+      FeatureFlagSetting.create!( feature_key: key, bucket_by: "installation" )
+    end
   end
 end
 
