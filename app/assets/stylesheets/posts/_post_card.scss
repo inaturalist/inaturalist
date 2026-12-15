@@ -26,6 +26,10 @@
 .post-card__img--empty {
   background: $pill-grey-green no-repeat center / 64% auto;
   background-blend-mode: multiply;
+
+  @media ( max-width: $md-max ) {
+    background-size: 88% auto;
+  }
 }
 
 .post-card__category {

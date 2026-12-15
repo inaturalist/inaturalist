@@ -1278,6 +1278,19 @@ describe PostsController, "show for a blog post" do
       expect( html.at_css( ".post-comments summary" ).text.squish ).to include "Read all 2 comments"
     end
 
+    it "keeps comments closed for logged-out readers" do
+      Comment.make!( parent: blog_post )
+      show
+      expect( html.at_css( ".post-comments__details" )["open"] ).to be_nil
+    end
+
+    it "opens comments for signed-in readers" do
+      sign_in User.make!
+      Comment.make!( parent: blog_post )
+      show
+      expect( html.at_css( ".post-comments__details" )["open"] ).not_to be_nil
+    end
+
     it "says there are no comments yet" do
       show
       expect( html.at_css( ".post-comments summary" ) ).to be_nil

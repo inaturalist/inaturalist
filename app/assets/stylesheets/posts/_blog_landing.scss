@@ -189,6 +189,34 @@
   }
 }
 
+@media ( min-width: $md ) {
+  .blog-landing__featured {
+    align-items: stretch;
+    // 204px is the site and blog headers above this row plus breathing room
+    height: clamp( 480px, calc( 100svh - 204px ), 720px );
+
+    .post-card__img {
+      flex: 1 1 0;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+  }
+
+  .post-card--hero {
+    height: 100%;
+  }
+
+  .blog-landing__side > li {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+
+    .post-card {
+      flex: 1 1 auto;
+    }
+  }
+}
+
 .blog-newsletter {
   display: flex;
   flex-direction: column;
