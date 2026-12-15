@@ -45,9 +45,12 @@
   gap: 8px;
   min-width: 0;
 
-  .inat-button {
-    font-family: inherit;
+  .blog-landing-search__input {
+    border-color: var(--inat-light-gray);
+    color: $text-black;
+  }
 
+  .inat-button {
     @media ( max-width: $xs-max ) {
       padding: 0 14px;
     }

@@ -95,7 +95,7 @@
   text-decoration: none;
   cursor: pointer;
   background: white;
-  border: 1px solid var(--inat-medium-gray);
+  border: 2px solid var(--inat-light-gray);
   border-radius: 999px;
 
   // Link-state selectors must outrank `.post-page a:hover` (0-2-1), and selected must come last.
