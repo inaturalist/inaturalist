@@ -59,6 +59,16 @@ describe ObservationsController, type: :controller do
     expect(flash[:warning_title]).to eq "This has been flagged as spam"
   end
 
+  it "links the flash message to the site's moderation address" do
+    Site.default.update(
+      preferred_email_help: "help@example.com",
+      preferred_email_moderation: "moderation@example.com"
+    )
+    sign_in curator
+    get :show, params: { id: flagged_content.id }
+    expect( flash[:warning] ).to include "mailto:moderation@example.com"
+  end
+
   it "spammers are suspended, so they will get recirected to a login page" do
     sign_in spammer
     get :show, params: { id: flagged_content.id }
