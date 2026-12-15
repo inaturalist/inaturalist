@@ -910,9 +910,9 @@ bg:
   continue: Продължи
   continue_to_site: Продължи към %{site_name}
   #e.g. "With iNaturalist, you can contribute to real science"
-  contribute: Допринесе
+  contribute: Допринесеш
   #e.g. "Contribute to iNaturalist"
-  contribute_cta: Допринесе
+  contribute_cta: Допринесеш
   controlled_term_labels:
     #Value displayed when a filter is not filtering by a specific value for this attribute
     any_sex: Без значение
@@ -1360,7 +1360,7 @@ bg:
     Щракнете препратката по-долу, за да отключите акаунта си
   devise_unlock_instructions_unlock: Отключете акаунта си
   #e.g. "With iNaturalist, you can discover nature nearby"
-  discover: Открийте
+  discover: Опознаеш
   discoveries: Открития
   did_you_mean: 'Може би имахте предвид'
   did_you_photos_flickr?: Качихте ли някакви снимки на Flickr?
@@ -1421,6 +1421,8 @@ bg:
   draft: чернова
   #Noun, as in a journal post that has not been published
   draft_: Чернова
+  #Attribution for a journal post that has not been published
+  draft_by_user_html: Чернова от %{user}
   #Noun, as in a journal post that has not been published
   draft_saved: Черновата е запазена!
   #Noun, as in journal posts that has not been published
@@ -1525,7 +1527,7 @@ bg:
   existing_flags: Съществуващи маркери
   exit_full_screen: "Излез от цял екран"
   expected_nearby: Очакван наоколо
-  explore: Изследвайте
+  explore: Изследвай
   export: Експортирай
   export_observations: Експортирай наблюдения
   export_with_private_coordinates: Експортирай с лични координати
@@ -1798,10 +1800,10 @@ bg:
   ids_by_taxon: Разпознавания по таксони
   identify: Разпознаване
   identify_observations: "Разпознай наблюдения"
-  identify_observations_by_these_users: Разпознайте наблюдения от тези потребители
+  identify_observations_by_these_users: Разпознай наблюдения от тези потребители
   identify_title: "Разпознай"
   #e.g. "With iNaturalist, you can identify nature nearby"
-  identify_verb: Идентифициране
+  identify_verb: Разпознаваш
   #e.g. "Identify using iNaturalist"
   identify_cta: Разпознай
   identification: разпознаване
@@ -2118,6 +2120,7 @@ bg:
   #Template for a comma-separated list of items. We'll use this to generate
   #lists of this form for an arbitrary number of items, not just three.
   list_with_n_items: "%{one}, %{two} и %{three}"
+  list_with_two_items: "%{one} и %{two}"
   #Adjective describing addition of a taxon to a list
   listed_taxon_alteration_action_listed: Изброени
   #Adjective describing removal of a taxon from a list
@@ -2238,6 +2241,8 @@ bg:
   #Lowest taxonomic rank to filter by, where the "lowest" possible rank is
   #subspecies or variety
   lowest_rank: Най-нисък ранг
+  #Name of a website showing geologic maps around the world: https://macrostrat.org
+  Macrostrat: Macrostrat
   make_admin: Направи администратор
   #Header for main content section of the project detail page when editing custom project data.
   main_content: Основно съдържание
@@ -2265,6 +2270,7 @@ bg:
       every_publicly_visible_observation: Всяко публично достъпно наблюдение създадено в рамките на iNaturalist
       featured_observations: Избрани наблюдения
       gbif_network: мрежата GBIF
+      gbif_network_description2: Записи от музеи и други източници на данни за разпространение достъпни от GBIF мрежата
       observations: Наблюдения
       place_boundary: Граници на мястото
       checklist_places: Места по видови списъци
@@ -2424,9 +2430,12 @@ bg:
   #Grades is a comma separated list of quality grades
   must_have_quality_grades: "Трябва да има оценки на качество: %{grades}"
   must_have_x: "трябва да има %{x}"
+  #Imperative verb, label for a button that lets you mute another user
+  mute: Заглуши
   #Mute is a noun here
   mute_removed: Заглушаването е отменено
   muted_users: Заглушени потребители
+  muting_description: Ако заглушиш някого, вече няма да получаваш известия за неговата дейност, включително „@“ споменавания, съобщения или коментари и разпознавания на твои наблюдения.
   n_ago: "преди %{n}"
   n_people_agrees: "%{amount} човека са съгласни"
   n_people_disagrees: "%{amount} човека не са съгласни"
@@ -2604,7 +2613,7 @@ bg:
   obscured_description: |
     Координатите се показват като произволна точка в рамките на правоъгълник с размери 0,2 градуса геогр. дължина и ширина, който съдържа реалните координати на неопределено място в себе си.
   #verb, call to action, e.g. "Observe nature nearby"
-  observe: Наблюдавайте
+  observe: Наблюдавай
   observation: Наблюдение
   observation_: наблюдение
   observation_accuracy_experiment_continent: "Континент"
@@ -2867,7 +2876,9 @@ bg:
     invalid_email: Неправилен формат на имейл
   password: Парола
   password_confirmation: 'Потвърждение на паролата'
+  password_change_description: Промяната на паролата ще те отпише от всичките ти активни сесии на iNaturalist на всичките ти устройства
   password_change_logout_warning: След като промените паролата си, ще излезете от системата и ще трябва да влезете наново с новата си парола.
+  password_change_observations_warning: Ще бъдеш отписан и от мобилните приложения на iNaturalist и всякакви други приложения или сайтове, които публикуват в iNaturalist от твое име. Затова се увери, че си качил всички чакащи наблюдения, преди да направиш това. Всички наблюдения, които не са качени, ще бъдат изгубени.
   paste_in_a_bunch_of_names: Копирай няколко имена, по едно на ред, и натисни бутона!
   people: Хора
   people_following_user: "Хора следващи %{user}"
@@ -3345,6 +3356,8 @@ bg:
   places_merged_successfully: Местата са успешно слети!
   places_warning_export_complex_boundary_html: |
     Ако се опитвате да експортирате наблюдения от сложни граници – вместо това, бихте могли да ги <a href="https://www.gbif.org/occurrence/search?dataset_key=50c9509d-22c7-4a22-a47d-8c48425ef4a7">изтеглите от GBIF</a>, където можете да използвате произволни граници. Можете също да ги експортирате от iNat използвайки съществуващо място или ограничителен правоъгълник и да ги филтрирате допълнително след като ги изтеглите.
+  places_warning_look_for_existing2_html: |
+    Потърсете за <a href="/search?source[]=places">съществуващи места</a>, за да се уверите, че не създавате дубликат. Вече имаме места за всички континенти и държави и много други административни деления.
   places_warning_projects_can_have_multiple_places: |
     Ако се опитвате да създадете място за границите на проект, имайте предвид, че проектите могат да комбинират няколко места. Например, ако искате да създадете проект за Австралия и Нова Зеландия – можете просто да създадете филтри за двете места, вместо да създавате ново място.
   places_warning_new_places_are_slow_html: |
@@ -3383,6 +3396,10 @@ bg:
   post_from_your_journal_html: Публикация от <a href="%{url}">Вашия дневник</a>
   post_published: Публикувано!
   posted_by: Публикувано от
+  #Shows the date a journal post was published
+  posted_on_date_html: Публикувано на %{date}
+  #Shows the date a journal post was published and who published it. @vow_or_con applies to %{user}
+  posted_on_date_by_user_html: Публикувано на %{date} от %{user}
   posts: Публикации
   potential_disagreement: Потенциално несъгласие
   powered_by: Овъзможнено от
@@ -3859,7 +3876,7 @@ bg:
   sign_in_with_google: Влез чрез Google
   sign_out: Излизане
   sign_up: Регистриране
-  sign_up_sentence_case: Запишете се
+  sign_up_sentence_case: Регистриране
   similar_species: Подобни видове
   similar_taxa: Подобни таксони
   #Journal post formatting option
@@ -4342,7 +4359,7 @@ bg:
   total_species_observed_caps: ОБЩО НАБЛЮДАВАНИ ВИДОВЕ
   total_unique_observers: Общо различни наблюдатели
   #e.g. "With iNaturalist, you can track species you've seen worldwide"
-  track: Писта
+  track: Проследяваш
   translated_languages: Преводни езици
   'true': 'Вярно'
   trending: Тенденции
@@ -4475,6 +4492,7 @@ bg:
   user_blocked: Блокиран потребител
   user_commented: "%{user} коментира"
   user_disagrees_this_is_taxon: "Потребителят %{user} не е съгласен, че това е %{taxon}"
+  user_faved_an_observation_by_you: "%{user} хареса твое наблюдение"
   user_faved_this_observation: "%{user} хареса това наблюдение"
   user_hasnt_joined_any_projects: "%{user} не участва в никакви проекти"
   user_helped_x_people_with_y_ids_html: "%{user} е помогнал на <strong>%{x} човека</strong> със <strong>%{y} разпознавания</strong>"
@@ -5907,177 +5925,189 @@ bg:
           tagline: Безплатно, некомерсиално, поддържано от общността.
         features:
           #Section label introducing the three core user actions
-          intro: "Чрез iNaturalist можеш:"
+          intro: "Чрез iNaturalist можеш да:"
           #Description of what users can Identify
           #Read as "{Identify} plants, animals, fungi, & more"
-          identify_desc: растения, животни, гъби и още
+          identify_desc: растения, животни, гъби и други
           #Description of what users can Track
           #Read as "{Track} species you've seen worldwide"
           track_desc: Видове, които сте виждали по целия свят
           #Description of where users can Contribute
           #Read as "{Contribute} to real science"
-          contribute_desc: към реалната наука
+          contribute_desc: към истинската наука
           #Description of what users can Discover
           #Read as "{Discover} nature nearby"
-          discover_desc: Природа наблизо
+          discover_desc: природата наоколо
           #Description of what users can Learn
           #Read as "{Learn} from a global community of naturalists"
-          learn_desc: от глобална общност на натуралистите
+          learn_desc: от глобална общност на естествоизпитатели
         stories:
           #Section heading for real-world stories powered by community science
-          heading: Силата на общностната наука
+          heading: Силата на гражданската наука
           #Photo credit for each community-science story card; %{user} = observer login, %{place} = display place name
-          observation_credit: Видян от %{user} в %{place}
+          observation_credit: Видяно от %{user} във %{place}
           #Heading for the story about rediscovering an extinct moth species
-          moth_heading: Преоткриване на дълго изгубени видове
+          moth_heading: Преоткриване на отдавна изгубени видове
           #Body text for the moth rediscovery story; %{moth_common_name} = common name of the moth from JSON
           moth_body: >
-            The %{moth_common_name} Молецът не е бил забелязван от десетилетия и някога е бил смятан за изчезнал — докато турист в Нова Зеландия не я забелязал случайно.
+            Пеперудата %{moth_common_name} не е била виждана от десетилетия и е била смятана за изчезнала – докато турист в Нова Зеландия не я забелязал случайно.
           #Heading for the story about a new-to-science mantis species
           mantis_heading: Откриване на нови за науката видове
           #Body text for the mantis discovery story
           mantis_body_html: >
-            <span class="italic">Inimia nat</span> — съкратено на <span class="italic">I. nat</span> — е нов за науката вид богомолка, открита от жена в Австралия, разхождаща се из нейния квартал.
+            <span class="italic">Inimia nat</span> – съкратено на <span class="italic">I. nat</span> – е нов за науката вид богомолка, открита от жена в Австралия, разхождаща се из нейния квартал.
+          #Alt text for the praying mantis story image
+          inat_img_alt: "Богомолка"
           #Heading for the story about volunteers protecting amphibians
-          amphibian_heading: Защита на местните екосистеми
+          amphibian_heading: Опазване на местните екосистеми
           #Body text for the amphibian protection story
           amphibian_body: >
             Група местни доброволци в Калифорния се обединиха чрез iNaturalist, за да защитят мигриращите земноводни, които пресичат натоварен път.
+          #Alt text for the California newt story image
+          california_newt_img_alt: "Калифорнийски тритон"
           #Link below the stories to read more community science stories
-          read_more: Прочетете още истории
+          read_more: Прочети още истории
         observation:
           #Heading for the sample observation section
           heading: Всяко наблюдение разказва история
+          #Alt text for the sample observation photo
+          photo_alt: "Зелена жаба върху листо"
+          #Alt text for the map showing the observation location
+          map_alt: "Карта, показваща местоположението на наблюдението с голям маркер и други наблюдения чрез квадратчета"
         stats:
           #Description label for the observations statistic
           #Prepended by count, e.g. "350M+ observations contributing to biodiversity science"
-          observations_label: Наблюдения, допринасящи за науката за биоразнообразието
+          observations_label: наблюдения, допринасящи за науката за биоразнообразието
           #Description label for the species statistic
           #Prepended by count, e.g. "550,000+ species documented across the globe"
-          species_label: Видове, документирани по целия свят
+          species_label: вида, документирани по целия свят
           #Description label for the papers statistic
           #Prepended by count, e.g. "7,000+ papers citing iNaturalist data"
           papers_label: статии, цитиращи данни от iNaturalist
           #Description label for the discoveries statistic
           #Prepended by count, e.g. "500+ species discovered or rediscovered by community scientists"
-          discoveries_label: видове, открити или преоткрити от общностни учени
+          discoveries_label: вида, открити или преоткрити от граждански учени
         how:
           #Step 1 description — instructing users to photograph any organism
           step1_body: >
-            Отворете приложението и снимайте всяко диво растение, животно, гъба или друг организъм — от вашия квартал или навсякъде по света.
+            Отвори приложението и снимай всяко диво растение, животно, гъба или друг организъм – от вашия квартал или навсякъде по света.
           #Step 2 description — explaining AI and community identification
           step2_body: >
-            Приложението предлага идентификация мигновено, а световна общност от натуралисти я потвърждава или усъвършенства.
+            Приложението предлага разпознаване мигновено, а световна общност от естествоизпитатели я потвърждава или подобрява.
           #Step 3 description — explaining how observations become open scientific data
           step3_body: >
-            Вашето наблюдение става отворени данни — използвани от учени, природозащитници и изследователи по целия свят.
+            Твоето наблюдение се превръща в отворени данни – използвани от учени, природозащитници и изследователи по целия свят.
           #Explanatory note below the three steps giving the "why" behind contributing
           why_note_html: >
-            Природата се променя по-бързо от всякога, затова имаме нужда <span class="underline">ти</span> За да се помогне за записването на това, което живее и къде.
+            Природата се променя по-бързо от всякога, затова имаме нужда от <span class="underline">теб</span> за да разберем какво къде живее.
         testimonials:
           #Quote from the testimonial author (last name Gube)
           gube_quote: >
-            Това наистина ми помогна с идентифицирането на видовете, освен че ми даде възможност да общувам с различни хора по света.
+            Наистина ми помогна с разпознаването на видовете, освен че ми даде възможност да общувам с различни хора от целия свят.
           #Job title and location of the testimonial author (last name Gube)
-          gube_title: Морски консерватор и подводен фотограф, Кения
+          gube_title: Морски природозащитник и подводен фотограф, Кения
           #Quote from the testimonial author (last name Kratzer)
           kratzer_quote: >
-            iNaturalist отваря вратата към толкова много нови и вълнуващи изследвания върху недостатъчно изследвани таксони. Според мен тази платформа е водещата точка на екологичната наука.
+            iNaturalist отваря вратата към толкова много нови и вълнуващи изследвания върху непознати таксони. Според мен тази платформа е на челно място в екологичната наука.
           #Job title and location of the testimonial author (last name Kratzer)
           kratzer_title: Автор на полеви наръчник в Owlfly LLC, САЩ
           #Quote from the testimonial author (last name Sumanapala)
           sumanapala_quote: >
-            iNaturalist и неговата специализирана общност от идентификатори станаха безценен ресурс в моите изследвания. Това помогна да положа основите на настоящата ми работа.
+            iNaturalist и неговата отдадена общност от разпознавачи станаха безценен ресурс в моите изследвания. Това ми помогна да положа основите на настоящата ми работа.
           #Job title and location of the testimonial author (last name Sumanapala)
           sumanapala_title: Изследовател на биоразнообразието, Шри Ланка
           #Quote from the testimonial author (last name Fachetti)
           fachetti_quote: >
-            iNaturalist е мощен инструмент, който свързва хората, природата и знанието. Мога да снимам рядък вид, или дори такъв, който все още не е описан, и в същото време допринасям за опазването на нашето природно наследство.
+            iNaturalist е мощен инструмент, който свързва хората, природата и знанието. Мога да снимам рядък вид, или дори такъв, който все още не е описан, и в същото време да допринасям за опазването на нашето природно наследство.
           #Job title and location of the testimonial author (last name Fachetti)
           fachetti_title: Екологичен техник и любител фотограф, Бразилия
           #Quote from the testimonial author (last name Velazco)
           velazco_quote: >
-            Без значение къде по света се намирате, независимо дали имате докторска степен или просто обичате природата, iNaturalist ще ви доближи до природата и много други натуралисти.
+            Без значение къде по света се намирате, независимо дали имате докторска степен или просто обичате природата, iNaturalist ще ви доближи до природата и много други естествоизпитатели.
           #Job title and location of the testimonial author (last name Velazco)
           velazco_title: Биолог, Мексико
         everyone:
           #Heading for the broad audience section
-          heading: Всеки е натуралист
+          heading: Всеки е естествоизпитател
           #Description inviting anyone who has been curious about a living thing
           body: >
             Ако някога сте разглеждали внимателно нещо живо и сте се чудили какво е то, iNaturalist е за вас.
           #Heading for the impact sub-section
-          impact_heading: Можеш да оставиш впечатление
+          impact_heading: Можеш да оставиш следа
           #Description of how each photo contributes to the global scientific record
           impact_body: >
-            Всяка снимка, която споделяте, става част от глобален научен запис, на който разчитат изследователите по целия свят.
+            Всяка снимка, която споделяш, става част от глобален научен регистър, на който разчитат изследователите по целия свят.
           #Heading for the community reputation sub-section
           community_heading: '"Най-хубавото място онлайн"'
           community_heading_2: Най-хубавото място онлайн
           #Description of the welcoming community aspect
           community_body: >
-            Ела за идентификациите, остани за общността и влиянието върху науката.
+            Ела за разпознаванията, остани за общността и допринасянето към науката.
         download:
           #Heading prompting users to download the mobile app
-          heading: Изтеглете приложението iNaturalist
+          heading: Изтегли приложението iNaturalist
           #Subheading describing the two core benefits of the app
-          subheading: Получавайте идентификации в реално време и допринасяйте за науката
+          subheading: Получавайте разпознавания в реално време и допринасяйте за науката
           #Social proof label showing total app downloads
           #%{count} = formatted and rounded number of downloads. The plus (+) reflects there being more than that number.
           count_label: "%{count}+ Изтегляния"
+          #Alt text for the iNaturalist app phone screenshot
+          phone_alt: "iNat на два телефонни екрана, показващи наблюдения на колибри и калифорнийски мак"
         explore:
           #Heading for the explore species section; species cards generated from static JSON exported from iNat
-          heading: Изследване на видове по света
+          heading: Изследвай видове от целия свят
           #Button / link to browse species without downloading
-          button: Изследвайте сега
+          button: Изследвай сега
         seek:
           #Heading for the Seek app section, aimed at users under 13
           heading: "Под 13 години? Изтеглете Seek!"
           #Description of Seek's badge and challenge features
-          body: Печелете значки и участвайте в предизвикателства за наблюдение на видовете!
+          body: Печелете значки и участвайте в предизвикателства за наблюдаване на видове!
           #Review count social proof label for the app
           #%{count} = formatted and rounded number of 5-star reviews. The plus (+) reflects there being more than that number.
-          review_tagline: "%{count}+ 5-звездни ревюта"
+          review_tagline: "%{count}+ 5-звездни отзиви"
+          #Alt text for the Seek app phone screenshot
+          phone_alt: "Приложението Seek на два телефона, показвайки значка на тукан и изглед „Видове наоколо“"
         newsletter:
           #Heading inviting users to subscribe to the monthly newsletter
-          heading: Вземете нашия месечен бюлетин!
+          heading: Получавайте нашия ежемесечен бюлетин!
           #Description of the newsletter's content
-          body: Останете свързани с истории и открития от общността на iNaturalist.
+          body: Бъдете в течение с истории и открития от общността на iNaturalist.
         donate:
           #Heading describing iNaturalist's nonprofit status
-          heading: iNaturalist е неправителствена организация, която подкрепя науката и опазването на природата.
+          heading: iNaturalist е некомерсиална организация, която подкрепя науката и опазването на природата.
           #Supporting line connecting the user's donation to iNaturalist's mission of supporting science and conservation.
-          subheading: Вашата подкрепа прави това възможно.
+          subheading: Твоята подкрепа прави това възможно.
           #Call-to-action button for the donation section
-          cta: Дарете сега
+          cta: Дари сега
         faq:
           #Section heading for the Frequently Asked Questions block
           heading: Често задавани въпроси
           #FAQ: uploading existing photos — question
-          upload_existing_question: Мога ли да кача снимки, които вече имам?
+          upload_existing_question: Може ли да кача снимки, които вече имам?
           #FAQ: uploading existing photos — answer
           upload_existing_answer: >
-            Да! Докато знаете приблизително кога и къде е направена снимката, по-старите снимки са добре дошли.
+            Да! Стига да знаете приблизително кога и къде е направена снимката, старите снимки са добре дошли.
           #FAQ: who can use iNaturalist data — question
           who_can_use_question: Кой може да прави наука с наблюдения на iNaturalist?
           #FAQ: who can use iNaturalist data — answer
           who_can_use_answer: >
-            Някой! Всички наблюдения на iNaturalist са отворени и свободно достъпни — както за изследователи, практици по опазване на природата, така и за любопитни личности.
+            Всеки! Всички наблюдения на iNaturalist са отворени и свободно достъпни – както за изследователи, природозащитници, така и за всички любознайковци.
           #FAQ: research grade definition — question
-          research_grade_question: Какво означава "изследователска оценка"?
+          research_grade_question: Какво означава "изследователска качество"?
           #FAQ: research grade definition — answer
           research_grade_answer: >
-            Когато общността се съгласи за идентификация, наблюдението става "изследователски клас" и влиза в световния научен запис. Всяка идентификация може да помогне да се стигне дотам.
+            Когато общността постигне консенсус за разпознаване, наблюдението става с "изследователско качество" и влиза в световния научен регистър. Всяко разпознаване може да помогне това да се случи.
           #FAQ: whether prior knowledge is needed — question
-          no_knowledge_question: Трябва ли да знам какво гледам?
+          no_knowledge_question: Трябва ли да знам какво виждам?
           #FAQ: whether prior knowledge is needed — answer
           no_knowledge_answer: >
-            Изобщо не! Споделете снимка и световна общност от натуралисти може да ви помогне да я идентифицирате.
+            Ни най-малко! Сподели снимка и световната общност от естествоизпитатели може да ти помогне с разпознаването.
           #FAQ: whether the app is required — question
           need_app_question: Трябва ли да използвам приложението?
           #FAQ: whether the app is required — answer; references both the website and mobile app
           need_app_answer: >
-            На десктоп iNaturalist.org работи отлично. На мобилно устройство приложението ви предоставя най-доброто изживяване — особено за идентифициране на видове в движение.
+            На компютри сайтът iNaturalist.org работи отлично. На мобилно устройство приложението предоставя най-доброто изживяване – особено за разпознаване на видове в движение.
   date:
     abbr_day_names:
       - Нд
@@ -6233,6 +6263,11 @@ bg:
         #10⁹, see https://en.wikipedia.org/wiki/Metric_prefix#List_of_SI_prefixes
         giga: "%{number}G"
     human:
+      #Used to abbreviate long numbers, such as 350M for 350 million or 350,000,000.
+      compact_units:
+        thousand: "K"
+        million: "M"
+        billion: "B"
       decimal_units:
         format: '%n %u'
         units:
