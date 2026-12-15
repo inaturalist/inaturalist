@@ -42,7 +42,7 @@ const FlashMessages = ( {
               __html: I18n.t(
                 "item_flagged_notice_html",
                 {
-                  help_email: SITE.help_email,
+                  help_email: SITE.moderation_email,
                   manage_flags_path: manageFlagsPath
                 }
               )
