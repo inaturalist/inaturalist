@@ -62,7 +62,7 @@
   }
 
   &.inat-button--neutral {
-    @include inat-button-colors( $text-black, white, var(--inat-light-gray) );
+    @include inat-button-colors( var(--inat-dark-gray), white, var(--inat-light-gray) );
 
     &:disabled,
     &[aria-disabled="true"] {

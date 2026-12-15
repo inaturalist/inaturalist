@@ -26,7 +26,7 @@
   @include post-text-link;
   display: flex;
   width: fit-content;
-  margin: 8px auto 0;
+  margin: 24px auto 0;
   text-decoration: underline;
 }
 
@@ -90,7 +90,7 @@
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 700;
-  color: $text-black;
+  color: var(--inat-dark-gray);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -102,7 +102,7 @@
   &:any-link,
   &:any-link:hover,
   &:any-link:focus {
-    color: $text-black;
+    color: var(--inat-dark-gray);
   }
 
   &[aria-pressed="true"],

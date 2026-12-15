@@ -8,12 +8,19 @@
   flex-direction: column;
 
   > .blog-landing__featured,
-  > .blog-landing__empty,
-  > .post-list-page__archive {
+  > .blog-landing__empty {
     margin-bottom: 56px;
 
     @media ( max-width: $md-max ) {
       margin-bottom: 36px;
+    }
+  }
+
+  > .post-list-page__archive {
+    margin-bottom: 40px;
+
+    @media ( max-width: $md-max ) {
+      margin-bottom: 28px;
     }
   }
 }

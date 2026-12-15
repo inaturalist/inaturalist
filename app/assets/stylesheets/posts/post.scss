@@ -21,7 +21,7 @@ $post-column: 720px;
 
 .post-page {
   padding: 32px $post-gutter 0;
-  color: $text-black;
+  color: var(--inat-dark-gray);
   line-height: 1.5;
 
   // Stands in for Bootstrap's border-box reset; this page renders outside .bootstrap
