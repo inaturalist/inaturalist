@@ -35,6 +35,13 @@ describe Site do
     end
   end
 
+  describe "email_moderation" do
+    # Links built from it must not come out blank where config.yml has no moderation_email
+    it "has a default" do
+      expect( Site.make!.email_moderation ).to be_present
+    end
+  end
+
   # this is maybe out of place, but these tests are targeting behavior in our forked version
   # of the `preferences` gem that we should make sure it preserved in future upgrades
   describe "preferences" do

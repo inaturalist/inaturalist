@@ -299,6 +299,17 @@ describe Emailer, "user_suspended" do
   end
 end
 
+describe Emailer, "notify_staff_about_blocked_user" do
+  it "goes to the default site's moderation address" do
+    Site.default.update(
+      preferred_email_help: "help@example.com",
+      preferred_email_moderation: "moderation@example.com"
+    )
+    mail = Emailer.notify_staff_about_blocked_user( User.make! )
+    expect( mail.to ).to eq ["moderation@example.com"]
+  end
+end
+
 describe Emailer, "bulk_observation_success" do
   let( :user ) { User.make! }
   it "should mention the filename" do
