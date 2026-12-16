@@ -20,9 +20,9 @@
       - if @posts.empty?
         %p.post-list-empty= t( :no_results_found )
       - else
-        %ul.post-list.post-list--grid
+        %ul.post-list{ class: "post-list--#{@layout}" }
           - @posts.each do | post |
-            %li= render "posts/post_card", post: post, blog_root: ""
+            %li= render "posts/post_card", post: post, variant: @layout, blog_root: ""
       - if @posts.next_page
         = link_to t( :next_page ), category_site_posts_path( current_slug, page: @posts.next_page ),
           class: "inat-button inat-button--neutral post-list-more"

@@ -324,6 +324,7 @@ class PostsController < ApplicationController
     @posts = posts.order( published_at: :desc ).page( params[:page] ).per_page( BLOG_PER_PAGE )
     Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
     @blog_categories = blog_categories
+    @layout = blog_layout( "grid" )
     @blog_payload = {
       posts: posts_json( @posts, skip_body: true ),
       categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
@@ -333,7 +334,7 @@ class PostsController < ApplicationController
       perPage: BLOG_PER_PAGE,
       syncUrl: "category",
       showLayoutToggle: true,
-      defaultLayout: "grid",
+      defaultLayout: @layout,
       showCount: true,
       title: @title
     }

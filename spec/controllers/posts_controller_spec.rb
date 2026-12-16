@@ -1798,6 +1798,24 @@ describe PostsController, "blog category" do
     get :blog_category, params: { slug: slug }.merge( params )
   end
 
+  describe "layout cookie" do
+    before { Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category ) }
+
+    it "renders the remembered layout" do
+      cookies[:blog_post_list_layout] = "list"
+      show_category category.slug
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "list" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--list .post-card--list" ) ).not_to be_nil
+    end
+
+    it "defaults to grid" do
+      show_category category.slug
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "grid" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--grid" ) ).not_to be_nil
+      expect( html.at_css( ".post-card--list" ) ).to be_nil
+    end
+  end
+
   it "is not found without blog_v2" do
     Flipper.disable( :blog_v2 )
     show_category category.slug
