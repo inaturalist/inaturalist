@@ -32,6 +32,7 @@ const searchPath = ( query: string, tag?: string ) => {
 const BlogPostList = ( {
   initialPosts,
   totalEntries,
+  page = 1,
   perPage = 9,
   categories = [],
   category = "all",
@@ -57,11 +58,11 @@ const BlogPostList = ( {
     slug === "all" && !search ? exclude : undefined
   );
   const {
-    posts, total, loading, error, filter, loadMore
+    posts, total, loading, error, filter, loadMore, reset
   } = useBlogPosts( {
     posts: initialPosts,
     total: totalEntries,
-    page: 1,
+    page,
     filters: {
       category, q, tag, exclude
     }
@@ -80,6 +81,7 @@ const BlogPostList = ( {
   }, [error] );
 
   useEffect( ( ) => {
+    if ( browse ) reset( );
     const timer = setTimeout( ( ) => {
       if ( query === searchedQuery.current ) return;
       searchedQuery.current = query;

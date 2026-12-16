@@ -289,6 +289,7 @@ class PostsController < ApplicationController
     @blog_payload = {
       posts: posts_json( @posts, skip_body: true ),
       totalEntries: @posts.total_entries,
+      page: @posts.current_page,
       perPage: BLOG_PER_PAGE,
       q: @q,
       tag: @tag.presence,

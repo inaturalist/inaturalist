@@ -1565,6 +1565,12 @@ describe PostsController, "blog search" do
       expect( html.at_css( "a[href$='#{search_site_posts_path( q: 'riverweeds', page: 2 )}']" ) ).not_to be_nil
     end
 
+    it "tells the React list which page it rendered" do
+      10.times {| i | Post.make!( parent: site, published_at: i.hours.ago, title: "Riverweeds #{i}" ) }
+      get :blog_search, params: { q: "riverweeds", page: 2 }
+      expect( assigns( :blog_payload ) ).to include( page: 2 )
+    end
+
     it "says when nothing matches" do
       get :blog_search, params: { q: "pangolin" }
       expect( html.at_css( ".post-list-empty" ).text.strip ).to eq "No posts match “pangolin”. Try another word."

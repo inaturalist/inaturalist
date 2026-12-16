@@ -151,6 +151,14 @@ describe( "BlogPostList", ( ) => {
       expect( screen.queryByRole( "button", { name: "views.posts.blog_list.load_more" } ) ).toBeNull( );
     } );
 
+    it( "continues from the page the server rendered", async ( ) => {
+      mockFetch( makePosts( 3, 20 ), 30 );
+      renderList( { totalEntries: 30, page: 2 } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( cardTitles( ) ).toHaveLength( 12 ) );
+      expect( fetchedParams( ).get( "page" ) ).toEqual( "3" );
+    } );
+
     it( "skips posts already in the list when newer posts shift the pages", async ( ) => {
       mockFetch( makePosts( 3, 9 ), 12 );
       renderList( { totalEntries: 12 } );
@@ -248,14 +256,6 @@ describe( "BlogPostList", ( ) => {
       expect( grid ).toHaveAttribute( "aria-pressed", "false" );
       expect( document.querySelector( ".post-list" ) ).toHaveClass( "post-list--list" );
       expect( document.querySelectorAll( ".post-card--list" ) ).toHaveLength( 9 );
-    } );
-
-    it( "remembers the chosen layout in a site-wide cookie", async ( ) => {
-      renderList( { showLayoutToggle: true } );
-      await userEvent.click( screen.getByRole( "button", { name: "list_tooltip" } ) );
-      expect( document.cookie ).toContain( "blog_post_list_layout=list" );
-      await userEvent.click( screen.getByRole( "button", { name: "grid_tooltip" } ) );
-      expect( document.cookie ).toContain( "blog_post_list_layout=grid" );
     } );
 
     it( "remembers the chosen layout in a site-wide cookie", async ( ) => {
@@ -429,6 +429,22 @@ describe( "BlogPostList", ( ) => {
       wait( 300 );
       expect( global.fetch ).toHaveBeenCalledTimes( 1 );
       expect( window.location.pathname + window.location.search ).toEqual( "/blog/search" );
+    } );
+
+    it( "drops the old results when searching again after clearing the query", async ( ) => {
+      mockFetch( makePosts( 5, 70 ), 5 );
+      renderSearch( );
+      type( "heron" );
+      wait( 300 );
+      await waitFor( ( ) => expect( cardTitles( ) ).toHaveLength( 5 ) );
+      type( "" );
+      mockPendingFetch( );
+      type( "owl" );
+      expect( cardTitles( ) ).toEqual( [] );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+      wait( 300 );
+      expect( cardTitles( ) ).toEqual( [] );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
     } );
   } );
 
