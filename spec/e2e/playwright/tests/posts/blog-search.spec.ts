@@ -34,7 +34,7 @@ test.describe( "blog search", () => {
     await expect( page.getByRole( "link", { name: CATEGORY_LABEL, exact: true } ) )
       .toHaveAttribute( "href", `/blog/category/${categorySlug}` );
 
-    await page.getByRole( "searchbox", { name: "Search by species, place or topic" } ).fill( WORD );
+    await page.getByRole( "searchbox", { name: "Search for posts by keyword" } ).fill( WORD );
     await expect( page.locator( CARDS ) ).toHaveCount( 1 );
     await expect( page.locator( CARDS ).first() ).toContainText( `Pink riverweeds ${WORD}` );
     await expect( page.locator( ".post-list-count" ) ).toHaveText( "1 post" );

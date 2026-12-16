@@ -1532,7 +1532,7 @@ describe PostsController, "blog search" do
     expect( html.at_css( "a.post-article__back[href$='#{site_posts_path}']" ) ).not_to be_nil
     expect( html.at_css( "h1" ).text ).to eq "Search the blog"
     input = html.at_css( "form[role='search'][method='get'] input[name='q']" )
-    expect( html.at_css( "label[for='#{input['id']}']" ).text.strip ).to eq "Search by species, place or topic"
+    expect( html.at_css( "label[for='#{input['id']}']" ).text.strip ).to eq "Search for posts by keyword"
   end
 
   describe "without a query" do
