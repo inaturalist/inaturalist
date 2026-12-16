@@ -34,7 +34,7 @@ test.describe( "blog landing without covers", ( ) => {
   test( "searches from the header and links to the newsletter", async ( { page } ) => {
     await page.goto( "/blog" );
     await page.getByRole( "searchbox", { name: "Search" } ).fill( "Featured plain" );
-    await page.getByRole( "button", { name: "Search" } ).click( );
+    await page.getByRole( "button", { name: "Search", exact: true } ).click( );
     await expect( page ).toHaveURL( /\/blog\/search\?q=Featured\+plain/ );
     await page.goto( "/blog" );
     const newsletter = page.getByRole( "region", { name: "The Nature Notice" } );
