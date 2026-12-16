@@ -53,7 +53,7 @@ const BlogPostList = ( {
   const searchedQuery = useRef( q );
   const focusIndex = useRef<number | null>( null );
   const listRef = useRef<HTMLUListElement>( null );
-  const browse = !query && !tag ? browseCategories : undefined;
+  const browsing = !query && !tag && !!browseCategories;
   const unfilteredOnly = ( slug: string, search: string ) => (
     slug === "all" && !search ? exclude : undefined
   );
@@ -81,11 +81,11 @@ const BlogPostList = ( {
   }, [error] );
 
   useEffect( ( ) => {
-    if ( browse ) reset( );
+    if ( browsing ) reset( );
     const timer = setTimeout( ( ) => {
       if ( query === searchedQuery.current ) return;
       searchedQuery.current = query;
-      if ( !browse ) {
+      if ( !browsing ) {
         filter( {
           category: selectedCategory,
           q: query,
@@ -185,13 +185,13 @@ const BlogPostList = ( {
           ) ) }
         </div>
       ) }
-      { browse ? (
+      { browsing ? (
         <section className="blog-search__browse" aria-labelledby="blog-search-browse">
           <h2 id="blog-search-browse" className="blog-search__browse-heading">
             { I18n.t( "views.posts.blog_search.browse_by_category" ) }
           </h2>
           <nav className="post-list-chips" aria-label={I18n.t( "views.posts.blog_search.browse_by_category" )}>
-            { browse.map( browseCategory => (
+            { browseCategories.map( browseCategory => (
               <a
                 key={browseCategory.slug}
                 className="post-list-chips__chip"
