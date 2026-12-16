@@ -50,6 +50,7 @@ class PostsController < ApplicationController
       if request.format.json? && params[:exclude].present?
         @posts = @posts.where.not( id: params[:exclude].to_s.split( "," ) )
       end
+      # PostSearch can't filter by category, exclude or mobile_featured, so those are dropped here
       @posts = blog_post_search( per_page ) if request.format.json? && blog_searching?
     end
 
