@@ -106,8 +106,8 @@ ja:
   _percent_ID_d: "同定済みの割合（%）"
   a_community_for_naturalist: ナチュラリストのコミュニティ
   a_default_taxon_name_will_automatically_created: |
-    この分類群の学名から既定の名称が自動的に作成されます。
-    新しい分類群を保存すると、一般名や以前の学名など、ほかの名称をここで追加できます。
+    この分類群の学名をもとに、既定の名称が自動的に作成されます。
+    新しい分類群を保存すると、ここで一般名や以前の学名など、ほかの名称を追加することができます。
   a_flag_for_x: "%{x}用のフラグ"
   a_member_of_taxon_html: "%{taxon}に属する分類群"
   #Ascending alphabetical sort option. Could be alternatively be translated as
@@ -196,7 +196,7 @@ ja:
   about_trusting_projects_you_can_choose: |-
     非公開座標の閲覧を許可する対象を選択できます
   #Header for a section describing unintended disagreements
-  about_unintended_disagreements: 意図せず起こった同定の不同意について
+  about_unintended_disagreements: 意図しない同定の否定について
   #Abbreviated form of "accuracy in meters", where "accuracy" is the
   #positional_accuracy attribute of an observation, which is really more like
   #positional uncertainty
@@ -349,7 +349,7 @@ ja:
   add_relationship: '対応関係を追加'
   #As in a Guide Section
   add_section: セクションを追加
-  add_several_observations_at_once: 同時に複数の観察記録を追加する。
+  add_several_observations_at_once: 複数の観察記録を一度に追加する。
   add_sex_female_annotation: '補足データ「性別：メス」を追加'
   add_sex_male_annotation: '補足データ「性別：オス」を追加'
   add_sex_cannot_be_determined_annotation: '補足データ「性別：判別不能」を追加'
@@ -514,7 +514,7 @@ ja:
   #This is used to launch a tool that analayzes unintended disagreements caused when the taxonomy is changed
   #in suych a way that a branch is thinned so that existing IDs of the root of the branch become interpreted
   #as disagreements with existing IDs of the thinned descendant.
-  analyze_clashes: 意図せず起こった同定の不同意について検討する
+  analyze_clashes: 意図しない同定の否定を分析する
   analyze_ids: 分析ID
   ancestor_taxon: 上位分類群
   and_other_taxa: "&amp; その他の分類群"
@@ -783,7 +783,7 @@ ja:
   #disagreements are identifications that disagree with other identifications on the same observation
   based_on_a_sample_of_percent_of_these_ids_html:
     other: |
-      この %{percent} %のサンプルに基づき、%{child} の観察記録で<strong>意図しない不一致が %{count} 件</strong>発生すると試算されます。
+      対象の同定のうち%{percent}%をサンプルとして分析した結果、%{child}への同定のうち<strong>%{count}件が意図せず否定される</strong>と推定されます。
   #A Data Quality Assessment Metric question accepting yes/no votes
   based_on_the_evidence_can_id_be_improved_2: |
     コミュニティ分類群はこれ以上改善の余地がありますか？
@@ -797,10 +797,10 @@ ja:
   be_the_first_to_fave_this_observation: この観察記録の最初のお気に入り登録者になろう！
   #disagreements are identifications that disagree with other identifications on the same observation
   because_we_estimate_this_change_act_html: |
-    この分類群編集は10件以上の意図しない同定の不同意を起こす可能性があるため, <strong>%{old_parent}についても、 %{new_parent} を%{old_parent}から分割するなどして分類群編集を行うことを推奨します。</strong>.
+    この変更によって意図せず否定される同定が10件を超えると推定されるため、<strong>%{old_parent}から%{new_parent}を分割するなど、%{old_parent}に関する分類群の変更も適用することをおすすめします</strong>。
   #disagreements are identifications that disagree with other identifications on the same observation
   because_we_estimate_this_change_dont_act_html: |
-    この分類群編集によっては意図しない同定の不同意は10件以下しか起きないため, <strong>%{old_parent}について別の分類群編集を行う必要は少ないと思われます。</strong>.
+    この変更によって意図せず否定される同定は10件以下と推定されるため、<strong>%{old_parent}に関する分類群の変更を適用する必要はないと思われます</strong>。
   become_a_donor_caps: 寄付はこちら
   become_a_donor_today_caps: 寄付はこちら
   before_importing_photos: 写真をインポートする前に
@@ -929,7 +929,7 @@ ja:
   #Plural noun, as in changes to a taxon record over time
   changes: 更新履歴
   #disagreements are identifications that disagree with other identifications on the same observation
-  changing_the_ancestry_to_that_parent: 祖先分類群を変更すると、意図しない同定の不同意が起きる可能性があります。先に祖先分類群を分析してください。しばらく時間がかかる場合があります。
+  changing_the_ancestry_to_that_parent: 直上の分類群を変更すると、意図せず既存の同定を否定することになる場合があります。まずその影響を分析してください。分析には時間がかかることがあります。
   changing_the_geoprivacy: '位置情報の公開設定を変更すると、あなたの観察記録の位置情報が他の利用者にどのように表示されるかが変わります。'
   check_above_for_errors: 上記のエラーをチェック
   check_back_soon: お早めに!
@@ -970,10 +970,10 @@ ja:
   citation: 引用
   #thinned refers to a branch of the taxonomy that has lost descendants because they are moved elsewhere
   clashes_occur_for_moves_html: |
-    意図しない不一致は、親 <strong>(B)</strong> が子 <strong>(E)</strong> を分類樹の別の部分に移動させることによって間引かれるときに発生し、その結果、親の既存のIDが移動した子の既存のIDとの不一致として解釈される。
+    直下の分類群<strong>(E)</strong>を分類体系の別の位置に移し、上位分類群<strong>(B)</strong>の範囲が狭まると、意図しない同定の否定が生じます。上位分類群への既存の同定が、移動した分類群への既存の同定を否定するものとして扱われるためです。
   #thinned refers to a branch of the taxonomy that has lost descendants because of a taxon swap with another taxon
   clashes_occur_for_swaps_html: |
-    意図しない不一致は、親 <strong>(B)</strong> が子 <strong>(E)</strong> を分類樹の別の部分にスワップすることによって間引かれ、その結果、親の既存のIDがスワップされた子の既存のIDとの不一致として解釈されるときに発生する。
+    直下の分類群<strong>(E)</strong>を分類体系の別の位置にある分類群に置き換え、上位分類群<strong>(B)</strong>の範囲が狭まると、意図しない同定の否定が生じます。上位分類群への既存の同定が、置換先の分類群への既存の同定を否定するものとして扱われるためです。
   classification: 分類
   clear: クリア
   clear_filters: 検索条件をクリア
@@ -1019,14 +1019,14 @@ ja:
   committing: 確定中...
   #disagreements are identifications that disagree with previous identifications on the same observation
   #committing refers to committing a taxon swap
-  committing_this_swap_may_result: コミットすることで、意図しない不一致が生じるかもしれません。時間がかかるかもしれませんが、まずは分析してみてください。
+  committing_this_swap_may_result: 変更を適用すると、意図せず既存の同定を否定することになる場合があります。まずその影響を分析してください。分析には時間がかかることがあります。
   common_name: 一般名
   community: コミュニティ
   community_curated: コミュニティ管理
   community_guidelines: コミュニティガイドライン
   community_id_heading: コミュニティ分類群
   community_id_at_species_or_lower?: 種以下の階級によるコミュニティ分類の有無は？
-  community_id_at_species_level_or_lower: 種以下の階級によるコミュニティ分類
+  community_id_at_species_level_or_lower: コミュニティ分類群の分類階級が種またはそれより下位である
   community_id_is_precise: コミュニティ分類群は正確である
   community_moderation_settings: コミュニティモデレーション設定
   community_supported_id: コミュニティが支持する分類ですか？
@@ -1058,7 +1058,7 @@ ja:
   #Status of a taxon that the Computer Vision Model cannot yet recognize
   computer_vision_model_pending: 保留
   computer_vision_model_pending_desc2: |
-    現在のコンピュータビジョンはこの分類群を認識していないため、「近隣で観察記録あり」ラベルのID自動提案には表示されますが、「視覚的に類似」ラベルのID自動提案には表示されません。次回のコンピュータービジョンのアップデートでこの種が認識されるようにするには、投稿または同定によってこの分類群の観察記録/画像の数を増やしてください。
+    現在のコンピュータビジョンモデルにはこの分類群が含まれていないため、「近隣での出現予測あり」というラベルが付いた同定候補として自動的に提示されることはあっても、「外見が似ている」というラベルは付きません。モデルに含まれるための条件はモデルごとに変わりますが、一般には観察記録数に基づいています。次回のモデル学習でこの分類群が含まれる可能性を高めるには、この分類群の観察記録を追加するか、既存の観察記録をこの分類群に同定してください。
   concept_status: タクソンコンセプトの状態
   confidential: 機密
   configure: 設定する
@@ -1086,7 +1086,7 @@ ja:
   connected_accounts_titlecase: 関連づけられたアカウント
   connecting_flickr: "Flickrに接続中..."
   connect_to_flickr_again_to_authorize_write_permissions: Flickrに再接続して書き込み権限を承認してください
-  connecting_your_inat_account_to_accounts_other_sites: "%{site_name} アカウントを他のサイトのアカウントに連携すると、それらのサイトの認証情報を使用して%{site_name} にログインできます。"
+  connecting_your_inat_account_to_accounts_other_sites: "%{site_name}アカウントを他のサイトのアカウントと連携すると、連携先の認証情報を使用して%{site_name}にログインすることができます。"
   cannot_be_changed_during_a_content_freeze: コンテンツ凍結中は変更できません
   conservation_status: 保全状況
   conservation_status_created: 保全状況が作成されました
@@ -1834,7 +1834,7 @@ ja:
   #Label for a menu item linking to a help page aimed at educators that want to learn how to use iNaturalist
   educators_guide: 教育活動での使い方
   either_that_user_doesnt_exist_or: "そのユーザーは存在しないか、すでにフォロー済みです。"
-  eligible_for_research_grade: 研究用候補
+  eligible_for_research_grade: 研究用になり得る
   email: メールアドレス
   email_address_for_comments_and_other_feedback: コメントやその他のフィードバックを受け取るメールアドレス
   #Introductory form of address in an email. %{user} could be a username or a
@@ -2179,7 +2179,7 @@ ja:
   grid: グリッド
   grid_layout: グリッドレイアウト
   grid_tooltip: グリッド表示
-  group: グループ
+  group: 変更セット
   grouping: グループ化
   #Link that lets the user guess the location of an observation that does not
   #have coordinates based on observations observed before and after
@@ -2199,7 +2199,7 @@ ja:
   has_photo: 写真あり
   has_photos: 写真あり
   has_photo_and_sound: 写真・音声あり
-  has_photos_or_sounds: 写真または音声あり
+  has_photos_or_sounds: 写真または音声がある
   has_sound: 音声あり
   has_sounds: 音声あり
   hasnt_contributed_any_observations: の観察記録はこのプロジェクトに1件もありません。
@@ -2268,12 +2268,12 @@ ja:
   #not licensed and the page is being viewed by the person who made the
   #observation. "You" is the person that made the observation.
   however_not_licensed_action_html: |
-    <a class="linky" href="/users/edit#content">アカウント設定</a> からライセンス設定を変更することができます。
+    <a class="linky" href="/users/edit#content">アカウント設定</a>からライセンス設定を変更することができます。
   however_there_were_some_issues: "しかし、問題がありました：%{issues}"
   #disagreements are identifications that disagree with other identifications on the same observation
   #thinned refers to a branch of the taxonomy that was altered to contain fewer taxa
   however_you_may_want_to_commit_html: |
-    しかし、%{old_parent} の適用範囲が薄くなったことを同定者に警告するために、上記のリンクにある意図しない不一致のある観察記録についてコメントしたい場合があるかもしれません。
+    ただし、%{old_parent}の範囲が狭まったことを同定者に知らせるため、上記のリンク先にある、意図せず同定が否定された観察記録にコメントすることも検討してください。
   i_dont_know_but_i_am_sure_this_is_taxon: 私にはわかりません。しかし%{taxon} だと思います。
   icon: アイコン
   icon_size: アイコンの大きさ
@@ -2288,9 +2288,9 @@ ja:
       maverick: |
         分類群はコミュニティ分類群の下位でも上位でもありません。すなわち、コミュニティはこの分類群に同意しません。
   #Disagreements are identifications that disagree with other identifications on the same observation. ID 1, taxon B, etc. refer to items in a figure.
-  id_two_of_taxon_move_html: "分類群 <strong>E</strong> のID2は、祖先の変更後、分類群 <strong>B</strong> のID1と意図しない不一致になります。"
+  id_two_of_taxon_move_html: "分類上の所属の変更後、分類群<strong>E</strong>への同定2は、分類群<strong>B</strong>への同定1によって意図せず否定されることになります。"
   #Disagreements are identifications that disagree with other identifications on the same observation. ID 1, taxon B, etc. refer to items in a figure.
-  id_two_of_taxon_swap_html: "分類群 <strong>E</strong> のID2は、分類群の入れ替え後、分類群 <strong>B</strong> のID1と意図しない不一致になります。"
+  id_two_of_taxon_swap_html: "分類群の置換後、分類群<strong>E</strong>への同定2は、分類群<strong>B</strong>への同定1によって意図せず否定されることになります。"
   id_withdrawn: 同定の撤回
   ids_by_taxon: 分類群別ID
   identify: 同定する
@@ -2329,7 +2329,7 @@ ja:
   inaturalist_updated_the_id_suggested_by_user: iNaturalistは、提案されたIDを更新しました。 %{user}
   computer_vision_suggestion: コンピュータビジョンの提案
   computer_vision_suggestion_desc: |
-    コンピュータビジョンは、画像のパターン認識をコンピュータに教えるプロセスです。コミュニティの写真で訓練されたコンピュータビジョンモデルを使用して、オートコンプリートや比較機能などの識別候補を提供するツールを提供しています。このラベルは、ユーザーがこれらのツールのいずれかを使用して同定を追加したときに表示されます。
+    コンピュータビジョンはコンピュータに画像のパターンを認識させる技術です。iNaturalistでは利用者の写真を用いて学習したコンピュータビジョンモデルによって同定候補を提示するツール（自動補完機能や比較機能など）を提供しています。このラベルは利用者がいずれかのツールを使って同定した場合に表示されます。
   identifiers: 同定者
   identotron: らくらく同定
   identotron_for: らくらく同定
@@ -2341,11 +2341,11 @@ ja:
   #disagreements are identifications that disagree with other identifications on the same observation
   #thinned refers to a branch of the taxonomy that was altered to contain fewer taxa
   if_narrowing_a_parent_for_moves_html: |
-    親分類群を間引いた結果、意図しない不一致が10個以上になる場合は、子分類群を移動した後に親分類群を分割し、親分類群 <strong>(B)</strong> の既存のIDを不一致のないIDに置き換える必要があります。
+    上位分類群の範囲を狭めた結果、意図せず否定される同定が10件を超える場合は、直下の分類群を移動した後に上位分類群を分割し、上位分類群<strong>(B)</strong>への既存の同定を、他の同定を否定しないものに置き換えてください。
   #disagreements are identifications that disagree with other identifications on the same observation
   #thinned refers to a branch of the taxonomy that was altered to contain fewer taxa
   if_narrowing_a_parent_for_swaps_html: |
-    親分類群を間引いた結果、意図しない不一致が10個以上になる場合は、子分類群を入れ替えた後に親分類群を分割し、親分類群 <strong>(B)</strong> の既存のIDを不一致のないIDに置き換える必要があります。
+    上位分類群の範囲を狭めた結果、意図せず否定される同定が10件を超える場合は、直下の分類群を置き換えた後に上位分類群を分割し、上位分類群<strong>(B)</strong>への既存の同定を、他の同定を否定しないものに置き換えてください。
   if_matches_come_from_a_comprehensive_list: 包括的なリストからのマッチの場合、緑色のバーがここに表示されます。
   if_this_is_a_scientific_name: 学名の場合、現在認められているものでしょうか？
   if_this_link_will_apply_to_descendant: このリンクを下位分類群にも適用する場合は、テンプレートタグを使用してURLに分類群名を挿入できます。
@@ -2433,7 +2433,7 @@ ja:
   #infraspecies IDs, i.e. identifications of taxa below the species level,
   #like subspecies
   infraspecies_ids_description: |
-    これをオフにすると，「あなたの同定に種レベルで同意しているものの亜種以下のみで異なる同定」が追加された場合，通知されません．（あなたの同定に対して不同意であるか，追加の説明がある場合には，変わらず通知されます）
+    これをオフにすると、あなたが同定した種の下位分類群（亜種や変種など）にほかのユーザーが同定しても、通知されなくなります。ただし、あなたの同定を否定する同定や、コメントをともなう同定は通知されます。
   input_taxon: 変更元の分類群
   insects: 昆虫類
   insect_life_stage: 昆虫の成長段階
@@ -2499,7 +2499,7 @@ ja:
   kml_file_size_error: "1MBより少ないKMLでなければなりません"
   label_colon: "%{label}"
   labels: ラベル
-  label_to_group_a_batch_of_taxon_changes: 分類群の変更を一括してグループ化するためのラベル
+  label_to_group_a_batch_of_taxon_changes: 一連の分類群の変更に付ける名前
   #Label shown when a location has been entered but has been hidden due to the geoprivacy
   location_private: 位置情報は非公開
   #Label shown when a location has not been entered. Originally "unknown" in
@@ -2699,7 +2699,7 @@ ja:
   link_your_flickr_account: Flickrアカウントと連携させる
   linked_flickr: "現在、あなたの%{site_name}アカウントはFlickrアカウントと連携されています。"
   linked_flickr_automatically: "また、Flickrから%{site_name} にログインすると、%{site_name} とFlickrのアカウントが自動的に再リンクされます。Flickrを使っている人は、Flickrの写真をインポートできるようにしたいと思うでしょう。"
-  linked_flickr_description: "%{site_name} のアカウントをFlickrアカウントとリンクさせておくことで、複数の写真をオブザベーションに追加することができます。 もちろん、%{site_name} のアカウントとFlickrアカウントを分離したい場合は、写真を追加できなくなるだけです。新しいFlickrアカウントを作成し、%{site_name} とリンクさせたい場合など、この方法が最善である場合もあります。"
+  linked_flickr_description: "%{site_name}のアカウントとFlickrアカウントを連携しておくと、観察記録に複数の写真を追加することができます。もちろん、%{site_name}とFlickrの連携を解除することも自由です。ただし、Flickrから写真を追加できなくなります。たとえば、新しく作成したFlickrアカウントを%{site_name}と連携したい場合などには、解除する方がよいこともあります。"
   linked_flickr_password_html: "<strong>Flickrのパスワードをお尋ねすることはありません</strong>（ただし、Flickrがお尋ねすることはありますので、ボタンがあなたに送信するURLを確認し、Flickr.comであることをご確認ください）。"
   #Text inserted into a textarea when the link button is clicked but no text was selected
   linked_text: リンクのテキスト
@@ -3056,7 +3056,7 @@ ja:
   more_than_a_week_ago: 1週間以上前
   most_agree: 大半が賛成
   most_browser_print_pdf: "Note: ほとんどのブラウザにはPDFを出力するオプションがあります。"
-  most_disagree: 大半が不賛成
+  most_disagree: 大半が同意していない
   most_comments_and_faves: コメント・お気に入りが多い観察記録
   most_observations: 観察記録数が最多
   most_recent_observation_by_date_observed: 観測された日付による最新の検証可能な観測
@@ -3098,9 +3098,9 @@ ja:
   my_site: マイサイト
   n_ago: "%{n}前"
   n_people_agrees: "%{amount}人が賛成"
-  n_people_disagrees: "%{amount}人が反対"
+  n_people_disagrees: "%{amount}人が同意していない"
   n_person_agrees: "%{amount}人が賛成"
-  n_person_disagrees: "%{amount}人が反対"
+  n_person_disagrees: "%{amount}人が同意していない"
   name: 名称
   name_entered: 名称入力済
   name_or_slug: "名前またはURL (例 my-project)"
@@ -3214,7 +3214,7 @@ ja:
   no_identifications: 同定なし
   no_identifications_added:
     current_user: まだ誰の観察記録にも同定を追加していません。
-    user: "%{user}さんは別のユーザーの観察記録に追加した同定がありません"
+    user: "%{user}さんはまだ他の利用者の観察記録を同定していません。"
   no_ids: "同定数"
   no_ids_have_been_suggested_yet: 同定はまだ提案されていません
   no_interaction_data_available: 相互作用データはありません
@@ -3290,16 +3290,13 @@ ja:
   #Title for a preference to control whether you receive notifications about
   #non-disagreeing ancestor IDs, e.g. if your ID is of Homo sapiens and
   #someone else adds an ID of Mammalia but does not make it a disagreement.
-  non_disagreeing_ancestor_ids: 不同意でない上位分類群の同定が追加された場合
+  non_disagreeing_ancestor_ids: コミュニティ分類群を否定しない上位分類群への同定
   #Description of a preference to control whether you receive notifications
   #about non-disagreeing ancestor IDs, e.g. if your ID is of Homo sapiens
   #and someone else adds an ID of Mammalia but does not make it a
   #disagreement.
   non_disagreeing_ancestor_ids_description: |
-    これをオフにすると，他のユーザーが，あなたの追加した同定の上位分類群にあたる同定を，不同意を選択せずに追加した場合，通知されなくなります．オフにすることを推奨します．
-
-    例：あなたが「カブトムシ」という同定を追加した後，誰かがそこに「昆虫綱」という同定を追加しても，この設定をオフにしていると通知されません．
-    （この設定がオフになっていたとしても，その同定者が不同意の選択肢を選択した場合は，変わらず通知されます）
+    これをオフにすると、あなたが同定した分類群の上位分類群に他のユーザーが同定した場合、コミュニティ分類群を明示的に否定していなければ通知されなくなります。ただし、コメントをともなう同定は通知されます。
   non_human?: ヒト以外？
   #A user who does not admin any projects
   non_project_admin: プロジェクト管理者以外
@@ -3345,17 +3342,17 @@ ja:
   observation: 観察記録
   observation_: 観察記録
   observation_accuracy_experiment_the_sample_for: "この実験のサンプルはまだ作成されていません"
-  observation_accuracy_experiment_our_accuracy_estimate: "この実験の結果、我々の推定精度は %{percent} 正しかった。"
-  observation_accuracy_experiment_our_goak: "研究グレードのサブセットの推定精度（正答率）と精度の目標は95％以上（破線）。"
-  observation_accuracy_experiment_precision_results: "サブセット別の精度結果"
+  observation_accuracy_experiment_our_accuracy_estimate: "この実験の結果、観察記録の同定は%{percent}が正しいと推定されました。"
+  observation_accuracy_experiment_our_goak: "研究用の観察記録について、正確性（「正しい」と判定された観察記録の割合）と同定の詳細度の推定値が、ともに95%を超えることを目標としています（破線）。"
+  observation_accuracy_experiment_precision_results: "条件別の同定の詳細度"
   observation_accuracy_experiment_iconic_taxon_name: "象徴的な分類群名"
   observation_accuracy_experiment_continent: "大陸"
   observation_accuracy_experiment_year: "年"
   observation_accuracy_experiment_quality_grade: "データ品質"
   observation_accuracy_experiment_show_frequency: "表示頻度"
-  observation_accuracy_experiment_click_on_bars: "バーをクリックするとサブセットが表示されます。"
+  observation_accuracy_experiment_click_on_bars: "グラフの棒をクリックすると、該当する観察記録を確認できます。"
   observation_accuracy_experiment_bars_will: "バーのクリックは、サンプルの検証期限が過ぎた後に可能になります。"
-  observation_accuracy_experiment_accuracy_results: "サブセット別の精度結果"
+  observation_accuracy_experiment_accuracy_results: "条件別の正確性"
   observation_accuracy_experiment_as_observations: "このサンプルからの観察記録が検証されるにつれて、不確実なパーセンテージは減少し、正答と誤答のパーセンテージが増加します。"
   observation_accuracy_experiment_experiment_still: "実験はまだ進行中です。%{date} のサンプル検証期限まで、統計は毎日更新されます。"
   observation_accuracy_experiment_observation_accuracy_experiment: "観察記録の精度実験"
@@ -3380,26 +3377,30 @@ ja:
   observation_accuracy_experiment_if_an_identifier_continent: "ある大陸で特定の分類群について改善同定を3件以上追加した同定者を、その大陸でその分類群を検証する資格があるとみなしました。改善同定とは、その分類群を最初に提案し、その後コミュニティが同意した同定です。"
   observation_accuracy_experiment_for_example: "たとえば、同定者1が観察記録にAのIDを追加します。同定者2が後にBの先行IDを追加した場合、Aに関する同定者1のIDは改善IDになります。同定者3が後にBの補助IDを追加した場合、Bに関する同定者2のIDは改善IDになります。"
   observation_accuracy_experiment_step_2: "ステップ2：サンプルの検証"
-  observation_accuracy_experiment_we_contacted: "検証者候補に連絡し、サブサンプルに同定を追加するよう依頼しました。右のグラフは、サンプル観察記録を検証者の数でグループ分けしたものです。"
+  observation_accuracy_experiment_we_contacted: "検証者候補に連絡し、割り当てられた観察記録を同定するよう依頼しました。右のグラフではサンプルの観察記録を検証者数で区分しています。"
   observation_accuracy_experiment_number_percent_of: "参加した検証者の数： %{number} （%{percentage}）"
   observation_accuracy_experiment_percent_of: "検証されたサンプルの割合： %{percent}"
-  observation_accuracy_experiment_we_scored: "検証者の同定を各サンプルの観察記録の分類群と比較することで、サンプルの観察記録を「正確」、 「不確実」、「不正確」にスコア付けしました。同定がサンプルの観察記録分類群と一致するか、それよりも細かいものを「正確」としました。複数の検証者が同定に同意しない場合は、「不確実」としました。不一致の粗い同定、または異なる枝での同定は「不正確」としました。"
+  observation_accuracy_experiment_we_scored: "検証者による同定と、抽出した時点での観察記録の分類群を比較し、各観察記録を「正しい」「正誤不明」「誤り」のいずれかに分類しました。抽出時の分類群と一致する同定や、その下位分類群への同定が得られた場合は「正しい」と判定しました。抽出時の分類群を否定しない上位分類群への同定や、複数の検証者による同定が一致しない場合は「正誤不明」としました。抽出時の分類群の否定をともなう上位分類群への同定や、抽出時の分類群と包含関係にない分類群への同定は「誤り」と判定しました。"
   observation_accuracy_experiment_correct: "正確"
   observation_accuracy_experiment_uncertain: "不確実"
   observation_accuracy_experiment_incorrect2: "不正解"
-  observation_accuracy_experiment_step_4: "ステップ4：精度と精密度の計算"
+  observation_accuracy_experiment_step_4: "ステップ4: 正確性と同定の詳細度の計算"
   observation_accuracy_experiment_accuracy: "正解率"
-  observation_accuracy_experiment_we_calculated: "精度は、サンプル全体、および研究グレードのサブセットなど一部の正答率を計算しました。また、不確実なパーセンテージと不正確なパーセンテージも計算しました。右図の例では、正答率は83％、不確実率は6％、不正解率は11％となります。"
-  observation_accuracy_experiment_precision: "精密度"
-  observation_accuracy_experiment_if_every_sample: "もし全てのサンプル観察記録が界のような粗い分類群であった場合、iNaturalistデータセットの精度は非常に高いかもしれませんが、精密度が低すぎてデータセットがあまり有用でないかもしれません。精密度を推定するために、各サンプル観察記録に関連する各分類群について、iNaturalistの分類学における葉の子孫の数を数えました。精密度は 1 を葉の子孫の数で割ったものとして計算しました。その分類群が葉の分類群であった場合、精密度は100%となります。精密度の計算では、種以下のランクは無視しました。"
-  observation_accuracy_experiment_in_the_example: "右図の例では、3つのサンプル観察記録の平均精密度は51%になります。"
+  observation_accuracy_experiment_we_calculated: "抽出した観察記録全体について、また、研究用などの特定の条件を満たす観察記録について、それぞれ「正しい」と判定された観察記録の割合を正確性として計算しました。「正誤不明」と「誤り」の割合も計算しました。右の図の例では、「正しい」が83%、「正誤不明」が6%、「誤り」が11%となります。"
+  observation_accuracy_experiment_precision: "同定の詳細度"
+  observation_accuracy_experiment_if_every_sample: "抽出した観察記録がすべて界のような上位分類群に同定されていれば、iNaturalistのデータセットの正確性は非常に高くなるかもしれません。しかし、同定の詳細度が低すぎて、データセットはあまり役に立たない可能性があります。\n\n同定の詳細度を推定するため、抽出した各観察記録の分類群について、iNaturalistの分類体系における末端の下位分類群の数を数えました。1をその数で割った値を同定の詳細度としました。観察記録の分類群自体が末端の分類群であれば、同定の詳細度は100%です。計算には種より下位の分類階級を含めませんでした。"
+  observation_accuracy_experiment_in_the_example: "右の図の例では、抽出した3件の観察記録の同定の詳細度は平均51%となります。"
   observation_accuracy_validator_email_subject2: "iNaturalistの観察記録の精度を推定するための実験 %{version} にご協力いただけませんか？"
   observation_accuracy_validator_email_will_you_help_us2_html: |
     iNaturalistの観察記録の精度を見積もるための <a href="%{url}">実験（バージョン %{version} ）</a>にご協力いただけませんか？
+  observation_accuracy_validator_email_if_so3_html: |
+    <ol><li>下のリンクにあるすべての観察記録を、可能な限り詳細な分類群に同定してください。すでに研究用になっている場合も、同定できる分類階級が上位（界であっても）の場合も同様です。</li><li>「既存の同定を確認」のポップアップが表示された場合…<ul><li>誤同定であると確信している場合はオレンジ色のボタンをクリックしてください。</li><li>自分が同定した分類群より詳細な同定に確信が持てない場合は緑色のボタンをクリックしてください。</li></ul></li><li><b>%{validator_deadline_date}</b>までに行ってください。</li></ol>iNaturalistでの活動に基づき、あなたが同定できると考えられる<a href="%{sample_url}">%{num_obs}件の観察記録の部分標本</a>*を用意しました。<b>%{validator_deadline_date}までに、各観察記録を可能な限り詳細な分類群に同定してください。</b>*<i>このリンクを開くとiNaturalistのウェブサイトの同定画面が表示されます。ログインが必要です。パソコンでの作業をおすすめしますが、スマートフォンのブラウザーでも作業できます。iNaturalistのAndroidアプリ内でこのメッセージを読んでいる場合は、iNaturalistアプリではなくブラウザーでリンクを開いてください。ブラウザーでウェブサイトにログインする必要がある場合があります。</i>
   observation_accuracy_validator_email_we_will_calculate: |
-    私たちは、あなたの同定と観察記録分類群を比較して精度を計算します。もしその同定がまだ関連していれば、以前に同定を追加した観察記録をスキップすることができます。一致と不一致をどのようにカウントするかについては、このまま読み進めてください。
+    あなたの同定と観察記録の分類群を比較し、同定の正確性を評価します。以前に追加した同定が今も妥当であれば、その観察記録を改めて同定する必要はありません。以下では、同定を「支持」と「否定」に分類して集計する方法を説明します。
   observation_accuracy_validator_email_ids_equal_to: |
-    観察記録と同じ (A) か、それよりも細かい同定 (B) は「同意」としてカウントされます。
+    観察記録の分類群と一致する同定（A）や、その下位分類群への同定（B）は「支持」として集計します。
+  observation_accuracy_validator_email_ids_sibling_to: |
+    観察記録の分類群と包含関係にない分類群に同定した場合（C）、または観察記録の分類群より上位の分類群に同定し、「既存の同定を確認」のダイアログで「いいえ、ただし…」を選択した場合（D）は、「否定」として集計します。
   observation_accuracy_validator_email_with_gratitude: 感謝の気持ちを込めて、
   observation_accuracy_validator_email_the_inaturalist_team: iNaturalistチーム
   observation_added_to_the_project: "観察記録をプロジェクト「%{project}」に追加しました"
@@ -3549,14 +3550,14 @@ ja:
   off_caps: "OFF"
   official_blog: 公式ブログ
   offline_access_enabled: オフラインアクセスが有効
-  old_observation_form: 旧観察記録記入フォーム（非推奨）
+  old_observation_form: 旧形式の観察記録入力フォーム（非推奨）
   ok: "OK"
   on_caps: "ON"
   onboarding:
     observe_panel_title: 早速観察記録を投稿しよう！
     observe_panel_body_p1_local: 何を投稿すればいいのかわからない？近隣で観察されている生き物を見てみましょう...
     observe_panel_body_p1_global: 何を投稿すればいいのかわからない？観察されている生き物を見ましょう...
-    observe_panel_body_p2: 外に出て、生き物の個体を観察します。野生のものを選び、鮮明で画面一杯の写真を撮ります。既に野生生物の写真がある場合は、<a href="%{new_observation_path}">今すぐ投稿しましょう</a>。また、モバイルアプリ%{site_name} を使用して観察を記録することもできます。
+    observe_panel_body_p2: 外に出て、生き物を1個体観察しましょう。野生の生き物を選び、被写体が画面いっぱいに写る鮮明な写真を撮ってください。すでに野生生物の写真があれば、<a href="%{new_observation_path}">今すぐ投稿しましょう</a>。%{site_name}のモバイルアプリでも観察記録を作成することができます。
     observe_panel_body_p3: 観察記録を投稿すると、コミュニティから寄せられたコメントや同定がこのページに表示されます。どんな発見があるか楽しみですね！
     follow_panel_title_local: 近くのナチュラリストをフォローしましょう
     follow_panel_title_global: 活発なナチュラリストをフォローしましょう
@@ -3565,17 +3566,17 @@ ja:
     following_panel_body: |
       %{site_name}で観察を投稿した人をフォローすることができます。また特定の種の新しい観測をフォローしてタブを追跡したり、場所に対して同様にフォローをすることができます。
     comments_panel_title: '%{site_name} についてどのようなディスカッションが行われているか興味がありますか?'
-    comments_panel_body: "<p>%{site_name}は生き物の観察記録を公開し話し合う場です。以下のとおり、現在も議論が進行中です（注記：議論にコメントを投稿したり同定を記入すると、自動でフォローに設定されます。右欄の「フォロー」欄で更新通知を管理できます。)</p>"
+    comments_panel_body: "<p>%{site_name}は生き物の観察記録を共有し、話し合う場です。以下は現在行われている議論です。（注：コメントや同定を追加した議論は自動的にフォローされます。新着情報を管理するには、右側の「フォロー」欄を使用します。）</p>"
     updates_by_you_panel_title: このタブを使用すると、あなたのコンテンツの更新のみをすばやくフィルタで除外することができます。
     updates_by_you_panel_body: '「すべての更新」タブには、自分のコンテンツに限らず、画面右手の「フォローツール」を使ってフォローした相手やフォローした分類群･場所すべてから更新情報が集まります。'
     youve_got_updates_panel_title: 新着情報があります！
     youve_got_updates_panel_body_p1: 以下の最新情報をご確認ください。
     youve_got_updates_panel_body_p2: |
       <ul>
-      <li><strong>自分の投稿：</strong> 自分の観察記録に対するコメント、同定、お気に入り登録など、%{site_name}のコミュニティによる活動について通知します。また、自分の観察記録がプロジェクトに追加されたり、カスタム項目が追加されたりした場合も通知します。</li>
-      <li><strong>ユーザー：</strong> フォローしているユーザーが新しく投稿した観察記録やユーザーブログの記事について通知します。</li>
-      <li><strong>生物・プロジェクト・場所：</strong> フォローしている分類群や場所に関する新しい観察記録について通知します。また、プロジェクトに参加すると、そのプロジェクトのブログ記事が公開された際に通知を受け取れます。</li>
-      <li><strong>参加した議論：</strong> 他のユーザーの投稿にコメントしたり、同定を追加したりすると、その投稿の新しい活動に関する通知を自動的に受け取るようになります。通知を停止するにはフォロー管理機能を使用してください。</li>
+      <li><strong>自分の投稿：</strong> 自分の観察記録に対するコメント、同定、お気に入り登録など、%{site_name}のほかの利用者による活動について通知します。また、自分の観察記録がプロジェクトに追加された場合や、カスタム項目が追加された場合にも通知します。</li>
+      <li><strong>ユーザー：</strong> フォローしているユーザーの新しい観察記録やブログの投稿について通知します。</li>
+      <li><strong>生物・プロジェクト・場所：</strong> フォローしている分類群や場所に関する新しい観察記録について通知します。また、プロジェクトに参加すると、そのプロジェクトのブログで新しい投稿が公開された際に通知が届きます。</li>
+      <li><strong>参加した議論：</strong> 他のユーザーの投稿にコメントや同定を追加すると、その投稿に関する新しい活動の通知が自動的に届くようになります。通知を停止するにはフォロー管理機能を使用してください。</li>
       </ul>
   one_by_one: "１個ずつ"
   #Header for a list of project observation requirements
@@ -4171,7 +4172,7 @@ ja:
   places_warning_please_keep_in_mind: |
     以下の説明をご確認ください:
   places_warning_projects_can_have_multiple_places: |
-    プロジェクトの境界線に場所を作ろうとする場合、プロジェクトは複数の場所から構成することができます。例えば、ニュージーランドとオーストラリアのプロジェクトを作りたい場合、新しいプロジェクトを作るのではなく、2つの場所の要件を追加すればよいのです。
+    プロジェクトの対象範囲を指定するために場所を作成しようとしている場合は、複数の場所をプロジェクトの条件に指定することができます。例えばニュージーランドとオーストラリアを対象とするプロジェクトなら、新しい場所を作らず、2つの場所を条件に追加するだけで済みます。
   places_warning_new_places_are_slow_html: |
     新しい場所はiNatを遅くする最大の原因の一つなので、<strong>新しい場所を作らないことを検討してください</strong>。わずか数千の観察記録を含む小さな場所はたいてい大丈夫ですが、たくさんの観察記録を含む新しい場所を作ると、他のみんなのためにiNatの速度を落とすことになります。以下はその代替方法です：
   places_warning_editing_places_is_slow: |
@@ -4220,7 +4221,7 @@ ja:
   #Shows the date a journal post was published and who published it. @vow_or_con applies to %{user}
   posted_on_date_by_user_html: '投稿日: %{date}、投稿者 - %{user}'
   posts: 投稿
-  potential_disagreement: 不一致の可能性
+  potential_disagreement: 既存の同定を確認
   powered_by: 提供：
   powered_by_inaturalist_open_source_software_html: '<a href="https://github.com/inaturalist/inaturalist" target="_new" >iNaturalistのオープンソースソフトウェア</a>で動作しています'
   present: 出現あり
@@ -4492,7 +4493,7 @@ ja:
   receive_project_journal_notifications?: プロジェクトのブログ記事の通知を受け取りますか？
   receive_updates_from_this_project: このプロジェクトより新着情報を受信する
   recent: 最近
-  recent_evidence_of_organism: 生物の最近の証拠
+  recent_evidence_of_organism: 生物が比較的最近存在していたことを示す証拠がある
   recent_exports: 最近のエクスポート
   recent_new_users: 最近の新規ユーザー
   recent_observations: 最新の観察記録
@@ -4580,7 +4581,7 @@ ja:
   research_grade_tooltip_html: '"研究用"グレードの観察記録は、メディア、位置、日付、そして正確な同定（通常は種レベル）についてコミュニティの合意が得られています。<a href="https://www.inaturalist.org/pages/help#quality">品質グレードの詳細</a>'
   research_grade_tooltip_html2: '「研究用」グレードの観察記録は、メディア、位置、日付、そして同定（通常は種レベル）についてコミュニティの合意が得られています。しかし、名称は便宜的なもので、誤同定も存在します。その場合、コミュニティが否定的な同定を追加することで多数決により修正することができます。<a href="https://www.inaturalist.org/pages/help#quality">品質グレードの詳細</a>'
   research_grade_observations_have: '"研究用グレード"の観察記録には、日付、写真、座標、コミュニティが支持する同定が含まれています。クリックすると、データ品質評価を見ることができます。'
-  research_grade_qualification: 研究用グレードの資格
+  research_grade_qualification: 研究用品質の要件
   #Label for a button that re-sends the account confirmation email and signs
   #you out until you do
   resend_and_sign_out: 再送信してサインアウト
@@ -4800,7 +4801,7 @@ ja:
   sites_affiliation_examples_ecuardor_bndb_html: |
     %{start_tag_ecuador}iNaturalistエクアドル%{end_tag_ecuador} はエクアドル国立生物多様性データベース（BNDB）-科学的記録と市民科学からのデータの大規模なリポジトリ- にデータを提供しています。その目的は、エクアドルの動植物の環境理解を深めるための知識とデータを統合することです。
   sites_affiliation_examples_mexico_nbis_html: |
-    メキシコの %{start_tag_naturalista}Naturalista%{end_tag_naturalista} による観察記録は、eBirdの記録とともに生物多様性情報システム（CONABIO、国立生物多様性委員会）に送られます。人々は科学的記録と市民科学的記録の両方を %{start_tag_enciclovida}Eniclovida%{end_tag_enciclovida} で見つけることができます。
+    メキシコの%{start_tag_naturalista}Naturalista%{end_tag_naturalista}の観察記録は、eBirdの記録とともに、国立生物多様性委員会（CONABIO）の国家生物多様性情報システムに提供されています。%{start_tag_enciclovida}Enciclovida%{end_tag_enciclovida}では、科学的な記録と市民科学による記録の両方を閲覧できます。
   sites_affiliation_examples_portugal_atlas_html: |
     ポルトガルのiNaturalistネットワーク・メンバーである %{start_tag_portugal}BioDiversity4All%{end_tag_portugal} は、ポルトガルの渡り鳥アトラス、哺乳類アトラス、その他いくつかのポルトガルの科学研究論文の記録データを共有します。
   sites_affiliation_more_automatically_hidden_coordinates: |
@@ -4931,7 +4932,7 @@ ja:
   species_from_around_the_world: 世界各地の種
   species_guess: 種の推測
   species_name_cap: 種名
-  species_names: 種名
+  species_names: 分類群名
   species_search: 種を検索
   species_taxon_name: 種・分類群の名称
   species_unknown: 種不明
@@ -4992,6 +4993,8 @@ ja:
   subscribe_to_comments_on_this_taxon_drop_html: "コメントを%{tag_start}フォローする%{tag_end}"
   subscribe_to_observations_in_a_taxon: 生物の種や分類群（例：サソリ）のすべての観察結果をフォローします。
   subscribe_to_observations_in_a_place: ここに投稿されたすべての観察記録をフォローします。オプションの分類群フィルタ(例えば、 「テキサス州のサソリ」)を追加することもできます。
+  subscribe_to_places_help: |
+    フォロー設定によって、新着情報やダッシュボードに表示される内容が決まります。例えば、分類群をフォローすると、その分類群の新しい観察記録の通知が届きます。コメントや同定を追加した観察記録は自動的にフォローされます。
   subscribe_to_x_from_this_y_html: |
     この%{y}から%{x}を<a href="#" onclick="$(this).parents('form:first').submit(); return false;">フォローする</a>。
   subscriptions: フォロー
@@ -5155,7 +5158,7 @@ ja:
   taxon_split: 分類群の分割
   #A Taxon Stage is a a kind of Taxon Change that stages a taxon for activation
   taxon_stage: 分類群ステージ
-  taxon_swap: 分類群の入れ替え
+  taxon_swap: 分類群の置換
   taxon_swap_only_has_one_input: 入れ替えでは変更元の分類群は一つに限られます
   taxon_swap_has_inputs_and_outputs: 入れ替えには変更元と変更先の分類群が必要です
   taxon_name_was_deleted: 分類群名は削除されました
@@ -5197,7 +5200,7 @@ ja:
   the_admin_is_the_person_who: |
     管理者はプロジェクトを作成した人です。管理者やキュレーターができることはすべてできますし、プロジェクトを削除することもできます。
   the_below_items_are_needed_to_achieve: |
-    <span className="bold">研究用グレード</span>を達成するためには、以下の条件を満たす必要があります。
+    <span className="bold">研究用品質</span>に達するには、以下の条件を満たす必要があります。
   the_community_id_requires_at_least_two_identifications: コミュニティー同定には最低2件の同定が必要です。
   the_community_must_feel_that: |
     コミュニティは、証拠に基づいたコミュニティ分類群は最善だと確信する必要があります
@@ -5216,8 +5219,10 @@ ja:
   the_user_x_has_been_unsuspended: "ユーザー%{user}は凍結解除されました"
   the_world: 全世界
   the_world_is_full_of_interesting_places: |
-    世界には面白い場所がいっぱいあり、どれにも珍しく素晴らしい生き物が生きています。世界の反対側でも、近所でも、どこでも面白い生き物を見つけることができます。%{site_name}の「場所」機能で世界中の生き物を探すことができます。ぜひ探してみてください！
+    世界には興味深い場所がたくさんあり、それぞれに不思議で魅力的な生き物が暮らしています。地球の裏側にも、すぐ近所にも、そんな場所があります。%{site_name}の「場所」機能で世界中の生き物を探せます。さっそく探索してみましょう！
   then_keybord_sequence: 次に
+  #thinned refers to a branch of the taxonomy that has lost descendants because they are moved elsewhere
+  there_are_no_current_ids: 範囲が狭まる可能性のある上位分類群への現在有効な同定はありません。
   there_are_x_synonyms_html:
     other: "<span class='count'>%{count}つ</span>シノニムが存在します</span>"
   there_isnt_a_wikipedia_article_titled_x_html: |
@@ -5243,7 +5248,7 @@ ja:
     これらは、%{site} が何らかの理由で自動的に分類ツリーに追加できなかった分類群です。分類群を編集して親レコードを選択することでツリーに追加することができます。例えば、Homo sapiensの親はHomo属です。また、シノニムの分類群をチェックして、それらをマージしたい場合もあるかもしれません。
   these_folks_kindly_volunteer_to: 分類群の管理やさまざまな問題への対応などを行っているボランティアの皆さんです。
   these_observations_have_not_been_uploaded_yet: |
-    こちらの観察記録はまだアップロードされていません。
+    観察記録はまだアップロードされていません。
   third_party_tracking: 第三者機関へ流れる情報
   #This is a fallback translation for posessive phrases. It could be used on
   #pages that show a user's content where the title might be "kueda's
@@ -5260,7 +5265,7 @@ ja:
   this_is_taking_forever: 予想以上に時間がかかっています。後ほどまたお試しください。
   this_is_the_primary_listing: 主となる掲載項目です
   this_is_your_observation: これはあなたの観察記録です
-  this_is_your_observation_desc: 自分の観測した座標をいつでも見ることができます。
+  this_is_your_observation_desc: 自分の観察記録の座標はいつでも確認できます。
   this_job_failed_to_run: 実行できませんでした。%{email}にご連絡ください。
   this_list_is_empty!: このリストに項目がありません！
   this_list_only_accepts_taxa_that_are_species: このリストでは、種である分類群のみを受け付けています。
@@ -5416,7 +5421,7 @@ ja:
   title: タイトル
   title_and_description: "タイトルおよび説明"
   to_add_comments: すれば、コメントを投稿することができます
-  to_add_ids: すれば、IDを追加することができます
+  to_add_ids: すると、同定することができます。
   to_configure_your_widget: をクリックしてウィジェットを設定します。
   to_recipient: から
   today: 今日
@@ -5463,7 +5468,7 @@ ja:
   type_place_name: 場所名を入力
   type_source_name: ソース名を入力
   type_source_title: "ソース名を入力"
-  type_species_name: "種名を入力"
+  type_species_name: "分類群名を入力"
   type_taxon_name: "分類群名を入力"
   uicn_red_list_status: "IUCNレッドリストのカテゴリー："
   umbrella_projects: 親プロジェクト
@@ -5505,15 +5510,13 @@ ja:
   update: 更新
   update_existing_observations_with_new_license: 既存の観察記録を新しく選択されたライセンスに更新する
   update_existing_observations_with_new_license_desc: |
-    このオプションを選択すると、新しいライセンスの選択がすべての
-    既存の観測値。あなたがたくさん持っている場合、これは数時間かかることがあります
-    観測。
+    このオプションを選択すると、既存のすべての観察記録に新しく選んだライセンスが適用されます。観察記録が多い場合は数時間かかることがあります。
   update_existing_photos_with_new_license: 既存の写真を新しく選択したライセンスに更新する
   update_existing_photos_with_new_license_desc: |
-    このオプションを選択すると、新しいライセンスの選択がすべての
-    既存の写真。あなたがたくさん持っている場合、これは数時間かかることがあります
-    写真。
+    このオプションを選択すると、既存のすべての写真に新しく選んだライセンスが適用されます。写真が多い場合は数時間かかることがあります。
   update_existing_sounds_with_new_license: 既存の音声を新しく選択したライセンスに更新する
+  update_existing_sounds_with_new_license_desc: |
+    このオプションを選択すると、既存のすべての音声に新しく選んだライセンスが適用されます。音声が多い場合は数時間かかることがあります。
   update_observations: 観察記録を更新
   update_past: "過去の%{type}を更新"
   update_photos: 写真を更新
@@ -5547,7 +5550,7 @@ ja:
       写真ファイルが大きすぎる場合は、最大2048×2048ピクセルまでトリミングしてみてください。これはサーバー上のすべての写真に適用され、より速くアップロードすることができます。
     tooltips:
       add: 観察記録を追加
-      combine: 選択された観察記録を統合
+      combine: 選択した観察記録を統合
       duplicate: 選択された観察記録の複製を作成（一枚の画像に複数種が含まれている場合などに使用されます）
       photo_failed: 写真をアップロードできませんでした
       remove: 選択された観察記録を削除
@@ -5749,7 +5752,7 @@ ja:
   view_your_observations: あなたの観察記録を表示
   view_your_personal_year_in_review: "個人的な %{year} 年を振り返る"
   view_your_personal_year_in_review_caps: "個人的な %{year} 年を振り返る"
-  view_yours: 自分のを表示
+  view_yours: 自分の観察記録を表示
   view_all_of_your_observations_from_x: "プロジェクト「%{x}」に追加された自分の観察記録をすべて見る"
   visually_similar: 視覚的に似ている
   vulnerable: 危急
@@ -5922,9 +5925,7 @@ ja:
   yir_email_with_gratitude: 感謝を込めて、
   yir_email_year_on_inaturalist_globally_caps: "%{year} 年の世界全体のiNaturalistの活動"
   yir_email_you_are_part_of_something: |
-    あなたは大きな何かの一部です！
-    観察記録を投稿し、同定を追加し、iNaturalistを広めるすべての人が生物多様性のために変化をもたらします。
-    私たちの努力の積み重ねにより、生物多様性のデータと知見がかつてない規模で利用できるようになっています。iNaturalistコミュニティの一員でいてくださることに感謝します！
+    あなたもこの大きな取り組みの一員です！ 観察記録を投稿する人、同定する人、iNaturalistを広める人の一人ひとりが、生物多様性に貢献しています。皆の協力によって、生物多様性に関するデータや知見をかつてない規模で利用できるようになっています。iNaturalistコミュニティの一員でいてくださり、ありがとうございます！
   yir_email_you_make_a_difference: |
     あなたはiNaturalistを通して生物多様性に変化をもたらしています。ありがとうございます！
   #@vow_or_con works on %{username}. %{created_date} will use the date.long
@@ -5968,10 +5969,7 @@ ja:
     以下のルールに%{rules}マッチするすべての観察記録を集約するように設定されています。
     続行しますか?
   you_are_submitting_obs_with_no_date_or_no_location: |
-    ！
-    観察記録の一部に日時や位置情報が追加されていません。 
-    この情報がない観察記録は科学的価値がほぼ失われます。
-    位置情報を保護したい場合は、位置情報を不明瞭にする設定を使用されるか、地図上の誤差を示す赤い円を大きく設定されることを強く推奨します。
+    観察日や位置情報がない観察記録を投稿しようとしています。こうした情報がない観察記録は同定できないことが多く、通常の観察記録の検索結果には表示されません。
   you_are_subscribed_to_comments_on_this_flag: このフラグのコメントをフォローしています。
   you_are_subscribed_to_comments_on_this_post: この投稿のコメントをフォローしています。
   you_are_subscribed_to_comments_on_this_taxon_stage: コメントをフォローしています。
@@ -6069,11 +6067,12 @@ ja:
   your_tags: あなたのタグ
   yours: あなたの
   youre_not_following_anyone: |-
-    あなたはまだ誰もフォローしていません。他のナチュラリストをフォローすることで、最近の観察記録を追跡することができます。みんなが何を<a href="%{observations_path}">観察</a>しているか調べて、新しい<a href="%{people_path}">知り合い</a>を作りましょう。
+    まだ誰もフォローしていません。他のナチュラリストをフォローすると、その人の最新の観察記録を簡単に確認できます。みんなが何を<a href="%{observations_path}">観察</a>しているか見て、新しい<a href="%{people_path}">知り合い</a>を作りましょう。
   youre_not_following_anyone_on_inat: '%{site_name} では誰もフォローしていません'
   youve_linked_your_inaturalist_google_account: "%{site_name} アカウントとGoogleアカウントをリンクしました。これにより、Googleの写真と %{site_name} の観察記録とを関連付けることができます。"
   youve_successfully_linked_your_provider_account: "%{provider}アカウントとの連携が完了しました。"
-  verifiable: 研究用+要同定
+  verifiable: 検証可能（研究用・要同定）
+  verifiable_observations: 検証可能な観察記録（研究用・要同定）
   views:
     views: '閲覧回数'
     announcements:
@@ -6505,13 +6504,13 @@ ja:
           this_application_will_be_able_to_colon: "このアプリケーションは次のことが許可されます："
     observations:
       community_id:
-        agreement: 同定への同意
+        agreement: 包含関係あり
         algorithm_summary: アルゴリズムの概要
-        ancestor_disagreements: 祖先の不一致数
+        ancestor_disagreements: 否定をともなう上位分類群への同定件数
         below_cutoff: 基準値未満
         cumulative_count: 一致数
-        disagreement: 不一致
-        disagreement_count: 不一致数
+        disagreement: 包含関係なし
+        disagreement_count: 包含関係にない分類群への同定件数
         identification_count: 同定件数
         score: スコア
         explanation: |
@@ -6568,6 +6567,9 @@ ja:
         private_place_guess: |
           位置情報がマスキングされている場合の投稿者が記入した観察地点名。
       identify:
+        #message for a banner linking to a tutorial on how to use the Identify page
+        learn_how_to_use_this_page: |
+          このページの使い方と、同定を通じてiNaturalistに貢献する方法を学びましょう！
         review_all_tooltip: "ページ内のすべての観察記録を確認済みにする"
         you_reviewed_message: "条件に一致する %{total} 件の観察記録の中で、このページに表示された %{pageTotal} 件のうち %{reviewed} 件を確認しました。"
         unreview_all_tooltip: "ページ内のすべての観察記録を未確認にする"
@@ -6581,16 +6583,17 @@ ja:
         allow_curator_coordinate_access_desc_html: |
           この観察記録の非公開位置情報の閲覧をプロジェクトキュレーターに許可
         ancestor_disagreements_desc2: |
-          提案された分類群に対して、その分類群を含む上位分類群であることは認めるが、その分類群であることには同意しない場合 (例：私はこの属ではあると思うが、その種類であるとは思わない)
+          対象の分類群の上位分類群への同定のうち、対象の分類群を否定している同定の件数（例：「この属に含まれるとは思うが、この種であるとは思わない」）
         community_taxon_desc_html: |
           <p class="ui">
-          コミュニティ分類群（もしくはコミュニティ同定）とは、特定の観察記録において%{site_name}コミュニティが考えている分類群を表しています。もしコミュニティ分類群がどのように決定されるのか関心がある場合は、下記のアルゴリズムを参照してください。一般的には<strong>同定の提案者の 2/3 を超える同意がある分類群</strong>がコミュニティ分類群となります。場合によっては、異なる分類群を複数含む、より上位の分類群がコミュニティ分類群になります（例：あなたがキングヘビだと予想し、私がガラガラヘビだと考えている場合、 iNat ではすべてのヘビ類を含むヘビ亜目をコミュニティ分類群とする）。また、このアルゴリズムは反対派が正しい場合が多いことがわかっているため、反対派をやや優先する傾向にあります。
+          コミュニティ分類群（またはコミュニティ同定）は、観察記録に示された生物がどの分類群に属するかについての%{site_name}の同定者の判断を表しています。コミュニティ分類群の決定方法に関心がある場合は、以下のアルゴリズムの説明を参照してください。一般には<strong>同定者の3分の2を超える同意を得た分類群を選ぶ</strong>ようにしています。そのため、異なる同定が示された複数の分類群を含む、より上位の分類群を選ぶ場合もあります（例えば、あなたがキングヘビだと考え、私がガラガラヘビだと考えている場合、iNatはすべてのヘビ類を含むヘビ亜目Serpentesを選びます）。また、多数派とは異なる同定をした人が正しい場合も多いことが分かっているため、このアルゴリズムでは少数派の同定をやや重視します。
           </p>
           <p class="ui">
-          観察記録が研究用レベルになるには（他にも基準はありますが）コミュニティ分類群が必要です。特定の観察記録において同定の提案が1件のみの場合、コミュニティ分類群はありません。すべての観察記録で、同定の提案が1件でもあれば必ず観察分類群を伴います。観察分類群は、データパートナーと観察を共有したり、サイト上で同じ分類群の観察をリンクしたり、ライフリストを更新したりするときに使用する分類群です。ほとんどの場合、最終的に観察分類群はコミュニティ分類群と一致しますが、特にコミュニティが同定を決定する前では、その２つは異なる場合があります。例えば、あなたがヘビ亜目 Serpentesだと考えていて、私がキングヘビ属 <i>Lampropeltis</i> だと考えている場合は、観察分類群はキングヘビ属 <i>Lampropeltis</i> になります（私の同定にのみ支持される）。しかし、コミュニティ分類群はヘビ亜目 Serpentes となります（こちらは最低２人の同意が必要）。もし自分の観察記録で、あなたが何らかの理由でコミュニティ分類群に同意できない場合は、コミュニティ分類群を拒否することができます。つまり、観察分類群がコミュニティ分類群とはなりません（あなたが設定した分類群になります）。これは、コミュニティがあなたに同意した場合のみ、観察記録が研究用となることを意味しています。コミュニティ分類群という考え方そのものを認められない場合、<a href="/users/edit" target="_blank">アカウント設定・プロフィール編集</a>を編集してコミュニティ分類群を採用しないことも可能です。
+          観察記録が研究用になるには、ほかの基準を満たすことに加え、コミュニティ分類群が定まっている必要があります。同定が1件しか追加されていない観察記録では、コミュニティ分類群は定まりません。同定が1件以上追加されている観察記録には、必ず「観察記録の分類群」が割り当てられます。観察記録の分類群は、提携先と観察記録を共有したり、サイト上で同じ分類群の観察記録を関連付けたり、ライフリストを更新したりする際に使用する分類群です。多くの場合、観察記録の分類群は最終的にコミュニティ分類群と一致しますが、特に同定者の合意が得られる前には異なることがあります。例えば、あなたがヘビ亜目Serpentesだと考え、私がキングヘビ属<i>Lampropeltis</i>だと考えている場合、観察記録の分類群はキングヘビ属（私の同定のみが支持）となり、コミュニティ分類群はヘビ亜目（少なくとも2件の同定が支持）となります。自分の観察記録について、何らかの理由でコミュニティ分類群に同意できない場合は拒否できます。その場合、コミュニティ分類群ではなく、自分で同定した分類群が観察記録の分類群として割り当てられます。また、同定者の合意が<em>あなた自身</em>の同定と一致した場合にのみ観察記録が研究用になります。コミュニティ分類群の仕組み自体を利用したくない場合は、<a href="/users/edit" target="_blank">アカウント設定の変更</a>によって全面的に採用しないようにできます。
           </p>
           <p class="ui">
-          <strong>アルゴリズム：</strong>すべての提案された分類群とそれを含むより上位の分類群 (例：ヒト <i>Homo sapiens</i> とそれを含む分類群であるヒト属 <i>Homo</i>) について・①「一致数」 - その分類群に同意している提案の数・②「不一致数」 - 完全に異なる分類群の提案（すなわち、その分類群に同意しない）の数・③「祖先の不一致数」 - 詳細な（より下位の）分類群に同意しない上位の分類群の提案の数、、、これら３つの数の比としてスコアが計算されます。同定を提案された分類群とそれらを含むより上位の分類群のうち、スコアが2/3を超え、少なくとも２人の同意がある最も下位の分類群がコミュニティ分類群になります。</p>
+          <strong>アルゴリズム：</strong>同定されたすべての分類群と、それらを含む分類群（例えばヒト属<i>Homo</i>は<i>Homo sapiens</i>を含む）について、次の3つの件数の合計を分母とし、「同意」（当該分類群への累積同定件数）を分子とした比をスコアとして算出します。残りの2項目は「包含関係にない分類群への同定件数」（スコアを算出する分類群を含まず、その分類群にも含まれない分類群への同定の件数）と、「否定をともなう上位分類群への同定件数」（より下位の分類群への同定を否定する上位分類群への同定の件数）です。同定された分類群のうち、スコアが3分の2を超え、少なくとも2件の同定がある最も下位の分類群を選びます。
+          </p>
         cumulative_count_desc: 'ある分類群とそのすべての下位分類群への同定の総数'
         curator_coordinate_access_disabled_desc_html: |
           このプロジェクトでは、プロジェクトのキュレーターが見ることのできない座標を持つ観測記録を許可していません。このプロジェクトのキュレーターとこの観測記録の座標を共有したくない場合は、プロジェクトからこの観測記録を削除してください。
@@ -6620,7 +6623,7 @@ ja:
         dqa_help_casual_opted_out_maverick_html: |
           コミュニティ分類群が、投稿者自身が同定した分類群の上位分類群にも下位分類群にも該当せず、<em>なおかつ</em>、投稿者がコミュニティ分類群を採用しない設定にしている。
         identification_count_desc: 'ある分類群への同定の件数'
-        score_desc: "スコア ＝ 一致数 ÷ ( 一致数 ＋ 不一致数 + 祖先の不一致数)"
+        score_desc: "スコア = 累積同定件数 /（累積同定件数 + 包含関係にない分類群への同定件数 + 否定をともなう上位分類群への同定件数）"
         observation_flagged_notice_html: |
           この観察記録はスパムとしてフラグが立てられ、公開されていません。あなたが見ることができるのは、あなたが作成したか、あなたがサイトのキュレーターだからです。これが間違いであると思われる場合は、<a href="mailto:%{help_email}" class="contact">ご連絡ください</a>。
           <a href="/observations/%{observation_id}/flags">フラグを管理する</a>
@@ -6943,10 +6946,10 @@ ja:
           このプロジェクトをコレクションプロジェクトに変換してもよろしいですか？
         bioblitz_results_desc_html: |
           <p>
-          バイオブリッツ（BioBlitz）では、通常のプロジェクトとは異なり、利用者が自らプロジェクトに追加した観察記録だけでなく、指定された地域・期間内の<em>すべての</em>観察記録を対象として、イベントの統計情報を表示します。これは、統計情報をリアルタイムで更新するためだけに観察記録をプロジェクトに追加する手間を省くためです。ただし、通常のプロジェクトと同様に、運営チームや参加者が該当する観察記録を追加しない限り、それらの観察記録をエクスポートすることはできません。また、ウェブサイトの参加者別の投稿一覧や、モバイルアプリでのプロジェクト内の観察記録の検索結果などにも表示されません。
+          バイオブリッツ（BioBlitz）では、通常のプロジェクトとは異なり、利用者が自らプロジェクトに追加した観察記録だけでなく、指定された地域・期間内の<em>すべての</em>観察記録を対象として、イベントの統計情報を表示します。これは、統計情報をリアルタイムで更新するためだけに観察記録をプロジェクトに追加する手間を省くためです。ただし、通常のプロジェクトと同様に、運営チームや参加者が該当する観察記録を追加しない限り、エクスポートすることはできません。また、ウェブサイトの参加者別の投稿一覧や、モバイルアプリでのプロジェクト内の観察記録の検索結果などにも表示されません。
           </p>
           <p>
-          バイオブリッツでは、プロジェクトに追加されていない観察記録も統計情報に反映されます。ただし、キュレーターは、それらの観察記録の位置情報がマスキングまたは非公開に設定されている場合、正確な位置情報を閲覧することはできません。また、投稿者がプロジェクトの規約に同意したとみなすこともできません。キュレーターが一般には公開されていない正確な位置情報を必要とする場合や、参加者にプロジェクトの規約への同意を求める場合、観察記録をキュレーターが管理するチェックリストに反映させたい場合は、通常のプロジェクトと同様に、参加者にプロジェクトへの参加と観察記録の追加を促してください。
+          バイオブリッツでは、プロジェクトに追加されていない観察記録も統計情報に反映されます。ただし、キュレーターは、それらの観察記録の位置情報が非公開、またはマスキングされている場合、正確な位置情報を閲覧することはできません。また、投稿者がプロジェクトの規約に同意したとみなすこともできません。キュレーターが一般には公開されていない正確な位置情報を必要とする場合や、参加者にプロジェクトの規約への同意を求める場合、観察記録をキュレーターが管理するチェックリストに反映させたい場合は、通常のプロジェクトと同様に、参加者にプロジェクトへの参加と観察記録の追加を促してください。
           </p>
         no_journal_blurb_html: |
           <p>
@@ -6988,6 +6991,7 @@ ja:
         android_desc_html: Androidの<a href="%{url}">iNaturalistアプリ</a>で作成
         avg_ttcid: TTCIDの平均値
         avg_ttid: TTIDの平均値
+        identifiers_desc: この日に他のユーザーの観察記録を同定したユーザー
         iphone_desc_html: iPhoneの<a href="%{url}">iNaturalistアプリ</a>で作成
         med_ttcid: TTCIDの中央値
         med_ttid: TTIDの中央値
@@ -7021,9 +7025,9 @@ ja:
         #heading for a section displaying use of iNaturalist data by other organizations
         broader_impacts: より大きな影響
         broader_impacts_desc: |
-          いくつかの外部パートナーはiNaturalistの観察記録を定期的にインポートし、科学と自然保護に役立てています。あなたの観察記録、同定、オープンライセンスの選択により、これらの組織は世界中の必要とする人々に対して有用な生物多様性についての情報を提供することができます。
+          複数の外部パートナーがiNaturalistの観察記録を定期的に取り込み、科学や自然保護に役立てています。観察記録の投稿、同定への参加、オープンライセンスの選択を通じて、外部パートナーが世界中で生物多様性の情報を必要とする人々に有用な情報を届けられるようになります。
         compare_desc: |
-          今年は前年と比べてどうでしたか？3年以上の使用実績があれば、年間の活動指標を比較することができます。緑色の棒は今年、白い縦棒は昨年、灰色の背景部分は最低と最高の年、そして全年の平均を表しています。統計には、カウントがゼロの年は含まれていません。
+          今年は過去の年と比べてどうでしたか？ 3年以上利用していれば、年ごとの活動指標を比較できます。緑色の棒は今年の値、白い縦棒は昨年の値を示し、灰色の背景は過去の最小値・最大値と全期間の平均値を示します。集計値がゼロの年は統計に含まれません。
         compare_site_desc: |
           今年は例年と比べてどうでしたか？緑のバーは今年、白のバーは昨年を示し、グレーの背景の部分は最も低い年と最も高い年、そして全年の平均を示しています。
         compared_to_previous_years: 前年との比較
@@ -7094,7 +7098,7 @@ ja:
           view_full_conversation: 会話全体を見る
         frequency:
           research: 研究用
-          verifiable: 研究用+要同定
+          verifiable: 検証可能
           "Alive or Dead=Alive": 生体
           "Alive or Dead=Dead": 死亡個体
           "Plant Phenology=Flower Budding": 花芽（つぼみ）が見られる
@@ -7201,13 +7205,7 @@ ja:
       edit:
         about_third_party_tracking: サードパーティのトラッキングについて
         block_desc_blocking_someone_prevents: |
-          誰かをブロックすると、その人はあなたにメッセージを送ったり、あなたのコメントをしたりできなくなります。
-          観測、観測の特定、その他の対話
-          あなたと一緒に %{site_name}.また、あなたの観察結果も削除されます。
-          検索結果を検索し、検索から観測値を削除します
-          業績。ただし、それは彼らからあなたを見えなくするわけではありません。彼らはできる
-          それでもあなたの観察結果を見つけたり、プロフィールを表示したりすることはできません
-          あなたと対話します。
+          ユーザーをブロックすると、相手はあなたにメッセージを送信したり、あなたの観察記録にコメントや同定を追加したりするなど、%{site_name}上であなたと交流できなくなります。また、互いの観察記録が相手の検索結果に表示されなくなります。ただし、相手からあなたが見えなくなるわけではありません。相手は引き続きあなたの観察記録を探したり、プロフィールを閲覧したりできますが、交流はできません。
         block_desc_blocking_is_for_situations: |
           ブロッキングは、どうしても仲良くできない状況のためのものです
           あなたが最善を尽くしたにもかかわらず、彼らはあなたを放っておかないでしょう
@@ -7287,7 +7285,7 @@ ja:
           joined: 自分が参加しているプロジェクト
           none: "許可しない。あなただけがあなたの観察記録をプロジェクトに追加することができます。"
         prefers_community_taxa_desc: |
-          %{site_name} は、あなたの観察記録に対するあなた自身やコミュニティによる評価を追跡します。データ提携先と共有する同定情報はコミュニティの同定ですが、もしコミュニティの意見であなた自身の同定を上書きしないほうがよいと考える場合、これを解除できます。人々は引き続き同定情報を追加できても、あなたの意見よりコミュニティの意見が優先されることはありません。これにより、コミュニティ同定に同意しない限り、あなたの観察記録は研究用になりません。
+          %{site_name}では観察記録に対する投稿者自身の同定と、コミュニティ同定の両方を記録しています。コミュニティ分類群よりも自分の同定を優先したい場合は、ここでコミュニティ分類群を採用しない設定にできます。ほかの利用者は引き続き観察記録を同定することができますが、観察記録には自分が同定した分類群が関連付けられたままになります。そのため、自分の同定とコミュニティ分類群が一致しない限り、観察記録は研究用になりません。
         prefers_coordinate_interpolation_protection_desc: |
           観察記録の位置情報の公開設定を「マスキング」または「非公開」にすると、同じ日に観察した自分のすべての観察記録にも同じ設定が適用されます。これにより、近い時間帯の観察記録から、他の利用者が正確な観察地点を推測することが難しくなります。
         prefers_no_tracking_label: サードパーティのサービスを使用して安定性や利用状況のデータを収集しない
@@ -7375,7 +7373,7 @@ ja:
         hold_an_event: 参加者ができるだけ多くの種を観察するイベントを開催する。
         works_on_all_your_devices: すべてのデバイスに対応しています
         install_our_mobile_apps: |
-          モバイルアプリをインストールすれば、携帯電話の電波が届かない場所でも、いつでも観察することができます。
+          モバイルアプリをインストールすれば、携帯電話の電波やWi-Fiが届かない場所でも、いつでも観察を記録できます。
         who_uses_site_name: "%{site_name}はどんな人が使っているのでしょうか？"
         what_are_you_waiting_for: 今すぐ始めませんか？
         join_today: 今すぐ新規ユーザー登録を
