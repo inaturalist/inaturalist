@@ -44,7 +44,7 @@ test.describe( "blog search", () => {
 
   test( "lists only posts with a tag followed from a post", async ( { page } ) => {
     await page.goto( taggedPostPath );
-    await page.getByRole( "link", { name: `#${TAG}` } ).click();
+    await page.getByRole( "link", { name: TAG, exact: true } ).click();
     await expect( page ).toHaveURL( `/blog/search?tag=${TAG}` );
     await expect( page.locator( CARDS ) ).toHaveCount( 1 );
     await expect( page.locator( CARDS ).first() ).toContainText( "Tagged riverweeds" );

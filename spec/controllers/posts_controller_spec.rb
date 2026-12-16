@@ -1468,7 +1468,7 @@ describe PostsController, "show for a blog post" do
       blog_post.update!( tag_list: "riverweeds" )
       show
       link = html.at_css( ".post-article__tags a" )
-      expect( link.text ).to eq "#riverweeds"
+      expect( link.text ).to eq "riverweeds"
       expect( link["href"] ).to end_with search_site_posts_path( tag: "riverweeds" )
     end
   end
