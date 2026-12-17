@@ -18,6 +18,7 @@
           %ul
             %li= link_to t( :people ), people_path
             %li= link_to t( :projects ), projects_path
+            %li= link_to t( :blog ), site_posts_path
             %li= link_to t( :journal_posts ), journals_path
             - if @site && !@site.discourse_url.blank? && @site.discourse_url && !@skip_external_connections
               %li= link_to t(:forum), @site.discourse_url
@@ -80,6 +81,7 @@
         %ul.dropdown-menu.dropdown-menu-left{ aria: { labelledby: "header-community-dropdown-toggle" } }
           %li= link_to t(:people), people_path
           %li= link_to t(:projects), projects_path
+          %li= link_to t( :blog ), site_posts_path
           %li= link_to t(:journal_posts), journals_path
           - if @site && !@site.discourse_url.blank? && @site.discourse_url && !@skip_external_connections
             %li= link_to t(:forum), @site.discourse_url
