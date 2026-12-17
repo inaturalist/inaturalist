@@ -1798,6 +1798,32 @@ describe PostsController, "blog category" do
     get :blog_category, params: { slug: slug }.merge( params )
   end
 
+  describe "on a later page" do
+    let!( :posts ) do
+      Array.new( 10 ) {| i | Post.make!( parent: site, published_at: i.hours.ago, blog_category: category ) }
+    end
+
+    it "renders only that page without JS" do
+      show_category category.slug, page: 2
+      expect( card_hrefs ).to eq [site_post_path( posts.last )]
+    end
+
+    it "seeds the React list with every page up to it" do
+      show_category category.slug, page: 2
+      payload = assigns( :blog_payload )
+      expect( payload[:posts].map {| p | p["id"] } ).to eq posts.map( &:id )
+      expect( payload ).to include( page: 2, totalEntries: 10 )
+    end
+
+    it "seeds at most BLOG_MAX_SEEDED_PAGES pages" do
+      stub_const( "PostsController::BLOG_MAX_SEEDED_PAGES", 1 )
+      show_category category.slug, page: 2
+      payload = assigns( :blog_payload )
+      expect( payload[:posts].map {| p | p["id"] } ).to eq posts.first( 9 ).map( &:id )
+      expect( payload ).to include( page: 1 )
+    end
+  end
+
   describe "layout cookie" do
     before { Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category ) }
 

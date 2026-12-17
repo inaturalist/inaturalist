@@ -321,15 +321,15 @@ class PostsController < ApplicationController
     @title = @category&.label || t( "views.posts.blog_category.all_posts" )
     posts = @parent.posts.not_flagged_as_spam.published
     posts = posts.in_category( @category.slug ) if @category
-    @posts = posts.order( published_at: :desc ).page( params[:page] ).per_page( BLOG_PER_PAGE )
+    posts = posts.order( published_at: :desc )
+    @posts = posts.page( params[:page] ).per_page( BLOG_PER_PAGE )
     Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
     @blog_categories = blog_categories
     @layout = blog_layout( "grid" )
     @blog_payload = {
-      posts: posts_json( @posts, skip_body: true ),
+      **blog_posts_through_page( @posts ) {| per_page | posts.preload( Post::POSTS_JSON_PRELOADS ).limit( per_page ) },
       categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
       category: params[:slug],
-      page: @posts.current_page,
       totalEntries: @posts.total_entries,
       perPage: BLOG_PER_PAGE,
       syncUrl: "category",
