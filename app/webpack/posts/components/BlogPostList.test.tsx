@@ -445,6 +445,16 @@ describe( "BlogPostList", ( ) => {
       expect( screen.getByRole( "status" ) ).toBeInTheDocument( );
     } );
 
+    it( "shows only the error when the search request fails", async ( ) => {
+      mockFailedFetch( );
+      renderSearch( );
+      type( "heron" );
+      wait( 300 );
+      expect( await screen.findByRole( "alert" ) ).toHaveTextContent( "doh_something_went_wrong" );
+      expect( document.querySelector( ".post-list-empty" ) ).toBeNull( );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+    } );
+
     it( "goes back to the categories without fetching when the query is cleared", async ( ) => {
       mockFetch( makePosts( 1, 70 ), 1 );
       renderSearch( );

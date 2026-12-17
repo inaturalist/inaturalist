@@ -74,7 +74,7 @@ const BlogPostList = ( {
     }
   }, perPage );
   const searching = query !== searchedQuery.current || loading === "filter";
-  const noResults = total === 0 && !searching;
+  const noResults = total === 0 && !searching && !error;
 
   useEffect( ( ) => {
     if ( syncUrl && loadedPage > 1 ) replaceUrl( pagePath( loadedPage ) );
@@ -214,7 +214,7 @@ const BlogPostList = ( {
         </section>
       ) : (
         <>
-          { showCount && !( searching && total === 0 ) && (
+          { showCount && ( total > 0 || noResults ) && (
           <p className="post-list-count" role="status" aria-live="polite">
             { tag
               ? I18n.t( "views.posts.blog_list.count_tagged", { count: total, tag } )
