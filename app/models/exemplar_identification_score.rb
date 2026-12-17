@@ -28,6 +28,9 @@ class ExemplarIdentificationScore < ApplicationRecord
     SKIPPED_DUPLICATE
   ].freeze
 
+  # Set when the body is mostly written in another language than English
+  NON_ENGLISH_FLAG = "non_english"
+
   RESULT_ATTRIBUTES = %w(
     self_contained_score
     readability_score
@@ -59,6 +62,10 @@ class ExemplarIdentificationScore < ApplicationRecord
 
     id_help_score + readability_score + self_contained_score +
       ( COOL_FACT_BONUS * cool_fact_score * id_help_score / ( MAX_AXIS_SCORE**2 ) )
+  end
+
+  def non_english?
+    flags.include?( NON_ENGLISH_FLAG )
   end
 
   # The rollup mapped to [0, 1]. 0 when not scored
