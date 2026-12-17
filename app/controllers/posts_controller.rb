@@ -27,6 +27,7 @@ class PostsController < ApplicationController
   layout "bootstrap"
 
   BLOG_PER_PAGE = 9
+  BLOG_MAX_SEEDED_PAGES = 10
 
   def index
     scope = @parent.is_a?( User ) ? @parent.journal_posts : @parent.posts
@@ -288,9 +289,8 @@ class PostsController < ApplicationController
     @blog_categories = blog_categories
     @layout = blog_layout( "list" )
     @blog_payload = {
-      posts: posts_json( @posts, skip_body: true ),
+      **blog_posts_through_page( @posts ) {| per_page | blog_post_search( per_page, 1 ) },
       totalEntries: @posts.total_entries,
-      page: @posts.current_page,
       perPage: BLOG_PER_PAGE,
       q: @q,
       tag: @tag.presence,
@@ -388,15 +388,21 @@ class PostsController < ApplicationController
     params[:q].present? || params[:tag].present?
   end
 
-  def blog_post_search( per_page )
+  def blog_post_search( per_page, page = params[:page] )
     PostSearch.new(
       q: params[:q],
       tags: params[:tag],
       parent_type: "Site",
       parent_id: @parent.id,
-      page: params[:page],
+      page: page,
       per_page: per_page
     ).results
+  end
+
+  def blog_posts_through_page( posts )
+    pages = [posts.current_page, BLOG_MAX_SEEDED_PAGES].min
+    seeded = ( posts.current_page == 1 ) ? posts : yield( BLOG_PER_PAGE * pages )
+    { posts: posts_json( seeded, skip_body: true ), page: pages }
   end
 
   # Lists should preload Post::POSTS_JSON_PRELOADS first

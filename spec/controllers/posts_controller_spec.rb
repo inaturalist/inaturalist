@@ -1565,10 +1565,30 @@ describe PostsController, "blog search" do
       expect( html.at_css( "a[href$='#{search_site_posts_path( q: 'riverweeds', page: 2 )}']" ) ).not_to be_nil
     end
 
-    it "tells the React list which page it rendered" do
-      10.times {| i | Post.make!( parent: site, published_at: i.hours.ago, title: "Riverweeds #{i}" ) }
-      get :blog_search, params: { q: "riverweeds", page: 2 }
-      expect( assigns( :blog_payload ) ).to include( page: 2 )
+    describe "on a later page" do
+      let!( :posts ) do
+        Array.new( 10 ) {| i | Post.make!( parent: site, published_at: i.hours.ago, title: "Riverweeds #{i}" ) }
+      end
+
+      it "renders only that page without JS" do
+        get :blog_search, params: { q: "riverweeds", page: 2 }
+        expect( card_hrefs ).to eq [site_post_path( posts.last )]
+      end
+
+      it "seeds the React list with every page up to it" do
+        get :blog_search, params: { q: "riverweeds", page: 2 }
+        payload = assigns( :blog_payload )
+        expect( payload[:posts].map {| p | p["id"] } ).to eq posts.map( &:id )
+        expect( payload ).to include( page: 2, totalEntries: 10 )
+      end
+
+      it "seeds at most BLOG_MAX_SEEDED_PAGES pages" do
+        stub_const( "PostsController::BLOG_MAX_SEEDED_PAGES", 1 )
+        get :blog_search, params: { q: "riverweeds", page: 2 }
+        payload = assigns( :blog_payload )
+        expect( payload[:posts].map {| p | p["id"] } ).to eq posts.first( 9 ).map( &:id )
+        expect( payload ).to include( page: 1 )
+      end
     end
 
     it "says when nothing matches" do
