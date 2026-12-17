@@ -163,14 +163,14 @@ const BlogPostList = ( {
       { showSearch && (
         <form role="search" className="post-list-search" onSubmit={e => e.preventDefault( )}>
           <label htmlFor="post-list-search-input" className="post-list-search__label">
-            { I18n.t( "views.posts.blog_list.search_label" ) }
+            { I18n.t( "views.posts.blog_list.search_label_2" ) }
           </label>
           <i className="fa fa-search post-list-search__icon" aria-hidden="true" />
           <input
             id="post-list-search-input"
             type="search"
             className="inat-input post-list-search__input"
-            placeholder={I18n.t( "views.posts.blog_list.search_label" )}
+            placeholder={I18n.t( "views.posts.blog_list.search_label_2" )}
             value={query}
             onChange={e => setQuery( e.target.value )}
           />

@@ -15,10 +15,10 @@
       .post-list-header
         %h1.post-list-header__title= @title
       %form.post-list-search{ role: "search", action: search_site_posts_path, method: "get" }
-        %label.post-list-search__label{ for: "post-list-search-input" }= t( "views.posts.blog_list.search_label" )
+        %label.post-list-search__label{ for: "post-list-search-input" }= t( "views.posts.blog_list.search_label_2" )
         %i.fa.fa-search.post-list-search__icon{ "aria-hidden": true }
         %input#post-list-search-input.inat-input.post-list-search__input{ type: "search", name: "q", value: @q,
-          placeholder: t( "views.posts.blog_list.search_label" ) }
+          placeholder: t( "views.posts.blog_list.search_label_2" ) }
         - if @tag.present?
           %input{ type: "hidden", name: "tag", value: @tag }
       - if @q.blank? && @tag.blank?
