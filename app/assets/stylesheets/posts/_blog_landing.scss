@@ -47,6 +47,17 @@
   min-width: 0;
 }
 
+.blog-landing__drafts {
+  padding: 24px 28px;
+  background: $needs-id-yellow;
+  border-radius: 16px;
+
+  @media ( max-width: $md-max ) {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+}
+
 .blog-landing__draft-list {
   display: flex;
   flex-direction: column;
