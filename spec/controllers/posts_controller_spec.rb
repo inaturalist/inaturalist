@@ -1247,7 +1247,7 @@ describe PostsController, "show for a blog post" do
       link = html.at_css( ".post-article__category a" )
       expect( link.text.squish ).to eq "Behind the Observation"
       expect( link["href"] ).to end_with category_site_posts_path( category.slug )
-      expect( html.css( ".post-article__tags li a" ).map {| a | a.text.squish } ).to match_array %w(#herons #rivers)
+      expect( html.css( ".post-article__tags li a" ).map {| a | a.text.squish } ).to match_array %w(herons rivers)
     end
 
     it "has no category label without a category" do
