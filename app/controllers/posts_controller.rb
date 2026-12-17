@@ -284,7 +284,7 @@ class PostsController < ApplicationController
     @no_bootstrap = true
     @q = params[:q].to_s.strip
     @tag = params[:tag].to_s.strip
-    @posts = blog_searching? ? blog_post_search( BLOG_PER_PAGE ) : Post.none.page( 1 ).per_page( BLOG_PER_PAGE )
+    @posts = blog_searching? ? blog_post_search( BLOG_PER_PAGE ) : WillPaginate::Collection.new( 1, BLOG_PER_PAGE, 0 )
     @blog_categories = blog_categories
     @layout = blog_layout( "list" )
     @blog_payload = {
