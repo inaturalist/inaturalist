@@ -575,6 +575,8 @@ fi:
   alphabetical: Aakkosjärjestyksessä
   alphabetical_order: Aakkosjärjestys
   already_have_an_account_log_in_html: Onko sinulla jo käyttäjätunnus? <strong>Kirjaudu sisään.</strong>
+  #Badge on the profile describing when a user became an iNaturalist ambassador, e.g. "Ambassador since January 2020"
+  ambassador_since_date: iNaturalist-lähettiläs alkaen %{date}
   amphibians: sammakkoeläimet
   analyze_ids: Analysoi tunnistuksia
   ancestor_taxon: Ylempi taksoni
@@ -1950,6 +1952,16 @@ fi:
   feature_flags_none_html: Ominaisuuslippuja ei ole vielä olemassa. <a href="%{url}">Luo sellainen</a> ja se ilmestyy tänne.
   #Shown on the admin feature flags page when the current admin is not enrolled in an A/B experiment
   feature_flags_not_enrolled: ei ilmoittautunut
+  #Option in the Targets menu on the admin feature flags page
+  feature_flags_targeting_account: Tili
+  #Option in the Targets menu on the admin feature flags page; one install of the mobile app on a device
+  feature_flags_targeting_installation: Sovelluksen asennus
+  #Error on the admin feature flags page when the Targets menu is submitted for a flag that cannot have one
+  feature_flags_targeting_invalid: Tuon lipun kohdistusta ei voi asettaa.
+  #Label of a menu on the admin feature flags page that sets who a flag is assigned by
+  feature_flags_targeting_label: Kohdistukset
+  #Confirmation on the admin feature flags page after the Targets menu is saved
+  feature_flags_targeting_saved: Kohdistus tallennettu.
   feature_this_project_: "Nosta tämä projekti esille"
   featured: Esittelyssä
   #Title for a button or section describing the "featured" status of a project
