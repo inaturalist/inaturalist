@@ -7,6 +7,7 @@
   display: flex;
   flex-direction: column;
 
+  > .blog-landing__drafts,
   > .blog-landing__featured,
   > .blog-landing__empty {
     margin-bottom: 56px;
@@ -44,6 +45,33 @@
   flex-wrap: wrap;
   gap: 8px;
   min-width: 0;
+}
+
+.blog-landing__draft-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    font-weight: 700;
+  }
+}
+
+.blog-landing__draft-created {
+  font-size: 0.875rem;
+  color: $text-muted;
 }
 
 .blog-landing-search {

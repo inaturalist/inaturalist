@@ -25,6 +25,16 @@
         %button.inat-button.inat-button--neutral{ type: "submit" }
           %i.fa.fa-search{ "aria-hidden": "true" }
           %span.blog-landing-search__button-label= t( :search )
+  - if @drafts.present?
+    %section.blog-landing__drafts{ "aria-labelledby": "blog-landing-drafts" }
+      %h2#blog-landing-drafts.post-list-page__heading= t( :drafts )
+      %ul.blog-landing__draft-list
+        - @drafts.each do | draft |
+          %li
+            = link_to draft.title, edit_post_path( draft )
+            %span.blog-landing__draft-created
+              = t( :created_on, gender: "post" )
+              %time{ datetime: draft.created_at.iso8601 }= l( draft.created_at, format: :long )
   - if @hero
     %section.blog-landing__featured{ "aria-label": t( "views.posts.blog_index.featured_stories" ) }
       = render "posts/post_card", post: @hero, variant: "hero", blog_root: ""
