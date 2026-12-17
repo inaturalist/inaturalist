@@ -2038,6 +2038,20 @@ id:
   feature_flags_page_description: Setiap bendera fitur dan eksperimen, diselesaikan untuk akun Anda. Buat, aktifkan, dan luncurkan bendera di antarmuka manajemen.
   #Button on the admin feature flags page that shows flag values for the entered app installation ID
   feature_flags_preview: Pratinjau
+  #Option in the Targets menu on the admin feature flags page
+  feature_flags_targeting_account: Akun
+  #Help text above the flag table on the admin feature flags page; Targets, Account and App installation are the menu and its options
+  feature_flags_targeting_help: Target menentukan siapa yang menetapkan flag atau eksperimen yang terlihat klien. Akun mengikuti pengguna di berbagai perangkat dan tidak memasukkan pengguna aplikasi yang keluar. Instalasi aplikasi mencakup pengguna aplikasi yang keluar dan tetap mempertahankan hasilnya setelah masuk. Pilih sebelum mengaktifkan bendera, karena mengubahnya setelahnya akan mengubah semua orang.
+  #Option in the Targets menu on the admin feature flags page; one install of the mobile app on a device
+  feature_flags_targeting_installation: Instalasi aplikasi
+  #Error on the admin feature flags page when the Targets menu is submitted for a flag that cannot have one
+  feature_flags_targeting_invalid: Target bendera tersebut tidak bisa diatur.
+  #Label of a menu on the admin feature flags page that sets who a flag is assigned by
+  feature_flags_targeting_label: Target
+  #Shown on the admin feature flags page when a flag's Targets menu is disabled
+  feature_flags_targeting_locked: Terkunci saat flag diaktifkan untuk siapa saja. Nonaktifkan flag di UI manajemen untuk mengubahnya.
+  #Confirmation on the admin feature flags page after the Targets menu is saved
+  feature_flags_targeting_saved: Target tersimpan.
   #Label shown before the current admin's assigned variant on the admin feature flags page; %{experiment} is the experiment name
   feature_flags_your_variant: "Varian Anda untuk %{experiment}:"
   #Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
