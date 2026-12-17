@@ -2154,6 +2154,20 @@ da:
   feature_flags_page_description: Hvert funktionsflag og eksperiment løst for din konto. Opret, aktivér og udrul flag i håndterings-UI'en.
   #Button on the admin feature flags page that shows flag values for the entered app installation ID
   feature_flags_preview: Prævisning
+  #Option in the Targets menu on the admin feature flags page
+  feature_flags_targeting_account: Konto
+  #Help text above the flag table on the admin feature flags page; Targets, Account and App installation are the menu and its options
+  feature_flags_targeting_help: Mål angiver, hvem et klientsynligt flag eller eksperiment tildeles af. Konto følger en bruger på tværs af enheder og udelader udloggede app-brugere. App-installation inkluderer udloggede app-brugere, og de beholder deres resultat efter indlogning. Vælg, før flaget aktiveres, da en efterfølgende ændring vil gentildele alle.
+  #Option in the Targets menu on the admin feature flags page; one install of the mobile app on a device
+  feature_flags_targeting_installation: App-installation
+  #Error on the admin feature flags page when the Targets menu is submitted for a flag that cannot have one
+  feature_flags_targeting_invalid: Flagets målretning kan ikke angives.
+  #Label of a menu on the admin feature flags page that sets who a flag is assigned by
+  feature_flags_targeting_label: Mål
+  #Shown on the admin feature flags page when a flag's Targets menu is disabled
+  feature_flags_targeting_locked: Låst, mens flaget er aktiveret for alle. Deaktivér flaget i håndterings-UI'en for at ændre det.
+  #Confirmation on the admin feature flags page after the Targets menu is saved
+  feature_flags_targeting_saved: Målretning gemt.
   #Label shown before the current admin's assigned variant on the admin feature flags page; %{experiment} is the experiment name
   feature_flags_your_variant: "Din variant i %{experiment}:"
   #Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
