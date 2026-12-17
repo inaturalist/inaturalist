@@ -48,14 +48,8 @@
 }
 
 .blog-landing__drafts {
-  padding: 24px 28px;
+  @include post-panel( 24px 28px );
   background: #fffee6;
-  border-radius: 16px;
-
-  @media ( max-width: $md-max ) {
-    padding: 20px 16px;
-    border-radius: 14px;
-  }
 }
 
 .blog-landing__draft-list {
@@ -81,7 +75,7 @@
 }
 
 .blog-landing__draft-created {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: $text-muted;
 }
 
@@ -257,6 +251,7 @@
 }
 
 .blog-newsletter {
+  @include post-panel( 48px 56px );
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -264,11 +259,9 @@
   align-self: center;
   width: 100%;
   max-width: 760px;
-  padding: 48px 56px;
   font-size: 1rem;
   text-align: center;
   background: #f1f5e8;
-  border-radius: 16px;
 
   h2 {
     margin: 0;
@@ -286,9 +279,7 @@
   @media ( max-width: $md-max ) {
     align-items: stretch;
     gap: 10px;
-    padding: 20px 16px;
     text-align: left;
-    border-radius: 14px;
 
     h2 {
       font-size: 1.3125rem;
