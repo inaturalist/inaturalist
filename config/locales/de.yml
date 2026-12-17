@@ -2057,6 +2057,20 @@ de:
   feature_flags_invalid_installation_id: Das ist keine gültige Installations-ID. Installations-IDs sind UUIDs.
   #Button on the admin feature flags page that shows flag values for the entered app installation ID
   feature_flags_preview: Vorschau
+  #Option in the Targets menu on the admin feature flags page
+  feature_flags_targeting_account: Benutzerkonto
+  #Help text above the flag table on the admin feature flags page; Targets, Account and App installation are the menu and its options
+  feature_flags_targeting_help: Ziele legen fest, wem ein klient-sichtbares Flag oder Experiment zugewiesen wird. Das Konto folgt einem Benutzer über mehrere Geräte hinweg und lässt abgemeldete App-Nutzer aus. Die App-Installation umfasst auch ausgeloggte App-Nutzer, die ihr Ergebnis nach dem Anmelden behalten. Wählen Sie vor der Aktivierung der Flagge, da eine spätere Änderung alle neu zuweisen würde.
+  #Option in the Targets menu on the admin feature flags page; one install of the mobile app on a device
+  feature_flags_targeting_installation: App-Installation
+  #Error on the admin feature flags page when the Targets menu is submitted for a flag that cannot have one
+  feature_flags_targeting_invalid: That flag's targeting can't be set.
+  #Label of a menu on the admin feature flags page that sets who a flag is assigned by
+  feature_flags_targeting_label: Ziele
+  #Shown on the admin feature flags page when a flag's Targets menu is disabled
+  feature_flags_targeting_locked: Locked while the flag is enabled for anyone. Disable the flag in the management UI to change it.
+  #Confirmation on the admin feature flags page after the Targets menu is saved
+  feature_flags_targeting_saved: Zielerfassung gespeichert.
   #Checkbox label on the site blog post form; checked posts are featured on the website blog
   feature_on_the_website: Feature auf der Website
   feature_this_project_: "Dieses Projekt featuren"
