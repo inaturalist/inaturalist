@@ -159,6 +159,33 @@ describe( "BlogPostList", ( ) => {
       expect( fetchedParams( ).get( "page" ) ).toEqual( "3" );
     } );
 
+    it( "puts the loaded page in the search URL", async ( ) => {
+      window.history.replaceState( null, "", "/blog/search?q=heron" );
+      mockFetch( makePosts( 3, 10 ), 12 );
+      renderList( { totalEntries: 12, q: "heron", syncUrl: "search" } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( window.location.search ).toEqual( "?q=heron&page=2" ) );
+    } );
+
+    it( "puts the loaded page in the category URL and drops it when picking a category", async ( ) => {
+      window.history.replaceState( null, "", "/blog/category/science" );
+      mockFetch( makePosts( 3, 10 ), 21 );
+      renderList( { totalEntries: 21, category: "science", syncUrl: "category" } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( window.location.search ).toEqual( "?page=2" ) );
+      expect( window.location.pathname ).toEqual( "/blog/category/science" );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      expect( window.location.pathname + window.location.search ).toEqual( "/blog/category/stories" );
+    } );
+
+    it( "leaves the URL alone on pages that don't sync it", async ( ) => {
+      mockFetch( makePosts( 3, 10 ), 12 );
+      renderList( { totalEntries: 12 } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( cardTitles( ) ).toHaveLength( 12 ) );
+      expect( window.location.pathname + window.location.search ).toEqual( "/blog" );
+    } );
+
     it( "skips posts already in the list when newer posts shift the pages", async ( ) => {
       mockFetch( makePosts( 3, 9 ), 12 );
       renderList( { totalEntries: 12 } );

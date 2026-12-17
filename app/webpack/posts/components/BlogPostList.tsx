@@ -29,6 +29,12 @@ const searchPath = ( query: string, tag?: string ) => {
   return search ? `${window.location.pathname}?${search}` : window.location.pathname;
 };
 
+const pagePath = ( page: number ) => {
+  const url = new URL( window.location.href );
+  url.searchParams.set( "page", String( page ) );
+  return `${url.pathname}${url.search}`;
+};
+
 const BlogPostList = ( {
   initialPosts,
   totalEntries,
@@ -58,7 +64,7 @@ const BlogPostList = ( {
     slug === "all" && !search ? exclude : undefined
   );
   const {
-    posts, total, loading, error, filter, loadMore, reset
+    posts, total, page: loadedPage, loading, error, filter, loadMore, reset
   } = useBlogPosts( {
     posts: initialPosts,
     total: totalEntries,
@@ -69,6 +75,10 @@ const BlogPostList = ( {
   }, perPage );
   const searching = query !== searchedQuery.current || loading === "filter";
   const noResults = total === 0 && !searching;
+
+  useEffect( ( ) => {
+    if ( syncUrl && loadedPage > 1 ) replaceUrl( pagePath( loadedPage ) );
+  }, [loadedPage] );
 
   useEffect( ( ) => {
     if ( focusIndex.current === null ) return;
