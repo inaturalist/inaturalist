@@ -163,6 +163,24 @@ describe ExemplarIdentificationScoringRun do
       expect( score.attempts ).to eq 1
     end
 
+    it "queues one index job per batch" do
+      scores = 2.times.map { make_score( status: ExemplarIdentificationScore::SUBMITTED ) }
+      write_results( *scores.map {| score | scored_line( score ) } )
+      expect { run.import }.to change {
+        Delayed::Job.where( "handler LIKE ?", "%ExemplarIdentification%elastic_index!%" ).count
+      }.by( 1 )
+    end
+
+    it "indexes the relevance of a scored body" do
+      score = make_score( status: ExemplarIdentificationScore::SUBMITTED )
+      write_results( scored_line( score ) )
+      without_delay { run.import }
+      source = ExemplarIdentification.elastic_search(
+        where: { id: score.exemplar_identification_id }
+      ).first["_source"]
+      expect( source["relevance"] ).to be_within( 0.0001 ).of( 0.4 )
+    end
+
     it "stores the status of a filtered body" do
       score = make_score( status: ExemplarIdentificationScore::SUBMITTED )
       write_results( {

@@ -163,4 +163,61 @@ describe ExemplarIdentificationScore do
       end
     end
   end
+
+  describe "rollup" do
+    def score_with( attributes )
+      ExemplarIdentificationScore.new( { status: ExemplarIdentificationScore::SCORED }.merge( attributes ) )
+    end
+
+    it "sums the axes and adds the cool fact bonus" do
+      score = score_with( id_help_score: 3, readability_score: 2, self_contained_score: 1, cool_fact_score: 2 )
+      expect( score.rollup ).to eq 7
+    end
+
+    it "gives no bonus without a cool fact" do
+      score = score_with( id_help_score: 3, readability_score: 3, self_contained_score: 3, cool_fact_score: 0 )
+      expect( score.rollup ).to eq 9
+    end
+
+    it "gives no bonus for a cool fact that doesn't help with the ID" do
+      score = score_with( id_help_score: 0, readability_score: 3, self_contained_score: 3, cool_fact_score: 3 )
+      expect( score.rollup ).to eq 6
+    end
+
+    it "is nil when not scored" do
+      score = score_with(
+        status: ExemplarIdentificationScore::FILTERED_NO_VALUE,
+        id_help_score: 3, readability_score: 3, self_contained_score: 3, cool_fact_score: 3
+      )
+      expect( score.rollup ).to be_nil
+    end
+
+    it "is nil when an axis is missing" do
+      score = score_with( id_help_score: 3, readability_score: 3, self_contained_score: 3 )
+      expect( score.rollup ).to be_nil
+    end
+  end
+
+  describe "normalized_score" do
+    def score_with( axes )
+      ExemplarIdentificationScore.new(
+        status: ExemplarIdentificationScore::SCORED,
+        id_help_score: axes[0], readability_score: axes[1], self_contained_score: axes[2], cool_fact_score: axes[3]
+      )
+    end
+
+    it "maps the rollup to [0, 1]" do
+      expect( score_with( [3, 3, 3, 3] ).normalized_score ).to eq 1.0
+      expect( score_with( [3, 2, 1, 0] ).normalized_score ).to be_within( 0.0001 ).of( 0.4 )
+    end
+
+    it "clamps low rollups to 0" do
+      expect( score_with( [1, 1, 0, 0] ).normalized_score ).to eq 0.0
+    end
+
+    it "is 0 when not scored" do
+      score = ExemplarIdentificationScore.new( status: ExemplarIdentificationScore::PENDING )
+      expect( score.normalized_score ).to eq 0.0
+    end
+  end
 end
