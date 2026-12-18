@@ -439,6 +439,18 @@ describe TaxaController do
       get :search, params: { q: t.name }
       expect( response.body ).to be =~ %r{<span class="sciname">.*?#{t.name}.*?</span>}m
     end
+    it "imports a taxon from an external name provider and queues its graft" do
+      stub_request( :get, %r{api\.checklistbank\.org/dataset/3LR/nameusage/search} ).to_return(
+        status: 200,
+        body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/search_ariophanta_sisparica.json" ) )
+      )
+      user = User.make!
+      sign_in user
+      get :search, params: { q: "Ariophanta sisparica", force_external: true }
+      taxon = Taxon.find_by_name( "Ariophanta sisparica" )
+      expect( taxon.creator ).to eq user
+      expect( Delayed::Job.where( "handler LIKE '%graft_silently%'" ).count ).to eq 1
+    end
     it "should not raise an exception with an invalid per page value" do
       t = Taxon.make!
       get :search, params: { q: t.name, per_page: "foo" }
@@ -527,6 +539,14 @@ describe TaxaController do
       expect( response ).to be_successful
       species.reload
       expect( species.parent ).to eq genus
+    end
+
+    it "reports a name provider failure" do
+      species = Taxon.make!( name: "Bartleby thescrivener", rank: Taxon::SPECIES )
+      stub_request( :get, /api\.checklistbank\.org/ ).to_return( status: 503 )
+      sign_in make_curator
+      patch :graft, format: "json", params: { id: species.id }
+      expect( response ).to have_http_status( :unprocessable_entity )
     end
   end
 

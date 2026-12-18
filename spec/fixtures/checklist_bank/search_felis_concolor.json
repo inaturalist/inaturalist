@@ -1,0 +1,159 @@
+{
+  "offset": 0,
+  "limit": 50,
+  "total": 1,
+  "result": [
+    {
+      "id": "3DXV5",
+      "classification": [
+        {
+          "id": "CS5HF",
+          "name": "Eukaryota",
+          "rank": "domain",
+          "status": "accepted",
+          "authorship": "(Chatton, 1925) Whittaker & Margulis, 1978"
+        },
+        {
+          "id": "N",
+          "name": "Animalia",
+          "rank": "kingdom",
+          "status": "accepted"
+        },
+        {
+          "id": "CH2",
+          "name": "Chordata",
+          "rank": "phylum",
+          "status": "accepted"
+        },
+        {
+          "id": "8V4V3",
+          "name": "Vertebrata",
+          "rank": "subphylum",
+          "status": "accepted"
+        },
+        {
+          "id": "8V4V5",
+          "name": "Gnathostomata",
+          "rank": "infraphylum",
+          "status": "accepted"
+        },
+        {
+          "id": "8VVWB",
+          "name": "Osteichthyes",
+          "rank": "parvphylum",
+          "status": "accepted"
+        },
+        {
+          "id": "9CK8W",
+          "name": "Tetrapoda",
+          "rank": "megaclass",
+          "status": "accepted"
+        },
+        {
+          "id": "6224G",
+          "name": "Mammalia",
+          "rank": "class",
+          "status": "accepted",
+          "authorship": "Linnaeus, 1758"
+        },
+        {
+          "id": "6226C",
+          "name": "Theria",
+          "rank": "subclass",
+          "status": "accepted",
+          "authorship": "Parker & Haswell, 1897"
+        },
+        {
+          "id": "LG",
+          "name": "Eutheria",
+          "rank": "infraclass",
+          "status": "accepted",
+          "authorship": "Gill, 1872"
+        },
+        {
+          "id": "VS",
+          "name": "Carnivora",
+          "rank": "order",
+          "status": "accepted",
+          "authorship": "Bowdich, 1821"
+        },
+        {
+          "id": "4DL",
+          "name": "Feliformia",
+          "rank": "suborder",
+          "status": "accepted",
+          "authorship": "Kretzoi, 1945"
+        },
+        {
+          "id": "623RM",
+          "name": "Felidae",
+          "rank": "family",
+          "status": "accepted",
+          "authorship": "Fischer de Waldheim, 1817"
+        },
+        {
+          "id": "JKL",
+          "name": "Felinae",
+          "rank": "subfamily",
+          "status": "accepted",
+          "authorship": "Fischer de Waldheim, 1817"
+        },
+        {
+          "id": "75F9",
+          "name": "Puma",
+          "rank": "genus",
+          "status": "accepted",
+          "authorship": "Jardine, 1834"
+        },
+        {
+          "id": "4QHKG",
+          "name": "Puma concolor",
+          "rank": "species",
+          "status": "accepted",
+          "authorship": "(Linnaeus, 1771)"
+        },
+        {
+          "id": "3DXV5",
+          "name": "Felis concolor",
+          "rank": "species",
+          "status": "synonym",
+          "authorship": "Linnaeus, 1771"
+        }
+      ],
+      "usage": {
+        "datasetKey": 317052,
+        "id": "3DXV5",
+        "status": "synonym",
+        "parentId": "4QHKG",
+        "name": {
+          "id": "3DXV5",
+          "scientificName": "Felis concolor",
+          "authorship": "Linnaeus, 1771",
+          "rank": "species",
+          "uninomial": null,
+          "genus": "Felis",
+          "specificEpithet": "concolor",
+          "infraspecificEpithet": null,
+          "code": "zoological",
+          "notho": []
+        },
+        "accepted": {
+          "id": "4QHKG",
+          "status": "accepted",
+          "name": {
+            "id": null,
+            "scientificName": "Puma concolor",
+            "authorship": "(Linnaeus, 1771)",
+            "rank": "species",
+            "uninomial": null,
+            "genus": null,
+            "specificEpithet": null,
+            "infraspecificEpithet": null,
+            "code": "zoological",
+            "notho": []
+          }
+        }
+      }
+    }
+  ]
+}
