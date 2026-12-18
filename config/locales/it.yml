@@ -2102,6 +2102,16 @@ it:
   feature_flags_preview: Anteprima
   #Option in the Targets menu on the admin feature flags page
   feature_flags_targeting_account: Profilo
+  #Option in the Targets menu on the admin feature flags page; one install of the mobile app on a device
+  feature_flags_targeting_installation: Installazione dell'app
+  #Error on the admin feature flags page when the Targets menu is submitted for a flag that cannot have one
+  feature_flags_targeting_invalid: Il puntamento di quel contrassegno non può essere impostato.
+  #Label of a menu on the admin feature flags page that sets who a flag is assigned by
+  feature_flags_targeting_label: Bersagli
+  #Shown on the admin feature flags page when a flag's Targets menu is disabled
+  feature_flags_targeting_locked: Bloccato mentre il contrassegno è abilitato per chiunque. Disabilita il contrassegno nell'interfaccia di gestione per modificarlo.
+  #Confirmation on the admin feature flags page after the Targets menu is saved
+  feature_flags_targeting_saved: Puntamento salvato.
   #Label shown before the current admin's assigned variant on the admin feature flags page; %{experiment} is the experiment name
   feature_flags_your_variant: "La tua variante in %{experiment}:"
   #Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
