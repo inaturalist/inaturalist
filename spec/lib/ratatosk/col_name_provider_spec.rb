@@ -150,8 +150,6 @@ describe Ratatosk::NameProviders::ColNameProvider do
       end
 
       it "puts a bacterium in iNat's kingdom Bacteria" do
-        bacteria = Taxon.make!( name: "Bacteria", rank: Taxon::KINGDOM, parent: @Life )
-        Taxon.make!( name: "Pseudomonadota", rank: Taxon::PHYLUM, parent: bacteria )
         stub_search( "Escherichia coli", "search_escherichia_coli" )
         taxon = provider.find( "Escherichia coli" ).first.taxon
         expect( ranks_and_names( provider.get_lineage_for( taxon ) ) ).to eq [
@@ -166,8 +164,6 @@ describe Ratatosk::NameProviders::ColNameProvider do
       end
 
       it "puts a virus in iNat's kingdom Viruses" do
-        viruses = Taxon.make!( name: "Viruses", rank: Taxon::KINGDOM, parent: @Life )
-        Taxon.make!( name: "Kitrinoviricota", rank: Taxon::PHYLUM, parent: viruses )
         stub_search( "Tobamovirus tabaci", "search_tobamovirus_tabaci" )
         taxon = provider.find( "Tobamovirus tabaci" ).first.taxon
         expect( ranks_and_names( provider.get_lineage_for( taxon ) ) ).to eq [
@@ -179,13 +175,6 @@ describe Ratatosk::NameProviders::ColNameProvider do
           %w(phylum Kitrinoviricota),
           %w(kingdom Viruses)
         ]
-      end
-
-      it "is the taxon alone when iNat does not have its phylum" do
-        Taxon.make!( name: "Bacteria", rank: Taxon::KINGDOM, parent: @Life )
-        stub_search( "Escherichia coli", "search_escherichia_coli" )
-        taxon = provider.find( "Escherichia coli" ).first.taxon
-        expect( provider.get_lineage_for( taxon ).map( &:name ) ).to eq ["Escherichia coli"]
       end
 
       it "makes no request for a taxon imported from the 2012 checklist" do
@@ -222,8 +211,26 @@ describe Ratatosk::NameProviders::ColNameProvider do
         expect( genus.parent ).to eq gastropoda
       end
 
+      # The genus Bacteria is a stick insect
+      it "creates a phylum iNat lacks under the active kingdom of that name" do
+        bacteria = Taxon.make!( name: "Bacteria", rank: Taxon::KINGDOM, parent: @Life )
+        Taxon.make!( name: "Bacteria", rank: Taxon::GENUS, parent: @Arthropoda )
+        stub_classification( "CS33N", "classification_cs33n" )
+        taxon = Taxon.make!(
+          name: "Escherichia coli",
+          rank: Taxon::SPECIES,
+          name_provider: "ColNameProvider",
+          source_identifier: "CS33N",
+          source_url: "https://www.catalogueoflife.org/data/taxon/CS33N"
+        )
+        expect { ratatosk.graft( taxon ) }.not_to( change { Taxon.where( rank: Taxon::KINGDOM ).count } )
+        phylum = taxon.reload.phylum
+        expect( phylum.name ).to eq "Pseudomonadota"
+        expect( phylum.parent ).to eq bacteria
+      end
+
       # With no ancestor to choose, Ratatosk grafts the whole lineage under
-      # Life, which would add a second Animalia and a third Mollusca
+      # Life, which would add a second Animalia
       it "creates nothing when iNat has two phyla of that name and no ancestor below them" do
         Taxon.make!( name: "Mollusca", rank: Taxon::PHYLUM, is_active: false )
         saved_taxon

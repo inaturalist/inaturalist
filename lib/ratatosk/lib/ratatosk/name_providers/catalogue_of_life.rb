@@ -12,6 +12,9 @@ module Ratatosk
       UNIMPORTED_STATUSES = ["ambiguous synonym", "misapplied"].freeze
       # ChecklistBank ranks these above kingdom. In iNat they are kingdoms.
       KINGDOMS_ABOVE_KINGDOM_RANK = %w(Bacteria Archaea Viruses).freeze
+      # Not offered by the search. A phylum comes in only as the ancestor of
+      # an imported taxon, and a kingdom never does.
+      UNIMPORTED_RANKS = %w(kingdom phylum).freeze
 
       # The search views call this on every render to label this provider's
       # form. With no source they show the translated provider name, without a
@@ -58,12 +61,9 @@ module Ratatosk
 
       # The taxon, then its ancestors up to the kingdom, at the ranks and with
       # the kingdoms iNat uses. The taxon alone when ChecklistBank does not
-      # have it, or places it in a kingdom or phylum iNat does not have.
+      # have it.
       def get_lineage_for( taxon )
-        kingdom, *descendants = ancestors_in( classification_of( taxon ) )
-        return [taxon] unless kingdom && in_inat?( kingdom, descendants.first )
-
-        ancestors = [kingdom, *descendants].map do | node |
+        ancestors = ancestors_in( classification_of( taxon ) ).map do | node |
           ColTaxonAdapter.new( id: node["id"], name: node["name"], rank: node["rank"], source: taxon.source )
         end
         [taxon, *ancestors.reverse]
@@ -110,14 +110,6 @@ module Ratatosk
         [kingdom, *from_phylum.select {| node | ::Taxon::PREFERRED_RANKS.include?( node["rank"] ) }]
       end
 
-      # Ratatosk creates every ancestor it cannot find, so a kingdom or phylum
-      # iNat lacks must not reach it
-      def in_inat?( kingdom, phylum )
-        [kingdom, phylum].all? do | node |
-          ::Taxon.where( name: node["name"], rank: node["rank"], is_active: true ).exists?
-        end
-      end
-
       def request( reference )
         yield
       rescue ::ChecklistBank::Error => e
@@ -136,10 +128,9 @@ module Ratatosk
         end
       end
 
-      # Ratatosk#get_graft_point_for only places these ranks. Kingdoms and
-      # phyla are left for curators to add.
+      # Ratatosk#get_graft_point_for only places iNat's preferred ranks
       def importable_ranks
-        ::Taxon::PREFERRED_RANKS - ColTaxonAdapter::UNSAVED_RANKS
+        ::Taxon::PREFERRED_RANKS - UNIMPORTED_RANKS
       end
 
       def request_failed_message
@@ -216,9 +207,6 @@ module Ratatosk
 
       alias taxon adaptee
 
-      # Ancestors at these ranks stand for taxa iNat already has
-      UNSAVED_RANKS = %w(kingdom phylum).freeze
-
       attr_reader :classification
 
       #
@@ -238,9 +226,9 @@ module Ratatosk
       end
 
       # When Ratatosk finds no graft point it saves the whole lineage under
-      # Life, which would give iNat a second copy of the kingdom and phylum
+      # Life, which would give iNat a second copy of the kingdom
       def save( ** )
-        raise RatatoskGraftError, ::I18n.t( :graft_point_not_found ) if UNSAVED_RANKS.include?( taxon.rank )
+        raise RatatoskGraftError, ::I18n.t( :graft_point_not_found ) if taxon.rank == ::Taxon::KINGDOM
 
         taxon.save( ** )
       end
