@@ -18,6 +18,9 @@ module Logstasher
     "SERVER_ADDR", "clientip", "HTTP_X_FORWARDED_ORIGINAL_FOR"
   ].freeze
 
+  # header.payload.signature, base64url segments, header starts with {"
+  JWT_PATTERN = /\AeyJ[\w-]*\.[\w-]+\.[\w-]*\z/
+
   def self.logger
     return if Rails.env.test?
     return @logger if @logger
@@ -43,6 +46,9 @@ module Logstasher
     payload.merge!( request.env.select do | k, v |
                       HTTP_PARAMS_TO_STASH.include?( k ) && !v.blank?
                     end )
+    if payload["HTTP_AUTHORIZATION"]
+      payload["HTTP_AUTHORIZATION"] = Logstasher.authorization_type( payload["HTTP_AUTHORIZATION"] )
+    end
     # cleanup multiple IPs
     payload = Logstasher.split_multiple_ips( payload )
     payload[:clientip] = Logstasher.ip_from_request_env( payload )
@@ -64,11 +70,20 @@ module Logstasher
     payload
   end
 
+  # Auth scheme only (e.g. Bearer, Basic), never the credentials
+  def self.authorization_type( value )
+    scheme, credentials = value.to_s.strip.split( /\s+/, 2 )
+    return scheme if credentials
+
+    # most clients send a bare JWT without a scheme
+    scheme.to_s.match?( JWT_PATTERN ) ? "JWT" : "Unknown"
+  end
+
   def self.payload_from_session( session )
     return {} unless session.is_a?( ActionDispatch::Request::Session )
 
     { session: session.to_hash.select do | k, _v |
-                 [:session_id, :_csrf_token, :oauth_application_id].include?( k.to_sym )
+                 [:session_id, :oauth_application_id].include?( k.to_sym )
                end }
   end
 
