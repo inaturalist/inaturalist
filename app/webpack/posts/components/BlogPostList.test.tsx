@@ -103,6 +103,23 @@ describe( "BlogPostList", ( ) => {
       await waitFor( ( ) => expect( fetchedParams( 1 ).has( "category" ) ).toBe( false ) );
     } );
 
+    it( "titles category pages after the picked chip", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( { syncUrl: "category", category: "science", title: "Science" } );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      expect( screen.getByRole( "heading", { level: 1 } ) ).toHaveTextContent( "Stories" );
+      await userEvent.click( screen.getByRole( "button", { name: "all" } ) );
+      expect( screen.getByRole( "heading", { level: 1 } ) )
+        .toHaveTextContent( "views.posts.blog_category.all_posts" );
+    } );
+
+    it( "keeps the title when chips only filter in place", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( { title: "Recent" } );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      expect( screen.getByRole( "heading", { level: 1 } ) ).toHaveTextContent( "Recent" );
+    } );
+
     it( "shows a generic empty state when a category has no posts", async ( ) => {
       mockFetch( [], 0 );
       renderList( );

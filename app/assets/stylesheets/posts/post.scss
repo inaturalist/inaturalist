@@ -95,6 +95,10 @@ $post-column: 720px;
 .post-article__category {
   @include post-eyebrow( 0.875rem, 0.75rem );
   margin: 0;
+
+  a {
+    text-decoration: none;
+  }
 }
 
 .post-article__title-row {

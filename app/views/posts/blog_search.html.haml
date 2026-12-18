@@ -25,7 +25,7 @@
         %section.blog-search__browse{ "aria-labelledby": "blog-search-browse" }
           %h2#blog-search-browse.blog-search__browse-heading= t( "views.posts.blog_search.browse_by_category" )
           = render "posts/blog_chip_links", label: t( "views.posts.blog_search.browse_by_category" ),
-            chips: @blog_categories.map {| category | [category.label, "/blog/category/#{category.slug}"] }
+            chips: @blog_categories.map {| category | [category.label, category_site_posts_path( category.slug )] }
       - else
         %p.post-list-count
           - if @tag.present?
