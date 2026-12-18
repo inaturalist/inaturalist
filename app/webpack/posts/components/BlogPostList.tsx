@@ -138,6 +138,12 @@ const BlogPostList = ( {
     : categories.find( chip => chip.slug === selectedCategory )?.label;
   const heading = syncUrl === "category" ? categoryTitle || title : title;
 
+  useEffect( ( ) => {
+    if ( document.title === heading ) return;
+
+    document.title = heading || "";
+  }, [heading] );
+
   const toggle = showLayoutToggle && (
     <div role="group" aria-label={I18n.t( "view" )} className="post-list-toggle">
       { layoutOptions( ).map( option => (
