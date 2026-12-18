@@ -2594,6 +2594,8 @@ en:
   got_it!: Got it!
   got_your_data_somewhere_else?: Got your data somewhere else?  We can help.
   graft: Graft
+  # Error on the taxon edit page when the Graft button cannot place the taxon in the taxonomic tree
+  graft_point_not_found: Could not find where this taxon belongs in the tree. Please graft it manually by editing the taxon.
   graft_taxon: Graft %{taxon}
   grafting_attemps_to_insert_this_taxon: Grafting attempts to insert this taxon into our taxonomic tree, finding an existing parent taxon or creating all the necessary in-between taxa in order to attach it to an existing higher level taxon.
   grid: Grid
@@ -3621,6 +3623,8 @@ en:
   name_entered: Name entered
   name_or_slug: "Name or URL slug, e.g. my-project"
   name_of_the_place_you: Name of the place you made the observation
+  # Error when an external database of taxon names fails. name_provider is its name, e.g. Catalogue of Life
+  name_provider_request_failed: "Could not get a response from %{name_provider}. Please try again later."
   name_providers:
     col: Catalogue of Life
     ubio: uBio

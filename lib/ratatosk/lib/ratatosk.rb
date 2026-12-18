@@ -279,6 +279,10 @@ module Ratatosk
         else
           Taxon.where(name: ancestor.name).where("id != ?", ancestor.id)
         end
+        # A kingdom has no phylum to tell it from other taxa of the same name
+        if ancestor.rank == Taxon::KINGDOM
+          existing_homonyms = existing_homonyms.where( rank: Taxon::KINGDOM, is_active: true )
+        end
 
         graft_point = existing_homonyms.select do |homonym|
           ancestor_phylum && homonym.phylum && ancestor_phylum.name == homonym.phylum.name
