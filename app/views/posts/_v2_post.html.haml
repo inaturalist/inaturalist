@@ -48,7 +48,7 @@
       - if post.tag_list.any?
         %ul.post-pills.post-article__tags{ "aria-label": t( :tags ) }
           - post.tag_list.each do | tag |
-            %li= link_to "##{tag}", "#{blog_root}#{search_site_posts_path( tag: tag )}", class: "post-pill"
+            %li= link_to tag, "#{blog_root}#{search_site_posts_path( tag: tag )}", class: "post-pill"
       %section.post-comments{ "aria-label": t( :comments ) }
         - if comments.any?
           %details.post-comments__details{ open: logged_in? }

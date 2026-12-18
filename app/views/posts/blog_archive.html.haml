@@ -1,0 +1,21 @@
+- content_for :title do
+  = t( "views.posts.blog_archive.title_year", year: @year )
+- content_for :extracss do
+  = stylesheet_link_tag "posts/post"
+.post-page.post-list-page.post-list-page--subpage
+  = render "posts/blog_back_link"
+  .post-list-island
+    .post-list-header
+      %h1.post-list-header__title= t( "views.posts.blog_archive.title" )
+    - if @years.empty?
+      %p.post-list-empty= t( :no_post_yet )
+    - else
+      = render "posts/blog_chip_links", label: t( :year ),
+        chips: @years.map {| year | [year, archives_by_year_site_posts_path( year ), year.to_i == @year] }
+      %p.post-list-count= t( "views.posts.blog_list.count", count: @posts.size )
+      - @months.each do | month, posts |
+        %section.blog-archive__month
+          %h2= l( month.to_date, format: :month_year )
+          %ul.post-list.post-list--list
+            - posts.each do | post |
+              %li= render "posts/post_card", post: post, variant: "list", blog_root: ""
