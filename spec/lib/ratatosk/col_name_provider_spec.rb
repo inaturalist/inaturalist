@@ -100,4 +100,137 @@ describe Ratatosk::NameProviders::ColNameProvider do
       expect( phyla ).to eq %w(Chordata Tracheophyta)
     end
   end
+
+  describe "with iNat's own taxonomy" do
+    before( :all ) { load_test_taxa( iconic: true ) }
+
+    def stub_classification( id, fixture )
+      stub_request( :get, "#{ChecklistBank::ENDPOINT}/dataset/#{ChecklistBank::DATASET}/taxon/#{id}/classification" ).
+        to_return( status: 200, body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/#{fixture}.json" ) ) )
+    end
+
+    def ranks_and_names( lineage )
+      lineage.map {| taxon | [taxon.rank, taxon.name] }
+    end
+
+    let( :saved_taxon ) do
+      Taxon.make!(
+        name: "Ariophanta sisparica",
+        rank: Taxon::SPECIES,
+        name_provider: "ColNameProvider",
+        source_identifier: "GMWY",
+        source_url: "https://www.catalogueoflife.org/data/taxon/GMWY"
+      )
+    end
+
+    describe "get_lineage_for" do
+      it "returns a search result's ancestors at iNat's ranks without another request" do
+        stub_search( "Ariophanta sisparica", "search_ariophanta_sisparica" )
+        taxon = provider.find( "Ariophanta sisparica" ).first.taxon
+        lineage = provider.get_lineage_for( taxon )
+        expect( ranks_and_names( lineage ) ).to eq [
+          ["species", "Ariophanta sisparica"],
+          %w(genus Ariophanta),
+          %w(class Gastropoda),
+          %w(phylum Mollusca),
+          %w(kingdom Animalia)
+        ]
+        expect( lineage[1].source_identifier ).to eq "7NR5B"
+        expect( lineage[1].name_provider ).to eq "ColNameProvider"
+      end
+
+      it "makes one request for a saved taxon" do
+        stub = stub_classification( "GMWY", "classification_gmwy" )
+        lineage = provider.get_lineage_for( saved_taxon )
+        expect( lineage.map( &:name ) ).to eq(
+          ["Ariophanta sisparica", "Ariophanta", "Gastropoda", "Mollusca", "Animalia"]
+        )
+        expect( provider.get_phylum_for( saved_taxon ).name ).to eq "Mollusca"
+        expect( stub ).to have_been_requested.once
+      end
+
+      it "puts a bacterium in iNat's kingdom Bacteria" do
+        bacteria = Taxon.make!( name: "Bacteria", rank: Taxon::KINGDOM, parent: @Life )
+        Taxon.make!( name: "Pseudomonadota", rank: Taxon::PHYLUM, parent: bacteria )
+        stub_search( "Escherichia coli", "search_escherichia_coli" )
+        taxon = provider.find( "Escherichia coli" ).first.taxon
+        expect( ranks_and_names( provider.get_lineage_for( taxon ) ) ).to eq [
+          ["species", "Escherichia coli"],
+          %w(genus Escherichia),
+          %w(family Enterobacteriaceae),
+          %w(order Enterobacterales),
+          %w(class Gammaproteobacteria),
+          %w(phylum Pseudomonadota),
+          %w(kingdom Bacteria)
+        ]
+      end
+
+      it "puts a virus in iNat's kingdom Viruses" do
+        viruses = Taxon.make!( name: "Viruses", rank: Taxon::KINGDOM, parent: @Life )
+        Taxon.make!( name: "Kitrinoviricota", rank: Taxon::PHYLUM, parent: viruses )
+        stub_search( "Tobamovirus tabaci", "search_tobamovirus_tabaci" )
+        taxon = provider.find( "Tobamovirus tabaci" ).first.taxon
+        expect( ranks_and_names( provider.get_lineage_for( taxon ) ) ).to eq [
+          ["species", "Tobamovirus tabaci"],
+          %w(genus Tobamovirus),
+          %w(family Virgaviridae),
+          %w(order Martellivirales),
+          %w(class Alsuviricetes),
+          %w(phylum Kitrinoviricota),
+          %w(kingdom Viruses)
+        ]
+      end
+
+      it "is the taxon alone when iNat does not have its phylum" do
+        Taxon.make!( name: "Bacteria", rank: Taxon::KINGDOM, parent: @Life )
+        stub_search( "Escherichia coli", "search_escherichia_coli" )
+        taxon = provider.find( "Escherichia coli" ).first.taxon
+        expect( provider.get_lineage_for( taxon ).map( &:name ) ).to eq ["Escherichia coli"]
+      end
+
+      it "makes no request for a taxon imported from the 2012 checklist" do
+        taxon = Taxon.make!(
+          rank: Taxon::SPECIES,
+          name_provider: "ColNameProvider",
+          source_identifier: "6866733",
+          source_url: "http://www.catalogueoflife.org/annual-checklist/2012/details/species/id/6866733"
+        )
+        expect( provider.get_lineage_for( taxon ) ).to eq [taxon]
+      end
+
+      it "raises a NameProviderError when ChecklistBank fails" do
+        stub_request( :get, /classification/ ).to_return( status: 503 )
+        expect { provider.get_lineage_for( saved_taxon ) }.to raise_error( NameProviderError )
+      end
+    end
+
+    describe "grafting" do
+      let( :ratatosk ) { Ratatosk::Ratatosk.new( name_providers: ["col"] ) }
+
+      before { stub_classification( "GMWY", "classification_gmwy" ) }
+
+      it "creates the missing genus under the nearest ancestor iNat has" do
+        gastropoda = Taxon.make!( name: "Gastropoda", rank: Taxon::CLASS, parent: @Mollusca )
+        saved_taxon
+        expect { ratatosk.graft( saved_taxon ) }.not_to(
+          change { Taxon.where( rank: [Taxon::KINGDOM, Taxon::PHYLUM] ).count }
+        )
+        genus = saved_taxon.reload.parent
+        expect( genus.name ).to eq "Ariophanta"
+        expect( genus.rank ).to eq Taxon::GENUS
+        expect( genus.source_identifier ).to eq "7NR5B"
+        expect( genus.parent ).to eq gastropoda
+      end
+
+      # With no ancestor to choose, Ratatosk grafts the whole lineage under
+      # Life, which would add a second Animalia and a third Mollusca
+      it "creates nothing when iNat has two phyla of that name and no ancestor below them" do
+        Taxon.make!( name: "Mollusca", rank: Taxon::PHYLUM, is_active: false )
+        saved_taxon
+        expect do
+          expect { ratatosk.graft( saved_taxon ) }.to raise_error( RatatoskGraftError )
+        end.not_to( change { Taxon.count } )
+      end
+    end
+  end
 end

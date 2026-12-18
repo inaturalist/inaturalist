@@ -10,6 +10,8 @@ module Ratatosk
       SOURCE_TITLE = "Catalogue of Life (ChecklistBank)"
       TAXON_URL = "https://www.catalogueoflife.org/data/taxon/"
       UNIMPORTED_STATUSES = ["ambiguous synonym", "misapplied"].freeze
+      # ChecklistBank ranks these above kingdom. In iNat they are kingdoms.
+      KINGDOMS_ABOVE_KINGDOM_RANK = %w(Bacteria Archaea Viruses).freeze
 
       # The search views call this on every render to label this provider's
       # form. With no source they show the translated provider name, without a
@@ -35,42 +37,95 @@ module Ratatosk
         ( epithets.size > 1 ) ? epithets.join( " " ) : name["scientificName"]
       end
 
+      # ModelAdapter forwards class and is_a? to the wrapped Taxon, so this is
+      # the only test that tells an adapter from a Taxon
+      def self.adapter?( taxon )
+        ColTaxonAdapter === taxon # rubocop:disable Style/CaseEquality
+      end
+
       def initialize
         @service = ::ChecklistBank.new
+        @classifications = {}
       end
 
       def find( name )
         # ChecklistBank answers a blank query with the entire checklist
         return [] if name.blank?
 
-        results = begin
-          @service.search( name )
-        rescue ::ChecklistBank::Error => e
-          ::Logstasher.write_exception( e, reference: "ColNameProvider#find" )
-          raise NameProviderError, request_failed_message
-        rescue Timeout::Error
-          raise Timeout::Error, request_failed_message
-        end
+        results = request( "find" ) { @service.search( name ) }
         results.select {| result | importable?( result ) }.map {| result | ColTaxonNameAdapter.new( result ) }
       end
 
-      # The parent chain is not read from ChecklistBank yet, so a taxon is its
-      # own lineage and grafts by its genus or species name alone.
+      # The taxon, then its ancestors up to the kingdom, at the ranks and with
+      # the kingdoms iNat uses. The taxon alone when ChecklistBank does not
+      # have it, or places it in a kingdom or phylum iNat does not have.
       def get_lineage_for( taxon )
-        [taxon]
+        kingdom, *descendants = ancestors_in( classification_of( taxon ) )
+        return [taxon] unless kingdom && in_inat?( kingdom, descendants.first )
+
+        ancestors = [kingdom, *descendants].map do | node |
+          ColTaxonAdapter.new( id: node["id"], name: node["name"], rank: node["rank"], source: taxon.source )
+        end
+        [taxon, *ancestors.reverse]
       end
 
       # Gets the phylum for this taxon.
       def get_phylum_for( taxon, lineage = nil )
+        return taxon.external_phylum if ColNameProvider.adapter?( taxon )
+
         lineage ||= get_lineage_for( taxon )
-        phylum = lineage.detect {| t | t.rank == "phylum" }
-        # ModelAdapter forwards class and is_a? to the wrapped Taxon, so this
-        # is the only test that tells an adapter from a Taxon
-        phylum ||= taxon.external_phylum if ColTaxonAdapter === taxon # rubocop:disable Style/CaseEquality
-        phylum || lineage.last.phylum
+        lineage.detect {| t | t.rank == ::Taxon::PHYLUM } || lineage.last.phylum
       end
 
       private
+
+      # ChecklistBank's ancestors of this taxon, from the root down to its parent
+      def classification_of( taxon )
+        if ColNameProvider.adapter?( taxon )
+          # A search result's chain ends with the taxon itself, and then the
+          # synonym that was searched for
+          taxon.classification.take_while {| node | node["id"] != taxon.source_identifier }
+        elsif taxon.source_url.to_s.start_with?( TAXON_URL )
+          @classifications[taxon.source_identifier] ||= request( "get_lineage_for" ) do
+            @service.classification( taxon.source_identifier )
+          end
+        else
+          # Imported from the 2012 checklist, whose ids ChecklistBank does not have
+          []
+        end
+      end
+
+      # The kingdom, the phylum, and the ancestors below it at iNat's ranks.
+      # Empty when the chain has no kingdom or no phylum.
+      def ancestors_in( classification )
+        top = classification.first
+        kingdom = if top && KINGDOMS_ABOVE_KINGDOM_RANK.include?( top["name"] )
+          top.merge( "rank" => ::Taxon::KINGDOM )
+        else
+          classification.detect {| node | node["rank"] == ::Taxon::KINGDOM }
+        end
+        from_phylum = classification.drop_while {| node | node["rank"] != ::Taxon::PHYLUM }
+        return [] if kingdom.nil? || from_phylum.empty?
+
+        [kingdom, *from_phylum.select {| node | ::Taxon::PREFERRED_RANKS.include?( node["rank"] ) }]
+      end
+
+      # Ratatosk creates every ancestor it cannot find, so a kingdom or phylum
+      # iNat lacks must not reach it
+      def in_inat?( kingdom, phylum )
+        [kingdom, phylum].all? do | node |
+          ::Taxon.where( name: node["name"], rank: node["rank"], is_active: true ).exists?
+        end
+      end
+
+      def request( reference )
+        yield
+      rescue ::ChecklistBank::Error => e
+        ::Logstasher.write_exception( e, reference: "ColNameProvider##{reference}" )
+        raise NameProviderError, request_failed_message
+      rescue Timeout::Error
+        raise Timeout::Error, request_failed_message
+      end
 
       def importable?( result )
         usage = result["usage"]
@@ -84,7 +139,7 @@ module Ratatosk
       # Ratatosk#get_graft_point_for only places these ranks. Kingdoms and
       # phyla are left for curators to add.
       def importable_ranks
-        ::Taxon::PREFERRED_RANKS - [::Taxon::KINGDOM, ::Taxon::PHYLUM]
+        ::Taxon::PREFERRED_RANKS - ColTaxonAdapter::UNSAVED_RANKS
       end
 
       def request_failed_message
@@ -161,20 +216,33 @@ module Ratatosk
 
       alias taxon adaptee
 
+      # Ancestors at these ranks stand for taxa iNat already has
+      UNSAVED_RANKS = %w(kingdom phylum).freeze
+
+      attr_reader :classification
+
       #
-      # classification is ChecklistBank's chain of ancestors for this taxon,
-      # from the root down
+      # classification is ChecklistBank's chain for this taxon, from the root
+      # down. source is the Source to credit, for an ancestor of a saved taxon.
       #
-      def initialize( id:, name:, rank:, classification: [] )
+      def initialize( id:, name:, rank:, classification: [], source: nil )
         @classification = classification
         @adaptee = ::Taxon.new
         @adaptee.name = name
         @adaptee.rank = rank
-        @adaptee.source = ColNameProvider.import_source
+        @adaptee.source = source || ColNameProvider.import_source
         @adaptee.source_identifier = id
         @adaptee.source_url = "#{ColNameProvider::TAXON_URL}#{id}"
         @adaptee.name_provider = "ColNameProvider"
         @adaptee.valid?
+      end
+
+      # When Ratatosk finds no graft point it saves the whole lineage under
+      # Life, which would give iNat a second copy of the kingdom and phylum
+      def save( ** )
+        raise RatatoskGraftError, ::I18n.t( :graft_point_not_found ) if UNSAVED_RANKS.include?( taxon.rank )
+
+        taxon.save( ** )
       end
 
       # The phylum ChecklistBank places this taxon in, as an unsaved taxon
@@ -182,7 +250,9 @@ module Ratatosk
         return @external_phylum if defined?( @external_phylum )
 
         phylum = @classification.detect {| ancestor | ancestor["rank"] == "phylum" }
-        @external_phylum = phylum && ColTaxonAdapter.new( id: phylum["id"], name: phylum["name"], rank: "phylum" )
+        @external_phylum = phylum && ColTaxonAdapter.new(
+          id: phylum["id"], name: phylum["name"], rank: "phylum", source: taxon.source
+        )
       end
     end
   end

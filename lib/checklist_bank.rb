@@ -32,12 +32,19 @@ class ChecklistBank
     json["result"] || []
   end
 
+  # A taxon's ancestors, from the root down to its parent. Empty for an id
+  # ChecklistBank does not have.
+  def classification( id )
+    request( "/dataset/#{DATASET}/taxon/#{ERB::Util.url_encode( id )}/classification" )
+  end
+
   private
 
   # Timeouts are left to surface as Net::OpenTimeout and Net::ReadTimeout. Both
   # are Timeout::Errors, which callers of name providers already rescue.
   def request( path, params = {} )
-    uri = URI.parse( "#{ENDPOINT}#{path}?#{URI.encode_www_form( params )}" )
+    uri = URI.parse( "#{ENDPOINT}#{path}" )
+    uri.query = URI.encode_www_form( params ) if params.any?
     http = Net::HTTP.new( uri.host, uri.port )
     http.use_ssl = true
     http.open_timeout = timeout

@@ -46,4 +46,17 @@ describe ChecklistBank do
       expect { ChecklistBank.new.search( "Morus" ) }.to raise_error( Timeout::Error )
     end
   end
+
+  describe "classification" do
+    it "returns a taxon's ancestors from the root down to its parent" do
+      stub = stub_request(
+        :get,
+        "#{ChecklistBank::ENDPOINT}/dataset/#{ChecklistBank::DATASET}/taxon/GMWY/classification"
+      ).to_return( status: 200, body: File.read( fixtures.join( "classification_gmwy.json" ) ) )
+      ancestors = ChecklistBank.new.classification( "GMWY" )
+      expect( stub ).to have_been_requested
+      expect( ancestors.first["name"] ).to eq "Eukaryota"
+      expect( ancestors.last["name"] ).to eq "Ariophanta"
+    end
+  end
 end
