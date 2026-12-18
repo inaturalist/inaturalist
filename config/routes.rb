@@ -558,6 +558,7 @@ Rails.application.routes.draw do
         year: /\d{1,4}/
       }
       get :archives
+      get :search, action: :blog_search
     end
   end
   resources :trips, constraints: { id: id_param_pattern } do

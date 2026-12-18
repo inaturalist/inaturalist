@@ -128,7 +128,7 @@ test.describe( "comments", () => {
     await login( page, commenter.email as string, TEST_PASSWORD );
     await page.goto( richPostPath );
 
-    await page.locator( ".post-comments summary" ).click();
+    await expect( page.locator( ".post-comments__list" ) ).toBeVisible();
     await page.locator( ".post-comments__details textarea" ).fill( "What a cool plant!" );
     await page.getByRole( "button", { name: "Post comment" } ).click();
 

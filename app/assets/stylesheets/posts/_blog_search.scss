@@ -1,0 +1,12 @@
+@import "post_type";
+
+.blog-search__browse {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blog-search__browse-heading {
+  @include post-label-heading;
+  margin: 0;
+}
