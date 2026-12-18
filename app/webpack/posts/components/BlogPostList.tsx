@@ -141,7 +141,7 @@ const BlogPostList = ( {
   useEffect( ( ) => {
     if ( document.title === heading ) return;
 
-    document.title = heading || "";
+    document.title = heading || "Blog Categories";
   }, [heading] );
 
   const toggle = showLayoutToggle && (
