@@ -881,6 +881,8 @@ it:
   blocking_description: Il blocco impedisce qualsiasi comunicazione tra te e un altro utente. E 'per le situazioni in cui un altro utente può mettere a rischio la tua sicurezza come stalking o altri comportamenti abusivi.
   block_removed: Blocco rimosso
   blocked_users: Utenti bloccati
+  #Site header menu link to the site's blog
+  blog: Blog
   #Title of the admin page listing the categories that site blog posts can be filed under
   blog_categories: Categorie blog
   #Error shown when an admin tries to delete a blog category that posts are still filed under
@@ -7898,6 +7900,14 @@ it:
         coordinates_desc: Devi specificare le coordinate se non tracci i confini o non carichi un file KML.
         map_instruction: Utilizza lo strumento 'poligono' per tracciare i confini del luogo.
     posts:
+      blog_archive:
+        #Title of the blog page that lists a year's posts by month
+        title: Archivio del blog
+        #Browser tab title of the blog archive page for one year, e.g. "Blog archive 2024"
+        title_year: Archivio del blog %{year}
+      blog_category:
+        #Title of the blog page that lists posts from every category
+        all_posts: Tutti i post
       blog_index:
         #Accessible name of the section with the featured blog post and the newest posts beside it
         featured_stories: Storie in evidenza
@@ -7920,10 +7930,17 @@ it:
         filter_by_category: Filtra per categoria
         #Button under a list of blog posts that loads the next page of posts
         load_more: Carica altri post
+        #Shown when a blog search finds nothing; %{query} is the searched word or tag
+        no_posts_match: Nessun post coincide con "%{query}”. Prova un'altra parola.
         #Heading above the newest blog posts and their category buttons on the blog home page
         recent_posts: Post recenti
         #Label for the blog search input
-        search_label: Cerca post
+        search_label_2: Cerca i post per parola chiave
+      blog_search:
+        #Heading above links to each blog category, shown on the blog search page before searching
+        browse_by_category: Sfoglia per categoria
+        #Title of the blog search page
+        title: Cerca sul blog
       formatting_none_help: "No HTML inserito, utilizza solo i tag che hai inserito."
       formatting_simple_help: "Collega automaticamente URL e inserisci interruzioni di riga."
       show_blog:
