@@ -5360,6 +5360,14 @@ pl:
     emailer:
       photos_missing:
         subject: Niektóre zdjęcia wymagają naprawy
+    posts:
+      show_blog:
+        #Label above the comment box under a blog post
+        add_a_comment: Dodaj komentarz
+        #Button that collapses the open list of comments under a blog post
+        hide_comments: Ukryj komentarze
+        #Submit button for the comment form under a blog post
+        post_comment: Dodaj komentarz
     projects:
       project_type: Typ projektu
       collection: Kolekcja
