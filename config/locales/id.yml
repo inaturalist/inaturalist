@@ -804,6 +804,8 @@ id:
   blocking_description: Pemblokiran akan mencegah komunikasi Anda dengan pengguna lain. Pendekatan ini bisa dipakai untuk situasi di mana pengguna lain membahayakan keselamatan Anda, seperti stalking atau perilaku-perilaku lain yang tidak diinginkan.
   block_removed: Blokiran dihapus
   blocked_users: Pengguna Yang Diblokir
+  #Site header menu link to the site's blog
+  blog: Blog
   #Title of the admin page listing the categories that site blog posts can be filed under
   blog_categories: Kategori blog
   #Error shown when an admin tries to delete a blog category that posts are still filed under
@@ -7814,6 +7816,14 @@ id:
         coordinates_desc: Anda harus menentukan koordinat jika Anda tidak menggambar batas atau mengunggah KML.
         map_instruction: Gunakan alat poligon untuk menggambar batas tempat.
     posts:
+      blog_archive:
+        #Title of the blog page that lists a year's posts by month
+        title: Arsip blog
+        #Browser tab title of the blog archive page for one year, e.g. "Blog archive 2024"
+        title_year: Arsip blog %{year}
+      blog_category:
+        #Title of the blog page that lists posts from every category
+        all_posts: Semua postingan
       blog_index:
         #Accessible name of the section with the featured blog post and the newest posts beside it
         featured_stories: Cerita pilihan
@@ -7834,10 +7844,17 @@ id:
         filter_by_category: Saring berdasarkan kategori
         #Button under a list of blog posts that loads the next page of posts
         load_more: Muat lebih banyak postingan
+        #Shown when a blog search finds nothing; %{query} is the searched word or tag
+        no_posts_match: Tidak ada postingan yang cocok dengan “%{query}”. Coba kata lain.
         #Heading above the newest blog posts and their category buttons on the blog home page
         recent_posts: Postingan terbaru
         #Label for the blog search input
-        search_label: Cari postingan
+        search_label_2: Cari postingan berdasarkan kata kunci
+      blog_search:
+        #Heading above links to each blog category, shown on the blog search page before searching
+        browse_by_category: Telusuri berdasarkan kategori
+        #Title of the blog search page
+        title: Cari di blog
       formatting_none_help: "Tidak ada HTML yang dimasukkan, hanya menggunakan label yang Anda masukkan."
       formatting_simple_help: "Menghubungkan URL dan memasukkan jeda baris secara otomatis."
       show_blog:
