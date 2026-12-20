@@ -897,6 +897,8 @@ da:
   blocking_description: Blokering forhindrer enhver kommunikation med en anden bruger i situationer, hvor vedkommende kan kompromittere din sikkerhed, såsom stalking eller anden krænkende adfærd.
   block_removed: Blokering fjernet
   blocked_users: Blokerede brugere
+  #Site header menu link to the site's blog
+  blog: Blog
   #Title of the admin page listing the categories that site blog posts can be filed under
   blog_categories: Blogkategorier
   #Error shown when an admin tries to delete a blog category that posts are still filed under
@@ -8309,6 +8311,14 @@ da:
         coordinates_desc: Du skal angive koordinater, hvis du ikke tegner et omrids eller uploader KML.
         map_instruction: Brug polygonværktøjet til at markere de ydre grænser.
     posts:
+      blog_archive:
+        #Title of the blog page that lists a year's posts by month
+        title: Blogarkiv
+        #Browser tab title of the blog archive page for one year, e.g. "Blog archive 2024"
+        title_year: Blogarkiv %{year}
+      blog_category:
+        #Title of the blog page that lists posts from every category
+        all_posts: Alle indlæg
       blog_index:
         #Accessible name of the section with the featured blog post and the newest posts beside it
         featured_stories: Udvalgte historier
@@ -8331,8 +8341,17 @@ da:
         filter_by_category: Filtrér efter kategori
         #Button under a list of blog posts that loads the next page of posts
         load_more: Indlæs flere indlæg
+        #Shown when a blog search finds nothing; %{query} is the searched word or tag
+        no_posts_match: Ingen indlæg matcher "%{query}”. Prøv med et andet ord.
         #Heading above the newest blog posts and their category buttons on the blog home page
         recent_posts: Seneste indlæg
+        #Label for the blog search input
+        search_label_2: Søg efter opslag efter nøgleord
+      blog_search:
+        #Heading above links to each blog category, shown on the blog search page before searching
+        browse_by_category: Gennemse efter kategori
+        #Title of the blog search page
+        title: Søg i bloggen
       formatting_none_help: "Ingen HTML indsat, bruger blot de tags, du indtaster."
       formatting_simple_help: "Link automatisk webadresser og indsæt linjeskift."
       show_blog:
