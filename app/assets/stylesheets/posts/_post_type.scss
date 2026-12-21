@@ -44,6 +44,16 @@ $post-gutter-mobile: 16px;
   }
 }
 
+@mixin post-panel( $padding, $mobile-padding: 20px 16px ) {
+  padding: $padding;
+  border-radius: 16px;
+
+  @media ( max-width: $md-max ) {
+    padding: $mobile-padding;
+    border-radius: 14px;
+  }
+}
+
 @mixin post-text-link {
   display: inline-flex;
   align-items: center;
