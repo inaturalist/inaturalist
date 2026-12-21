@@ -31,10 +31,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 32px;
 
   @media ( max-width: $md-max ) {
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  &:has( + .blog-landing__drafts ) {
+    margin-bottom: 20px;
+
+    @media ( max-width: $md-max ) {
+      margin-bottom: 16px;
+    }
   }
 }
 
