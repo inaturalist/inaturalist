@@ -26,8 +26,9 @@
           %i.fa.fa-search{ "aria-hidden": "true" }
           %span.blog-landing-search__button-label= t( :search )
   - if @drafts.present?
-    %section.blog-landing__drafts{ "aria-labelledby": "blog-landing-drafts" }
-      %h2#blog-landing-drafts.post-list-page__heading= t( :drafts )
+    %details.blog-landing__drafts
+      %summary
+        %h2.post-list-page__heading= t( :drafts )
       %ul.blog-landing__draft-list
         - @drafts.each do | draft |
           %li
