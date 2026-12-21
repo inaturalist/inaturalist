@@ -1,0 +1,13 @@
+@import "post_type";
+
+.blog-archive__month {
+  display: flex;
+  flex-direction: column;
+
+  h2 {
+    @include post-label-heading;
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--inat-light-gray);
+  }
+}

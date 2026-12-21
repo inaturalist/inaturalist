@@ -15,7 +15,11 @@
         %i.fa.fa-arrow-left{ "aria-hidden": true }
         = back_label
       - if category.present?
-        %p.post-article__category= category
+        %p.post-article__category
+          - if local_assigns[:category_path]
+            = link_to category, category_path
+          - else
+            = category
       .post-article__title-row
         %h1#post-title= post.title
         - if post.editable_by?( current_user )
@@ -42,12 +46,12 @@
             - compact do
               = render partial: "observations/cached_component", collection: observations
       - if post.tag_list.any?
-        %ul.post-article__tags{ "aria-label": t( :tags ) }
+        %ul.post-pills.post-article__tags{ "aria-label": t( :tags ) }
           - post.tag_list.each do | tag |
-            %li= "##{tag}"
+            %li= link_to tag, "#{blog_root}#{search_site_posts_path( tag: tag )}", class: "post-pill"
       %section.post-comments{ "aria-label": t( :comments ) }
         - if comments.any?
-          %details.post-comments__details
+          %details.post-comments__details{ open: logged_in? }
             %summary
               %span.post-comments__read= t( "views.posts.show_blog.read_all_comments", count: comments.size )
               %span.post-comments__hide= t( "views.posts.show_blog.hide_comments" )

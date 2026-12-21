@@ -11,6 +11,8 @@
 @import "post_card";
 @import "post_list";
 @import "blog_landing";
+@import "blog_search";
+@import "blog_archive";
 
 $post-column: 720px;
 
@@ -20,7 +22,7 @@ $post-column: 720px;
 
 .post-page {
   padding: 32px $post-gutter 0;
-  color: $text-black;
+  color: var(--inat-dark-gray);
   line-height: 1.5;
 
   // Stands in for Bootstrap's border-box reset; this page renders outside .bootstrap
@@ -94,6 +96,10 @@ $post-column: 720px;
 .post-article__category {
   @include post-eyebrow( 0.875rem, 0.75rem );
   margin: 0;
+
+  a {
+    text-decoration: none;
+  }
 }
 
 .post-article__title-row {
@@ -161,11 +167,10 @@ $post-column: 720px;
 }
 
 .post-article__body {
-  font-size: 1.25rem;
+  font-size: 1rem;
   line-height: 1.7;
 
   @media ( max-width: $md-max ) {
-    font-size: 1.125rem;
     line-height: 1.65;
   }
 }
@@ -266,23 +271,43 @@ $post-column: 720px;
   }
 }
 
-.post-article__tags {
+.post-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 2rem;
+  margin: 0;
   padding: 0;
   list-style: none;
+}
 
-  li {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 14px;
-    border-radius: 999px;
-    background: $pill-grey-green;
-    font-size: 0.9375rem;
+.post-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: $pill-grey-green;
+  font-size: 0.9375rem;
+
+  // Link-state selectors must outrank `.post-page a:hover` (0-2-1) and `.post-article__body a`
+  &:any-link {
+    color: $text-black;
+    text-decoration: none;
   }
+
+  &:any-link:hover,
+  &:any-link:focus {
+    color: $text-black;
+    text-decoration: underline;
+  }
+
+  @media ( max-width: $md-max ) {
+    min-height: 40px;
+  }
+}
+
+.post-article__tags {
+  margin-bottom: 2rem;
 
   @media ( max-width: $md-max ) {
     margin-bottom: 1.75rem;

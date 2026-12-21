@@ -103,6 +103,23 @@ describe( "BlogPostList", ( ) => {
       await waitFor( ( ) => expect( fetchedParams( 1 ).has( "category" ) ).toBe( false ) );
     } );
 
+    it( "titles category pages after the picked chip", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( { syncUrl: "category", category: "science", title: "Science" } );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      expect( screen.getByRole( "heading", { level: 1 } ) ).toHaveTextContent( "Stories" );
+      await userEvent.click( screen.getByRole( "button", { name: "all" } ) );
+      expect( screen.getByRole( "heading", { level: 1 } ) )
+        .toHaveTextContent( "views.posts.blog_category.all_posts" );
+    } );
+
+    it( "keeps the title when chips only filter in place", async ( ) => {
+      mockFetch( makePosts( 2, 50 ), 2 );
+      renderList( { title: "Recent" } );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      expect( screen.getByRole( "heading", { level: 1 } ) ).toHaveTextContent( "Recent" );
+    } );
+
     it( "shows a generic empty state when a category has no posts", async ( ) => {
       mockFetch( [], 0 );
       renderList( );
@@ -149,6 +166,41 @@ describe( "BlogPostList", ( ) => {
       expect( fetchedParams( ).get( "category" ) ).toEqual( "stories" );
       expect( screen.getByRole( "link", { name: /Post 10/ } ) ).toHaveFocus( );
       expect( screen.queryByRole( "button", { name: "views.posts.blog_list.load_more" } ) ).toBeNull( );
+    } );
+
+    it( "continues from the page the server rendered", async ( ) => {
+      mockFetch( makePosts( 3, 20 ), 30 );
+      renderList( { totalEntries: 30, page: 2 } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( cardTitles( ) ).toHaveLength( 12 ) );
+      expect( fetchedParams( ).get( "page" ) ).toEqual( "3" );
+    } );
+
+    it( "puts the loaded page in the search URL", async ( ) => {
+      window.history.replaceState( null, "", "/blog/search?q=heron" );
+      mockFetch( makePosts( 3, 10 ), 12 );
+      renderList( { totalEntries: 12, q: "heron", syncUrl: "search" } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( window.location.search ).toEqual( "?q=heron&page=2" ) );
+    } );
+
+    it( "puts the loaded page in the category URL and drops it when picking a category", async ( ) => {
+      window.history.replaceState( null, "", "/blog/category/science" );
+      mockFetch( makePosts( 3, 10 ), 21 );
+      renderList( { totalEntries: 21, category: "science", syncUrl: "category" } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( window.location.search ).toEqual( "?page=2" ) );
+      expect( window.location.pathname ).toEqual( "/blog/category/science" );
+      await userEvent.click( screen.getByRole( "button", { name: "Stories" } ) );
+      expect( window.location.pathname + window.location.search ).toEqual( "/blog/category/stories" );
+    } );
+
+    it( "leaves the URL alone on pages that don't sync it", async ( ) => {
+      mockFetch( makePosts( 3, 10 ), 12 );
+      renderList( { totalEntries: 12 } );
+      await userEvent.click( screen.getByRole( "button", { name: "views.posts.blog_list.load_more" } ) );
+      await waitFor( ( ) => expect( cardTitles( ) ).toHaveLength( 12 ) );
+      expect( window.location.pathname + window.location.search ).toEqual( "/blog" );
     } );
 
     it( "skips posts already in the list when newer posts shift the pages", async ( ) => {
@@ -250,6 +302,14 @@ describe( "BlogPostList", ( ) => {
       expect( document.querySelectorAll( ".post-card--list" ) ).toHaveLength( 9 );
     } );
 
+    it( "remembers the chosen layout in a site-wide cookie", async ( ) => {
+      renderList( { showLayoutToggle: true } );
+      await userEvent.click( screen.getByRole( "button", { name: "list_tooltip" } ) );
+      expect( document.cookie ).toContain( "blog_post_list_layout=list" );
+      await userEvent.click( screen.getByRole( "button", { name: "grid_tooltip" } ) );
+      expect( document.cookie ).toContain( "blog_post_list_layout=grid" );
+    } );
+
     it( "starts from the default layout", ( ) => {
       renderList( { showLayoutToggle: true, defaultLayout: "list" } );
       expect( screen.getByRole( "button", { name: "list_tooltip" } ) )
@@ -322,8 +382,123 @@ describe( "BlogPostList", ( ) => {
       type( "zzz" );
       wait( 300 );
       await waitFor( ( ) => expect(
-        screen.getByText( "no_results_for zzz" )
+        screen.getByText( "views.posts.blog_list.no_posts_match {\"query\":\"zzz\"}" )
       ).toBeInTheDocument( ) );
+    } );
+
+    it( "names the tag when nothing has it", ( ) => {
+      renderList( {
+        initialPosts: [], totalEntries: 0, categories: [], tag: "rivers"
+      } );
+      expect( screen.getByText( "views.posts.blog_list.no_posts_match {\"query\":\"rivers\"}" ) )
+        .toBeInTheDocument( );
+    } );
+  } );
+
+  describe( "browse categories", ( ) => {
+    beforeEach( ( ) => jest.useFakeTimers( ) );
+    afterEach( ( ) => jest.useRealTimers( ) );
+
+    const type = ( text: string ) => fireEvent.change( screen.getByRole( "searchbox" ), {
+      target: { value: text }
+    } );
+    const wait = ( ms: number ) => act( ( ) => { jest.advanceTimersByTime( ms ); } );
+    const renderSearch = ( props: Partial<BlogPostListProps> = {} ) => {
+      window.history.replaceState( null, "", "/blog/search" );
+      return renderList( {
+        initialPosts: [],
+        totalEntries: 0,
+        categories: [],
+        browseCategories: categories,
+        showSearch: true,
+        showCount: true,
+        syncUrl: "search",
+        ...props
+      } );
+    };
+    const browseLinks = ( ) => screen.queryAllByRole( "link" )
+      .map( link => link.getAttribute( "href" ) );
+
+    it( "links to each category instead of results when there's no query", ( ) => {
+      mockFetch( [], 0 );
+      renderSearch( );
+      expect( screen.getByRole( "heading", { name: "views.posts.blog_search.browse_by_category" } ) )
+        .toBeInTheDocument( );
+      expect( browseLinks( ) ).toEqual( ["/blog/category/stories", "/blog/category/science"] );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list-empty" ) ).toBeNull( );
+      expect( global.fetch ).not.toHaveBeenCalled( );
+    } );
+
+    it( "shows results instead once there's a query", ( ) => {
+      renderSearch( { q: "heron", initialPosts: makePosts( 1 ), totalEntries: 1 } );
+      expect( browseLinks( ) ).toEqual( ["/blog/1-post"] );
+      expect( screen.getByRole( "status" ) ).toBeInTheDocument( );
+    } );
+
+    it( "shows results for a tag without a query", ( ) => {
+      renderSearch( { tag: "rivers", initialPosts: makePosts( 1 ), totalEntries: 1 } );
+      expect( browseLinks( ) ).toEqual( ["/blog/1-post"] );
+    } );
+
+    it( "shows only the spinner while the first search is pending", ( ) => {
+      mockPendingFetch( );
+      renderSearch( );
+      type( "heron" );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list-empty" ) ).toBeNull( );
+      wait( 300 );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list-empty" ) ).toBeNull( );
+      expect( document.querySelector( ".post-list-loading" ) ).not.toBeNull( );
+    } );
+
+    it( "says nothing matched once the search finds nothing", async ( ) => {
+      mockFetch( [], 0 );
+      renderSearch( );
+      type( "heron" );
+      wait( 300 );
+      expect( await screen.findByText( /views.posts.blog_list.no_posts_match/ ) ).toBeInTheDocument( );
+      expect( screen.getByRole( "status" ) ).toBeInTheDocument( );
+    } );
+
+    it( "shows only the error when the search request fails", async ( ) => {
+      mockFailedFetch( );
+      renderSearch( );
+      type( "heron" );
+      wait( 300 );
+      expect( await screen.findByRole( "alert" ) ).toHaveTextContent( "doh_something_went_wrong" );
+      expect( document.querySelector( ".post-list-empty" ) ).toBeNull( );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+    } );
+
+    it( "goes back to the categories without fetching when the query is cleared", async ( ) => {
+      mockFetch( makePosts( 1, 70 ), 1 );
+      renderSearch( );
+      type( "heron" );
+      wait( 300 );
+      await waitFor( ( ) => expect( cardTitles( ) ).toEqual( ["Post 70"] ) );
+      type( "" );
+      expect( browseLinks( ) ).toEqual( ["/blog/category/stories", "/blog/category/science"] );
+      wait( 300 );
+      expect( global.fetch ).toHaveBeenCalledTimes( 1 );
+      expect( window.location.pathname + window.location.search ).toEqual( "/blog/search" );
+    } );
+
+    it( "drops the old results when searching again after clearing the query", async ( ) => {
+      mockFetch( makePosts( 5, 70 ), 5 );
+      renderSearch( );
+      type( "heron" );
+      wait( 300 );
+      await waitFor( ( ) => expect( cardTitles( ) ).toHaveLength( 5 ) );
+      type( "" );
+      mockPendingFetch( );
+      type( "owl" );
+      expect( cardTitles( ) ).toEqual( [] );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
+      wait( 300 );
+      expect( cardTitles( ) ).toEqual( [] );
+      expect( screen.queryByRole( "status" ) ).toBeNull( );
     } );
   } );
 

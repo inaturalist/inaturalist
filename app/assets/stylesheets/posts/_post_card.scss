@@ -26,6 +26,10 @@
 .post-card__img--empty {
   background: $pill-grey-green no-repeat center / 64% auto;
   background-blend-mode: multiply;
+
+  @media ( max-width: $md-max ) {
+    background-size: 88% auto;
+  }
 }
 
 .post-card__category {
@@ -36,7 +40,7 @@
   font-size: 1.375rem;
   line-height: 1.28;
   font-weight: 700;
-  color: $text-black;
+  color: var(--inat-dark-gray);
   overflow-wrap: anywhere;
 
   @media ( max-width: $md-max ) {

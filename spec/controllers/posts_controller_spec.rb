@@ -191,32 +191,33 @@ describe PostsController, "blog index html" do
 
     let!( :posts ) { 5.times.map {| i | Post.make!( parent: site, published_at: i.hours.ago ) } }
 
-    it "leads with the newest featured post" do
-      Post.make!( parent: site, published_at: 2.days.ago, featured_at: 2.days.ago )
-      featured = Post.make!( parent: site, published_at: 1.day.ago, featured_at: 1.day.ago )
+    it "leads with the most recently featured posts" do
+      featured = 3.times.map {| i | Post.make!( parent: site, published_at: 1.day.ago + i.hours, featured_at: 1.day.ago + i.hours ) }.sort_by( &:featured_at ).reverse
       get :index
-      expect( assigns( :hero ) ).to eq featured
-      expect( html.at_css( ".blog-landing__featured .post-card--hero" )["href"] ).to eq site_post_path( featured )
+      expect( assigns( :hero ) ).to eq featured.first
+      expect( html.at_css( ".blog-landing__featured .post-card--hero" )["href"] ).to eq site_post_path( featured.first )
+      expect( assigns( :side_posts ) ).to eq featured.last( 2 )
+      expect( html.css( ".blog-landing__side .post-card" ).map {| a | a["href"] } ).
+        to eq( featured.last( 2 ).map {| p | site_post_path( p ) } )
     end
 
-    it "leads with the newest post when none is featured" do
+    it "leads with the newest posts when none is featured" do
       get :index
       expect( assigns( :hero ) ).to eq posts[0]
+      expect( assigns( :side_posts ) ).to eq posts[1..2]
     end
 
-    it "lists the 2 newest other posts as latest stories" do
-      featured = Post.make!( parent: site, published_at: 1.day.ago, featured_at: 1.day.ago )
+    it "mixes in most recent posts when there aren't enough featured posts" do
+      featured = 2.times.map {| i | Post.make!( parent: site, published_at: 1.day.ago + i.hours, featured_at: 1.day.ago + i.hours ) }.sort_by( &:featured_at ).reverse
       get :index
-      expect( assigns( :hero ) ).to eq featured
-      expect( assigns( :side_posts ) ).to eq posts[0..1]
-      expect( html.css( ".blog-landing__side .post-card" ).map {| a | a["href"] } ).
-        to eq( posts[0..1].map {| p | site_post_path( p ) } )
+      expect( assigns( :hero ) ).to eq featured.first
+      expect( assigns( :side_posts ) ).to eq [featured.last, posts[0]]
     end
 
-    it "leaves the featured stories out of recent posts" do
+    it "leaves the top stories out of recent posts" do
       get :index
       expect( assigns( :posts ) ).to eq posts[3..]
-      expect( assigns( :blog_payload )[:exclude] ).to eq posts[0..2].map( &:id ).join( "," )
+      expect( assigns( :blog_payload )[:exclude] ).to eq posts.first( 3 ).map( &:id ).join( "," )
       expect( assigns( :blog_payload )[:totalEntries] ).to eq 2
     end
   end
@@ -280,9 +281,13 @@ describe PostsController, "blog index html" do
       expect( html.at_css( "h1" ).text.strip ).to eq "#{site.name} Blog"
     end
 
-    it "links to search" do
+    it "has a search form that goes to the search page" do
       get :index
-      expect( html.at_css( ".blog-landing__header a[href='/blog/search']" ) ).not_to be_nil
+      form = html.at_css( ".blog-landing__header form.blog-landing-search" )
+      expect( form["action"] ).to eq "/blog/search"
+      expect( form["method"] ).to eq "get"
+      expect( form.at_css( "input[type=search][name=q]" ) ).not_to be_nil
+      expect( form.at_css( "label[for=blog-landing-search-input]" ) ).not_to be_nil
     end
   end
 
@@ -1235,15 +1240,19 @@ describe PostsController, "show for a blog post" do
   end
 
   describe "category and tags" do
-    it "shows the category label and tags as plain text" do
-      blog_post.update!(
-        blog_category: BlogCategory.make!( site: site, label: "Behind the Observation" ),
-        tag_list: "herons, rivers"
-      )
+    it "links the category label to its category page and tags to search" do
+      category = BlogCategory.make!( site: site, label: "Behind the Observation" )
+      blog_post.update!( blog_category: category, tag_list: "herons, rivers" )
       show
-      expect( html.at_css( ".post-article__category" ).text.squish ).to eq "Behind the Observation"
-      expect( html.css( ".post-article__tags li" ).map {| li | li.text.squish } ).to match_array %w(#herons #rivers)
-      expect( html.css( ".post-article__tags a, .post-article__category a" ) ).to be_empty
+      link = html.at_css( ".post-article__category a" )
+      expect( link.text.squish ).to eq "Behind the Observation"
+      expect( link["href"] ).to end_with category_site_posts_path( category.slug )
+      expect( html.css( ".post-article__tags li a" ).map {| a | a.text.squish } ).to match_array %w(herons rivers)
+    end
+
+    it "has no category label without a category" do
+      show
+      expect( html.at_css( ".post-article__category" ) ).to be_nil
     end
 
     it "has no tags row without tags" do
@@ -1272,6 +1281,19 @@ describe PostsController, "show for a blog post" do
       2.times { Comment.make!( parent: blog_post ) }
       show
       expect( html.at_css( ".post-comments summary" ).text.squish ).to include "Read all 2 comments"
+    end
+
+    it "keeps comments closed for logged-out readers" do
+      Comment.make!( parent: blog_post )
+      show
+      expect( html.at_css( ".post-comments__details" )["open"] ).to be_nil
+    end
+
+    it "opens comments for signed-in readers" do
+      sign_in User.make!
+      Comment.make!( parent: blog_post )
+      show
+      expect( html.at_css( ".post-comments__details" )["open"] ).not_to be_nil
     end
 
     it "says there are no comments yet" do
@@ -1441,6 +1463,200 @@ describe PostsController, "show for a blog post" do
       show
       expect( html.at_css( "#observations" ) ).not_to be_nil
     end
+
+    it "links each tag to the blog search for that tag" do
+      blog_post.update!( tag_list: "riverweeds" )
+      show
+      link = html.at_css( ".post-article__tags a" )
+      expect( link.text ).to eq "riverweeds"
+      expect( link["href"] ).to end_with search_site_posts_path( tag: "riverweeds" )
+    end
+  end
+end
+
+describe PostsController, "blog index json search" do
+  elastic_models( Post )
+  let( :site ) { Site.default }
+
+  def json
+    JSON.parse( response.body )
+  end
+
+  it "searches with q" do
+    match = Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" )
+    Post.make!( parent: site, published_at: 1.hour.ago, title: "Snails" )
+    get :index, format: :json, params: { q: "riverweeds" }
+    expect( json.map {| p | p["id"] } ).to eq [match.id]
+    expect( response.headers["X-Total-Entries"].to_i ).to eq 1
+  end
+
+  it "filters by exact tag" do
+    tagged = Post.make!( parent: site, published_at: 1.hour.ago, tag_list: "riverweeds" )
+    Post.make!( parent: site, published_at: 1.hour.ago, tag_list: "riverweeds-of-chile" )
+    get :index, format: :json, params: { tag: "riverweeds" }
+    expect( json.map {| p | p["id"] } ).to eq [tagged.id]
+  end
+
+  it "only searches the site's own posts" do
+    Post.make!( parent: Site.make!, published_at: 1.hour.ago, title: "Pink riverweeds" )
+    journal_author = User.make!
+    Post.make!( parent: journal_author, user: journal_author, published_at: 1.hour.ago, title: "Pink riverweeds" )
+    get :index, format: :json, params: { q: "riverweeds" }
+    expect( json ).to be_empty
+  end
+end
+
+describe PostsController, "blog search" do
+  elastic_models( Post )
+  render_views
+  let( :site ) { Site.default }
+
+  before { Flipper.enable( :blog_v2 ) }
+
+  def html
+    Nokogiri::HTML( response.body )
+  end
+
+  def card_hrefs
+    html.css( "#BlogPostList .post-card" ).map {| a | a["href"] }
+  end
+
+  it "is not found without blog_v2" do
+    Flipper.disable( :blog_v2 )
+    get :blog_search
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "is not indexed by crawlers" do
+    get :blog_search, params: { q: "riverweeds" }
+    expect( html.at_css( "meta[name='robots']" )["content"] ).to eq "noindex, follow"
+  end
+
+  it "links back to the blog and labels the search input" do
+    get :blog_search
+    expect( html.at_css( "a.post-article__back[href$='#{site_posts_path}']" ) ).not_to be_nil
+    expect( html.at_css( "h1" ).text ).to eq "Search the blog"
+    input = html.at_css( "form[role='search'][method='get'] input[name='q']" )
+    expect( html.at_css( "label[for='#{input['id']}']" ).text.strip ).to eq "Search for posts by keyword"
+  end
+
+  describe "without a query" do
+    it "links to each category with posts" do
+      category = BlogCategory.make!( site: site )
+      Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+      get :blog_search
+      expect( html.at_css( ".blog-search__browse a[href='/blog/category/#{category.slug}']" ) ).not_to be_nil
+      expect( card_hrefs ).to be_empty
+      expect( html.at_css( ".post-list-count" ) ).to be_nil
+    end
+  end
+
+  describe "with q" do
+    it "lists matching site posts as list cards with a count" do
+      match = Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" )
+      Post.make!( parent: site, published_at: 1.hour.ago, title: "Snails" )
+      get :blog_search, params: { q: "riverweeds" }
+      expect( card_hrefs ).to eq [site_post_path( match )]
+      expect( html.at_css( ".post-card.post-card--list" ) ).not_to be_nil
+      expect( html.at_css( ".post-list-count" ).text.strip ).to eq "1 post"
+      expect( html.at_css( "input[name='q']" )["value"] ).to eq "riverweeds"
+    end
+
+    it "pages 9 at a time with a next page link" do
+      10.times {| i | Post.make!( parent: site, published_at: i.hours.ago, title: "Riverweeds #{i}" ) }
+      get :blog_search, params: { q: "riverweeds" }
+      expect( card_hrefs.size ).to eq 9
+      expect( html.at_css( ".post-list-count" ).text.strip ).to eq "10 posts"
+      expect( html.at_css( "a[href$='#{search_site_posts_path( q: 'riverweeds', page: 2 )}']" ) ).not_to be_nil
+    end
+
+    describe "on a later page" do
+      let!( :posts ) do
+        Array.new( 10 ) {| i | Post.make!( parent: site, published_at: i.hours.ago, title: "Riverweeds #{i}" ) }
+      end
+
+      it "renders only that page without JS" do
+        get :blog_search, params: { q: "riverweeds", page: 2 }
+        expect( card_hrefs ).to eq [site_post_path( posts.last )]
+      end
+
+      it "seeds the React list with every page up to it" do
+        get :blog_search, params: { q: "riverweeds", page: 2 }
+        payload = assigns( :blog_payload )
+        expect( payload[:posts].map {| p | p["id"] } ).to eq posts.map( &:id )
+        expect( payload ).to include( page: 2, totalEntries: 10 )
+      end
+
+      it "seeds at most BLOG_MAX_SEEDED_PAGES pages" do
+        stub_const( "PostsController::BLOG_MAX_SEEDED_PAGES", 1 )
+        get :blog_search, params: { q: "riverweeds", page: 2 }
+        payload = assigns( :blog_payload )
+        expect( payload[:posts].map {| p | p["id"] } ).to eq posts.first( 9 ).map( &:id )
+        expect( payload ).to include( page: 1 )
+      end
+    end
+
+    it "says when nothing matches" do
+      get :blog_search, params: { q: "pangolin" }
+      expect( html.at_css( ".post-list-empty" ).text.strip ).to eq "No posts match “pangolin”. Try another word."
+    end
+
+    it "seeds the React list with the results" do
+      match = Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" )
+      get :blog_search, params: { q: "riverweeds" }
+      payload = assigns( :blog_payload )
+      expect( payload[:posts].map {| p | p["id"] } ).to eq [match.id]
+      expect( payload ).to include( q: "riverweeds", totalEntries: 1, syncUrl: "search", defaultLayout: "list" )
+    end
+  end
+
+  describe "layout cookie" do
+    let!( :match ) { Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" ) }
+
+    it "renders the remembered layout" do
+      cookies[:blog_post_list_layout] = "grid"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "grid" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--grid" ) ).not_to be_nil
+      expect( html.at_css( ".post-card--list" ) ).to be_nil
+    end
+
+    it "ignores an unknown layout" do
+      cookies[:blog_post_list_layout] = "carousel"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "list" )
+      expect( html.at_css( ".post-list.post-list--list .post-card--list" ) ).not_to be_nil
+    end
+  end
+
+  describe "layout cookie" do
+    let!( :match ) { Post.make!( parent: site, published_at: 1.hour.ago, title: "Pink riverweeds" ) }
+
+    it "renders the remembered layout" do
+      cookies[:blog_post_list_layout] = "grid"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "grid" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--grid" ) ).not_to be_nil
+      expect( html.at_css( ".post-card--list" ) ).to be_nil
+    end
+
+    it "ignores an unknown layout" do
+      cookies[:blog_post_list_layout] = "carousel"
+      get :blog_search, params: { q: "riverweeds" }
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "list" )
+      expect( html.at_css( ".post-list.post-list--list .post-card--list" ) ).not_to be_nil
+    end
+  end
+
+  describe "with tag" do
+    it "lists only posts with that exact tag and names it in the count" do
+      tagged = Post.make!( parent: site, published_at: 1.hour.ago, tag_list: "riverweeds" )
+      Post.make!( parent: site, published_at: 1.hour.ago, title: "Riverweeds", tag_list: "snails" )
+      get :blog_search, params: { tag: "riverweeds" }
+      expect( card_hrefs ).to eq [site_post_path( tagged )]
+      expect( html.at_css( ".post-list-count" ).text.strip ).to eq "1 post tagged riverweeds"
+      expect( html.at_css( "form[role='search'] input[name='tag']" )["value"] ).to eq "riverweeds"
+    end
   end
 end
 
@@ -1561,5 +1777,311 @@ describe PostsController, "archives" do
   it "offers to add a post on the user's own empty journal month" do
     get :archives, params: { login: user.login, year: 2000, month: 1 }
     expect( response.body ).to include new_post_path( user.login )
+  end
+
+  describe "bare site blog archives" do
+    it "keeps the old page without blog_v2" do
+      get :archives
+      expect( response ).to render_template( :archives )
+    end
+
+    it "redirects to the newest year with posts when blog_v2 is on" do
+      Flipper.enable( :blog_v2 )
+      Post.make!( parent: Site.default, published_at: Time.zone.local( 2024, 6, 1 ) )
+      Post.make!( parent: Site.default, published_at: Time.zone.local( 2022, 6, 1 ) )
+      get :archives
+      expect( response ).to redirect_to archives_by_year_site_posts_path( 2024 )
+      expect( response ).to have_http_status :found
+    end
+
+    it "redirects to the current year when there are no posts" do
+      Flipper.enable( :blog_v2 )
+      get :archives
+      expect( response ).to redirect_to archives_by_year_site_posts_path( Time.now.year )
+    end
+  end
+
+  it "keeps the site blog month page when blog_v2 is on" do
+    Flipper.enable( :blog_v2 )
+    get :archives, params: { year: 2000, month: 1 }
+    expect( response ).to render_template( :archives )
+  end
+
+  it "keeps journal archives when blog_v2 is on" do
+    Flipper.enable( :blog_v2 )
+    get :archives, params: { login: user.login }
+    expect( response ).to render_template( :archives )
+  end
+end
+
+describe PostsController, "blog archive" do
+  render_views
+  let( :site ) { Site.default }
+
+  before { Flipper.enable( :blog_v2 ) }
+
+  def html
+    Nokogiri::HTML( response.body )
+  end
+
+  def card_hrefs
+    html.css( ".post-card" ).map {| a | a["href"] }
+  end
+
+  def at( year, month, day = 1 )
+    Time.zone.local( year, month, day, 12 )
+  end
+
+  it "is not found without blog_v2" do
+    Post.make!( parent: site, published_at: at( 2024, 6 ) )
+    Flipper.disable( :blog_v2 )
+    get :blog_archive, params: { year: 2024 }
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "lists that year's blog posts grouped by month, newest first" do
+    june_early = Post.make!( parent: site, published_at: at( 2024, 6, 2 ) )
+    june_late = Post.make!( parent: site, published_at: at( 2024, 6, 20 ) )
+    march = Post.make!( parent: site, published_at: at( 2024, 3, 5 ) )
+    Post.make!( parent: site, published_at: at( 2023, 12, 31 ) )
+    Post.make!( parent: site, published_at: nil, created_at: at( 2024, 5 ) )
+    Post.make!( parent: User.make!, published_at: at( 2024, 4 ) )
+    get :blog_archive, params: { year: 2024 }
+    expect( response ).to render_template( :blog_archive )
+    months = html.css( ".blog-archive__month" )
+    expect( months.map {| m | m.at_css( "h2" ).text.strip } ).to eq ["June 2024", "March 2024"]
+    expect( months[0].css( ".post-card" ).map {| a | a["href"] } ).
+      to eq [site_post_path( june_late ), site_post_path( june_early )]
+    expect( months[1].css( ".post-card" ).map {| a | a["href"] } ).to eq [site_post_path( march )]
+    expect( html.css( ".post-card.post-card--list" ).size ).to eq 3
+    expect( html.at_css( ".post-list-count" ).text.strip ).to eq "3 posts"
+  end
+
+  it "leaves out spam" do
+    Post.make!( parent: site, published_at: at( 2024, 6 ) )
+    spam = Post.make!( parent: site, published_at: at( 2024, 7 ) )
+    Flag.make!( flaggable: spam, flag: Flag::SPAM )
+    get :blog_archive, params: { year: 2024 }
+    expect( card_hrefs ).not_to include site_post_path( spam )
+  end
+
+  it "links a chip to each year with posts, newest first, and marks the current one" do
+    [2021, 2024, 2023].each {| year | Post.make!( parent: site, published_at: at( year, 6 ) ) }
+    get :blog_archive, params: { year: 2023 }
+    chips = html.css( ".post-list-chips a" )
+    expect( chips.map {| a | a.text.strip } ).to eq %w(2024 2023 2021)
+    expect( chips.map {| a | a["href"] } ).
+      to eq( [2024, 2023, 2021].map {| y | archives_by_year_site_posts_path( y ) } )
+    expect( html.css( ".post-list-chips a[aria-current='page']" ).map {| a | a.text.strip } ).to eq ["2023"]
+  end
+
+  it "shows the back link and the title" do
+    Post.make!( parent: site, published_at: at( 2024, 6 ) )
+    get :blog_archive, params: { year: 2024 }
+    expect( html.at_css( "a.post-article__back[href$='#{site_posts_path}']" ) ).not_to be_nil
+    expect( html.at_css( "h1" ).text.strip ).to eq "Blog archive"
+    expect( html.at_css( "title" ).text ).to include "Blog archive 2024"
+  end
+
+  it "is not found for a year without posts" do
+    Post.make!( parent: site, published_at: at( 2024, 6 ) )
+    get :blog_archive, params: { year: 2019 }
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "says there are no posts yet on a blog without posts" do
+    get :blog_archive, params: { year: Time.now.year }
+    expect( response ).to be_successful
+    expect( html.at_css( ".post-list-empty" ).text.strip ).to eq I18n.t( :no_post_yet )
+    expect( html.css( ".blog-archive__month" ) ).to be_empty
+  end
+end
+
+describe PostsController, "blog category" do
+  render_views
+  let( :site ) { Site.default }
+  let( :category ) { BlogCategory.make!( site: site, label: "Behind the Observation" ) }
+
+  before { Flipper.enable( :blog_v2 ) }
+
+  def html
+    Nokogiri::HTML( response.body )
+  end
+
+  def card_hrefs
+    html.css( "#BlogPostList .post-card" ).map {| a | a["href"] }
+  end
+
+  def show_category( slug, params = {} )
+    get :blog_category, params: { slug: slug }.merge( params )
+  end
+
+  describe "on a later page" do
+    let!( :posts ) do
+      Array.new( 10 ) {| i | Post.make!( parent: site, published_at: i.hours.ago, blog_category: category ) }
+    end
+
+    it "renders only that page without JS" do
+      show_category category.slug, page: 2
+      expect( card_hrefs ).to eq [site_post_path( posts.last )]
+    end
+
+    it "seeds the React list with every page up to it" do
+      show_category category.slug, page: 2
+      payload = assigns( :blog_payload )
+      expect( payload[:posts].map {| p | p["id"] } ).to eq posts.map( &:id )
+      expect( payload ).to include( page: 2, totalEntries: 10 )
+    end
+
+    it "seeds at most BLOG_MAX_SEEDED_PAGES pages" do
+      stub_const( "PostsController::BLOG_MAX_SEEDED_PAGES", 1 )
+      show_category category.slug, page: 2
+      payload = assigns( :blog_payload )
+      expect( payload[:posts].map {| p | p["id"] } ).to eq posts.first( 9 ).map( &:id )
+      expect( payload ).to include( page: 1 )
+    end
+  end
+
+  describe "layout cookie" do
+    before { Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category ) }
+
+    it "renders the remembered layout" do
+      cookies[:blog_post_list_layout] = "list"
+      show_category category.slug
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "list" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--list .post-card--list" ) ).not_to be_nil
+    end
+
+    it "defaults to grid" do
+      show_category category.slug
+      expect( assigns( :blog_payload ) ).to include( defaultLayout: "grid" )
+      expect( html.at_css( "#BlogPostList .post-list.post-list--grid" ) ).not_to be_nil
+      expect( html.at_css( ".post-card--list" ) ).to be_nil
+    end
+  end
+
+  it "is not found without blog_v2" do
+    Flipper.disable( :blog_v2 )
+    show_category category.slug
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "lists only that category's published posts, newest first" do
+    older = Post.make!( parent: site, published_at: 2.hours.ago, blog_category: category )
+    newer = Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    Post.make!( parent: site, published_at: 1.hour.ago )
+    Post.make!( parent: site, published_at: nil, blog_category: category )
+    show_category category.slug
+    expect( response ).to render_template( :blog_category )
+    expect( card_hrefs ).to eq [site_post_path( newer ), site_post_path( older )]
+    expect( html.at_css( ".post-list-count" ).text.strip ).to eq "2 posts"
+  end
+
+  it "leaves out spam" do
+    spam = Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    Flag.make!( flaggable: spam, flag: Flag::SPAM )
+    show_category category.slug
+    expect( card_hrefs ).to be_empty
+  end
+
+  it "shows the back link, the category title and the archive link" do
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    show_category category.slug
+    expect( html.at_css( "a.post-article__back[href$='#{site_posts_path}']" ) ).not_to be_nil
+    expect( html.at_css( "h1" ).text.strip ).to eq "Behind the Observation"
+    expect( html.at_css( "title" ).text ).to include "Behind the Observation"
+    expect( html.at_css( "a[href$='#{archives_site_posts_path}']" ) ).not_to be_nil
+  end
+
+  it "links each category chip and marks the current one" do
+    other = BlogCategory.make!( site: site, label: "Identifier Profiles" )
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: other )
+    show_category category.slug
+    chips = html.css( ".post-list-chips a" )
+    expect( chips.map {| a | a["href"] } ).to eq [
+      category_site_posts_path( "all" ),
+      category_site_posts_path( category.slug ),
+      category_site_posts_path( other.slug )
+    ]
+    expect( html.css( ".post-list-chips a[aria-current='page']" ).map {| a | a.text.strip } ).
+      to eq ["Behind the Observation"]
+  end
+
+  it "seeds the post list with the category" do
+    Post.make!( parent: site, published_at: 1.hour.ago, blog_category: category )
+    show_category category.slug
+    payload = assigns( :blog_payload )
+    expect( payload ).to include(
+      category: category.slug,
+      syncUrl: "category",
+      showLayoutToggle: true,
+      showCount: true,
+      title: "Behind the Observation",
+      page: 1,
+      totalEntries: 1
+    )
+    expect( payload[:posts].first ).not_to have_key( "body" )
+    expect( payload[:categories].map {| c | c["slug"] } ).to eq [category.slug]
+  end
+
+  describe "all" do
+    it "lists every blog post with the All posts title" do
+      in_category = Post.make!( parent: site, published_at: 2.hours.ago, blog_category: category )
+      uncategorized = Post.make!( parent: site, published_at: 1.hour.ago )
+      Post.make!( parent: User.make!, published_at: 1.hour.ago )
+      show_category "all"
+      expect( card_hrefs ).to eq [site_post_path( uncategorized ), site_post_path( in_category )]
+      expect( html.at_css( "h1" ).text.strip ).to eq "All posts"
+      expect( html.at_css( ".post-list-chips a[aria-current='page']" ).text.strip ).to eq "All"
+    end
+  end
+
+  it "redirects an old slug to the current one" do
+    old_slug = category.slug
+    category.update!( label: "Behind the Lens" )
+    expect( category.reload.slug ).not_to eq old_slug
+    show_category old_slug, page: 2
+    expect( response ).to have_http_status :moved_permanently
+    expect( response ).to redirect_to category_site_posts_path( category.slug, page: 2 )
+  end
+
+  it "redirects an old slug without adding a page" do
+    old_slug = category.slug
+    category.update!( label: "Behind the Lens" )
+    show_category old_slug
+    expect( response ).to redirect_to category_site_posts_path( category.slug )
+  end
+
+  it "is not found for an unknown slug" do
+    show_category "no-such-category"
+    expect( response ).to have_http_status :not_found
+  end
+
+  it "is not found for another site's category" do
+    other_site = Site.make!
+    other = BlogCategory.make!( site: other_site, label: "Elsewhere" )
+    show_category other.slug
+    expect( response ).to have_http_status :not_found
+  end
+
+  describe "paging" do
+    before do
+      10.times {| i | Post.make!( parent: site, published_at: i.hours.ago, blog_category: category ) }
+    end
+
+    it "shows 9 posts and a next page link" do
+      show_category category.slug
+      expect( card_hrefs.size ).to eq 9
+      expect( html.at_css( ".post-list-count" ).text.strip ).to eq "10 posts"
+      expect( html.at_css( "a[href$='#{category_site_posts_path( category.slug, page: 2 )}']" ) ).not_to be_nil
+    end
+
+    it "shows the rest on page 2 without a next page link" do
+      show_category category.slug, page: 2
+      expect( card_hrefs.size ).to eq 1
+      expect( html.at_css( "a[href*='page=3']" ) ).to be_nil
+      expect( assigns( :blog_payload )[:page] ).to eq 2
+    end
   end
 end

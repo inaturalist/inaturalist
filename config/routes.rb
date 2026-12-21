@@ -557,7 +557,10 @@ Rails.application.routes.draw do
         month: /\d{1,2}/,
         year: /\d{1,4}/
       }
+      get "archives/:year" => "posts#blog_archive", as: :archives_by_year, constraints: { year: /\d{4}/ }
       get :archives
+      get :search, action: :blog_search
+      get "category/:slug" => "posts#blog_category", as: :category
     end
   end
   resources :trips, constraints: { id: id_param_pattern } do
@@ -656,7 +659,12 @@ Rails.application.routes.draw do
       end
     end
     resources :username_reserved_words, controller: "admin/username_reserved_words", only: [:index, :create, :destroy]
-    resources :feature_flags, only: :index, controller: "admin/feature_flags"
+    resources :feature_flags, only: :index, controller: "admin/feature_flags" do
+      collection do
+        # The flag key is a form field: Flipper keys can hold dots and slashes.
+        patch :targeting
+      end
+    end
   end
   get "admin/user_content/:id/(:type)", to: "admin#user_content", as: "admin_user_content"
   delete "admin/destroy_user_content/:id/:type", to: "admin#destroy_user_content", as: "destroy_user_content"

@@ -53,12 +53,21 @@ const useBlogPosts = ( initial: BlogPostsState, perPage: number ) => {
     }
   };
 
+  const reset = ( ) => {
+    latestRequest.current += 1;
+    setLoading( null );
+    setState( prev => ( {
+      ...prev, posts: [], total: 0, page: 1
+    } ) );
+  };
+
   return {
     ...state,
     loading,
     error,
     filter: ( filters: BlogFilters ) => fetchPage( filters, 1 ),
-    loadMore: ( ) => fetchPage( state.filters, state.page + 1 )
+    loadMore: ( ) => fetchPage( state.filters, state.page + 1 ),
+    reset
   };
 };
 

@@ -27,6 +27,7 @@ export interface BlogFilters {
 export interface BlogPostListProps extends BlogFilters {
   initialPosts: BlogPost[];
   totalEntries: number;
+  page?: number;
   perPage?: number;
   categories?: BlogCategory[];
   syncUrl?: "category" | "search";
@@ -35,4 +36,5 @@ export interface BlogPostListProps extends BlogFilters {
   showSearch?: boolean;
   showCount?: boolean;
   title?: string;
+  browseCategories?: BlogCategory[];
 }

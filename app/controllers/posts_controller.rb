@@ -2,8 +2,9 @@
 
 class PostsController < ApplicationController
   before_action :doorkeeper_authorize!, only: %i[for_project_user for_user], if: -> { authenticate_with_oauth? }
-  before_action :authenticate_user!, except: %i[index show browse for_user archives search],
-                unless: -> { authenticated_with_oauth? }
+  before_action :authenticate_user!,
+    except: %i[index show browse for_user archives search blog_search blog_category blog_archive],
+    unless: -> { authenticated_with_oauth? }
   load_only = %i[show edit update destroy]
   before_action :load_post, only: load_only
   blocks_spam only: load_only, instance: :post
@@ -27,6 +28,7 @@ class PostsController < ApplicationController
   layout "bootstrap"
 
   BLOG_PER_PAGE = 9
+  BLOG_MAX_SEEDED_PAGES = 10
 
   def index
     scope = @parent.is_a?( User ) ? @parent.journal_posts : @parent.posts
@@ -50,6 +52,8 @@ class PostsController < ApplicationController
       if request.format.json? && params[:exclude].present?
         @posts = @posts.where.not( id: params[:exclude].to_s.split( "," ) )
       end
+      # PostSearch can't filter by category, exclude or mobile_featured, so those are dropped here
+      @posts = blog_post_search( per_page ) if request.format.json? && blog_searching?
     end
 
     # Grab the monthly counts of all posts to show archives
@@ -242,6 +246,11 @@ class PostsController < ApplicationController
   end
 
   def archives
+    if @parent.is_a?( Site ) && params[:year].blank? && FeatureFlagging.enabled?( :blog_v2, current_user )
+      get_archives
+      return redirect_to archives_by_year_site_posts_path( @archives.dig( 0, 0 ) || Time.now.year )
+    end
+
     @target_date = begin
       Date.parse( "#{params[:year]}-#{params[:month]}-01" )
     rescue Date::Error
@@ -273,6 +282,86 @@ class PostsController < ApplicationController
       format.html
       format.json { render json: @posts }
     end
+  end
+
+  def blog_search
+    return render_404 unless FeatureFlagging.enabled?( :blog_v2, current_user )
+
+    @responsive = true
+    @no_bootstrap = true
+    @q = params[:q].to_s.strip
+    @tag = params[:tag].to_s.strip
+    @posts = blog_searching? ? blog_post_search( BLOG_PER_PAGE ) : WillPaginate::Collection.new( 1, BLOG_PER_PAGE, 0 )
+    @blog_categories = blog_categories
+    @layout = blog_layout( "list" )
+    @blog_payload = {
+      **blog_posts_through_page( @posts ) {| per_page | blog_post_search( per_page, 1 ) },
+      totalEntries: @posts.total_entries,
+      perPage: BLOG_PER_PAGE,
+      q: @q,
+      tag: @tag.presence,
+      browseCategories: @blog_categories.as_json( only: [:id, :label, :slug] ),
+      syncUrl: "search",
+      showLayoutToggle: true,
+      defaultLayout: @layout,
+      showSearch: true,
+      showCount: true,
+      title: t( "views.posts.blog_search.title" )
+    }
+  end
+
+  def blog_archive
+    return render_404 unless FeatureFlagging.enabled?( :blog_v2, current_user )
+
+    get_archives
+    @years = @archives.map( &:first ).uniq
+    @year = params[:year].to_i
+    year_start = Time.zone.local( @year )
+    @posts = @parent.posts.not_flagged_as_spam.published.
+      where( published_at: year_start...year_start.next_year ).
+      order( published_at: :desc ).
+      includes( :blog_category, :cover_image ).preload( :parent )
+    return render_404 if @posts.empty? && @years.any?
+
+    @months = @posts.group_by {| post | post.published_at.beginning_of_month }
+    @responsive = true
+    @no_bootstrap = true
+  end
+
+  def blog_category
+    return render_404 unless FeatureFlagging.enabled?( :blog_v2, current_user )
+
+    unless params[:slug] == "all"
+      return render_404 unless ( @category = find_blog_category( params[:slug] ) )
+
+      if @category.slug != params[:slug]
+        return redirect_to category_site_posts_path( @category.slug, page: params[:page].presence ),
+          status: :moved_permanently
+      end
+    end
+
+    @responsive = true
+    @no_bootstrap = true
+    @title = @category&.label || t( "views.posts.blog_category.all_posts" )
+    posts = @parent.posts.not_flagged_as_spam.published
+    posts = posts.in_category( @category.slug ) if @category
+    posts = posts.order( published_at: :desc )
+    @posts = posts.page( params[:page] ).per_page( BLOG_PER_PAGE )
+    Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
+    @blog_categories = blog_categories
+    @layout = blog_layout( "grid" )
+    @blog_payload = {
+      **blog_posts_through_page( @posts ) {| per_page | posts.preload( Post::POSTS_JSON_PRELOADS ).limit( per_page ) },
+      categories: @blog_categories.as_json( only: [:id, :label, :slug] ),
+      category: params[:slug],
+      totalEntries: @posts.total_entries,
+      perPage: BLOG_PER_PAGE,
+      syncUrl: "category",
+      showLayoutToggle: true,
+      defaultLayout: @layout,
+      showCount: true,
+      title: @title
+    }
   end
 
   def browse
@@ -329,13 +418,14 @@ class PostsController < ApplicationController
     @responsive = true
     @no_bootstrap = true
     blog_posts = @parent.posts.not_flagged_as_spam.published.includes( :blog_category, :cover_image ).preload( :parent )
-    @hero = blog_posts.featured.first || blog_posts.order( published_at: :desc ).first
-    @side_posts = blog_posts.where.not( id: @hero ).order( published_at: :desc ).limit( 2 )
+    featured = blog_posts.featured.limit( 3 ).to_a
+    not_featured = blog_posts.where.not( id: featured ).order( published_at: :desc ).limit( 3 - featured.size )
+    top_posts = featured + not_featured
+    @hero = top_posts.first
+    @side_posts = top_posts.drop( 1 )
     exclude = [@hero, *@side_posts].compact.map( &:id )
     @posts = @posts.where.not( id: exclude ).page( 1 ).per_page( BLOG_PER_PAGE )
-    @blog_categories = @parent.blog_categories.
-      where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
-      order( :position, :label )
+    @blog_categories = blog_categories
     Post.preload_associations( @posts, Post::POSTS_JSON_PRELOADS )
     @blog_payload = {
       posts: posts_json( @posts, skip_body: true ),
@@ -345,6 +435,43 @@ class PostsController < ApplicationController
       perPage: @posts.per_page
     }
     render :blog_index
+  end
+
+  def blog_layout( default )
+    %w(grid list).include?( cookies[:blog_post_list_layout] ) ? cookies[:blog_post_list_layout] : default
+  end
+
+  def blog_categories
+    @parent.blog_categories.
+      where( id: @parent.posts.not_flagged_as_spam.published.select( :blog_category_id ) ).
+      order( :position, :label )
+  end
+
+  def find_blog_category( slug )
+    @site.blog_categories.friendly.find( slug )
+  rescue ActiveRecord::RecordNotFound
+    nil
+  end
+
+  def blog_searching?
+    params[:q].present? || params[:tag].present?
+  end
+
+  def blog_post_search( per_page, page = params[:page] )
+    PostSearch.new(
+      q: params[:q],
+      tags: params[:tag],
+      parent_type: "Site",
+      parent_id: @parent.id,
+      page: page,
+      per_page: per_page
+    ).results
+  end
+
+  def blog_posts_through_page( posts )
+    pages = [posts.current_page, BLOG_MAX_SEEDED_PAGES].min
+    seeded = ( posts.current_page == 1 ) ? posts : yield( BLOG_PER_PAGE * pages )
+    { posts: posts_json( seeded, skip_body: true ), page: pages }
   end
 
   # Lists should preload Post::POSTS_JSON_PRELOADS first
