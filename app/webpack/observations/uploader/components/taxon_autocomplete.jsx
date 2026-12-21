@@ -149,6 +149,10 @@ class TaxonAutocomplete extends React.Component {
     this.fetchTaxon = this.fetchTaxon.bind( this );
     this.idElement = this.idElement.bind( this );
     this.inputElement = this.inputElement.bind( this );
+    // Safari ignores autocomplete="off" and shows the Contacts AutoFill popup
+    // for fields that look like a person's name. It skips fields that look
+    // like search fields, so the id must contain "search".
+    this.inputId = _.uniqueId( "taxon_search_" );
     this.inputValue = this.inputValue.bind( this );
     this.template = this.template.bind( this );
     this.resultTemplate = TaxonAutocomplete.resultTemplate.bind( this );
@@ -737,6 +741,7 @@ class TaxonAutocomplete extends React.Component {
           </div>
           <input
             type="text"
+            id={this.inputId}
             name="taxon_name"
             value={value}
             className={`form-control ${smallClass}`}
