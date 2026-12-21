@@ -875,6 +875,8 @@ nl:
   blocking_description: Blokkeren voorkomt elke communicatie tussen jou en een andere gebruiker. Het is voor situaties waarin een andere gebruiker jouw veiligheid in gevaar kan brengen, zoals stalking of ander misbruik.
   block_removed: Blokkering opgeheven
   blocked_users: Geblokkeerde gebruikers
+  #Site header menu link to the site's blog
+  blog: Blog
   #Title of the admin page listing the categories that site blog posts can be filed under
   blog_categories: Blogcategorieën
   #Error shown when an admin tries to delete a blog category that posts are still filed under
@@ -2119,6 +2121,12 @@ nl:
   feature_flags_not_enrolled: Niet ingeschreven
   #Intro text on the admin feature flags page, above a table listing every flag with the current admin's own value
   feature_flags_page_description: Elke functie melding en experiment, opgelost voor uw account. Maak, activeer en roll-up meldingen in de management gebruikersinterface.
+  #Option in the Targets menu on the admin feature flags page
+  feature_flags_targeting_account: Account
+  #Option in the Targets menu on the admin feature flags page; one install of the mobile app on a device
+  feature_flags_targeting_installation: App-installatie
+  #Label of a menu on the admin feature flags page that sets who a flag is assigned by
+  feature_flags_targeting_label: Doelen
   #Label shown before the current admin's assigned variant on the admin feature flags page; %{experiment} is the experiment name
   feature_flags_your_variant: "Jouw variant in %{experiment}:"
   #Checkbox label on the site blog post form; checked posts are featured in the iNaturalist mobile app
@@ -8027,6 +8035,24 @@ nl:
         coordinates_desc: Je moet coördinaten opgeven als je geen grens trekt of een KML uploadt.
         map_instruction: Gebruik het gereedschap Veelhoek om de plaatsgrens te tekenen.
     posts:
+      blog_archive:
+        #Title of the blog page that lists a year's posts by month
+        title: Blogarchief
+        #Browser tab title of the blog archive page for one year, e.g. "Blog archive 2024"
+        title_year: Blogarchief %{year}
+      blog_category:
+        #Title of the blog page that lists posts from every category
+        all_posts: Alle berichten
+      blog_list:
+        #Shown when a blog search finds nothing; %{query} is the searched word or tag
+        no_posts_match: Geen berichten komen overeen met "%{query}”. Probeer een ander woord.
+        #Label for the blog search input
+        search_label_2: Zoek naar berichten op trefwoord
+      blog_search:
+        #Heading above links to each blog category, shown on the blog search page before searching
+        browse_by_category: Bladeren op categorie
+        #Title of the blog search page
+        title: Zoek in de blog
       formatting_none_help: "Geen HTML ingevoegd, gebruikt alleen de tags die je invoert."
       formatting_simple_help: "URL's automatisch linken en regeleinden invoegen."
     projects:
