@@ -135,3 +135,24 @@ test.describe( "notifications page", () => {
     await expect( page.locator( "#header" ) ).toHaveAttribute( "data-updates-count", "0" );
   } );
 } );
+
+test.describe( "notifications tabs on a phone", () => {
+  test.use( { viewport: VIEWPORTS.xxs, hasTouch: true, isMobile: true } );
+
+  test( "scroll sideways edge to edge, fading until the end is reached", async ( { page } ) => {
+    await signInWithNotifications( page, { comments: 1, identifications: 1 } );
+    await page.goto( "/users/notifications" );
+    const tabs = categoryTabs( page );
+    const metrics = await tabs.evaluate( el => ( {
+      scrolls: el.scrollWidth > el.clientWidth,
+      width: el.getBoundingClientRect().width,
+      viewport: document.documentElement.clientWidth
+    } ) );
+    expect( metrics.scrolls ).toBe( true );
+    expect( metrics.width ).toBe( metrics.viewport );
+    await expect( tabs ).toHaveCSS( "scrollbar-width", "none" );
+    await expect( tabs ).toHaveCSS( "--side-scroll-fade", "96px" );
+    await tabs.evaluate( el => el.scrollTo( { left: el.scrollWidth } ) );
+    await expect( tabs ).toHaveCSS( "--side-scroll-fade", "0px" );
+  } );
+} );

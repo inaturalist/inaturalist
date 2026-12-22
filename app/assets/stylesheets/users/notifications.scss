@@ -2,6 +2,7 @@
 @import "colors";
 @import "../shared/tokens";
 @import "../shared/buttons";
+@import "../shared/side_scroll";
 
 $notifications-border: #d6d6d6;
 $notifications-unread-bg: #f1f7e5;
@@ -111,6 +112,10 @@ $notifications-unread-bg: #f1f7e5;
   @media ( max-width: $md-max ) {
     gap: 2px;
     margin-bottom: 8px;
+  }
+
+  @media ( max-width: $md-max ) and ( pointer: coarse ) {
+    @include side-scroll( 16px );
   }
 }
 
