@@ -114,6 +114,8 @@ base: &base
     
     admin_user_email: <%= ENV.fetch("INAT_ADMIN_USER_EMAIL") { "INAT_ADMIN_USER_EMAIL" } %>
 
+    moderation_email: <%= ENV.fetch("INAT_MODERATION_EMAIL") { "INAT_MODERATION_EMAIL" } %>
+
     dangerous_taxa_list_id: <%= ENV.fetch("INAT_DANGEROUS_TAXA_LIST_ID") { "INAT_DANGEROUS_TAXA_LIST_ID" } %>
 
     vpn_ips_url: <%= ENV.fetch("INAT_VPN_IPS_URL") {} %>
