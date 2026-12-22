@@ -351,4 +351,65 @@ describe ExemplarIdentification do
       end
     end
   end
+
+  describe "relevance" do
+    let( :exemplar ) { Identification.make!( body: "Note the white wing bars" ).exemplar_identification }
+
+    def score_axes( exemplar, axes )
+      exemplar.exemplar_identification_score.update!(
+        status: ExemplarIdentificationScore::SCORED,
+        id_help_score: axes[0], readability_score: axes[1], self_contained_score: axes[2], cool_fact_score: axes[3]
+      )
+    end
+
+    it "is 0 without a score or votes" do
+      expect( exemplar.relevance ).to eq 0.0
+    end
+
+    it "is the normalized score without votes" do
+      score_axes( exemplar, [3, 2, 1, 0] )
+      expect( exemplar.relevance ).to be_within( 0.0001 ).of( 0.4 )
+    end
+
+    it "blends the normalized score with the votes" do
+      score_axes( exemplar, [3, 2, 1, 0] )
+      exemplar.vote_up( User.make! )
+      exemplar.vote_down( User.make! )
+      exemplar.vote_up( User.make! )
+      exemplar.reload
+      # ( 3 * 0.4 + 2 ) / ( 3 + 2 + 1 )
+      expect( exemplar.relevance ).to be_within( 0.0001 ).of( 3.2 / 6 )
+    end
+
+    it "is indexed" do
+      score_axes( exemplar, [3, 2, 1, 0] )
+      exemplar.vote_up( User.make! )
+      source = ExemplarIdentification.elastic_search( where: { id: exemplar.id } ).first["_source"]
+      # ( 3 * 0.4 + 1 ) / ( 3 + 1 )
+      expect( source["relevance"] ).to be_within( 0.0001 ).of( 0.55 )
+      expect( source["cached_votes_total"] ).to eq 1
+    end
+  end
+
+  describe "non_english" do
+    let( :exemplar ) { Identification.make!( body: "Weisse Flügelbinden beachten" ).exemplar_identification }
+
+    def indexed_non_english( exemplar )
+      ExemplarIdentification.elastic_search( where: { id: exemplar.id } ).first["_source"]["non_english"]
+    end
+
+    it "is indexed as true when the score has the non_english flag" do
+      exemplar.exemplar_identification_score.update!(
+        status: ExemplarIdentificationScore::SCORED,
+        flags: [ExemplarIdentificationScore::NON_ENGLISH_FLAG]
+      )
+      exemplar.elastic_index!
+      expect( indexed_non_english( exemplar ) ).to be true
+    end
+
+    it "is indexed as false without the flag" do
+      exemplar.elastic_index!
+      expect( indexed_non_english( exemplar ) ).to be false
+    end
+  end
 end

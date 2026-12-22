@@ -45,6 +45,7 @@ class ExemplarIdentification < ApplicationRecord
       indexes :nominated_at, type: "date"
       indexes :active, type: "boolean"
       indexes :relevance, type: "float"
+      indexes :non_english, type: "boolean"
       indexes :identification do
         indexes :id, type: "integer" do
           indexes :keyword, type: "keyword"
@@ -136,6 +137,7 @@ class ExemplarIdentification < ApplicationRecord
       nominated_at: nominated_at,
       active: active,
       relevance: relevance,
+      non_english: exemplar_identification_score&.non_english? || false,
       identification: {
         id: identification.id,
         uuid: identification.uuid,
