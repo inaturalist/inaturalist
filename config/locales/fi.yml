@@ -6537,6 +6537,14 @@ fi:
         coordinates_desc: Sinun täytyy määritellä koordinaatit, jos et piirrä paikan rajoja tai tallenna KML-tiedostoa.
         map_instruction: Käytä polygonityökalua paikan rajojen piirtämiseen.
     posts:
+      blog_archive:
+        #Title of the blog page that lists a year's posts by month
+        title: Blogiarkisto
+        #Browser tab title of the blog archive page for one year, e.g. "Blog archive 2024"
+        title_year: Blogiarkisto %{year}
+      blog_category:
+        #Title of the blog page that lists posts from every category
+        all_posts: Kaikki julkaisut
       formatting_none_help: "Ei HTML-asetusta, käytä vain syöttämiäsi tunnisteita."
       formatting_simple_help: "Linkitä URL-osoitteet ja aseta rivinvaihdot automaattisesti."
       show_blog:
