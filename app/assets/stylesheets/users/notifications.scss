@@ -30,6 +30,7 @@ $notifications-unread-bg: #f1f7e5;
 
 .notifications-page__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
@@ -50,7 +51,6 @@ $notifications-unread-bg: #f1f7e5;
   color: #222;
 
   @media ( max-width: $md-max ) {
-    flex: 1;
     font-size: 26px;
     line-height: 1.15;
   }
@@ -61,6 +61,7 @@ $notifications-unread-bg: #f1f7e5;
   flex: none;
   align-items: center;
   gap: 16px;
+  margin-inline-start: auto;
 
   @media ( max-width: $md-max ) {
     gap: 4px;
@@ -282,6 +283,7 @@ $notifications-unread-bg: #f1f7e5;
 
 .notifications-page__empty {
   margin: 32px 16px;
+  font-family: inherit;
   font-size: 16px;
   line-height: 24px;
   color: #666;

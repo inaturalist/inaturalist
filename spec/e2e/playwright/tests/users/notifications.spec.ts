@@ -64,6 +64,12 @@ test.describe( "notifications page", () => {
     await expect( page ).toHaveURL( /\/users\/notifications/ );
   } );
 
+  test( "the empty message uses the site font", async ( { page } ) => {
+    await signInWithNotifications( page, { comments: 0, identifications: 0 } );
+    await page.goto( "/users/notifications" );
+    await expect( page.locator( ".notifications-page__empty" ) ).toHaveCSS( "font-family", /Lato/ );
+  } );
+
   test( "paginates 25 per page", async ( { page } ) => {
     test.setTimeout( 60_000 );
     await signInWithNotifications( page, { comments: 26, identifications: 0 } );
@@ -136,10 +142,24 @@ test.describe( "notifications page", () => {
   } );
 } );
 
-test.describe( "notifications tabs on a phone", () => {
+test.describe( "notifications page on a phone", () => {
   test.use( { viewport: VIEWPORTS.xxs, hasTouch: true, isMobile: true } );
 
-  test( "scroll sideways edge to edge, fading until the end is reached", async ( { page } ) => {
+  test( "header actions wrap below the title and stay at the end", async ( { page } ) => {
+    await signInWithNotifications( page, { comments: 0, identifications: 0 } );
+    await page.goto( "/users/notifications?category=others_observations" );
+    const box = ( selector: string ) => page.locator( selector ).evaluate( el => {
+      const { top, bottom, right } = el.getBoundingClientRect();
+      return { top, bottom, right };
+    } );
+    const header = await box( ".notifications-page__header" );
+    const title = await box( ".notifications-page__title" );
+    const actions = await box( ".notifications-page__actions" );
+    expect( actions.top ).toBeGreaterThanOrEqual( title.bottom );
+    expect( actions.right ).toBeCloseTo( header.right, 0 );
+  } );
+
+  test( "tabs scroll sideways edge to edge, fading until the end is reached", async ( { page } ) => {
     await signInWithNotifications( page, { comments: 1, identifications: 1 } );
     await page.goto( "/users/notifications" );
     const tabs = categoryTabs( page );
