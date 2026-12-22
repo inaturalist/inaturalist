@@ -343,31 +343,7 @@ $(document).ready(function() {
         $( this ).html( data );
         $( "#updatessubnav" ).data( "loaded", true )
         setUpdatesCount( 0, { skipAnimation: true } );
-        var tipOptions = $.extend( true, {}, QTIP_DEFAULTS, {
-          position: {
-            my: "right center",
-            at: "left center",
-            target: "event"
-          },
-          content: {
-            text: '<span class="loading status">' + I18n.t( "loading") + "</span>",
-            ajax: {
-              type: "GET",
-              data: { partial: "cached_component" }
-            }
-          }
-        } );
-        tipOptions.style.classes += " compact mini observations";
-        tipOptions.style.width = 250;
-        var isResponsiveTouch = $( document.body ).hasClass( "responsive" )
-          && window.matchMedia( "(hover: none)" ).matches;
-        if ( !isResponsiveTouch ) {
-          $( 'li a[href*="/observations/"]', this ).each( function() {
-            tipOptions.position.target = $( this ).parents( "li:first" );
-            tipOptions.content.ajax.url = $( this ).attr( "href" );
-            $( this ).qtip( tipOptions );
-          } );
-        }
+        attachUpdateHoverCards( this );
       } );
     }
   } );
@@ -1618,6 +1594,34 @@ $.fn.isolatedScroll = function( ) {
   });
   return this;
 };
+
+function attachUpdateHoverCards( container ) {
+  var isResponsiveTouch = $( document.body ).hasClass( "responsive" )
+    && window.matchMedia( "(hover: none)" ).matches;
+  if ( isResponsiveTouch ) {
+    return;
+  }
+  $( 'li a[href*="/observations/"]', container ).each( function ( ) {
+    var tipOptions = $.extend( true, {}, QTIP_DEFAULTS, {
+      position: {
+        my: "right center",
+        at: "left center",
+        target: $( this ).parents( "li:first" )
+      },
+      content: {
+        text: '<span class="loading status">' + I18n.t( "loading" ) + "</span>",
+        ajax: {
+          type: "GET",
+          url: $( this ).attr( "href" ),
+          data: { partial: "cached_component" }
+        }
+      }
+    } );
+    tipOptions.style.classes += " compact mini observations";
+    tipOptions.style.width = 250;
+    $( this ).qtip( tipOptions );
+  } );
+}
 
 // used to provide a jquery-ui modal dialog confirmation
 // currently limited to submitting forms, but could easily

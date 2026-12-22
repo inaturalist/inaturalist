@@ -236,6 +236,124 @@ describe UsersController, "dashboard_updates" do
   end
 end
 
+describe UsersController, "notifications" do
+  let( :user ) { User.make! }
+
+  it "requires login" do
+    get :notifications
+    expect( response ).to redirect_to( new_user_session_path )
+  end
+
+  context "with the notifications_page flag off" do
+    render_views
+    before { sign_in user }
+
+    it "404s the page" do
+      get :notifications
+      expect( response ).to have_http_status( :not_found )
+    end
+
+    it "404s marking as read without marking anything" do
+      expect( UpdateAction ).not_to receive( :user_viewed_updates )
+      post :mark_notifications_read
+      expect( response ).to have_http_status( :not_found )
+    end
+
+    it "links the header menu to the dashboard" do
+      get :new_updates
+      expect( response.body ).to include( I18n.t( :view_your_dashboard ) )
+      expect( response.body ).not_to include( notifications_path )
+    end
+
+    it "leaves the link off the dashboard" do
+      get :dashboard
+      expect( response.body ).not_to include( notifications_path )
+    end
+  end
+
+  context "signed in with the notifications_page flag on" do
+    before do
+      Flipper.enable_actor( :notifications_page, user )
+      sign_in user
+    end
+
+    describe "links" do
+      render_views
+
+      it "links to the page from the header menu" do
+        get :new_updates
+        expect( response.body ).to include( notifications_path )
+        expect( response.body ).not_to include( I18n.t( :view_your_dashboard ) )
+      end
+
+      it "links to the page from the dashboard" do
+        get :dashboard
+        expect( response.body ).to include( notifications_path )
+      end
+    end
+
+    it "falls back to all for an unknown category" do
+      get :notifications, params: { category: "bogus" }
+      expect( assigns( :category ) ).to eq "all"
+    end
+
+    describe "with notifications" do
+      elastic_models( Observation )
+      render_views
+      before { enable_has_subscribers }
+      after { disable_has_subscribers }
+
+      let( :obs ) { Observation.make!( user: user ) }
+      let!( :comment ) { without_delay { Comment.make!( parent: obs ) } }
+      let!( :identification ) { without_delay { Identification.make!( observation: obs ) } }
+
+      it "passes the category filters and paginates by 25" do
+        allow( UpdateAction ).to receive( :elastic_paginate ).and_call_original
+        get :notifications, params: { category: "conversations", page: 2 }
+        expect( UpdateAction ).to have_received( :elastic_paginate ).with( hash_including(
+          filters: array_including( *UpdateAction.notification_category_filters( "conversations", user )[:filters] ),
+          per_page: 25,
+          page: 2
+        ) )
+      end
+
+      { "0" => 1, "-3" => 1, "999999" => 400 }.each do | page, clamped |
+        it "clamps page #{page} to #{clamped}" do
+          allow( UpdateAction ).to receive( :elastic_paginate ).and_call_original
+          get :notifications, params: { page: page }
+          expect( UpdateAction ).to have_received( :elastic_paginate ).
+            with( hash_including( per_page: 25, page: clamped ) )
+          expect( response ).to be_successful
+        end
+      end
+
+      it "purges notifications whose notifier is gone and leaves them out of the list and counts" do
+        Comment.where( id: comment.id ).delete_all
+        get :notifications
+        expect( assigns( :notifications ).map( &:notifier ) ).to eq [identification]
+        expect( assigns( :unread_counts ) ).to include( "all" => 1, "conversations" => 0 )
+        expect( UpdateAction.where( notifier_type: "Comment", notifier_id: comment.id ) ).not_to exist
+      end
+
+      it "renders unread counts and rows without marking them viewed" do
+        get :notifications
+        expect( assigns( :unread_counts ) ).to include(
+          "all" => 2, "conversations" => 1, "my_observations" => 1, "others_observations" => 0, "other" => 0
+        )
+        expect( response.body ).to include( "notification-row unread" )
+        expect( user.recent_notifications( unviewed: true ).total_entries ).to eq 2
+      end
+
+      it "marks only the chosen category read and redirects back to it" do
+        post :mark_notifications_read, params: { category: "conversations" }
+        expect( response ).to redirect_to( notifications_path( category: "conversations" ) )
+        unread = user.recent_notifications( unviewed: true ).map( &:notifier )
+        expect( unread ).to eq [identification]
+      end
+    end
+  end
+end
+
 describe UsersController, "index" do
   elastic_models( Observation )
 

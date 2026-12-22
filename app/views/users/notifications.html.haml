@@ -1,0 +1,38 @@
+- content_for :title do
+  = t( :notifications )
+- content_for :extracss do
+  = stylesheet_link_tag "users/notifications"
+- content_for :extrajs do
+  = javascript_include_tag "webpack/users-notifications-webpack"
+- unread_count = @unread_counts[@category]
+.notifications-page
+  .notifications-page__header
+    %h1.notifications-page__title= t( :notifications )
+    .notifications-page__actions
+      %button.inat-button.inat-button--neutral.notifications-page__mark{ type: "button", disabled: unread_count.zero?, data: { notifications_open_confirm: true } }
+        = t( "notifications_page.mark_button.#{@category}" )
+      = link_to generic_edit_user_url( anchor: "notifications" ), class: "notifications-page__settings", "aria-label": t( "notifications_page.notification_settings" ) do
+        %i.fa.fa-gear{ "aria-hidden": true }
+  %nav.notifications-page__tabs{ "aria-label": t( "notifications_page.notification_categories" ) }
+    - UpdateAction::NOTIFICATION_CATEGORIES.each do | category |
+      = link_to notifications_path( category: category ), class: "notifications-page__tab", "aria-current": ( "page" if category == @category ) do
+        = t( "notifications_page.categories.#{category}", default: category.to_sym )
+        - if @unread_counts[category].positive?
+          %span.notifications-page__count= number_with_delimiter( @unread_counts[category] )
+  - if @notifications.empty?
+    %p.notifications-page__empty= t( "notifications_page.no_notifications" )
+  - else
+    %ul.notifications-page__list
+      = render partial: "notification_row", collection: @notifications, as: :update
+  = will_paginate @notifications, renderer: INatLinkRenderer, class: "notifications-page__pagination"
+  %dialog.notifications-page__dialog{ "aria-labelledby": "notifications-confirm-title", data: { notifications_confirm: true } }
+    = form_tag mark_notifications_read_path( category: @category ) do
+      .notifications-page__dialog-header
+        %h2#notifications-confirm-title.notifications-page__dialog-title
+          = t( "notifications_page.mark_title.#{@category}", default: :"notifications_page.mark_button.#{@category}" )
+        %button.notifications-page__dialog-close{ type: "submit", formmethod: "dialog", "aria-label": t( :close ) }
+          %i.fa.fa-times{ "aria-hidden": true }
+      .notifications-page__dialog-body
+        %button.inat-button.inat-button--focus{ type: "submit" }
+          = t( "notifications_page.confirm.#{@category}", count: unread_count )
+        %button.inat-button.inat-button--neutral{ type: "submit", formmethod: "dialog" }= t( :cancel )
