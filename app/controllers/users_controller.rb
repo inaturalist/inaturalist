@@ -576,6 +576,7 @@ class UsersController < ApplicationController
 
   def notifications
     @responsive = true
+    @no_bootstrap = true
     @category = notification_category
     @notifications = current_user.recent_notifications(
       per_page: NOTIFICATIONS_PER_PAGE,

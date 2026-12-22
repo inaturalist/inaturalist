@@ -292,6 +292,16 @@ describe UsersController, "notifications" do
       end
     end
 
+    describe "layout" do
+      render_views
+
+      it "renders outside .bootstrap" do
+        get :notifications
+        expect( Nokogiri::HTML( response.body ).at_css( ".bootstrap .notifications-page" ) ).to be_nil
+        expect( Nokogiri::HTML( response.body ).at_css( "#wrapper .notifications-page" ) ).not_to be_nil
+      end
+    end
+
     it "falls back to all for an unknown category" do
       get :notifications, params: { category: "bogus" }
       expect( assigns( :category ) ).to eq "all"
