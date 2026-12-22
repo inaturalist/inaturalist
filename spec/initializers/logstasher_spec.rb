@@ -66,6 +66,16 @@ describe "Logstasher" do
       expect( Logstasher.authorization_type( "Basic dXNlcjpwYXNz" ) ).to eq "Basic"
     end
 
+    it "normalizes the scheme capitalization" do
+      expect( Logstasher.authorization_type( "bearer abc" ) ).to eq "Bearer"
+      expect( Logstasher.authorization_type( "BASIC abc" ) ).to eq "Basic"
+    end
+
+    it "returns Unknown for unrecognized schemes and malformed values" do
+      expect( Logstasher.authorization_type( "Token abc" ) ).to eq "Unknown"
+      expect( Logstasher.authorization_type( "eyJabc garbage" ) ).to eq "Unknown"
+    end
+
     it "returns JWT for a bare JWT" do
       expect( Logstasher.authorization_type( "eyJhbGciOiJIUzUxMiJ9.eyJ1c2VyX2lkIjoxfQ.a-b_c" ) ).to eq "JWT"
     end

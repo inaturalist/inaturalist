@@ -21,6 +21,8 @@ module Logstasher
   # header.payload.signature, base64url segments, header starts with {"
   JWT_PATTERN = /\AeyJ[\w-]*\.[\w-]+\.[\w-]*\z/
 
+  AUTHORIZATION_SCHEMES = { "bearer" => "Bearer", "basic" => "Basic" }.freeze
+
   def self.logger
     return if Rails.env.test?
     return @logger if @logger
@@ -70,10 +72,10 @@ module Logstasher
     payload
   end
 
-  # Auth scheme only (e.g. Bearer, Basic), never the credentials
+  # Auth scheme only (Bearer, Basic, JWT or Unknown), never the credentials
   def self.authorization_type( value )
     scheme, credentials = value.to_s.strip.split( /\s+/, 2 )
-    return scheme if credentials
+    return AUTHORIZATION_SCHEMES.fetch( scheme.downcase, "Unknown" ) if credentials
 
     # most clients send a bare JWT without a scheme
     scheme.to_s.match?( JWT_PATTERN ) ? "JWT" : "Unknown"
