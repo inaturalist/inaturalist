@@ -1670,10 +1670,11 @@ class User < ApplicationRecord
   end
 
   def recent_notifications(options={})
-    return [] if CONFIG.has_subscribers == :disabled
+    options[:per_page] ||= 10
+    return WillPaginate::Collection.new( 1, options[:per_page], 0 ) if CONFIG.has_subscribers == :disabled
+
     options[:filters] = options[:filters] ? options[:filters].dup : [ ]
     options[:inverse_filters] = options[:inverse_filters] ? options[:inverse_filters].dup : [ ]
-    options[:per_page] ||= 10
     if options[:unviewed]
       options[:inverse_filters] << { term: { viewed_subscriber_ids: id } }
     elsif options[:viewed]

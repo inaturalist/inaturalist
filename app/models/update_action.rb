@@ -11,6 +11,7 @@ class UpdateAction < ApplicationRecord
   before_create :set_resource_owner
 
   YOUR_OBSERVATIONS_ADDED = "your_observations_added"
+  NOTIFICATION_CATEGORIES = %w(all conversations my_observations others_observations other).freeze
 
   attr_accessor :filtered_subscriber_ids
   attr_accessor :created_but_not_indexed
@@ -234,6 +235,28 @@ class UpdateAction < ApplicationRecord
       end
     end
     grouped_updates.sort_by {| _key, grp_updates | grp_updates.last.sort_by_date.to_i * -1 }
+  end
+
+  def self.notification_category_filters( category, user )
+    base = { terms: { notification: %w(activity mention) } }
+    activity_ids = [{ term: { notification: "activity" } }, { term: { notifier_type: "Identification" } }]
+    mine = { term: { resource_owner_id: user.id } }
+    {
+      "conversations" => {
+        filters: [base, {
+          bool: {
+            should: [{ term: { notification: "mention" } }, { term: { notifier_type: "Comment" } }],
+            minimum_should_match: 1
+          }
+        }]
+      },
+      "my_observations" => { filters: [base, *activity_ids, mine] },
+      "others_observations" => { filters: [base, *activity_ids], inverse_filters: [mine] },
+      "other" => {
+        filters: [base, { term: { notification: "activity" } }],
+        inverse_filters: [{ terms: { notifier_type: %w(Comment Identification) } }]
+      }
+    }.fetch( category.to_s, { filters: [base] } ).reverse_merge( inverse_filters: [] )
   end
 
   def self.user_viewed_updates( updates, user_id, options = {} )

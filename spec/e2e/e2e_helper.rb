@@ -5,6 +5,9 @@ require "machinist/active_record"
 require "faker"
 require Rails.root.join( "spec", "blueprints" )
 
+# lib/ isn't eager-loaded, and parallel workers autoloading this at once raise "Circular dependency".
+require_dependency "url_helper"
+
 # Adapter that lets cypress-on-rails' SmartFactoryWrapper drive Machinist blueprints.
 module MachinistFactory
   def self.create( name, *params )

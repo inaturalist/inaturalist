@@ -268,6 +268,53 @@ describe UpdateAction do
     end
   end
 
+  describe "notification_category_filters" do
+    let( :user ) { User.make! }
+    let( :my_obs ) { Observation.make!( user: user ) }
+    let( :their_obs ) { Observation.make! }
+    let!( :notifiers ) do
+      Subscription.make!( user: user, resource: their_obs )
+      without_delay do
+        {
+          mention: Comment.make!( body: "hey @#{user.login}" ),
+          comment: Comment.make!( parent: my_obs ),
+          my_id: Identification.make!( observation: my_obs ),
+          their_id: Identification.make!( observation: their_obs ),
+          ofv: ObservationFieldValue.make!( observation: my_obs, user: User.make! )
+        }
+      end
+    end
+
+    def notifiers_in( category )
+      user.recent_notifications(
+        per_page: 100,
+        **UpdateAction.notification_category_filters( category, user )
+      ).map( &:notifier )
+    end
+
+    {
+      "all" => %i[mention comment my_id their_id ofv],
+      "conversations" => %i[mention comment],
+      "my_observations" => %i[my_id],
+      "others_observations" => %i[their_id],
+      "other" => %i[ofv]
+    }.each do | category, expected |
+      it "#{category} includes #{expected.join( ', ' )}" do
+        expect( notifiers_in( category ) ).to match_array( notifiers.values_at( *expected ) )
+      end
+    end
+
+    it "partitions all into the other categories" do
+      counts = ( UpdateAction::NOTIFICATION_CATEGORIES - ["all"] ).sum {| c | notifiers_in( c ).size }
+      expect( counts ).to eq notifiers_in( "all" ).size
+    end
+
+    it "falls back to all for an unknown category" do
+      expect( UpdateAction.notification_category_filters( "bogus", user ) ).
+        to eq UpdateAction.notification_category_filters( "all", user )
+    end
+  end
+
   describe "append_subscribers" do
     let( :observation ) { Observation.make! }
     let( :comment ) { without_delay { Comment.make!( parent: observation ) } }

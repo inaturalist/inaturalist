@@ -2,6 +2,8 @@
 
 class UsersController < ApplicationController
   DASHBOARD_MAX_PAGE = 30
+  NOTIFICATIONS_PER_PAGE = 25
+  NOTIFICATIONS_MAX_PAGE = 10_000 / NOTIFICATIONS_PER_PAGE
 
   before_action -> { doorkeeper_authorize! :login, :write },
     only: [:edit],
@@ -16,6 +18,7 @@ class UsersController < ApplicationController
     :unless => lambda { authenticated_with_oauth? },
     :except => [ :index, :show, :new, :create, :activate, :relationships,
       :search, :update_session, :parental_consent ]
+  before_action :check_notifications_page_flag, only: [:notifications, :mark_notifications_read]
   load_only = [ :suspend, :unsuspend, :destroy, :purge,
     :show, :update, :followers, :following, :relationships, :add_role,
     :remove_role, :set_spammer, :merge, :trust, :untrust, :mute, :unmute,
@@ -43,6 +46,7 @@ class UsersController < ApplicationController
     :edit,
     :index,
     :moderation,
+    :notifications,
     :relationships,
     :show
   ]
@@ -568,6 +572,41 @@ class UsersController < ApplicationController
         render layout: "bootstrap"
       end
     end
+  end
+
+  def notifications
+    @responsive = true
+    @no_bootstrap = true
+    @category = notification_category
+    @notifications = current_user.recent_notifications(
+      per_page: NOTIFICATIONS_PER_PAGE,
+      page: params[:page].to_i.clamp( 1, NOTIFICATIONS_MAX_PAGE ),
+      **UpdateAction.notification_category_filters( @category, current_user )
+    )
+    UpdateAction.preload_associations( @notifications, [:resource, :notifier, :resource_owner] )
+    orphans = @notifications.select {| u | u.resource.nil? || u.notifier.nil? }
+    UpdateAction.delete_and_purge( id: orphans.map( &:id ) ) if orphans.any?
+    @notifications.delete_if {| u | orphans.include?( u ) }
+    @unread_counts = ( UpdateAction::NOTIFICATION_CATEGORIES - ["all"] ).to_h do | category |
+      [category, current_user.recent_notifications(
+        unviewed: true, per_page: 1, **UpdateAction.notification_category_filters( category, current_user )
+      ).total_entries]
+    end
+    @unread_counts["all"] = session[:updates_count] = @unread_counts.values.sum
+    @unread_ids = UpdateAction.
+      elastic_mget( @notifications.map( &:id ), source: %w(id viewed_subscriber_ids) ).
+      reject {| doc | doc["viewed_subscriber_ids"]&.include?( current_user.id ) }.
+      to_set {| doc | doc["id"] }
+    render layout: "bootstrap"
+  end
+
+  def mark_notifications_read
+    category = notification_category
+    unread = current_user.recent_notifications(
+      unviewed: true, per_page: 10_000, **UpdateAction.notification_category_filters( category, current_user )
+    )
+    UpdateAction.user_viewed_updates( unread, current_user.id, wait_for_index_refresh: true )
+    redirect_to notifications_path( category: category )
   end
 
   def updates_count
@@ -1099,6 +1138,14 @@ class UsersController < ApplicationController
   end
 
   protected
+
+  def check_notifications_page_flag
+    render_404 unless FeatureFlagging.enabled?( :notifications_page, current_user )
+  end
+
+  def notification_category
+    UpdateAction::NOTIFICATION_CATEGORIES.include?( params[:category] ) ? params[:category] : "all"
+  end
 
   def add_friend
     error_msg = nil

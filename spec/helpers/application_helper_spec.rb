@@ -433,6 +433,77 @@ describe ApplicationHelper do
     end
   end
 
+  describe "update_tagline_for with bold_logins" do
+    include UsersHelper
+
+    let( :observation ) { Observation.make! }
+    let( :options ) { { skip_links: true, bold_logins: true } }
+
+    def bold( user )
+      "<strong>#{user.login}</strong>"
+    end
+
+    it "bolds the commenter and the observation owner" do
+      comment = Comment.make!( parent: observation )
+      update = UpdateAction.new( notification: "activity", resource: observation, notifier: comment,
+        resource_owner: observation.user )
+      tagline = update_tagline_for( update, options )
+      expect( tagline ).to be_html_safe
+      expect( tagline ).to include( bold( comment.user ), bold( observation.user ) )
+    end
+
+    it "bolds the mentioning user" do
+      comment = Comment.make!( parent: observation )
+      update = UpdateAction.new( notification: "mention", resource: observation, notifier: comment )
+      expect( update_tagline_for( update, options ) ).to include( bold( comment.user ) )
+    end
+
+    it "bolds both users for observation field values" do
+      ofv = ObservationFieldValue.make!( observation: observation, user: User.make! )
+      update = UpdateAction.new( notification: "activity", resource: observation, notifier: ofv )
+      expect( update_tagline_for( update, options ) ).to include( bold( ofv.user ), bold( observation.user ) )
+    end
+
+    it "bolds the inviter and escapes the project title" do
+      invitation = ProjectUserInvitation.make!( project: Project.make!( title: "Moths <i>& more" ) )
+      update = UpdateAction.new( notification: "invited", resource: invitation, notifier: invitation )
+      tagline = update_tagline_for( update, options )
+      expect( tagline ).to be_html_safe
+      expect( tagline ).to include( bold( invitation.user ), "Moths &lt;i&gt;&amp; more" )
+    end
+
+    it "does not bold logins by default" do
+      comment = Comment.make!( parent: observation )
+      update = UpdateAction.new( notification: "activity", resource: observation, notifier: comment )
+      expect( update_tagline_for( update, skip_links: true ) ).not_to include( "<strong>" )
+    end
+  end
+
+  describe "notification_url_for" do
+    let( :observation ) { Observation.make! }
+    let( :comment ) { Comment.make!( parent: observation ) }
+
+    it "links activity to the resource, anchored at the comment" do
+      update = UpdateAction.new( notification: "activity", resource: observation, notifier: comment )
+      expect( notification_url_for( update ) ).to end_with(
+        "/observations/#{observation.id}#activity_comment_#{comment.uuid}"
+      )
+    end
+
+    it "links activity to the resource, anchored at the identification" do
+      identification = Identification.make!( observation: observation )
+      update = UpdateAction.new( notification: "activity", resource: observation, notifier: identification )
+      expect( notification_url_for( update ) ).to end_with(
+        "/observations/#{observation.id}#activity_identification_#{identification.uuid}"
+      )
+    end
+
+    it "links a mention to the notifier" do
+      update = UpdateAction.new( notification: "mention", resource: observation, notifier: comment )
+      expect( notification_url_for( update ) ).to end_with( "/comments/#{comment.id}#activity_comment_#{comment.uuid}" )
+    end
+  end
+
   describe "create_announcement_impression" do
     let( :ip ) { "127.0.0.1" }
     let( :request ) do

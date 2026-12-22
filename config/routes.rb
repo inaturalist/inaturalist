@@ -212,6 +212,8 @@ Rails.application.routes.draw do
   get "/users/curation" => "users#curation", :as => :curate_users
   get "/users/updates_count" => "users#updates_count", :as => :updates_count
   get "/users/new_updates" => "users#new_updates", :as => :new_updates
+  get "/users/notifications" => "users#notifications", as: :notifications
+  post "/users/notifications/mark_read" => "users#mark_notifications_read", as: :mark_notifications_read
   get "/users/api_token" => "users#api_token", :as => :api_token
   get "/users/dashboard_updates" => "users#dashboard_updates", :as => :dashboard_updates
 

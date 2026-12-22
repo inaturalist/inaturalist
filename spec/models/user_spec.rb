@@ -2606,3 +2606,12 @@ describe User, "last_observation_created_at" do
   end
 end
 # rubocop:enable Style/FrozenStringLiteralComment
+
+describe User, "recent_notifications" do
+  it "returns an empty paginated collection when notifications are disabled" do
+    notifications = User.make!.recent_notifications( per_page: 25 )
+    expect( notifications ).to be_empty
+    expect( notifications.total_entries ).to eq 0
+    expect( notifications.per_page ).to eq 25
+  end
+end
