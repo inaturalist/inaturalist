@@ -186,6 +186,59 @@ describe PostsController, "blog index html" do
     expect( assigns( :blog_payload )[:perPage] ).to eq PostsController::BLOG_PER_PAGE
   end
 
+  describe "drafts" do
+    before do
+      Flipper.enable( :blog_v2 )
+      Post.make!( parent: site, published_at: 1.hour.ago )
+    end
+
+    let( :editor ) { SiteAdmin.make!( site: site ).user }
+    let!( :older_draft ) { Post.make!( :draft, parent: site, title: "Older draft", created_at: 2.days.ago ) }
+    let!( :newer_draft ) { Post.make!( :draft, parent: site, title: "Newer draft", created_at: 1.day.ago ) }
+
+    def draft_links
+      html.css( ".blog-landing__drafts a" ).map {| a | [a.text.strip, a["href"]] }
+    end
+
+    it "lists them newest first, linking to their edit pages, for site editors" do
+      sign_in editor
+      get :index
+      expect( draft_links ).to eq [
+        ["Newer draft", edit_site_post_path( newer_draft )],
+        ["Older draft", edit_site_post_path( older_draft )]
+      ]
+      created = Time.iso8601( html.at_css( ".blog-landing__drafts time" )["datetime"] )
+      expect( created ).to be_within( 1.second ).of( newer_draft.created_at )
+    end
+
+    it "puts them above the featured stories" do
+      sign_in editor
+      get :index
+      sections = html.css( ".blog-landing__drafts, .blog-landing__featured" ).map {| s | s["class"] }
+      expect( sections ).to eq ["blog-landing__drafts", "blog-landing__featured"]
+    end
+
+    it "has no section when there are none" do
+      Post.unpublished.destroy_all
+      sign_in editor
+      get :index
+      expect( html.at_css( ".blog-landing__drafts" ) ).to be_nil
+    end
+
+    it "hides them from signed-in readers" do
+      sign_in User.make!
+      get :index
+      expect( html.at_css( ".blog-landing__drafts" ) ).to be_nil
+      expect( response.body ).not_to include "Newer draft"
+    end
+
+    it "hides them when signed out" do
+      get :index
+      expect( html.at_css( ".blog-landing__drafts" ) ).to be_nil
+      expect( response.body ).not_to include "Newer draft"
+    end
+  end
+
   describe "featured stories" do
     before { Flipper.enable( :blog_v2 ) }
 
