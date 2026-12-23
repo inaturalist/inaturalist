@@ -226,7 +226,7 @@ class Emailer < ActionMailer::Base
     @site = Site.default
     @subject = "User #{user.id} (#{user.login}) blocked by #{user.user_blocks_as_blocked_user.count} people"
     mail( set_site_specific_opts.merge(
-      to: @site.email_help,
+      to: @site.email_moderation,
       subject: @subject
     ) )
   end

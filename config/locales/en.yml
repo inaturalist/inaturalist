@@ -6010,6 +6010,14 @@ en:
   taxa_info: Taxa Info
   taxa_info: Taxa Info
   taxa_needing_curation: Taxa Needing Curation
+  # %{url} is the Curator Guide page; %{email} is an email address, e.g. moderation@inaturalist.org
+  taxa_needing_curation_desc_html: |
+    These taxa have been flagged by users who think they need curation.
+    Please remember to read and abide by the policies in the
+    <a href="%{url}">Curator Guide</a>. If you have questions or hesitations
+    about how to proceed please email <a href="mailto:%{email}">%{email}</a>
+    before committing changes. Some changes are very hard (or impossible) to
+    undo.
   taxa_observed: taxa observed
   taxa_to_include: Taxa to include
   taxon: Taxon

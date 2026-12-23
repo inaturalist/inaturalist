@@ -612,6 +612,20 @@ describe UsersController, "show" do
     end
   end
 
+  describe "suspended banner" do
+    render_views
+
+    it "links to the site's moderation address" do
+      Site.default.update(
+        preferred_email_help: "help@example.com",
+        preferred_email_moderation: "moderation@example.com"
+      )
+      sign_in make_curator
+      get :show, params: { id: User.make!( suspended_at: Time.now ).login }
+      expect( response.body ).to have_css( ".alert-warning a[href='mailto:moderation@example.com']" )
+    end
+  end
+
   it "is responsive" do
     get :show, params: { id: User.make!.login }
     expect( assigns( :responsive ) ).to be_truthy

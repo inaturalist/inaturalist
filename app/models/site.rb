@@ -20,6 +20,7 @@ class Site < ApplicationRecord
   # Email addresses
   preference :email_noreply, :string, default: CONFIG.noreply_email
   preference :email_help, :string, default: CONFIG.help_email
+  preference :email_moderation, :string, default: CONFIG.moderation_email
 
   preference :contact_first_name, :string
   preference :contact_last_name, :string
