@@ -132,21 +132,21 @@ const TaxonPageTabs = ( {
       value: "flag-for-curation",
       href: `/taxa/${taxon.id}/flags/new`,
       label: I18n.t( "flag_for_curation" ),
-      icon: "fa-flag"
+      icon: "fa fa-flag"
     },
     {
       kind: "link",
       value: "view-flags",
       href: `/taxa/${taxon.id}/flags`,
       label: `${I18n.t( "view_flags" )} (${flagsCount})`,
-      icon: "fa-flag-checkered",
+      icon: "fa fa-flag-checkered",
       visible: flagsCount > 0
     },
     {
       kind: "tab",
       value: "photos-locked",
       label: I18n.t( "photos_locked" ),
-      icon: "fa-picture-o",
+      icon: "fa fa-picture-o",
       visible: !!( taxon.photos_locked && !isAdmin )
     },
     {
@@ -154,7 +154,7 @@ const TaxonPageTabs = ( {
       value: "edit-photos",
       onClick: ( ) => showPhotoChooserModal( ),
       label: I18n.t( "edit_photos" ),
-      icon: "fa-picture-o",
+      icon: "fa fa-picture-o",
       visible: ( !taxon.photos_locked || isAdmin ) && !currentUser.content_creation_restrictions
     },
     {
@@ -162,7 +162,7 @@ const TaxonPageTabs = ( {
       value: "edit-atlas",
       href: `/atlases/${taxon.atlas_id}`,
       label: I18n.t( "edit_atlas" ),
-      icon: "fa-globe",
+      icon: "fa fa-globe",
       visible: isCurator && taxon.rank_level <= 10 && !!taxon.atlas_id
     },
     {
@@ -170,7 +170,7 @@ const TaxonPageTabs = ( {
       value: "new-atlas",
       href: `/atlases/new?taxon_id=${taxon.id}`,
       label: I18n.t( "create_an_atlas" ),
-      icon: "fa-globe",
+      icon: "fa fa-globe",
       visible: isCurator && taxon.rank_level <= 10 && !taxon.atlas_id
     },
     {
@@ -178,7 +178,7 @@ const TaxonPageTabs = ( {
       value: "edit-taxon",
       href: `/taxa/${taxon.id}/edit`,
       label: I18n.t( "edit_taxon" ),
-      icon: "fa-pencil",
+      icon: "fa fa-pencil",
       visible: isCurator
     },
     {
@@ -186,7 +186,7 @@ const TaxonPageTabs = ( {
       value: "history",
       href: `/taxa/${taxon.id}/history`,
       label: I18n.t( "history" ),
-      icon: "fa-history"
+      icon: "fa fa-history"
     }
   ] : [];
   const curationItems = allCurationItems.filter( item => item.visible !== false );
@@ -219,7 +219,7 @@ const TaxonPageTabs = ( {
                 className={item.value === "photos-locked" ? "disabled" : undefined}
                 title={item.value === "photos-locked" ? I18n.t( "photos_locked_desc" ) : undefined}
               >
-                <i className={`fa ${item.icon}`} />
+                <i className={item.icon} />
                 { " " }
                 { item.label }
               </MenuItem>
