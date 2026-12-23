@@ -17,7 +17,7 @@ class ProviderAuthorization < ApplicationRecord
   # this record is created
   attr_accessor :auth_info
 
-  PROVIDERS = %w(facebook flickr google_oauth2 yahoo soundcloud orcid apple).freeze
+  PROVIDERS = %w(facebook flickr google_oauth2 soundcloud orcid apple).freeze
   PROVIDER_NAMES = PROVIDERS.each_with_object( {} ) do | provider, memo |
     memo[provider] = case provider
     when "google_oauth2"
@@ -33,7 +33,6 @@ class ProviderAuthorization < ApplicationRecord
   AUTH_URLS = PROVIDERS.inject( {} ) do | memo, provider |
     memo.update( provider => "/auth/#{provider.downcase}" )
   end
-  AUTH_URLS.merge!( "yahoo" => "/auth/open_id?openid_url=https://me.yahoo.com" )
   ALLOWED_SCOPES = %w(read write).freeze
 
   def to_s

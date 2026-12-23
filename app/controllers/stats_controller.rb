@@ -76,7 +76,7 @@ class StatsController < ApplicationController
 
   def year
     @year = params[:year].to_i
-    if @year > Date.today.year || @year < 1950
+    if @year > Date.today.year || @year < ( Time.now.year - 5 )
       return render_404
     end
 
