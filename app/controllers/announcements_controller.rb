@@ -41,6 +41,7 @@ class AnnouncementsController < ApplicationController
       site: current_user&.site,
       ip: Logstasher.ip_from_request_env( request.env )
     )
+    @announcements = [@announcements.min_by( &:start )].compact if only_next_mobile_announcement?
     @announcements.each do | announcement |
       helpers.create_announcement_impression( announcement )
     end
@@ -214,6 +215,17 @@ class AnnouncementsController < ApplicationController
     { preview_country: @preview_country, preview_locale: @preview_locale }.compact
   end
   helper_method :preview_locale, :preview_params
+
+  # The apps show only the earliest-starting mobile announcement, so returning
+  # the rest would count impressions nobody saw. Logged-out apps keep their
+  # dismissals on the device and need the whole list to get past a dismissed
+  # one; with an application JWT they arrive as the anonymous user.
+  def only_next_mobile_announcement?
+    return false if current_user.blank? || current_user.anonymous?
+
+    placements = params[:placement].to_s.split( "," )
+    placements.any? && placements.all? {| placement | placement.start_with?( "mobile" ) }
+  end
 
   def user_agent_client
     user_agent = request.headers["User-Agent"]

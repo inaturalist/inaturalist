@@ -368,6 +368,75 @@ describe AnnouncementsController do
       end.to change( AnnouncementImpression, :count ).by( 1 )
       expect( AnnouncementImpression.last.announcement ).to eq( announcement )
     end
+
+    describe "with overlapping mobile announcements" do
+      let( :user ) { create :user }
+      let( :earlier_start ) { 2.days.ago }
+      let!( :earlier ) do
+        create :announcement, placement: Announcement::MOBILE_HOME, start: earlier_start, dismissible: true
+      end
+      let!( :later ) { create :announcement, placement: Announcement::MOBILE_HOME, start: 1.day.ago }
+
+      def active_ids( placement = "mobile" )
+        get :active, format: :json, params: { placement: placement }
+        response.parsed_body.map {| a | a["id"] }
+      end
+
+      def impressions_for( announcement )
+        AnnouncementImpression.where( announcement: announcement ).sum( :impressions_count )
+      end
+
+      it "returns and counts only the earliest for a logged-in user" do
+        sign_in user
+        expect( active_ids ).to eq( [earlier.id] )
+        expect( impressions_for( earlier ) ).to eq( 1 )
+        expect( impressions_for( later ) ).to eq( 0 )
+      end
+
+      it "returns and counts the next one once the earliest is dismissed" do
+        sign_in user
+        earlier.update!( dismiss_user_ids: [user.id] )
+        expect( active_ids ).to eq( [later.id] )
+        expect( impressions_for( later ) ).to eq( 1 )
+      end
+
+      it "skips an earlier one that is not targeted to the user" do
+        sign_in user
+        earlier.update!( target_logged_in: Announcement::NO )
+        expect( active_ids ).to eq( [later.id] )
+      end
+
+      it "breaks a start tie with the order of Announcement.active" do
+        sign_in user
+        tied = create :announcement, placement: Announcement::MOBILE_HOME, start: earlier_start
+        expect( active_ids ).to eq( [tied.id] )
+      end
+
+      it "returns and counts all of them for a logged-out request" do
+        expect( active_ids ).to contain_exactly( earlier.id, later.id )
+        expect( impressions_for( earlier ) ).to eq( 1 )
+        expect( impressions_for( later ) ).to eq( 1 )
+      end
+
+      # An application token authenticates as the shared User;-1, which is a
+      # logged-out app whose dismissals live on the device.
+      it "returns all of them for an application JWT" do
+        request.headers["Authorization"] = JsonWebToken.applicationToken
+        expect( active_ids ).to contain_exactly( earlier.id, later.id )
+      end
+
+      it "returns all of them when the request also asks for a web placement" do
+        sign_in user
+        expect( active_ids( "#{Announcement::USERS_DASHBOARD},mobile" ) ).to contain_exactly( earlier.id, later.id )
+      end
+    end
+
+    it "returns every web announcement for a logged-in user" do
+      sign_in create( :user )
+      announcements = create_list :announcement, 2, placement: Announcement::USERS_DASHBOARD
+      get :active, format: :json, params: { placement: Announcement::USERS_DASHBOARD }
+      expect( response.parsed_body.map {| a | a["id"] } ).to match_array( announcements.map( &:id ) )
+    end
   end
 
   describe "donation preview" do
