@@ -60,8 +60,6 @@ Rails.application.config.middleware.use OmniAuth::Builder do
     end
     provider :flickr, CONFIG.flickr.key, CONFIG.flickr.shared_secret, :setup => FLICKR_SETUP
   end
-  provider :open_id, :store => OpenID::Store::Filesystem.new('/tmp')
-  provider :open_id, :name => 'yahoo', :identifier => 'https://me.yahoo.com'
 
   if CONFIG.google
     opts = {

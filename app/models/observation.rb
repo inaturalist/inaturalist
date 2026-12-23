@@ -538,9 +538,12 @@ class Observation < ApplicationRecord
   }
 
   # should use .select("DISTINCT observations.*")
-  scope :in_places, lambda {|place_ids|
-    joins("JOIN place_geometries ON place_geometries.place_id IN (#{place_ids.join(",")})").
-    where("ST_Intersects(place_geometries.geom, observations.private_geom)")
+  scope :in_places, lambda {| place_ids |
+    ids = Array( place_ids ).map( &:to_i ).select( &:positive? )
+    next none if ids.empty?
+
+    joins( "JOIN place_geometries ON place_geometries.place_id IN (#{ids.join( ',' )})" ).
+      where( "ST_Intersects(place_geometries.geom, observations.private_geom)" )
   }
 
   scope :in_taxons_range, lambda {|taxon|

@@ -460,12 +460,13 @@ module ObservationSearch
       scope = self
       viewer = params[:viewer].is_a?(User) ? params[:viewer].id : params[:viewer]
 
-      place_ids = [ ]
-      if params[:place_id].is_a?(Array)
-        place_ids = params[:place_id]
+      place_ids = []
+      if params[:place_id].is_a?( Array )
+        place_ids = params[:place_id].map( &:to_i ).select( &:positive? )
+        place_ids = [-1] if place_ids.empty?
       elsif params[:place_id].to_i > 0
-        place_ids << params[:place_id]
-      elsif !params[:place_id].blank? && p = Place.find(params[:place_id])
+        place_ids << params[:place_id].to_i
+      elsif !params[:place_id].blank? && ( p = Place.find( params[:place_id] ) )
         place_ids << p.id
       end
 

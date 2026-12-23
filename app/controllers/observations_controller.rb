@@ -659,7 +659,6 @@ class ObservationsController < ApplicationController
       o.save
     end
     create_project_observations
-    update_user_account
 
     # check for errors
     errors = false
@@ -2656,11 +2655,7 @@ class ObservationsController < ApplicationController
     end
     nil
   end
-  
-  def update_user_account
-    current_user.update(params[:user]) unless params[:user].blank?
-  end
-  
+
   def render_observations_partial(partial)
     if @observations.empty?
       render(:plain => '')
