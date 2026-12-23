@@ -33,3 +33,15 @@ CypressOnRails::SmartFactoryWrapper.configure(
   factory: MachinistFactory,
   files: [Rails.root.join( "spec", "blueprints.rb" )]
 )
+
+# The e2e environment runs no iNaturalistAPI. A page whose controller fetches from it (the taxon
+# page 404s without a response) gets what the stub_node_api command registered for that path;
+# every other lookup still goes to the real service.
+module E2eNodeApiStubs
+  RESPONSES = Concurrent::Map.new
+
+  def get_json( path, params = {}, options = {} )
+    RESPONSES[path.to_s.split( "?" ).first] || super
+  end
+end
+INatAPIService.singleton_class.prepend( E2eNodeApiStubs )
