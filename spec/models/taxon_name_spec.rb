@@ -578,21 +578,35 @@ end
 describe TaxonName, "find_external" do
   elastic_models( Taxon )
 
-  it "adds a synonym as an invalid name of its newly imported accepted taxon" do
-    stub_request( :get, %r{api\.checklistbank\.org/dataset/3LR/nameusage/search} ).to_return(
-      status: 200,
-      body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/search_felis_concolor.json" ) )
-    )
+  before do
     stub_request( :get, %r{api\.checklistbank\.org/dataset/317052} ).to_return(
       status: 200,
       body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/dataset_317052.json" ) )
     )
+  end
+
+  def stub_search( fixture )
+    stub_request( :get, %r{api\.checklistbank\.org/dataset/3LR/nameusage/search} ).to_return(
+      status: 200,
+      body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/#{fixture}.json" ) )
+    )
+  end
+
+  it "adds a synonym as an invalid name of its newly imported accepted taxon" do
+    stub_search( "search_felis_concolor" )
     TaxonName.find_external( "Felis concolor" )
     taxon = Taxon.find_by_name( "Puma concolor" )
     expect( taxon.taxon_names.map {| tn | [tn.name, tn.is_valid] } ).to contain_exactly(
       ["Puma concolor", true],
       ["Felis concolor", false]
     )
+  end
+
+  # Its accepted name, Deltapapillomavirus 2, has a digit, which iNat does not allow
+  it "skips a synonym whose accepted taxon cannot be saved" do
+    stub_search( "search_deer_papillomavirus" )
+    TaxonName.find_external( "Deer papillomavirus" )
+    expect( TaxonName.where( name: "Deer papillomavirus" ) ).to be_empty
   end
 end
 

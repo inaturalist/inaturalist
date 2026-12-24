@@ -127,6 +127,9 @@ module Ratatosk
               name.taxon.new_record? &&
               (existing_taxon = find_existing_taxon(name.taxon))
             name.taxon = existing_taxon
+          elsif name.taxon&.new_record? && !name.taxon.valid?
+            # Rails would still save the name, but with no taxon
+            next
           end
           
           unless name.valid?
