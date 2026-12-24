@@ -90,8 +90,8 @@ module Ratatosk
         end
       end
 
-      # The kingdom, the phylum, and the ancestors below it at iNat's ranks.
-      # Empty when the chain has no kingdom or no phylum.
+      # The kingdom, then the ancestors below it at iNat's ranks. Not every
+      # chain has a phylum: the virus family Baculoviridae has none.
       def ancestors_in( classification )
         top = classification.first
         kingdom = if top && KINGDOMS_ABOVE_KINGDOM_RANK.include?( top["name"] )
@@ -99,10 +99,10 @@ module Ratatosk
         else
           classification.detect {| node | node["rank"] == ::Taxon::KINGDOM }
         end
-        from_phylum = classification.drop_while {| node | node["rank"] != ::Taxon::PHYLUM }
-        return [] if kingdom.nil? || from_phylum.empty?
+        return [] if kingdom.nil?
 
-        [kingdom, *from_phylum.select {| node | ::Taxon::PREFERRED_RANKS.include?( node["rank"] ) }]
+        ranks_below_kingdom = ::Taxon::PREFERRED_RANKS - [::Taxon::KINGDOM]
+        [kingdom, *classification.select {| node | ranks_below_kingdom.include?( node["rank"] ) }]
       end
 
       # The Source of a Catalogue of Life release, created the first time a

@@ -266,6 +266,23 @@ describe Ratatosk::NameProviders::ColNameProvider do
         expect( phylum.parent ).to eq bacteria
       end
 
+      it "creates the missing genus under iNat's family when ChecklistBank gives no phylum" do
+        viruses = Taxon.make!( name: "Viruses", rank: Taxon::KINGDOM, parent: @Life )
+        baculoviridae = Taxon.make!( name: "Baculoviridae", rank: Taxon::FAMILY, parent: viruses )
+        stub_classification( "BX867", "classification_bx867" )
+        taxon = Taxon.make!(
+          name: "Alphabaculovirus adhonmai",
+          rank: Taxon::SPECIES,
+          name_provider: "ColNameProvider",
+          source_identifier: "BX867",
+          source_url: "https://www.catalogueoflife.org/data/taxon/BX867"
+        )
+        ratatosk.graft( taxon )
+        genus = taxon.reload.parent
+        expect( genus.name ).to eq "Alphabaculovirus"
+        expect( genus.parent ).to eq baculoviridae
+      end
+
       # With no ancestor to choose, Ratatosk grafts the whole lineage under
       # Life, which would add a second Animalia
       it "creates nothing when iNat has two phyla of that name and no ancestor below them" do
