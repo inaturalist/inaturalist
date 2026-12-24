@@ -38,6 +38,11 @@ class ChecklistBank
     request( "/dataset/#{DATASET}/taxon/#{ERB::Util.url_encode( id )}/classification" )
   end
 
+  # A dataset's metadata, such as the version, creators and citation of a release
+  def dataset( key )
+    request( "/dataset/#{ERB::Util.url_encode( key )}" )
+  end
+
   private
 
   # Timeouts are left to surface as Net::OpenTimeout and Net::ReadTimeout. Both

@@ -7,8 +7,8 @@ module Ratatosk
     # the ChecklistBank API
     #
     class ColNameProvider
-      SOURCE_TITLE = "Catalogue of Life (ChecklistBank)"
       TAXON_URL = "https://www.catalogueoflife.org/data/taxon/"
+      RELEASE_URL = "https://www.checklistbank.org/dataset/"
       UNIMPORTED_STATUSES = ["ambiguous synonym", "misapplied"].freeze
       # ChecklistBank ranks these above kingdom. In iNat they are kingdoms.
       KINGDOMS_ABOVE_KINGDOM_RANK = %w(Bacteria Archaea Viruses).freeze
@@ -21,14 +21,6 @@ module Ratatosk
       # query or a request.
       def self.source
         nil
-      end
-
-      def self.import_source
-        ::Source.find_by_title( SOURCE_TITLE ) || ::Source.create!(
-          title: SOURCE_TITLE,
-          in_text: "Catalogue of Life",
-          url: "https://www.catalogueoflife.org"
-        )
       end
 
       # ChecklistBank's scientificName carries rank markers ("Quercus agrifolia
@@ -49,6 +41,7 @@ module Ratatosk
       def initialize
         @service = ::ChecklistBank.new
         @classifications = {}
+        @sources = {}
       end
 
       def find( name )
@@ -56,7 +49,9 @@ module Ratatosk
         return [] if name.blank?
 
         results = with_provider_errors( "find" ) { @service.search( name ) }
-        results.select {| result | importable?( result ) }.map {| result | ColTaxonNameAdapter.new( result ) }
+        results.select {| result | importable?( result ) }.map do | result |
+          ColTaxonNameAdapter.new( result, source: source_for( result["usage"]["datasetKey"] ) )
+        end
       end
 
       # The taxon, then its ancestors up to the kingdom, at the ranks and with
@@ -110,6 +105,28 @@ module Ratatosk
         [kingdom, *from_phylum.select {| node | ::Taxon::PREFERRED_RANKS.include?( node["rank"] ) }]
       end
 
+      # The Source of a Catalogue of Life release, created the first time a
+      # result from that release is seen
+      def source_for( dataset_key )
+        @sources[dataset_key] ||= begin
+          url = "#{RELEASE_URL}#{dataset_key}"
+          ::Source.find_by( url: url ) || create_source( url, dataset_key )
+        end
+      end
+
+      def create_source( url, dataset_key )
+        dataset = with_provider_errors( "source_for" ) { @service.dataset( dataset_key ) }
+        author = dataset.dig( "creator", 0, "family" )
+        # ChecklistBank sends the citation as HTML
+        citation = ::ActionController::Base.helpers.strip_tags( dataset["citation"] ).to_s
+        ::Source.create!(
+          title: "Catalogue of Life: #{dataset['version']}",
+          in_text: author && "#{author} et al., #{dataset['issued'].to_s[0, 4]}",
+          citation: citation.truncate( ::Source::MAX_LENGTH ).presence,
+          url: url
+        )
+      end
+
       # Callers show the message of either error to the user
       def with_provider_errors( reference )
         yield
@@ -145,16 +162,17 @@ module Ratatosk
       alias taxon_name adaptee
 
       #
-      # Initialize with one result of a ChecklistBank name usage search
+      # Initialize with one result of a ChecklistBank name usage search and
+      # the Source of the release it came from
       #
-      def initialize( result, params = {} )
+      def initialize( result, source: )
         @result = result
         @usage = result["usage"]
-        @adaptee = ::TaxonName.new( params )
+        @adaptee = ::TaxonName.new
         taxon_name.name = ColNameProvider.scientific_name( @usage["name"] )
         taxon_name.lexicon = ::TaxonName::LEXICONS[:SCIENTIFIC_NAMES]
         taxon_name.is_valid = ["accepted", "provisionally accepted"].include?( @usage["status"] )
-        taxon_name.source = ColNameProvider.import_source
+        taxon_name.source = source
         taxon_name.source_identifier = @usage["id"]
         taxon_name.source_url = "#{ColNameProvider::TAXON_URL}#{accepted_usage['id']}"
         taxon_name.taxon = taxon
@@ -189,7 +207,8 @@ module Ratatosk
           id: accepted_usage["id"],
           name: ColNameProvider.scientific_name( accepted_usage["name"] ),
           rank: accepted_usage["name"]["rank"],
-          classification: @result["classification"]
+          classification: @result["classification"],
+          source: taxon_name.source
         )
 
         # This is necessary because calling save here runs the validations,
@@ -212,14 +231,14 @@ module Ratatosk
 
       #
       # classification is ChecklistBank's chain for this taxon, from the root
-      # down. source is the Source to credit, for an ancestor of a saved taxon.
+      # down. source is the Source to credit.
       #
-      def initialize( id:, name:, rank:, classification: [], source: nil )
+      def initialize( id:, name:, rank:, source:, classification: [] )
         @classification = classification
         @adaptee = ::Taxon.new
         @adaptee.name = name
         @adaptee.rank = rank
-        @adaptee.source = source || ColNameProvider.import_source
+        @adaptee.source = source
         @adaptee.source_identifier = id
         @adaptee.source_url = "#{ColNameProvider::TAXON_URL}#{id}"
         @adaptee.name_provider = "ColNameProvider"

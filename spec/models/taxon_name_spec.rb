@@ -583,6 +583,10 @@ describe TaxonName, "find_external" do
       status: 200,
       body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/search_felis_concolor.json" ) )
     )
+    stub_request( :get, %r{api\.checklistbank\.org/dataset/317052} ).to_return(
+      status: 200,
+      body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/dataset_317052.json" ) )
+    )
     TaxonName.find_external( "Felis concolor" )
     taxon = Taxon.find_by_name( "Puma concolor" )
     expect( taxon.taxon_names.map {| tn | [tn.name, tn.is_valid] } ).to contain_exactly(

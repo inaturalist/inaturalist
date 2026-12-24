@@ -444,6 +444,10 @@ describe TaxaController do
         status: 200,
         body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/search_ariophanta_sisparica.json" ) )
       )
+      stub_request( :get, %r{api\.checklistbank\.org/dataset/317052} ).to_return(
+        status: 200,
+        body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/dataset_317052.json" ) )
+      )
       user = User.make!
       sign_in user
       get :search, params: { q: "Ariophanta sisparica", force_external: true }

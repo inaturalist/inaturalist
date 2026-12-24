@@ -5,12 +5,21 @@ require "spec_helper"
 describe Ratatosk::NameProviders::ColNameProvider do
   let( :provider ) { Ratatosk::NameProviders::ColNameProvider.new }
   let( :search_url ) { "#{ChecklistBank::ENDPOINT}/dataset/#{ChecklistBank::DATASET}/nameusage/search" }
+  let( :release_url ) { "#{ChecklistBank::ENDPOINT}/dataset/317052" }
 
   # spec_helper allows live HTTP, so an unstubbed request would reach the real API
   around do | example |
     WebMock.disable_net_connect!( allow_localhost: true, allow: /host\.docker\.internal/ )
     example.run
     WebMock.allow_net_connect!
+  end
+
+  # Every search fixture is a result from release 317052
+  before do
+    stub_request( :get, release_url ).to_return(
+      status: 200,
+      body: File.read( Rails.root.join( "spec/fixtures/checklist_bank/dataset_317052.json" ) )
+    )
   end
 
   def stub_search( name, fixture )
@@ -75,6 +84,32 @@ describe Ratatosk::NameProviders::ColNameProvider do
       expect( provider.find( "Mentha × piperita" ) ).to eq []
     end
 
+    it "credits the Catalogue of Life release a result came from" do
+      stub_search( "Ariophanta sisparica", "search_ariophanta_sisparica" )
+      name = provider.find( "Ariophanta sisparica" ).first
+      expect( name.source ).to have_attributes(
+        title: "Catalogue of Life: 2026 Base",
+        in_text: "Bánki et al., 2026",
+        url: "https://www.checklistbank.org/dataset/317052"
+      )
+      expect( name.source.citation ).to start_with "Bánki, O., Roskov, Y., Hernández Robles, D. R.,"
+      expect( name.source.citation ).to include "et al. (2026). Catalogue of Life (2026 Base). Catalogue of Life"
+      expect( name.taxon.source ).to eq name.source
+    end
+
+    it "uses the source a release already has, without asking ChecklistBank for the release" do
+      source = Source.make!( url: "https://www.checklistbank.org/dataset/317052" )
+      stub_search( "Ariophanta sisparica", "search_ariophanta_sisparica" )
+      expect( provider.find( "Ariophanta sisparica" ).first.source ).to eq source
+      expect( a_request( :get, release_url ) ).not_to have_been_made
+    end
+
+    it "raises a NameProviderError when ChecklistBank fails to return the release" do
+      stub_search( "Ariophanta sisparica", "search_ariophanta_sisparica" )
+      stub_request( :get, release_url ).to_return( status: 503 )
+      expect { provider.find( "Ariophanta sisparica" ) }.to raise_error( NameProviderError )
+    end
+
     it "raises a NameProviderError with a translated message when ChecklistBank fails" do
       stub_request( :get, search_url ).with( query: hash_including( q: "Morus" ) ).to_return( status: 503 )
       expect { provider.find( "Morus" ) }.to raise_error(
@@ -118,6 +153,7 @@ describe Ratatosk::NameProviders::ColNameProvider do
         name: "Ariophanta sisparica",
         rank: Taxon::SPECIES,
         name_provider: "ColNameProvider",
+        source: Source.make!,
         source_identifier: "GMWY",
         source_url: "https://www.catalogueoflife.org/data/taxon/GMWY"
       )
@@ -208,6 +244,7 @@ describe Ratatosk::NameProviders::ColNameProvider do
         expect( genus.name ).to eq "Ariophanta"
         expect( genus.rank ).to eq Taxon::GENUS
         expect( genus.source_identifier ).to eq "7NR5B"
+        expect( genus.source ).to eq saved_taxon.source
         expect( genus.parent ).to eq gastropoda
       end
 

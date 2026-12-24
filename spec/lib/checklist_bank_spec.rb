@@ -59,4 +59,12 @@ describe ChecklistBank do
       expect( ancestors.last["name"] ).to eq "Ariophanta"
     end
   end
+
+  describe "dataset" do
+    it "returns a dataset's metadata" do
+      stub_request( :get, "#{ChecklistBank::ENDPOINT}/dataset/317052" ).
+        to_return( status: 200, body: File.read( fixtures.join( "dataset_317052.json" ) ) )
+      expect( ChecklistBank.new.dataset( 317_052 )["version"] ).to eq "2026 Base"
+    end
+  end
 end
