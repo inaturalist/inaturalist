@@ -7729,6 +7729,14 @@ de:
         coordinates_desc: Du musst Koordinaten angeben, wenn du keine Grenze zeichnest oder keine KML hochlädst.
         map_instruction: Verwende das Polygonwerkzeug um die Gebietsgrenze zu zeichnen.
     posts:
+      blog_archive:
+        #Title of the blog page that lists a year's posts by month
+        title: Blog-Archiv
+        #Browser tab title of the blog archive page for one year, e.g. "Blog archive 2024"
+        title_year: Blog-Archiv %{year}
+      blog_category:
+        #Title of the blog page that lists posts from every category
+        all_posts: Alle Beiträge
       blog_index:
         #Accessible name of the section with the featured blog post and the newest posts beside it
         featured_stories: Hervorgehobene Geschichten
