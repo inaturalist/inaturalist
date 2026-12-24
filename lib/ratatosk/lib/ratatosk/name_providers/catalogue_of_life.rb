@@ -55,7 +55,7 @@ module Ratatosk
         # ChecklistBank answers a blank query with the entire checklist
         return [] if name.blank?
 
-        results = request( "find" ) { @service.search( name ) }
+        results = with_provider_errors( "find" ) { @service.search( name ) }
         results.select {| result | importable?( result ) }.map {| result | ColTaxonNameAdapter.new( result ) }
       end
 
@@ -86,7 +86,7 @@ module Ratatosk
           # synonym that was searched for
           taxon.classification.take_while {| node | node["id"] != taxon.source_identifier }
         elsif taxon.source_url.to_s.start_with?( TAXON_URL )
-          @classifications[taxon.source_identifier] ||= request( "get_lineage_for" ) do
+          @classifications[taxon.source_identifier] ||= with_provider_errors( "get_lineage_for" ) do
             @service.classification( taxon.source_identifier )
           end
         else
@@ -110,7 +110,8 @@ module Ratatosk
         [kingdom, *from_phylum.select {| node | ::Taxon::PREFERRED_RANKS.include?( node["rank"] ) }]
       end
 
-      def request( reference )
+      # Callers show the message of either error to the user
+      def with_provider_errors( reference )
         yield
       rescue ::ChecklistBank::Error => e
         ::Logstasher.write_exception( e, reference: "ColNameProvider##{reference}" )
