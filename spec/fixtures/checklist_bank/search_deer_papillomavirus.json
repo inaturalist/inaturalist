@@ -1,0 +1,103 @@
+{
+  "offset": 0,
+  "limit": 50,
+  "total": 1,
+  "result": [
+    {
+      "id": "VS8MY",
+      "classification": [
+        {
+          "id": "L2TCC",
+          "name": "Viruses",
+          "rank": "unranked",
+          "status": "accepted"
+        },
+        {
+          "id": "VQ6ZW",
+          "name": "Floreoviria",
+          "rank": "realm",
+          "status": "accepted"
+        },
+        {
+          "id": "8TRJ7",
+          "name": "Shotokuvirae",
+          "rank": "kingdom",
+          "status": "accepted"
+        },
+        {
+          "id": "3K",
+          "name": "Cossaviricota",
+          "rank": "phylum",
+          "status": "accepted"
+        },
+        {
+          "id": "FR",
+          "name": "Papovaviricetes",
+          "rank": "class",
+          "status": "accepted"
+        },
+        {
+          "id": "4C7",
+          "name": "Zurhausenvirales",
+          "rank": "order",
+          "status": "accepted"
+        },
+        {
+          "id": "DX7",
+          "name": "Papillomaviridae",
+          "rank": "family",
+          "status": "accepted"
+        },
+        {
+          "id": "7NLRN",
+          "name": "Firstpapillomavirinae",
+          "rank": "subfamily",
+          "status": "accepted"
+        },
+        {
+          "id": "42RV",
+          "name": "Deltapapillomavirus",
+          "rank": "genus",
+          "status": "accepted"
+        },
+        {
+          "id": "34K4J",
+          "name": "Deltapapillomavirus 2",
+          "rank": "species",
+          "status": "accepted"
+        },
+        {
+          "id": "VS8MY",
+          "name": "Deer papillomavirus",
+          "rank": "species",
+          "status": "synonym"
+        }
+      ],
+      "usage": {
+        "datasetKey": 317052,
+        "id": "VS8MY",
+        "status": "synonym",
+        "parentId": "34K4J",
+        "name": {
+          "id": "VS8MY",
+          "scientificName": "Deer papillomavirus",
+          "rank": "species",
+          "genus": "Deer",
+          "specificEpithet": "papillomavirus",
+          "code": "virus",
+          "notho": []
+        },
+        "accepted": {
+          "id": "34K4J",
+          "status": "accepted",
+          "name": {
+            "scientificName": "Deltapapillomavirus 2",
+            "rank": "species",
+            "code": "virus",
+            "notho": []
+          }
+        }
+      }
+    }
+  ]
+}

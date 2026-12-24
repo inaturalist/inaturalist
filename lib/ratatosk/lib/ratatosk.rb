@@ -127,6 +127,9 @@ module Ratatosk
               name.taxon.new_record? &&
               (existing_taxon = find_existing_taxon(name.taxon))
             name.taxon = existing_taxon
+          elsif name.taxon&.new_record? && !name.taxon.valid?
+            # Rails would still save the name, but with no taxon
+            next
           end
           
           unless name.valid?
@@ -278,6 +281,10 @@ module Ratatosk
           Taxon.where(name: ancestor.name)
         else
           Taxon.where(name: ancestor.name).where("id != ?", ancestor.id)
+        end
+        # A kingdom has no phylum to tell it from other taxa of the same name
+        if ancestor.rank == Taxon::KINGDOM
+          existing_homonyms = existing_homonyms.where( rank: Taxon::KINGDOM, is_active: true )
         end
 
         graft_point = existing_homonyms.select do |homonym|

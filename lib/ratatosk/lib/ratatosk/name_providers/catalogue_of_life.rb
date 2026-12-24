@@ -1,203 +1,267 @@
+# frozen_string_literal: true
+
 module Ratatosk
   module NameProviders
     #
-    # Concrete strategy for getting names from the Catalogue of Life
+    # Concrete strategy for getting names from the Catalogue of Life, through
+    # the ChecklistBank API
     #
     class ColNameProvider
-      cattr_accessor :source
-      
+      TAXON_URL = "https://www.catalogueoflife.org/data/taxon/"
+      RELEASE_URL = "https://www.checklistbank.org/dataset/"
+      UNIMPORTED_STATUSES = ["ambiguous synonym", "misapplied"].freeze
+      # ChecklistBank ranks these above kingdom. In iNat they are kingdoms.
+      KINGDOMS_ABOVE_KINGDOM_RANK = %w(Bacteria Archaea Viruses).freeze
+      # Not offered by the search. A phylum comes in only as the ancestor of
+      # an imported taxon, and a kingdom never does.
+      UNIMPORTED_RANKS = %w(kingdom phylum).freeze
+
+      # The search views call this on every render to label this provider's
+      # form. With no source they show the translated provider name, without a
+      # query or a request.
       def self.source
-        citation = <<-EOT
-          Bisby F., Roskov Y., Culham A., Orrell T., Nicolson D., Paglinawan
-          L., Bailly N., Appeltans W., Kirk P., Bourgoin T., Baillargeon G.,
-          Ouvrard D., eds (2012). Species 2000 & ITIS Catalogue of Life,
-          2012 Annual Checklist. Digital resource at
-          www.catalogueoflife.org/col/. Species 2000: Reading, UK.
-        EOT
-        @source ||= ::Source.find_by_title("Catalogue of Life: 2012 Annual Checklist") || ::Source.create(
-          :title => "Catalogue of Life: 2012 Annual Checklist",
-          :in_text => "Bisby et al., 2012",
-          :url => "http://www.catalogueoflife.org/annual-checklist/2012",
-          :citation => citation.gsub(/[\s\n]+/m, ' ')
-        )
+        nil
+      end
+
+      # ChecklistBank's scientificName carries rank markers ("Quercus agrifolia
+      # var. oxyadenia") and subgenera ("Aus (Bus) cus") that iNat names leave out
+      def self.scientific_name( name )
+        return name["uninomial"] if name["uninomial"].present?
+
+        epithets = [name["genus"], name["specificEpithet"], name["infraspecificEpithet"]].compact
+        ( epithets.size > 1 ) ? epithets.join( " " ) : name["scientificName"]
+      end
+
+      # ModelAdapter forwards class and is_a? to the wrapped Taxon, so this is
+      # the only test that tells an adapter from a Taxon
+      def self.adapter?( taxon )
+        ColTaxonAdapter === taxon # rubocop:disable Style/CaseEquality
       end
 
       def initialize
-        @service = CatalogueOfLife.new(10)
+        @service = ::ChecklistBank.new
+        @classifications = {}
+        @sources = {}
       end
 
-      def find(name)
-        hxml = @service.search(:name => name, :response => 'full')
-        unless hxml.errors.blank?
-          raise NameProviderError, "Failed to parse the response from the Catalogue of Life: #{hxml.errors.to_sentence}"
-        end
-        hxml.search('//result').map do |r|
-          ColTaxonNameAdapter.new(r)
+      def find( name )
+        # ChecklistBank answers a blank query with the entire checklist
+        return [] if name.blank?
+
+        results = with_provider_errors( "find" ) { @service.search( name ) }
+        results.select {| result | importable?( result ) }.map do | result |
+          ColTaxonNameAdapter.new( result, source: source_for( result["usage"]["datasetKey"] ) )
         end
       end
 
-      #
-      # Finds a taxon's ancestors from the name provider and returns an array
-      # of them as *new* Taxon objects up until there is one already in our
-      # database. Thus, the first Taxon in the array should either be a new
-      # Kingdom or an existing saved Taxon that is already in our local tree.
-      #
-      def get_lineage_for(taxon)
-        # If taxon was already fetched with classification data, use that
-        hxml = if taxon.class != Taxon && taxon.hxml && taxon.hxml.at('classification')
-          taxon.hxml
-        elsif !taxon.source_identifier.blank?
-          @service.search(:id => taxon.source_identifier, :response => 'full' )
+      # The taxon, then its ancestors up to the kingdom, at the ranks and with
+      # the kingdoms iNat uses. The taxon alone when ChecklistBank does not
+      # have it.
+      def get_lineage_for( taxon )
+        ancestors = ancestors_in( classification_of( taxon ) ).map do | node |
+          ColTaxonAdapter.new( id: node["id"], name: node["name"], rank: node["rank"], source: taxon.source )
         end
-        lineage = [taxon]
+        [taxon, *ancestors.reverse]
+      end
 
-        if hxml
-          # walk UP the CoL lineage creating new taxa
-          [hxml.search('classification/taxon')].flatten.reverse_each do |ancestor_hxml|
-            lineage << ColTaxonAdapter.new(ancestor_hxml)
+      # Gets the phylum for this taxon.
+      def get_phylum_for( taxon, lineage = nil )
+        return taxon.external_phylum if ColNameProvider.adapter?( taxon )
+
+        lineage ||= get_lineage_for( taxon )
+        lineage.detect {| t | t.rank == ::Taxon::PHYLUM } || lineage.last.phylum
+      end
+
+      private
+
+      # ChecklistBank's ancestors of this taxon, from the root down to its parent
+      def classification_of( taxon )
+        if ColNameProvider.adapter?( taxon )
+          # A search result's chain ends with the taxon itself, and then the
+          # synonym that was searched for
+          taxon.classification.take_while {| node | node["id"] != taxon.source_identifier }
+        elsif taxon.source_url.to_s.start_with?( TAXON_URL )
+          @classifications[taxon.source_identifier] ||= with_provider_errors( "get_lineage_for" ) do
+            @service.classification( taxon.source_identifier )
           end
+        else
+          # Imported from the 2012 checklist, whose ids ChecklistBank does not have
+          []
         end
-        lineage.compact
       end
-      
-      # Gets the phylum name for this taxon.
-      def get_phylum_for(taxon, lineage = nil)
-        lineage ||= get_lineage_for(taxon)
-        phylum = lineage.select{|t| t.rank && t.rank.downcase == 'phylum'}.first
-        phylum ||= lineage.last.phylum
-        phylum
+
+      # The kingdom, then the ancestors below it at iNat's ranks. Not every
+      # chain has a phylum: the virus family Baculoviridae has none.
+      def ancestors_in( classification )
+        top = classification.first
+        kingdom = if top && KINGDOMS_ABOVE_KINGDOM_RANK.include?( top["name"] )
+          top.merge( "rank" => ::Taxon::KINGDOM )
+        else
+          classification.detect {| node | node["rank"] == ::Taxon::KINGDOM }
+        end
+        return [] if kingdom.nil?
+
+        ranks_below_kingdom = ::Taxon::PREFERRED_RANKS - [::Taxon::KINGDOM]
+        [kingdom, *classification.select {| node | ranks_below_kingdom.include?( node["rank"] ) }]
+      end
+
+      # The Source of a Catalogue of Life release, created the first time a
+      # result from that release is seen
+      def source_for( dataset_key )
+        @sources[dataset_key] ||= begin
+          url = "#{RELEASE_URL}#{dataset_key}"
+          ::Source.find_by( url: url ) || create_source( url, dataset_key )
+        end
+      end
+
+      def create_source( url, dataset_key )
+        dataset = with_provider_errors( "source_for" ) { @service.dataset( dataset_key ) }
+        author = dataset.dig( "creator", 0, "family" )
+        # ChecklistBank sends the citation as HTML
+        citation = ::ActionController::Base.helpers.strip_tags( dataset["citation"] ).to_s
+        ::Source.create!(
+          title: "Catalogue of Life: #{dataset['version']}",
+          in_text: author && "#{author} et al., #{dataset['issued'].to_s[0, 4]}",
+          citation: citation.truncate( ::Source::MAX_LENGTH ).presence,
+          url: url
+        )
+      end
+
+      # Callers show the message of either error to the user
+      def with_provider_errors( reference )
+        yield
+      rescue ::ChecklistBank::Error => e
+        ::Logstasher.write_exception( e, reference: "ColNameProvider##{reference}" )
+        raise NameProviderError, request_failed_message
+      rescue Timeout::Error
+        raise Timeout::Error, request_failed_message
+      end
+
+      def importable?( result )
+        usage = result["usage"]
+        return false if UNIMPORTED_STATUSES.include?( usage["status"] )
+
+        [usage["name"], usage.dig( "accepted", "name" )].compact.all? do | name |
+          importable_ranks.include?( name["rank"] ) && name["notho"].blank?
+        end
+      end
+
+      # Ratatosk#get_graft_point_for only places iNat's preferred ranks
+      def importable_ranks
+        ::Taxon::PREFERRED_RANKS - UNIMPORTED_RANKS
+      end
+
+      def request_failed_message
+        ::I18n.t( :name_provider_request_failed, name_provider: ::I18n.t( "name_providers.col" ) )
       end
     end
 
     class ColTaxonNameAdapter
       include ModelAdapter
-      attr_accessor :hxml
-      alias :taxon_name :adaptee
-      
+
+      alias taxon_name adaptee
+
       #
-      # Initialize with an Hpricot object of a single CoL XML response
+      # Initialize with one result of a ChecklistBank name usage search and
+      # the Source of the release it came from
       #
-      def initialize(hxml, params = {})
-        @adaptee = TaxonName.new(params)
-        @hxml = hxml
-        taxon_name.name = @hxml.at('name').inner_text
-        taxon_name.lexicon = get_lexicon
-        taxon_name.is_valid = get_is_valid
-        taxon_name.source = ColNameProvider.source
-        taxon_name.source_identifier = @hxml.at('//id').inner_text
-        taxon_name.source_url = @hxml.at('url').inner_text
+      def initialize( result, source: )
+        @result = result
+        @usage = result["usage"]
+        @adaptee = ::TaxonName.new
+        taxon_name.name = ColNameProvider.scientific_name( @usage["name"] )
+        taxon_name.lexicon = ::TaxonName::LEXICONS[:SCIENTIFIC_NAMES]
+        taxon_name.is_valid = ["accepted", "provisionally accepted"].include?( @usage["status"] )
+        taxon_name.source = source
+        taxon_name.source_identifier = @usage["id"]
+        taxon_name.source_url = "#{ColNameProvider::TAXON_URL}#{accepted_usage['id']}"
         taxon_name.taxon = taxon
         taxon_name.name_provider = "ColNameProvider"
         taxon_name.valid?
-        taxon_name
       end
-      
+
       # Override taxon to make sure we always check to see if a taxon for this
       # name has been saved since the creation of this name's temporary taxon
       def taxon
         @taxon ||= get_taxon
       end
-      
+
       # Overriden to make sure we always check to see if a taxon for this
       # name has been saved since the creation of this name's temporary taxon
       def save
-        if taxon_name.taxon.nil? or taxon_name.taxon.new_record?
+        if taxon_name.taxon.nil? || taxon_name.taxon.new_record?
           taxon_name.taxon = taxon
         end
         taxon_name.save
       end
-      
+
       protected
 
-      def service
-        @service ||= CatalogueOfLife.new(10)
-      end
-
-      def get_lexicon
-        lex = if @hxml.at_xpath('rank')
-          TaxonName::LEXICONS[:SCIENTIFIC_NAMES]
-        elsif hxml.at('//language')
-          @hxml.at('//language').inner_text.downcase
-        else
-          nil
-        end
-        lex == 'unspecified' ? nil : lex
-      end
-
-      def get_is_valid
-        return true if is_comname?
-        ["accepted name", "provisionally accepted name"].include?(@hxml.at_xpath('name_status').inner_text)
-      end
-
-      #
-      # Test if this is a common / vernacular name
-      #
-      def is_comname?
-        @hxml.at_xpath('rank').nil?
+      # A synonym carries its accepted usage. Anything else is its own.
+      def accepted_usage
+        @usage["accepted"] || @usage
       end
 
       def get_taxon
-        if is_accepted_sciname?
-          taxon = ColTaxonAdapter.new(@hxml)
-        else
-          taxon = ColTaxonAdapter.new(accepted_name_hxml)
-        end
-        
+        taxon = ColTaxonAdapter.new(
+          id: accepted_usage["id"],
+          name: ColNameProvider.scientific_name( accepted_usage["name"] ),
+          rank: accepted_usage["name"]["rank"],
+          classification: @result["classification"],
+          source: taxon_name.source
+        )
+
         # This is necessary because calling save here runs the validations,
         # sees that the Taxon is new and declares the lexion validation ok,
         # then saves the new taxon, which would fire the after save callback
         # creating another taxon name, and then this taxon name gets
         # created, resulting in duplicate, invalid taxon names.
         taxon.skip_new_taxon_name = true
-        
+
         taxon
-      end
-
-      def is_accepted_sciname?
-        accepted_name == name
-      end
-
-      def accepted_name
-        if accepted_name_hxml
-          accepted_name_hxml.at_xpath('name').try(:inner_text)
-        else
-          name
-        end
-      end
-
-      def accepted_name_hxml
-        return @accepted_name_hxml unless @accepted_name_hxml.blank?
-        xml = @hxml.at_xpath('accepted_name')
-        @accepted_name_hxml = if xml.blank? || xml.elements.blank?
-          if accepted_synonym_id = @hxml.at(:url).inner_text.to_s[/(\d+)\/synonym\/\d+/, 1]
-            service.search(:id => accepted_synonym_id, :response => 'full')
-          end
-        else
-          xml
-        end
       end
     end
 
     class ColTaxonAdapter
       include ModelAdapter
-      attr_accessor :hxml
-      alias :taxon :adaptee
-      
+
+      alias taxon adaptee
+
+      attr_reader :classification
+
       #
-      # Initialize with an Hpricot object of a single CoL XML response
+      # classification is ChecklistBank's chain for this taxon, from the root
+      # down. source is the Source to credit.
       #
-      def initialize(hxml, params = {})
-        @adaptee = Taxon.new(params)
-        @hxml = hxml
-        @adaptee.name               = @hxml.at('name').inner_text
-        @adaptee.rank               = @hxml.at('rank').inner_text.downcase
-        @adaptee.source             = ColNameProvider.source
-        @adaptee.source_identifier  = @hxml.at('id').inner_text
-        @adaptee.source_url         = @hxml.at('url').inner_text
-        @adaptee.name_provider      = "ColNameProvider"
+      def initialize( id:, name:, rank:, source:, classification: [] )
+        @classification = classification
+        @adaptee = ::Taxon.new
+        @adaptee.name = name
+        @adaptee.rank = rank
+        @adaptee.source = source
+        @adaptee.source_identifier = id
+        @adaptee.source_url = "#{ColNameProvider::TAXON_URL}#{id}"
+        @adaptee.name_provider = "ColNameProvider"
         @adaptee.valid?
-        @adaptee
+      end
+
+      # When Ratatosk finds no graft point it saves the whole lineage under
+      # Life, which would give iNat a second copy of the kingdom
+      def save( ** )
+        raise RatatoskGraftError, ::I18n.t( :graft_point_not_found ) if taxon.rank == ::Taxon::KINGDOM
+
+        taxon.save( ** )
+      end
+
+      # The phylum ChecklistBank places this taxon in, as an unsaved taxon
+      def external_phylum
+        return @external_phylum if defined?( @external_phylum )
+
+        phylum = @classification.detect {| ancestor | ancestor["rank"] == "phylum" }
+        @external_phylum = phylum && ColTaxonAdapter.new(
+          id: phylum["id"], name: phylum["name"], rank: "phylum", source: taxon.source
+        )
       end
     end
-  end # module NameProviders
-end # module Ratatosk
+  end
+end
