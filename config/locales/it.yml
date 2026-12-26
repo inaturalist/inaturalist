@@ -2097,13 +2097,15 @@ it:
   #Shown on the admin feature flags page when no feature flags exist yet; %{url} is the address of the Flipper UI
   feature_flags_none_html: Non esistono ancora contrassegni di funzionalità. <a href="%{url}">Creane uno</a> e apparirà qui.
   #Shown on the admin feature flags page when the current admin is not enrolled in an A/B experiment
-  feature_flags_not_enrolled: Non iscritto
+  feature_flags_not_enrolled: non iscritto
   #Intro text on the admin feature flags page, above a table listing every flag with the current admin's own value
   feature_flags_page_description: Ogni contrassegno di funzionalità ed esperimenti, risolto per il tuo profilo. Crea, abilita e distribuisci contrassegni nell'interfaccia di gestione.
   #Button on the admin feature flags page that shows flag values for the entered app installation ID
   feature_flags_preview: Anteprima
   #Option in the Targets menu on the admin feature flags page
   feature_flags_targeting_account: Profilo
+  #Help text above the flag table on the admin feature flags page; Targets, Account and App installation are the menu and its options
+  feature_flags_targeting_help: Obbiettivi definisce chi assegna un contrassegno o un esperimento visibile dal client. Il profilo segue un utente su un altro dispositivo e esclude gli utenti dell'app disconnessi. L'installazione dell'app include gli utenti dell'app disconnessi ed essi mantengono il loro risultato dopo l'accesso. Effettua la scelta prima di abilitare il contrassegno, perché cambiarla successivamente li riassegnerebbe tutti.
   #Option in the Targets menu on the admin feature flags page; one install of the mobile app on a device
   feature_flags_targeting_installation: Installazione dell'app
   #Error on the admin feature flags page when the Targets menu is submitted for a flag that cannot have one
@@ -9811,7 +9813,7 @@ it:
               #Error shown to site admins when a donation shortcode in an
               #announcement body has an attribute that can't be read, e.g. an
               #unquoted value. %{shortcode} is the shortcode text as written.
-              malformed_donation_shortcode: "ha un shortcode di donazione con un attributo illeggibile %{shortcode}; valori di citazione come tier=\"min\""
+              malformed_donation_shortcode: "ha un codice-breve di donazione con un attributo illeggibile %{shortcode}; valori di citazione come tier=\"min\""
               #Error shown to site admins when a donation shortcode in an
               #announcement body has an attribute it doesn't accept.
               #%{attribute} is the attribute name, %{shortcode} the shortcode
