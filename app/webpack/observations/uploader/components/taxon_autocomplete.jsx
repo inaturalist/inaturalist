@@ -304,6 +304,7 @@ class TaxonAutocomplete extends React.Component {
       }
       if ( this._mounted ) {
         this.inputElement( ).selection = null;
+        this.inputElement( ).data( "autocomplete-item", null );
       }
     } );
     if ( initialSelection ) {
@@ -467,6 +468,9 @@ class TaxonAutocomplete extends React.Component {
       }
     }
     this.inputElement( ).selection = item;
+    // data( "uiAutocomplete" ).selectedItem gets cleared when the field is
+    // re-focused, so keep the selection somewhere that survives that
+    this.inputElement( ).data( "autocomplete-item", item );
     if ( afterSelect && !options.initial ) { afterSelect( { item } ); }
   }
 
