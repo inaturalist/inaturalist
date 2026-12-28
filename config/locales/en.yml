@@ -1334,6 +1334,8 @@ en:
   content_and_display: Content & Display
   content_author: Content Author
   content_hidden: Content Hidden
+  # Shown to curators and staff on a comment or identification by an account marked as spam
+  content_hidden_because_account_marked_as_spam: Content hidden because this account was marked as spam
   # message on hidden content displaying when and why the content was hidden
   content_hidden_on_date_because_reason_html: |
     Content hidden on %{date} because: "%{reason}"

@@ -86,6 +86,10 @@ class Comment < ApplicationRecord
     }
   end
 
+  def author_content_hidden?
+    user&.content_hidden_at? || false
+  end
+
   def update_parent_counter_cache
     if parent && parent.class.column_names.include?( "comments_count" )
       if parent.class.column_names.include?( "updated_at" )

@@ -25,8 +25,9 @@ class CommentsController < ApplicationController
     parent_ids = @comments.map(&:parent_id)
     @extra_comments = Comment.where( parent_id: parent_ids ).
       where( "comments.id NOT IN (?)", @comments.map(&:id) ).includes(:user)
-    @extra_ids = Identification.where( observation_id: parent_ids ).includes(:observation)
-    comments_and_ids = [@comments, @extra_comments, @extra_ids].flatten.uniq
+    @extra_ids = Identification.where( observation_id: parent_ids ).includes( :observation, :user )
+    comments_and_ids = [@comments, @extra_comments, @extra_ids].flatten.uniq.
+      reject {| item | item.content_removed_for?( current_user ) }
     @comments_by_parent_id = comments_and_ids.sort_by(&:created_at).group_by do |c|
       if c.respond_to? :observation_id
         [c.observation.class.to_s, c.observation_id].join( "_" )

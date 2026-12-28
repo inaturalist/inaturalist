@@ -1,6 +1,7 @@
 <%- 
   item = activity_item || item
   return unless item
+  return if item.try( :content_removed_for?, current_user )
   taxon = item.taxon if item.respond_to?(:taxon)
   observation = item.observation if item.respond_to?(:observation)
   user = if item.is_a?(Flag)

@@ -519,6 +519,21 @@ describe Observation do
       o = build_stubbed :observation, species_guess: "<script lang='javascript'>window.close()</script>"
       expect( o.to_json ).not_to match( /<script/ )
     end
+
+    it "leaves out comments and identifications by content-hidden accounts, except for curators" do
+      o = Observation.make!
+      comment = Comment.make!( parent: o )
+      identification = Identification.make!( observation: o, user: comment.user )
+      comment.user.update( content_hidden_at: Time.now )
+      o.reload
+      json_for = lambda do | viewer |
+        JSON.parse( o.to_json( viewer: viewer, include: [:comments, :identifications] ) )
+      end
+      expect( json_for.call( User.make! ).values_at( "comments", "identifications" ) ).to eq [[], []]
+      curator_json = json_for.call( make_curator )
+      expect( curator_json["comments"].map {| c | c["id"] } ).to eq [comment.id]
+      expect( curator_json["identifications"].map {| i | i["id"] } ).to eq [identification.id]
+    end
   end
 
   describe "#to_plain_s" do
@@ -971,6 +986,22 @@ describe Observation do
       expect( o.intersecting_places ).not_to be_blank
       expect( o.place_admin2 ).to eq p
       expect( o.place_admin2_name ).to eq p.name
+    end
+  end
+
+  describe "community_taxon_nodes" do
+    it "loads the identifiers in one query" do
+      o = Observation.make!
+      3.times { Identification.make!( observation: o ) }
+      o = Observation.find( o.id )
+      user_queries = 0
+      counter = lambda do | *, payload |
+        user_queries += 1 if payload[:sql] =~ /FROM "users"/ && !payload[:cached]
+      end
+      ActiveSupport::Notifications.subscribed( counter, "sql.active_record" ) do
+        o.community_taxon_nodes
+      end
+      expect( user_queries ).to eq 1
     end
   end
 

@@ -31,4 +31,10 @@ describe CommentsHelper, type: :helper do
   it "shows flagged comments to curators" do
     expect( visible_for( make_curator ) ).to contain_exactly( ok, spam )
   end
+
+  it "leaves out comments by content-hidden accounts, except for curators" do
+    ok.user.update( content_hidden_at: Time.now )
+    expect( visible_for( User.make! ) ).to be_empty
+    expect( visible_for( make_curator ) ).to contain_exactly( ok, spam )
+  end
 end

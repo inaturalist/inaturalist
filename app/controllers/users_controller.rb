@@ -479,7 +479,7 @@ class UsersController < ApplicationController
     taxa += with_taxa.map( &:taxon )
     Taxon.preload_associations( taxa, { taxon_names: :place_taxon_names } )
     User.preload_associations( with_user, :user )
-    @updates.delete_if {| u | u.resource.nil? || u.notifier.nil? }
+    @updates.delete_if {| u | u.resource.nil? || u.notifier.nil? || u.notifier_content_hidden? }
     @grouped_updates = UpdateAction.group_and_sort( @updates, hour_groups: true, viewer: current_user )
     respond_to do | format |
       format.html do
@@ -605,7 +605,7 @@ class UsersController < ApplicationController
       session[:updates_count] = 0
     end
     UpdateAction.preload_associations(@updates, [ :resource, :notifier, :resource_owner ])
-    @updates = @updates.sort_by{|u| u.created_at.to_i * -1}
+    @updates = @updates.reject( &:notifier_content_hidden? ).sort_by {| u | u.created_at.to_i * -1 }
     respond_to do |format|
       format.html { render :layout => false }
       format.json { render :json => @updates }

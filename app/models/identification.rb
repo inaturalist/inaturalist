@@ -655,6 +655,10 @@ class Identification < ApplicationRecord
     true
   end
 
+  def author_content_hidden?
+    user&.content_hidden_at? || false
+  end
+
   def moderated_with( _moderator_action )
     update_exemplar_identification
   end

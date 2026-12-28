@@ -20,7 +20,21 @@ module HasModeratorActions
     def hidden?
       return false if is_a?( User )
 
+      author_content_hidden? || hidden_by_moderator_action?
+    end
+
+    def hidden_by_moderator_action?
       most_recent_moderator_action&.action == ModeratorAction::HIDE
+    end
+
+    # Comment and Identification override this. Media stays out of it because
+    # hiding a photo or sound also makes its file private.
+    def author_content_hidden?
+      false
+    end
+
+    def content_removed_for?( viewing_user )
+      author_content_hidden? && !hidden_content_viewable_by?( viewing_user )
     end
 
     def moderated_as_private?
@@ -50,6 +64,7 @@ module HasModeratorActions
 
     def unhideable_by?( unhiding_user )
       return false unless hideable_by?( unhiding_user )
+      return false if author_content_hidden? && !hidden_by_moderator_action?
       return true if ModeratorAction.unhideable_by?( self, unhiding_user )
 
       false

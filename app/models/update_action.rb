@@ -48,6 +48,10 @@ class UpdateAction < ApplicationRecord
     self.filtered_subscriber_ids = ( self.filtered_subscriber_ids + potential_subscriber_ids ).uniq
   end
 
+  def notifier_content_hidden?
+    notifier.try( :author_content_hidden? ) || false
+  end
+
   def sort_by_date
     created_at || notifier.try(:created_at) || Time.now
   end
@@ -140,7 +144,7 @@ class UpdateAction < ApplicationRecord
     Observation.preload_associations(obs, [:photos, :site ])
     Taxon.preload_associations(ids + obs, { taxon: [ :photos, { taxon_names: :place_taxon_names } ] } )
     User.preload_associations(with_users, { user: :site })
-    updates.delete_if{ |u| u.resource.nil? || u.notifier.nil? }
+    updates.delete_if {| u | u.resource.nil? || u.notifier.nil? || u.notifier_content_hidden? }
     Rails.logger.debug "email_updates_to_user: #{subscriber}, emailing updates: #{updates.size}"
     Emailer.updates_notification(user, updates).deliver_now
     Rails.logger.debug "email_updates_to_user: #{subscriber} finished"

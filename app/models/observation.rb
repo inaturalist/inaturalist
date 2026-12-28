@@ -951,6 +951,12 @@ class Observation < ApplicationRecord
     h.each do |k,v|
       h[k] = v.gsub(/<script.*script>/i, "") if v.is_a?(String)
     end
+    %w(comments identifications).each do | association |
+      next unless h[association]
+
+      removed_ids = send( association ).select {| item | item.content_removed_for?( viewer ) }.map( &:id )
+      h[association] = h[association].reject {| item | removed_ids.include?( item["id"] ) }
+    end
     h.force_utf8
   end
   
@@ -1884,7 +1890,7 @@ class Observation < ApplicationRecord
     # work on current identifications
     ids = identifications.loaded? ?
       identifications.select(&:current?).select(&:persisted?).uniq :
-      identifications.current.includes( :taxon, :moderator_actions )
+      identifications.current.includes( :taxon, :moderator_actions, :user )
     working_idents = ids.select do |i|
       i.taxon.is_active && !i.hidden?
     end.sort_by( &:id )
@@ -2212,7 +2218,7 @@ class Observation < ApplicationRecord
     taxon_ids = if identifications.loaded?
       identifications.select( &:current? ).reject( &:hidden? ).map( &:taxon_id )
     else
-      identifications.current.includes( :moderator_actions ).reject( &:hidden? ).pluck( :taxon_id )
+      identifications.current.includes( :moderator_actions, :user ).reject( &:hidden? ).pluck( :taxon_id )
     end
     self.taxon_geoprivacy = Taxon.max_geoprivacy(
       taxon_ids,
