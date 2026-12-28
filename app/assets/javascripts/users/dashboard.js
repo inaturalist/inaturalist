@@ -149,7 +149,7 @@ $( function ( ) {
   DASHBOARD.loadTab( DASHBOARD_TAB, { replaceState: true } );
 
   // prepare the click events for the tab labels
-  $( ".dashboard_tab_row a" ).on( "click", function ( e ) {
+  $( ".dashboard_tab_row a[data-tab]" ).on( "click", function ( e ) {
     e.preventDefault( );
     DASHBOARD.loadTab( $( e.target ).data( "tab" ) );
   } );

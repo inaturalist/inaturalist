@@ -32,6 +32,8 @@
               = t( :following, default: "Folloing").capitalize
             %a.btn.btn-default.dashboard_tab{ "data-tab" => "comments", "data-target-el" => "#comments", href: "#comments" }
               = t :real_time_discussions
+            - if FeatureFlagging.enabled?( :notifications_page, current_user )
+              = link_to t( :notifications ), notifications_path, class: "btn btn-default"
         .tab-content
           #updates.tab-pane.active{ data: { tab: "updates" } }
             - if !@has_updates

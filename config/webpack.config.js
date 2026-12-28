@@ -112,6 +112,10 @@ const config = {
       import: "./users/subnav/webpack-entry",
       dependOn: ["react-main"]
     },
+    "users-notifications": {
+      import: "./users/notifications/webpack-entry",
+      runtime: "runtime"
+    },
     "posts-blog": {
       import: "./posts/webpack-entry",
       dependOn: ["react-main"]

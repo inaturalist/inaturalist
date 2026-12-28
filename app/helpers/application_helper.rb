@@ -1079,12 +1079,19 @@ module ApplicationHelper
     lowercase_model_name
   end
 
+  def notification_url_for( update )
+    subject = ( update.notification == "mention" ) ? update.notifier : update.resource
+    anchor_type = { "Comment" => "comment", "Identification" => "identification" }[update.notifier_type]
+    anchor = anchor_type && "activity_#{anchor_type}_#{update.notifier.try( :uuid ) || update.notifier_id}"
+    polymorphic_url( subject, anchor: anchor )
+  end
+
   def update_tagline_for( update, options = {} )
     resource = update.resource
     notifier = update.notifier
     if notifier.respond_to?( :user ) && ( notifier_user = notifier.user )
       notifier_user_link = if options[:skip_links]
-        notifier_user.login
+        tagline_login( notifier_user, options )
       else
         link_to( notifier_user.login,
           person_url( notifier_user ) )
@@ -1115,14 +1122,14 @@ module ApplicationHelper
     if notifier.is_a?( ActsAsVotable::Vote )
       # At present the only kind of vote notification is for faving an
       # observation and the only person that gets notified is the observer
-      return t( :user_faved_an_observation_by_you, user: notifier_user.login ).html_safe
+      return t( :user_faved_an_observation_by_you, user: tagline_login( notifier_user, options ) ).html_safe
     end
 
     case update.resource_type
     when "User"
       if update.notifier_type == "Post"
         title = if options[:skip_links]
-          resource.login
+          tagline_login( resource, options )
         else
           link_to_user( resource )
         end
@@ -1134,14 +1141,14 @@ module ApplicationHelper
       elsif options[:count].to_i == 1
         t( :user_added_an_observation_html,
           user: if options[:skip_links]
-                  resource.login
+                  tagline_login( resource, options )
                 else
                   link_to( resource.login,
                     url_for_resource_with_host( resource ) )
           end )
       else
         user = if options[:skip_links]
-          resource.login
+          tagline_login( resource, options )
         else
           link_to( resource.login, url_for_resource_with_host( resource ) )
         end
@@ -1152,17 +1159,17 @@ module ApplicationHelper
         if notifier.updater && notifier.modified?
           t( :user_updated_an_observation_field_html,
             user: if options[:skip_links]
-                    notifier.updater.login
+                    tagline_login( notifier.updater, options )
                   else
                     link_to( notifier.updater.login, person_url( notifier.updater ) )
             end,
             field_name: truncate( notifier.observation_field.name ),
-            owner: you_or_login( resource.user, capitalize_it: false ) )
+            owner: tagline_owner( resource.user, options ) )
         else
           t( :user_added_an_observation_field_html,
             user: notifier_user_link,
             field_name: truncate( notifier.observation_field.name ),
-            owner: you_or_login( resource.user, capitalize_it: false ) )
+            owner: tagline_owner( resource.user, options ) )
         end
       else
         "unknown"
@@ -1197,7 +1204,8 @@ module ApplicationHelper
       end
     when "ProjectUserInvitation"
       if options[:skip_links]
-        t( :user_invited_you_to_join_project, user: notifier_user.login, project: resource.project.title )
+        t( :user_invited_you_to_join_project, user: tagline_login( notifier_user, options ),
+          project: ERB::Util.html_escape( resource.project.title ) ).html_safe
       else
         t( :user_invited_you_to_join_project,
           user: notifier_user_link,
@@ -1226,7 +1234,7 @@ module ApplicationHelper
         if notifier.resolved?
           subject = if options[:skip_links]
             if notifier.resolver
-              notifier.resolver.login
+              tagline_login( notifier.resolver, options )
             elsif notifier.resolver_id && notifier.resolver_id <= 0
               "iNaturalist"
             else
@@ -1251,7 +1259,7 @@ module ApplicationHelper
       plural_opts = { taxa: csv_taxon_names, vow_or_con: csv_taxon_names[0].downcase }
       if notifier_user
         notifier_user_name = if options[:skip_links]
-          notifier_user.login
+          tagline_login( notifier_user, options )
         else
           link_to( notifier_user.login, person_url( notifier_user ) ).html_safe
         end
@@ -1278,13 +1286,27 @@ module ApplicationHelper
     end
   end
 
+  def tagline_login( user, options )
+    options[:bold_logins] ? content_tag( :strong, user.login ) : user.login
+  end
+
+  def tagline_owner( user, options )
+    name = you_or_login( user, capitalize_it: false )
+    ( name == user.login ) ? tagline_login( user, options ) : name
+  end
+
   def activity_snippet( update, notifier, notifier_user, options = {} )
     opts = {}
+    user = if notifier_user && options[:skip_links]
+      tagline_login( notifier_user, options )
+    elsif notifier_user
+      link_to( notifier_user.login, person_url( notifier_user ) )
+    end
     if update.notification == "activity" && notifier_user
       localized_notifier_class_name = lowercase_equivalent_model_name_for( notifier.class )
       key = "user_added_"
       opts = {
-        user: options[:skip_links] ? notifier_user.login : link_to( notifier_user.login, person_url( notifier_user ) ),
+        user: user,
         x: localized_notifier_class_name,
         gender: notifier.class.name.parameterize.downcase
       }
@@ -1293,7 +1315,7 @@ module ApplicationHelper
     elsif update.notification == "mention" && notifier_user
       key = "mentioned_you_in"
       opts = {
-        user: options[:skip_links] ? notifier_user.login : link_to( notifier_user.login, person_url( notifier_user ) ),
+        user: user,
         x: localized_notifier_class_name
       }
     else
@@ -1310,11 +1332,11 @@ module ApplicationHelper
           key += "_by_you"
         else
           key += "_by_user"
-          opts[:by] = update.resource_owner.login
+          opts[:by] = tagline_login( update.resource_owner, options )
         end
       else
         key += "_by"
-        opts[:by] = you_or_login( update.resource_owner, capitalize_it: false )
+        opts[:by] = tagline_owner( update.resource_owner, options )
       end
     end
     key += "_html"

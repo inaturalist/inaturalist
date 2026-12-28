@@ -1,0 +1,9 @@
+- unread = @unread_ids.include?( update.id )
+%li.notification-row{ class: ( "unread" if unread ) }
+  = link_to notification_url_for( update ), class: "notification-row__link" do
+    = update_image_for( update )
+    %span.notification-row__body
+      %span.sr-only= t( unread ? "notifications_page.unread" : "notifications_page.read" )
+      %span.notification-row__date= compact_date( update.created_at )
+      %span.notification-row__text= update_tagline_for( update, skip_links: true, bold_logins: true )
+    %span.notification-row__dot{ "aria-hidden": true }

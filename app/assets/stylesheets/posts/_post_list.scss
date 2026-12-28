@@ -1,5 +1,6 @@
 @import "breakpoints";
 @import "colors";
+@import "../shared/side_scroll";
 @import "post_type";
 
 .post-list-page {
@@ -52,32 +53,14 @@
   margin: 0;
 }
 
-@property --post-list-chips-fade {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@keyframes post-list-chips-fade {
-  from { --post-list-chips-fade: 96px; }
-  to { --post-list-chips-fade: 0px; }
-}
-
 .post-list-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 
   @media ( max-width: $md-max ) and ( pointer: coarse ) {
-    flex-wrap: nowrap;
+    @include side-scroll( $post-gutter-mobile );
     gap: 8px;
-    margin: 0 (-$post-gutter-mobile);
-    padding: 0 $post-gutter-mobile;
-    overflow-x: auto;
-    scrollbar-width: none;
-    mask-image: linear-gradient( to right, black calc( 100% - var( --post-list-chips-fade ) ), transparent calc( 100% - var( --post-list-chips-fade ) / 4 ) );
-    animation: post-list-chips-fade linear both;
-    animation-timeline: scroll( self inline );
   }
 }
 

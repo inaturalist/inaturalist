@@ -1,0 +1,22 @@
+@property --side-scroll-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes side-scroll-fade {
+  from { --side-scroll-fade: 96px; }
+  to { --side-scroll-fade: 0px; }
+}
+
+// $gutter: the page's side padding, which the row extends into
+@mixin side-scroll( $gutter ) {
+  flex-wrap: nowrap;
+  margin-inline: -$gutter;
+  padding-inline: $gutter;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient( to right, black calc( 100% - var( --side-scroll-fade ) ), transparent calc( 100% - var( --side-scroll-fade ) / 4 ) );
+  animation: side-scroll-fade linear both;
+  animation-timeline: scroll( self inline );
+}

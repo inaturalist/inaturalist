@@ -3,22 +3,9 @@
     <li class="meta nobr"><%= t :no_recent_activity %>.</li>
   <% end -%>
   <% for update in @updates %>
-    <%- 
-      next unless update.resource
-      resource = update.resource
-      link_subject = resource
-      anchor = nil
-      if update.notification == "mention"
-        link_subject = update.notifier
-      end
-      if update.notifier_type == "Comment"
-        anchor = "activity_comment_#{ update.notifier.try(:uuid) || update.notifier_id }"
-      elsif update.notifier_type == "Identification"
-        anchor = "activity_identification_#{ update.notifier.try(:uuid) || update.notifier_id }"
-      end
-    -%>
+    <% next unless update.resource %>
     <li>
-      <a href="<%= polymorphic_url(link_subject, anchor: anchor) %>">
+      <a href="<%= notification_url_for( update ) %>">
         <%= update_image_for(update, :width => 32) %>
         <span class="inlineblock">
           <span class="small meta">
@@ -31,7 +18,11 @@
   <% end %>
   <li>
     <center>
-      <%= link_to t(:view_your_dashboard), home_url, :class => 'readmore' %>
+      <% if FeatureFlagging.enabled?( :notifications_page, current_user ) %>
+        <%= link_to "#{t( :view_all_notifications )} »", notifications_path, class: "readmore" %>
+      <% else %>
+        <%= link_to t( :view_your_dashboard ), home_url, class: "readmore" %>
+      <% end %>
     </center>
   </li>
 </ul>

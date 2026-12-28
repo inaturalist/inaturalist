@@ -64,6 +64,8 @@ declare const iNaturalist: {
   [key: string]: unknown;
 };
 
+declare function attachUpdateHoverCards( container: Element | null ): void;
+
 // Rails-injected in the layout; undefined when logged out
 declare const CURRENT_USER: {
   roles?: string[];
