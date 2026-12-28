@@ -59,4 +59,57 @@ describe "Logstasher" do
       "REMOTE_ADDR_ALL" => ["127.0.0.1", "192.168.1.1"]
     } )
   end
+
+  describe "authorization_type" do
+    it "returns the scheme without the credentials" do
+      expect( Logstasher.authorization_type( "Bearer abc.def.ghi" ) ).to eq "Bearer"
+      expect( Logstasher.authorization_type( "Basic dXNlcjpwYXNz" ) ).to eq "Basic"
+    end
+
+    it "normalizes the scheme capitalization" do
+      expect( Logstasher.authorization_type( "bearer abc" ) ).to eq "Bearer"
+      expect( Logstasher.authorization_type( "BASIC abc" ) ).to eq "Basic"
+    end
+
+    it "returns Unknown for unrecognized schemes and malformed values" do
+      expect( Logstasher.authorization_type( "Token abc" ) ).to eq "Unknown"
+      expect( Logstasher.authorization_type( "eyJabc garbage" ) ).to eq "Unknown"
+    end
+
+    it "returns JWT for a bare JWT" do
+      expect( Logstasher.authorization_type( "eyJhbGciOiJIUzUxMiJ9.eyJ1c2VyX2lkIjoxfQ.a-b_c" ) ).to eq "JWT"
+    end
+
+    it "returns Unknown for other values without a scheme" do
+      expect( Logstasher.authorization_type( "eyJhbGciOiJIUzUxMiJ9" ) ).to eq "Unknown"
+      expect( Logstasher.authorization_type( "sometoken" ) ).to eq "Unknown"
+      expect( Logstasher.authorization_type( "Bearer" ) ).to eq "Unknown"
+    end
+  end
+
+  describe "payload_from_request" do
+    it "logs only the authorization type" do
+      request = ActionDispatch::TestRequest.create( "HTTP_AUTHORIZATION" => "Bearer secret-token" )
+      payload = Logstasher.payload_from_request( request )
+      expect( payload["HTTP_AUTHORIZATION"] ).to eq "Bearer"
+    end
+
+    it "omits the authorization field when the header is absent" do
+      payload = Logstasher.payload_from_request( ActionDispatch::TestRequest.create )
+      expect( payload ).not_to have_key( "HTTP_AUTHORIZATION" )
+    end
+  end
+
+  describe "payload_from_session" do
+    it "does not log the CSRF token" do
+      store = double(
+        load_session: ["abc123", { "_csrf_token" => "secret", "oauth_application_id" => 1 }],
+        session_exists?: true
+      )
+      session = ActionDispatch::Request::Session.create( store, ActionDispatch::TestRequest.create, {} )
+      payload = Logstasher.payload_from_session( session )
+      expect( payload[:session] ).not_to have_key( "_csrf_token" )
+      expect( payload[:session]["oauth_application_id"] ).to eq 1
+    end
+  end
 end
