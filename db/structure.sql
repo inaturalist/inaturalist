@@ -6376,7 +6376,9 @@ CREATE TABLE public.users (
     fundraiseup_plan_status character varying,
     fundraiseup_plan_started_at date,
     suspended_until timestamp without time zone,
-    ambassador_since date
+    ambassador_since date,
+    content_hidden_at timestamp without time zone,
+    content_hidden_by_user_id integer
 );
 
 
@@ -11823,6 +11825,13 @@ CREATE INDEX index_users_on_confirmation_token ON public.users USING btree (conf
 
 
 --
+-- Name: index_users_on_content_hidden_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_users_on_content_hidden_at ON public.users USING btree (content_hidden_at) WHERE (content_hidden_at IS NOT NULL);
+
+
+--
 -- Name: index_users_on_curator_sponsor_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -12698,6 +12707,7 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20261111160100'),
 ('20261113120000'),
 ('20261201220000'),
-('20261203224825');
+('20261203224825'),
+('20261228194701');
 
 

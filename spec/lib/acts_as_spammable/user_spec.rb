@@ -93,4 +93,67 @@ describe User, "spam" do
       expect( u.spammer ).to be false
     end
   end
+
+  describe "set_content_hidden_on_spammer_change" do
+    it "hides content when three items are flagged as spam" do
+      u = User.make!
+      3.times { Flag.make!( flaggable: Comment.make!( user: u ), flag: Flag::SPAM ) }
+      u.reload
+      expect( u.content_hidden_at ).not_to be_nil
+      expect( u.content_hidden_by_user_id ).to be_nil
+    end
+
+    it "hides content with 2 research grade observations but not with 3" do
+      hidden = User.make!
+      2.times { make_research_grade_observation( user: hidden ) }
+      hidden.update( spammer: true )
+      expect( hidden.content_hidden_at ).not_to be_nil
+
+      visible = User.make!
+      3.times { make_research_grade_observation( user: visible ) }
+      visible.update( spammer: true )
+      expect( visible.content_hidden_at ).to be_nil
+    end
+
+    it "hides content at the item cap but not above it" do
+      stub_const( "ActsAsSpammable::User::CONTENT_HIDE_MAX_ITEMS", 3 )
+      at_cap = User.make!
+      Observation.make!( user: at_cap )
+      Identification.make!( user: at_cap )
+      Comment.make!( user: at_cap )
+      at_cap.update( spammer: true )
+      expect( at_cap.content_hidden_at ).not_to be_nil
+
+      over_cap = User.make!
+      Observation.make!( user: over_cap )
+      Identification.make!( user: over_cap )
+      2.times { Comment.make!( user: over_cap ) }
+      over_cap.update( spammer: true )
+      expect( over_cap.content_hidden_at ).to be_nil
+    end
+
+    it "does not hide content when the account is suspended for another reason" do
+      u = User.make!
+      u.suspend!
+      expect( u.content_hidden_at ).to be_nil
+    end
+
+    it "unhides content when the account is marked as a non-spammer" do
+      u = User.make!
+      u.update( spammer: true, content_hidden_by_user_id: User.make!.id )
+      expect( u.content_hidden_at ).not_to be_nil
+      u.unsuspend!
+      expect( u.content_hidden_at ).to be_nil
+      expect( u.content_hidden_by_user_id ).to be_nil
+    end
+
+    it "keeps content hidden when resolving a flag leaves the spammer status unknown" do
+      u = User.make!
+      flags = 3.times.map { Flag.make!( flaggable: Comment.make!( user: u ), flag: Flag::SPAM ) }
+      flags.last.update( resolved: true, resolver: make_curator )
+      u.reload
+      expect( u.spammer ).to be_nil
+      expect( u.content_hidden_at ).not_to be_nil
+    end
+  end
 end

@@ -3,12 +3,39 @@ module ActsAsSpammable::User
   extend ActiveSupport::Concern
 
   included do
+    before_save :set_content_hidden_on_spammer_change
     after_save :suspend_if_spammer
   end
 
   SPAMMER_COUNT_THRESHOLD = 3
   SPAM_RESEARCH_COUNT_THRESHOLD = 3
   DELETE_SPAM_AFTER = 7.days
+  CONTENT_HIDE_MAX_ITEMS = 1_000
+
+  def set_content_hidden_on_spammer_change
+    return unless will_save_change_to_spammer?
+
+    if spammer?
+      self.content_hidden_at ||= Time.current if eligible_for_automatic_content_hide?
+    elsif known_non_spammer?
+      self.content_hidden_at = nil
+      self.content_hidden_by_user_id = nil
+    end
+    # A nil spammer leaves the hide in place: resolving one of three spam
+    # flags makes a still-suspended spammer unknown again
+  end
+
+  def eligible_for_automatic_content_hide?
+    research_grade_observations = observations.has_quality_grade( Observation::RESEARCH_GRADE )
+    return false if research_grade_observations.limit( SPAM_RESEARCH_COUNT_THRESHOLD ).count >=
+      SPAM_RESEARCH_COUNT_THRESHOLD
+
+    # Counts stop just past the cap so a prolific account is not counted in full
+    item_count = [observations, identifications, comments].sum do | items |
+      items.limit( CONTENT_HIDE_MAX_ITEMS + 1 ).count
+    end
+    item_count <= CONTENT_HIDE_MAX_ITEMS
+  end
 
   def suspend_if_spammer
     if self.saved_change_to_spammer? && self.spammer?
