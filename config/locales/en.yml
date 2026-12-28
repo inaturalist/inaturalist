@@ -853,6 +853,10 @@ en:
     Are you sure you want to remove this observation from %{project}?
   are_you_sure_you_want_to_remove_this_taxon_from_checklist: "Are you sure you want to remove this taxon from %{place}'s checklist?"
   are_you_sure_you_want_to_flag_as_spammer: Are you sure you want to flag this user as a spammer?
+  # Confirmation shown to staff before hiding everything a spam account has posted
+  are_you_sure_you_want_to_hide_all_content_from_this_account: |
+    Are you sure? Everything this account has posted will be hidden
+    from everyone except curators and staff.
   artificially_generated_content: Artificially Generated Content
   artificially_generated_content_desc: Contains content that is mostly or wholly generated through artificial intelligence.
   associated_observations: Associated observations
@@ -2678,6 +2682,8 @@ en:
   hi_user: "Hi %{user}"
   # Verb, usually a button to hide an interface element
   hide: Hide
+  # Button on the staff page for a user marked as a spammer
+  hide_all_content_from_this_account: Hide all content from this account
   hide_content: Hide Content
   hide_desc: |
     Hiding content will remove it from public view, but people will still be

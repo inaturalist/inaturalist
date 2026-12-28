@@ -777,6 +777,11 @@ class UsersController < ApplicationController
       elsif params[:flagged_by] == "manual"
         @users = @users.joins(:flags).where( "NOT flags.resolved AND flag = 'spam'" ).where( "flags.user_id > 0" )
       end
+      if params[:content_hidden].yesish?
+        @users = @users.where( "users.content_hidden_at IS NOT NULL" )
+      elsif params[:content_hidden].noish?
+        @users = @users.where( "users.content_hidden_at IS NULL" )
+      end
     elsif @spammer.noish?
       @users = @users.where( "NOT spammer" )
     end

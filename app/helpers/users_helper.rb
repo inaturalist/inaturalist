@@ -108,6 +108,16 @@ module UsersHelper
     end
   end
 
+  def hide_all_content_button( user )
+    link_to(
+      t( :hide_all_content_from_this_account ),
+      admin_update_user_path( user.id, hide_content: true ),
+      method: :put,
+      data: { confirm: t( :are_you_sure_you_want_to_hide_all_content_from_this_account ) },
+      class: "btn btn-block btn-danger"
+    )
+  end
+
   def flag_as_spammer_button( user, class_name: nil, return_to: nil )
     spammer_path = if return_to
       set_spammer_path( user, spammer: true, return_to: return_to )

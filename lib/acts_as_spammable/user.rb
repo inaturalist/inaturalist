@@ -64,6 +64,13 @@ module ActsAsSpammable::User
     # flags makes a still-suspended spammer unknown again
   end
 
+  # Staff confirmation for a spammer the automatic rule left visible
+  def hide_content!( confirmed_by: )
+    return false unless spammer? && !content_hidden_at?
+
+    update( content_hidden_at: Time.current, content_hidden_by_user_id: confirmed_by.id )
+  end
+
   def queue_content_hidden_cleanup
     return unless saved_change_to_content_hidden_at?
 

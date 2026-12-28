@@ -52,6 +52,7 @@
           })
         })
       } );
+- yes_no_any = %w(yes no any).map {| o | [t( "#{o}_", default: t( o ) ), o] }
 .container
   .row
     .col-xs-12
@@ -67,6 +68,14 @@
             .form-group
               %label{ for: "controls-flagged-by" }=t :flagged_by
               = select_tag :flagged_by, options_for_select( %w(any auto manual).map{|o| [t( "#{o}_", default: t(o) ), o]}, params[:flagged_by] || "any" ), class: "form-control", id: "controls-flagged-by", data: { autosubmit: true }
+            .form-group
+              - hidden_selected = params[:content_hidden] || "any"
+              %label{ for: "controls-content-hidden" }= t( :content_hidden )
+              = select_tag :content_hidden,
+                           options_for_select( yes_no_any, hidden_selected ),
+                           class: "form-control",
+                           id: "controls-content-hidden",
+                           data: { autosubmit: true }
           - [:obs, :ids, :description].each do |fp|
             .form-group
               %label{ for: "controls-#{fp}" }=t fp

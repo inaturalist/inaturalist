@@ -279,6 +279,7 @@ class User < ApplicationRecord
   has_and_belongs_to_many :roles, -> { distinct }
   belongs_to :curator_sponsor, class_name: "User"
   belongs_to :suspended_by_user, class_name: "User"
+  belongs_to :content_hidden_by_user, class_name: "User"
   
   has_subscribers
   has_many :subscriptions, :dependent => :delete_all

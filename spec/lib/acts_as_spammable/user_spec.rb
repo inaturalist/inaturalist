@@ -157,6 +157,25 @@ describe User, "spam" do
     end
   end
 
+  describe "hide_content!" do
+    let( :staff ) { make_admin }
+
+    it "hides the content of a spammer and records who confirmed it" do
+      u = User.make!
+      u.update_columns( spammer: true )
+      u.hide_content!( confirmed_by: staff )
+      u.reload
+      expect( u.content_hidden_at ).not_to be_nil
+      expect( u.content_hidden_by_user_id ).to eq staff.id
+    end
+
+    it "does nothing for an account that is not a spammer" do
+      u = User.make!
+      u.hide_content!( confirmed_by: staff )
+      expect( u.reload.content_hidden_at ).to be_nil
+    end
+  end
+
   describe "queue_content_hidden_cleanup" do
     it "queues the cleanup when content is hidden and again when it is unhidden" do
       cleanup_jobs = Delayed::Job.where( "handler LIKE '%update_content_after_hidden_change%'" )
