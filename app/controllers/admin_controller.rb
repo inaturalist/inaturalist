@@ -241,6 +241,7 @@ class AdminController < ApplicationController
       user.icon = nil
       user.icon_url = nil
     end
+    user.hide_content!( confirmed_by: current_user ) if params[:hide_content]
     if params[:confirm]
       user.confirm
     elsif params[:reset_confirmation]

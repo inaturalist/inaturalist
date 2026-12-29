@@ -56,7 +56,7 @@
     .col-xs-8
       %h3 Basics
       %table.table
-        - basic_attrs = %w(id login name email created_at updated_at time_zone description last_ip last_active locale site_id place_id search_place_id spammer spam_count suspended_at suspended_until suspension_reason suspended_by_user_id)
+        - basic_attrs = %w(id login name email created_at updated_at time_zone description last_ip last_active locale site_id place_id search_place_id spammer spam_count content_hidden_at content_hidden_by_user_id suspended_at suspended_until suspension_reason suspended_by_user_id)
         - for user_attr in basic_attrs
           %tr
             %th= user_attr
@@ -76,6 +76,9 @@
                   %span.text-muted
                     = surround "(", ")" do
                       = distance_of_time_in_words( @display_user.suspended_at, @display_user.suspended_until )
+              - elsif user_attr == "content_hidden_by_user_id"
+                - if @display_user.content_hidden_by_user
+                  = link_to_user @display_user.content_hidden_by_user
               - elsif user_attr == "suspension_reason"
                 = ModeratorAction.translate_reason( @display_user.suspension_reason )
               - elsif user_attr == "email"
@@ -326,6 +329,8 @@
         = link_to t(:flag_as_non_spammer), set_spammer_path(@display_user, spammer: false), |
           method: :post, data: { confirm: t(:are_you_sure_you_want_to_remove_spammer) },  |
           class: "btn btn-block btn-success"
+      - if @display_user.spammer? && !@display_user.content_hidden_at?
+        = hide_all_content_button( @display_user )
       = link_to "#rename", "data-toggle" => "modal", class: "btn btn-block btn-warning" do
         Replace Username
       %hr

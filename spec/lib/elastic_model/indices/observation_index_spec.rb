@@ -15,6 +15,22 @@ describe "Observation Index" do
     expect( json ).to be_a Hash
   end
 
+  it "does not query for each identifier when indexing in bulk" do
+    o = Observation.make!
+    2.times { Identification.make!( observation: o ) }
+    user_queries = 0
+    counter = lambda do | *, payload |
+      user_queries += 1 if payload[:sql] =~ /FROM "users"/ && !payload[:cached]
+    end
+    [Observation.where( id: o.id ), Identification.where( observation_id: o.id )].each do | scope |
+      records = scope.load_for_index.to_a
+      ActiveSupport::Notifications.subscribed( counter, "sql.active_record" ) do
+        records.each( &:as_indexed_json )
+      end
+    end
+    expect( user_queries ).to eq 0
+  end
+
   it "sets location based on private coordinates if exist" do
     o = Observation.make!(latitude: 3.0, longitude: 4.0)
     o.update(private_latitude: 1.0, private_longitude: 2.0)

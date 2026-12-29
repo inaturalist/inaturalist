@@ -42,8 +42,9 @@ const ActivityItemMenu = ( {
   const latestModeratorAction = _.first(
     _.orderBy( item.moderator_actions || [], "created_at", "desc" )
   );
-  const currentUserIsHidingCurator = latestModeratorAction
-    && latestModeratorAction.action === "hide"
+  // Items hidden through their author's account have no moderator action to undo
+  const hiddenByModerator = latestModeratorAction && latestModeratorAction.action === "hide";
+  const currentUserIsHidingCurator = hiddenByModerator
     && viewerIsCurator
     && latestModeratorAction.user
     && loggedInUser.id === latestModeratorAction.user.id;
@@ -102,7 +103,7 @@ const ActivityItemMenu = ( {
           </MenuItem>
         ) );
       }
-      if ( ( viewerIsAdmin || currentUserIsHidingCurator ) && item.hidden ) {
+      if ( ( viewerIsAdmin || currentUserIsHidingCurator ) && item.hidden && hiddenByModerator ) {
         menuItems.push( (
           <MenuItem
             key={`identification-unhide-${item.uuid}`}
@@ -274,7 +275,7 @@ const ActivityItemMenu = ( {
         </MenuItem>
       ) );
     }
-    if ( ( viewerIsAdmin || currentUserIsHidingCurator ) && item.hidden ) {
+    if ( ( viewerIsAdmin || currentUserIsHidingCurator ) && item.hidden && hiddenByModerator ) {
       menuItems.push( (
         <MenuItem
           key={`comment-unhide-${item.uuid}`}

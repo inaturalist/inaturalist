@@ -889,3 +889,16 @@ describe UsersController, "unsuspend" do
     expect( suspended_user.suspended_until ).to be_nil
   end
 end
+
+describe UsersController, "recent" do
+  it "can list only the spammers whose content is not hidden" do
+    visible = User.make!
+    visible.update_columns( spammer: true )
+    hidden = User.make!
+    hidden.update_columns( spammer: true, content_hidden_at: Time.now )
+    sign_in make_curator
+    get :recent, params: { spammer: "yes", content_hidden: "no" }
+    expect( assigns( :users ) ).to include visible
+    expect( assigns( :users ) ).not_to include hidden
+  end
+end

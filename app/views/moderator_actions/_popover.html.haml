@@ -1,7 +1,9 @@
 - action = item.moderator_actions.last
 .moderator-action-popover
   %p
-    - if is_curator? || is_admin?
+    - if !item.hidden_by_moderator_action?
+      = t( :content_hidden_because_account_marked_as_spam )
+    - elsif is_curator? || is_admin?
       :ruby
         hiding_user = if action.user
           link_to(

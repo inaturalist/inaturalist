@@ -329,7 +329,7 @@ class Identification < ApplicationRecord
     end
     observation.wait_for_index_refresh ||= !wait_for_obs_index_refresh.nil?
     observation.identifications.reload
-    Observation.preload_associations( observation, { identifications: [:taxon, :moderator_actions] } )
+    Observation.preload_associations( observation, { identifications: [:taxon, :moderator_actions, :user] } )
     observation.set_community_taxon( force: true )
     observation.set_taxon_geoprivacy
     # reload observation quality metrics before recalculating quality grade in case quality metrics
@@ -368,7 +368,7 @@ class Identification < ApplicationRecord
     end
     observation.skip_identifications = true
     observation.identifications.reload
-    Observation.preload_associations( observation, { identifications: [:taxon, :moderator_actions] } )
+    Observation.preload_associations( observation, { identifications: [:taxon, :moderator_actions, :user] } )
     observation.set_community_taxon
     attrs[:community_taxon] = observation.community_taxon
     observation.update( attrs )
@@ -653,6 +653,16 @@ class Identification < ApplicationRecord
     return false if ObservationFieldValue.where( observation: observation, user_id: user_id ).any?
 
     true
+  end
+
+  def author_content_hidden?
+    user&.content_hidden_at? || false
+  end
+
+  def counts_toward_observation_taxon?
+    return false if hidden_by_moderator_action?
+
+    !author_content_hidden? || user_id == observation&.user_id
   end
 
   def moderated_with( _moderator_action )

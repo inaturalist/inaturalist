@@ -43,6 +43,40 @@ describe HasModeratorActions do
       user.reload
       expect( user.hidden? ).to be false
     end
+
+    it "comments and identifications by a content-hidden account are hidden" do
+      comment = Comment.make!
+      identification = Identification.make!( user: comment.user )
+      comment.user.update( content_hidden_at: Time.now )
+      expect( comment.hidden? ).to be true
+      expect( identification.hidden? ).to be true
+    end
+
+    it "photos by a content-hidden account are not hidden" do
+      photo = LocalPhoto.make!
+      photo.user.update( content_hidden_at: Time.now )
+      expect( photo.hidden? ).to be false
+    end
+  end
+
+  describe "content_removed_for?" do
+    let( :comment ) { Comment.make! }
+
+    it "is true for other users and logged-out viewers when the account is content-hidden" do
+      comment.user.update( content_hidden_at: Time.now )
+      expect( comment.content_removed_for?( User.make! ) ).to be true
+      expect( comment.content_removed_for?( nil ) ).to be true
+    end
+
+    it "is false for curators" do
+      comment.user.update( content_hidden_at: Time.now )
+      expect( comment.content_removed_for?( make_curator ) ).to be false
+    end
+
+    it "is false for content hidden by a moderator action" do
+      ModeratorAction.make!( resource: comment, action: ModeratorAction::HIDE )
+      expect( comment.reload.content_removed_for?( User.make! ) ).to be false
+    end
   end
 
   describe "moderated_as_private?" do
@@ -163,6 +197,12 @@ describe HasModeratorActions do
       comment = Comment.make!
       user = User.make!
       expect( comment.unhideable_by?( user ) ).to eq false
+    end
+
+    it "resources hidden only by their author's account are not unhideable" do
+      comment = Comment.make!
+      comment.user.update( content_hidden_at: Time.now )
+      expect( comment.unhideable_by?( make_admin ) ).to eq false
     end
   end
 

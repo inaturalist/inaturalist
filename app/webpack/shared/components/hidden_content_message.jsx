@@ -28,15 +28,57 @@ const HiddenContentMessage = ( {
     _.filter( item.moderator_actions, ma => ma.action === "hide" ),
     ma => ma.id * -1
   )[0];
-  const maUserLink = moderatorAction.user ? (
-    <a
-      href={`/people/${moderatorAction.user.login}`}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {`@${moderatorAction.user.login}`}
-    </a>
-  ) : I18n.t( "deleted_user" );
+  let explanation;
+  if ( !moderatorAction ) {
+    // Hidden through the author's account, so there is no moderator action to describe
+    explanation = (
+      <span>{I18n.t( "content_hidden_because_account_marked_as_spam" )}</span>
+    );
+  } else if ( viewerIsCurator ) {
+    const maUserLink = moderatorAction.user ? (
+      <a
+        href={`/people/${moderatorAction.user.login}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {`@${moderatorAction.user.login}`}
+      </a>
+    ) : I18n.t( "deleted_user" );
+    explanation = (
+      <span
+        dangerouslySetInnerHTML={{
+          __html: I18n.t( "content_hidden_by_user_on_date_because_reason_html", {
+            user: ReactDOMServer.renderToString( maUserLink ),
+            date: I18n.localize( "date.formats.month_day_year", moderatorAction.created_at ),
+            reason: ReactDOMServer.renderToString(
+              <UserText
+                text={moderatorAction.reason}
+                className="inline"
+                stripWhitespace
+              />
+            )
+          } )
+        }}
+      />
+    );
+  } else {
+    explanation = (
+      <span
+        dangerouslySetInnerHTML={{
+          __html: I18n.t( "content_hidden_on_date_because_reason_html", {
+            date: I18n.localize( "date.formats.month_day_year", moderatorAction.created_at ),
+            reason: ReactDOMServer.renderToString(
+              <UserText
+                text={moderatorAction.reason}
+                className="inline"
+                stripWhitespace
+              />
+            )
+          } )
+        }}
+      />
+    );
+  }
   return (
     <OverlayTrigger
       key={`hidden-tooltip-${itemType}-${item[itemIDField]}`}
@@ -50,38 +92,7 @@ const HiddenContentMessage = ( {
           id={`hidden-${itemType}-${item[itemIDField]}`}
           className="unhide-popover"
         >
-          {viewerIsCurator ? (
-            <span
-              dangerouslySetInnerHTML={{
-                __html: I18n.t( "content_hidden_by_user_on_date_because_reason_html", {
-                  user: ReactDOMServer.renderToString( maUserLink ),
-                  date: I18n.localize( "date.formats.month_day_year", moderatorAction.created_at ),
-                  reason: ReactDOMServer.renderToString(
-                    <UserText
-                      text={moderatorAction.reason}
-                      className="inline"
-                      stripWhitespace
-                    />
-                  )
-                } )
-              }}
-            />
-          ) : (
-            <span
-              dangerouslySetInnerHTML={{
-                __html: I18n.t( "content_hidden_on_date_because_reason_html", {
-                  date: I18n.localize( "date.formats.month_day_year", moderatorAction.created_at ),
-                  reason: ReactDOMServer.renderToString(
-                    <UserText
-                      text={moderatorAction.reason}
-                      className="inline"
-                      stripWhitespace
-                    />
-                  )
-                } )
-              }}
-            />
-          )}
+          {explanation}
           <div className="upstacked text-muted">
             <a
               href={`/${itemType}/${item[itemIDField]}/flags`}

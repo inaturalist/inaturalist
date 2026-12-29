@@ -4,7 +4,9 @@ module CommentsHelper
   def visible_comments( parent )
     return parent.comments if is_admin? || is_curator?
 
-    parent.comments.select {| c | !c.flagged? || c.user_id == current_user&.id }
+    parent.comments.select do | c |
+      !c.content_removed_for?( current_user ) && ( !c.flagged? || c.user_id == current_user&.id )
+    end
   end
 
   def comment_action_links( comment )

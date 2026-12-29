@@ -19,6 +19,18 @@ describe UpdateAction do
     end
   end
 
+  describe "notifier_content_hidden?" do
+    it "is true when the notifier's author is content-hidden" do
+      visible_comment = Comment.make!
+      hidden_comment = Comment.make!
+      hidden_comment.user.update( content_hidden_at: Time.now )
+      visible = UpdateAction.make!( resource: visible_comment.parent, notifier: visible_comment )
+      hidden = UpdateAction.make!( resource: hidden_comment.parent, notifier: hidden_comment )
+      expect( visible.notifier_content_hidden? ).to be false
+      expect( hidden.notifier_content_hidden? ).to be true
+    end
+  end
+
   describe "email_updates_to_user" do
     it "should deliver an email" do
       o = Observation.make!

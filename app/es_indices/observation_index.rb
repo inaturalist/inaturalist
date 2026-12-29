@@ -16,7 +16,7 @@ class Observation < ApplicationRecord
       { annotations: :votes_for },
       { photos: [:flags, :moderator_actions] },
       { sounds: [:user, :flags, :moderator_actions] },
-      { identifications: [:stored_preferences, :taxon, :moderator_actions] }, :project_observations,
+      { identifications: [:stored_preferences, :taxon, :moderator_actions, :user] }, :project_observations,
       { taxon: [:conservation_statuses] },
       { observation_field_values: :observation_field },
       { comments: [{ user: :flags }, :flags, :moderator_actions] }
