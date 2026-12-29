@@ -800,6 +800,14 @@ describe Observation do
       expect( Observation.find( observation.id ).geoprivacy ).to be_blank
       expect_tags( observation, other_tags )
     end
+
+    it "are removed when a new conservation status obscures the coordinates" do
+      taxon = Taxon.make!( rank: Taxon::SPECIES )
+      Identification.make!( observation: observation, taxon: taxon )
+      ConservationStatus.make!( taxon: taxon )
+      Observation.reassess_coordinates_for_observations_of( taxon )
+      expect_tags( observation, other_tags )
+    end
   end
 
   describe "reassess_coordinates_for_observations_of" do

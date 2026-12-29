@@ -2136,7 +2136,22 @@ class Observation < ApplicationRecord
         mappable: o.calculate_mappable
       )
     end
+    remove_coordinate_tags_from( observations )
     Observation.elastic_index!( ids: observations.map(&:id), wait_for_index_refresh: true )
+  end
+
+  # Skips callbacks and indexing. Returns the observations that had tags removed
+  def self.remove_coordinate_tags_from( observations )
+    Observation.preload_associations( observations, :tags )
+    observations.select do | o |
+      coordinate_tags = o.coordinate_tags_to_remove( o.tags.map( &:name ) )
+      next if coordinate_tags.empty?
+
+      removed, kept = o.tags.partition {| tag | coordinate_tags.include?( tag.name ) }
+      o.tag_taggings.where( tag_id: removed.map( &:id ) ).destroy_all
+      Observation.where( id: o.id ).update_all( cached_tag_list: kept.map( &:name ).join( ", " ) )
+      true
+    end
   end
 
   def self.find_observations_of(taxon)
