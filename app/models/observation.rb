@@ -804,7 +804,7 @@ class Observation < ApplicationRecord
       { user: :stored_preferences },
       { taxon: { taxon_names: :place_taxon_names } },
       :iconic_taxon,
-      { identifications: [:stored_preferences, :moderator_actions] },
+      { identifications: [:stored_preferences, :moderator_actions, :user] },
       { photos: [:flags, :user, :file_extension, :file_prefix, :moderator_actions] },
       { sounds: [:flags, :moderator_actions] },
       :stored_preferences, :flags, :quality_metrics,
@@ -2599,7 +2599,7 @@ class Observation < ApplicationRecord
           :taxon, :flags, :quality_metrics, :sounds, :votes_for,
           :stored_preferences,
           { user: :stored_preferences },
-          { identifications: [:moderator_actions, :taxon] },
+          { identifications: [:moderator_actions, :taxon, :user] },
           { photos: [:flags, :moderator_actions] }
         ] )
       changed_ids = []
