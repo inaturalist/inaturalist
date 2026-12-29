@@ -22,8 +22,6 @@ module CoordinateTags
   ].freeze
 
   BARE_DECIMAL = /\A\s*#{PRECISE_DECIMAL}\s*[°º]?\s*\z/
-  # About 1 km
-  MATCHING_DEGREES = 0.01
 
   def self.select( tags, latitude:, longitude: )
     tags.select do | tag |
@@ -38,7 +36,9 @@ module CoordinateTags
     return false unless tag.match?( BARE_DECIMAL )
 
     value = tag[/\d+\.\d+/].to_f
-    coordinates.any? {| coordinate | ( coordinate.to_f.abs - value ).abs <= MATCHING_DEGREES }
+    # Anything this close narrows down the area that obscured coordinates show
+    range = Observation::COORDINATE_UNCERTAINTY_CELL_SIZE
+    coordinates.any? {| coordinate | ( coordinate.to_f.abs - value ).abs <= range }
   end
   private_class_method :bare_coordinate?
 end

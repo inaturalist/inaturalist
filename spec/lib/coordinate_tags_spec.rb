@@ -58,8 +58,8 @@ describe CoordinateTags do
     end
   end
 
-  it "selects bare decimals only when they match the location" do
-    tags = ["51.5072", "-0.1275", "0.1275", "12.345"]
-    expect( CoordinateTags.select( tags, **location ) ).to eq ["51.5072", "-0.1275", "0.1275"]
+  it "selects bare decimals only when they are as close as obscured coordinates" do
+    tags = ["51.5072", "-0.1275", "0.1275", "51.6931", "-0.3142", "51.7181", "12.345"]
+    expect( CoordinateTags.select( tags, **location ) ).to eq tags - ["51.7181", "12.345"]
   end
 end
