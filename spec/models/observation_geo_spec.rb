@@ -754,6 +754,54 @@ describe Observation do
     end
   end
 
+  describe "coordinate tags" do
+    let( :coordinate_tags ) { ["geo:lat=1.234567", "geo:lon=2.345678"] }
+    let( :other_tags ) { ["Calypte anna", "survey-42"] }
+    let( :observation ) do
+      Observation.make!( latitude: 1.234567, longitude: 2.345678, tag_list: coordinate_tags + other_tags )
+    end
+
+    def expect_tags( observation, tags )
+      reloaded = Observation.find( observation.id )
+      expect( reloaded.tags.map( &:name ) ).to match_array tags
+      expect( reloaded.cached_tag_list.split( ", " ) ).to match_array tags
+      expect( Observation.elastic_search( where: { id: observation.id } ).results.first.tags ).to match_array tags
+    end
+
+    it "are kept when the coordinates are open" do
+      expect_tags( observation, coordinate_tags + other_tags )
+    end
+
+    it "are removed when created with geoprivacy" do
+      observation = Observation.make!(
+        latitude: 1.234567,
+        longitude: 2.345678,
+        geoprivacy: Observation::OBSCURED,
+        tag_list: coordinate_tags + ["1.234567", "2.345678"] + other_tags
+      )
+      expect_tags( observation, other_tags )
+    end
+
+    Observation::GEOPRIVACIES.each do | geoprivacy |
+      it "are removed when geoprivacy changes to #{geoprivacy}" do
+        observation.tags.load
+        observation.update!( geoprivacy: geoprivacy )
+        expect_tags( observation, other_tags )
+      end
+    end
+
+    it "are removed from a private observation without coordinates" do
+      observation = Observation.make!( geoprivacy: Observation::PRIVATE, tag_list: coordinate_tags + other_tags )
+      expect_tags( observation, other_tags )
+    end
+
+    it "are removed when an identification obscures the coordinates" do
+      Identification.make!( observation: observation, taxon: make_threatened_taxon )
+      expect( Observation.find( observation.id ).geoprivacy ).to be_blank
+      expect_tags( observation, other_tags )
+    end
+  end
+
   describe "reassess_coordinates_for_observations_of" do
     it "should obscure coordinates for observations of threatened taxa" do
       t = Taxon.make!

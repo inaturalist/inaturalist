@@ -457,6 +457,7 @@ class Observation < ApplicationRecord
               :set_geom_from_latlon,
               :set_place_guess_from_latlon,
               :obscure_place_guess,
+              :remove_coordinate_tags,
               :set_iconic_taxon,
               :reassess_geo_score
 
@@ -1789,6 +1790,26 @@ class Observation < ApplicationRecord
       self.private_place_guess = nil
     end
     true
+  end
+
+  def coordinate_tags_to_remove( tag_names )
+    return [] unless [geoprivacy, taxon_geoprivacy].intersect?( GEOPRIVACIES )
+
+    CoordinateTags.select(
+      tag_names,
+      latitude: private_latitude || latitude,
+      longitude: private_longitude || longitude
+    )
+  end
+
+  def remove_coordinate_tags
+    coordinate_tags = coordinate_tags_to_remove( tag_list )
+    return if coordinate_tags.empty?
+
+    # Assigning a new list would split up other tags that contain commas
+    tag_list.remove( *coordinate_tags )
+    # Otherwise tags that were already loaded get indexed after they're deleted
+    association( :tags ).reset
   end
 
   def lat_lon_in_place_guess?
