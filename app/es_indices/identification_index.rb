@@ -9,7 +9,7 @@ class Identification < ApplicationRecord
     includes(
       :taxon, :flags,
       :stored_preferences, :taxon_change, :moderator_actions,
-      { observation: [:taxon, { user: :flags }, { identifications: :moderator_actions }] },
+      { observation: [:taxon, { user: :flags }, { identifications: [:moderator_actions, :user] }] },
       { user: :flags }
     )
   }

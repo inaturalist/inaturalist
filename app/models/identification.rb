@@ -659,6 +659,12 @@ class Identification < ApplicationRecord
     user&.content_hidden_at? || false
   end
 
+  def counts_toward_observation_taxon?
+    return false if hidden_by_moderator_action?
+
+    !author_content_hidden? || user_id == observation&.user_id
+  end
+
   def moderated_with( _moderator_action )
     update_exemplar_identification
   end

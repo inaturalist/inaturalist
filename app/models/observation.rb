@@ -1892,7 +1892,7 @@ class Observation < ApplicationRecord
       identifications.select(&:current?).select(&:persisted?).uniq :
       identifications.current.includes( :taxon, :moderator_actions, :user )
     working_idents = ids.select do |i|
-      i.taxon.is_active && !i.hidden?
+      i.taxon.is_active && i.counts_toward_observation_taxon?
     end.sort_by( &:id )
     if options[:before].to_i > 0
       working_idents = working_idents.select{|i| i.id < options[:before].to_i }
@@ -2216,9 +2216,10 @@ class Observation < ApplicationRecord
 
   def set_taxon_geoprivacy
     taxon_ids = if identifications.loaded?
-      identifications.select( &:current? ).reject( &:hidden? ).map( &:taxon_id )
+      identifications.select( &:current? ).select( &:counts_toward_observation_taxon? ).map( &:taxon_id )
     else
-      identifications.current.includes( :moderator_actions, :user ).reject( &:hidden? ).pluck( :taxon_id )
+      identifications.current.includes( :moderator_actions, :user ).
+        select( &:counts_toward_observation_taxon? ).pluck( :taxon_id )
     end
     self.taxon_geoprivacy = Taxon.max_geoprivacy(
       taxon_ids,
@@ -2903,12 +2904,10 @@ class Observation < ApplicationRecord
       identifications.sort_by do |i|
         i.created_at || 1.minute.from_now
       end.select do |ident|
-        ident.user_id == user_id && ident.current? && !ident.hidden?
+        ident.user_id == user_id && ident.current? && ident.counts_toward_observation_taxon?
       end.last
     else
-      identifications.current.by( user_id ).select do |i|
-        !i.hidden?
-      end.last
+      identifications.current.by( user_id ).select( &:counts_toward_observation_taxon? ).last
     end
   end
 

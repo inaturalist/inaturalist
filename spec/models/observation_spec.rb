@@ -1005,6 +1005,23 @@ describe Observation do
     end
   end
 
+  describe "when only the owner's account is hidden" do
+    let( :owner ) { User.make!( prefers_community_taxa: false ) }
+    let( :observation ) { Observation.make!( taxon: Taxon.make!, user: owner ) }
+
+    before { observation.user.update( content_hidden_at: Time.now ) }
+
+    it "keeps the taxon of an owner who opted out of the community taxon when saved" do
+      Observation.find( observation.id ).save!
+      expect( observation.reload.taxon ).not_to be_nil
+    end
+
+    it "counts the owner's identification toward the community taxon" do
+      Identification.make!( observation: Observation.find( observation.id ), taxon: observation.taxon )
+      expect( observation.reload.community_taxon ).to eq observation.taxon
+    end
+  end
+
   describe "community taxon" do
     it "should be set if user has opted out" do
       u = User.make!( prefers_community_taxa: false )
@@ -2403,6 +2420,14 @@ describe Observation, "taxon_geoprivacy" do
     o.reload
     expect( o.taxon_geoprivacy ).to be_nil
     expect( o ).not_to be_coordinates_obscured
+  end
+
+  it "considers the owner's identification when only their account is hidden" do
+    o = Observation.make!( latitude: p.latitude, longitude: p.longitude, taxon: cs.taxon )
+    expect( o.taxon_geoprivacy ).to eq cs.geoprivacy
+    o.user.update( content_hidden_at: Time.now )
+    Observation.find( o.id ).save!
+    expect( o.reload.taxon_geoprivacy ).to eq cs.geoprivacy
   end
 end
 
