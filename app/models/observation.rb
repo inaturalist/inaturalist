@@ -457,6 +457,7 @@ class Observation < ApplicationRecord
               :set_geom_from_latlon,
               :set_place_guess_from_latlon,
               :obscure_place_guess,
+              :remove_coordinate_tags,
               :set_iconic_taxon,
               :reassess_geo_score
 
@@ -1791,6 +1792,26 @@ class Observation < ApplicationRecord
     true
   end
 
+  def coordinate_tags_to_remove( tag_names )
+    return [] unless [geoprivacy, taxon_geoprivacy].intersect?( GEOPRIVACIES )
+
+    CoordinateTags.select(
+      tag_names,
+      latitude: private_latitude || latitude,
+      longitude: private_longitude || longitude
+    )
+  end
+
+  def remove_coordinate_tags
+    coordinate_tags = coordinate_tags_to_remove( tag_list )
+    return if coordinate_tags.empty?
+
+    # Assigning a new list would split up other tags that contain commas
+    tag_list.remove( *coordinate_tags )
+    # Otherwise tags that were already loaded get indexed after they're deleted
+    association( :tags ).reset
+  end
+
   def lat_lon_in_place_guess?
     !place_guess.blank? && place_guess !~ /[a-cf-mo-rt-vx-z]/i && !place_guess.scan(COORDINATE_REGEX).blank?
   end
@@ -2115,7 +2136,25 @@ class Observation < ApplicationRecord
         mappable: o.calculate_mappable
       )
     end
+    remove_coordinate_tags_from( observations )
     Observation.elastic_index!( ids: observations.map(&:id), wait_for_index_refresh: true )
+  end
+
+  # Skips callbacks and indexing. Returns the observations with tags to remove
+  def self.remove_coordinate_tags_from( observations, dry_run: false )
+    Observation.preload_associations( observations, tag_taggings: :tag )
+    observations.select do | o |
+      # Coordinates split into two tags are recognized by being next to each other
+      taggings = o.tag_taggings.sort_by( &:id )
+      coordinate_tags = o.coordinate_tags_to_remove( taggings.map {| tagging | tagging.tag.name } )
+      next if coordinate_tags.empty?
+      next true if dry_run
+
+      removed, kept = taggings.partition {| tagging | coordinate_tags.include?( tagging.tag.name ) }
+      removed.each( &:destroy )
+      Observation.where( id: o.id ).update_all( cached_tag_list: kept.map {| tagging | tagging.tag.name }.join( ", " ) )
+      true
+    end
   end
 
   def self.find_observations_of(taxon)
