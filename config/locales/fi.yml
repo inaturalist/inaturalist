@@ -841,6 +841,8 @@ fi:
   blocking_description: Estäminen estää yhteydenpidon sinun ja toisen käyttäjän välillä. Estäminen on tarkoitettu tilanteisiin, joissa toinen käyttäjä häiritsee sinua, esimerkiksi vainoaa tai tekee muuta väärinkäyttöä.
   block_removed: Esto poistettu
   blocked_users: Estetyt käyttäjät
+  #Site header menu link to the site's blog
+  blog: Blogi
   blog_widget: Blogi-pienoisohjelma
   blue_butterfly_etc: "sininen, perhonen, jne."
   body: Leipäteksti
@@ -6545,6 +6547,16 @@ fi:
       blog_category:
         #Title of the blog page that lists posts from every category
         all_posts: Kaikki julkaisut
+      blog_list:
+        #Shown when a blog search finds nothing; %{query} is the searched word or tag
+        no_posts_match: Ei julkaisuja "%{query}”. Kokeile toista sanaa.
+        #Label for the blog search input
+        search_label_2: Etsi julkaisuja avainsanojen mukaan
+      blog_search:
+        #Heading above links to each blog category, shown on the blog search page before searching
+        browse_by_category: Selaa kategorian mukaan
+        #Title of the blog search page
+        title: Hae blogista
       formatting_none_help: "Ei HTML-asetusta, käytä vain syöttämiäsi tunnisteita."
       formatting_simple_help: "Linkitä URL-osoitteet ja aseta rivinvaihdot automaattisesti."
       show_blog:
