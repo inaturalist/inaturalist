@@ -58,8 +58,31 @@ describe CoordinateTags do
     end
   end
 
-  it "selects bare decimals only when they are as close as obscured coordinates" do
+  it "selects decimals only when they are as close as obscured coordinates" do
     tags = ["51.5072", "-0.1275", "0.1275", "51.6931", "-0.3142", "51.7181", "12.345"]
     expect( CoordinateTags.select( tags, **location ) ).to eq tags - ["51.7181", "12.345"]
+  end
+
+  it "selects both halves of a latitude, longitude pair when only one is close" do
+    expect( CoordinateTags.select( ["51.5072", "-0.9275"], **location ) ).to eq ["51.5072", "-0.9275"]
+    expect( CoordinateTags.select( ["52.5072", "-0.1275"], **location ) ).to eq ["52.5072", "-0.1275"]
+  end
+
+  it "selects halves of a pair that follow a place name" do
+    expect( CoordinateTags.select( ["Westminster 51.5072", "-0.1275"], **location ) ).
+      to eq ["Westminster 51.5072", "-0.1275"]
+    expect( CoordinateTags.select( ["Westminster 52.5072", "-0.1275"], **location ) ).
+      to eq ["Westminster 52.5072", "-0.1275"]
+  end
+
+  it "does not mistake dates for decimals" do
+    expect( CoordinateTags.select( ["17.06.2023"], latitude: 6.2, longitude: 17.1 ) ).to be_empty
+  end
+
+  it "does not pair a coordinate with other numbers" do
+    tags = ["12.345", "51.5072", "-0.1275", "12.346"]
+    expect( CoordinateTags.select( tags, **location ) ).to eq ["51.5072", "-0.1275"]
+    expect( CoordinateTags.select( ["51.5072", "robin", "12.345"], **location ) ).to eq ["51.5072"]
+    expect( CoordinateTags.select( ["51.5072", "912.345"], **location ) ).to eq ["51.5072"]
   end
 end

@@ -34,13 +34,8 @@ total = 0
 candidate_ids.each_slice( 500 ) do | ids |
   scope = Observation.where( id: ids )
   observations = scope.where( geoprivacy: Observation::GEOPRIVACIES ).
-    or( scope.where( taxon_geoprivacy: Observation::GEOPRIVACIES ) ).
-    includes( :tags ).to_a
-  affected = if OPTS.dry_run
-    observations.select {| o | o.coordinate_tags_to_remove( o.tags.map( &:name ) ).any? }
-  else
-    Observation.remove_coordinate_tags_from( observations )
-  end
+    or( scope.where( taxon_geoprivacy: Observation::GEOPRIVACIES ) ).to_a
+  affected = Observation.remove_coordinate_tags_from( observations, dry_run: OPTS.dry_run )
   next if affected.empty?
 
   affected_ids = affected.map( &:id )

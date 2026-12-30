@@ -2140,16 +2140,19 @@ class Observation < ApplicationRecord
     Observation.elastic_index!( ids: observations.map(&:id), wait_for_index_refresh: true )
   end
 
-  # Skips callbacks and indexing. Returns the observations that had tags removed
-  def self.remove_coordinate_tags_from( observations )
-    Observation.preload_associations( observations, :tags )
+  # Skips callbacks and indexing. Returns the observations with tags to remove
+  def self.remove_coordinate_tags_from( observations, dry_run: false )
+    Observation.preload_associations( observations, tag_taggings: :tag )
     observations.select do | o |
-      coordinate_tags = o.coordinate_tags_to_remove( o.tags.map( &:name ) )
+      # Coordinates split into two tags are recognized by being next to each other
+      taggings = o.tag_taggings.sort_by( &:id )
+      coordinate_tags = o.coordinate_tags_to_remove( taggings.map {| tagging | tagging.tag.name } )
       next if coordinate_tags.empty?
+      next true if dry_run
 
-      removed, kept = o.tags.partition {| tag | coordinate_tags.include?( tag.name ) }
-      o.tag_taggings.where( tag_id: removed.map( &:id ) ).destroy_all
-      Observation.where( id: o.id ).update_all( cached_tag_list: kept.map( &:name ).join( ", " ) )
+      removed, kept = taggings.partition {| tagging | coordinate_tags.include?( tagging.tag.name ) }
+      removed.each( &:destroy )
+      Observation.where( id: o.id ).update_all( cached_tag_list: kept.map {| tagging | tagging.tag.name }.join( ", " ) )
       true
     end
   end
