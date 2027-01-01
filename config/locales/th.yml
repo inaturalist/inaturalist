@@ -610,7 +610,7 @@ th:
   are_you_sure_you_want_to_remove_this_observation_from_project: |
     แน่ใจหรือไม่ว่าต้องการลบการสังเกตนี้ออกจาก %{project}?
   are_you_sure_you_want_to_remove_this_taxon_from_checklist: "แน่ใจหรือไม่ว่าต้องการนำหน่วยอนุกรมวิธานนี้ออกจากรายการตรวจสอบของ %{place}?"
-  artificially_generated_content: เนื้อหาที่สร้างขึ้นโดยปลอม
+  artificially_generated_content: เนื้อหาที่สร้างขึ้นด้วย AI
   artificially_generated_content_desc: มีเนื้อหาที่สร้างขึ้นส่วนใหญ่หรือทั้งหมดผ่านปัญญาประดิษฐ์
   associated_observations: การสังเกตที่เกี่ยวข้อง
   attention: โปรดทราบ
@@ -1255,7 +1255,7 @@ th:
   exporting: "กำลังส่งออก..."
   extinct: สูญพันธุ์
   extinct_in_the_wild: สูญพันธุ์ในธรรมชาติ
-  evidence_accurately_depicts_organism_or_scene: หลักฐานแสดงให้เห็นสิ่งมีชีวิตหรือฉากได้อย่างถูกต้อง
+  evidence_accurately_depicts_organism_or_scene: หลักฐานตรงตามความเป็นจริง ไม่ได้ตัดต่อหรือบิดเบือน
   evidence_of_organism: มีหลักฐานของสิ่งมีชีวิต
   evidence_related_to_single_subject: หลักฐานแสดงถึงสิ่งมีชีวิตเพียงชนิดเดียว
   facebook: เฟซบุ๊ก
@@ -3554,7 +3554,7 @@ th:
     guides:
       index:
         deprecated_banner: |
-          โปรดทราบว่า ตั้งแต่เดือนมกราคม 2019 เป็นต้นไป ฟีเจอร์คู่มือสำรวจนี้จะไม่มีการพัฒนาเพิ่มเติมแล้ว โดยจะคงไว้ในสภาพเดิมและไม่มีการลบฟีเจอร์นี้ออกไป
+          โปรดทราบว่า ตั้งแต่เดือนมกราคม 2019 จะไม่มีการพัฒนาฟีเจอร์คู่มือสำรวจนี้อีกต่อไป โดยจะคงไว้ในสภาพเดิมและไม่ลบฟีเจอร์นี้ออก
         funding2_html: |
           สนับสนุนทุนเพื่อพัฒนาคู่มือสำรวจโดย <a href="http://eol.org"><img alt="Encyclopedia of Life" src="%{image_url}"></a>
         welcome_message_html: |

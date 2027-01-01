@@ -157,7 +157,7 @@ pl:
     few: '<span class="count">%{count}</span> osoby'
     many: '<span class="count">%{count}</span> osób'
     other: '<span class="count">%{count}</span> osób'
-  x_people_helped_user_with_y_ids_html: "<strong>%{x} osób</strong> pomogło %{user} z <strong>%{y} oznaczeniami</strong>"
+  x_people_helped_user_with_y_ids_html: "<strong>%{x} osób</strong> pomogło użytkownikowi %{user} przy <strong>%{y} oznaczeniach</strong>"
   x_photos:
     one: "%{count} zdjęcie"
     few: "%{count} zdjęcia"
@@ -209,15 +209,15 @@ pl:
     many: "<span class='count'>%{count}</span> zaobserwowanych taksonów"
     other: "<span class='count'>%{count}</span> zaobserwowanego taksonu"
   x_research_grade_observations_html:
-    one: "<span class='count'>%{count}</span> obserwacja posiadająca stopnia badawczego"
-    few: "<span class='count'>%{count}</span> obserwacje posiadające stopień badawczy"
-    many: "<span class='count'>%{count}</span> obserwacji posiadających stopień badawczy"
-    other: "<span class='count'>%{count}</span> obserwacji posiadającej stopień badawczy"
+    one: "<span class='count'>%{count}</span> obserwacja o stopniu badawczym"
+    few: "<span class='count'>%{count}</span> obserwacje o stopniu badawczym"
+    many: "<span class='count'>%{count}</span> obserwacji o stopniu badawczym"
+    other: "<span class='count'>%{count}</span> obserwacji o stopniu badawczym"
   x_research_grade_observations_to_species_html:
-    one: "<span class='count'>%{count}</span> obserwacja posiadająca stopnień badawczy oznaczona co do gatunku lub niżej"
-    few: "<span class='count'>%{count}</span> obserwacje posiadające stopnień badawczy oznaczone co do gatunku lub niżej"
-    many: "<span class='count'>%{count}</span> obserwacji posiadających stopnień badawczy oznaczonych co do gatunku lub niżej"
-    other: "<span class='count'>%{count}</span> obserwacji posiadającej stopnień badawczy oznaczonej co do gatunku lub niżej"
+    one: "<span class='count'>%{count}</span> obserwacja o stopniu badawczym oznaczona do gatunku lub niżej"
+    few: "<span class='count'>%{count}</span> obserwacje o stopniu badawczym oznaczone do gatunku lub niżej"
+    many: "<span class='count'>%{count}</span> obserwacji o stopniu badawczym oznaczonych do gatunku lub niżej"
+    other: "<span class='count'>%{count}</span> obserwacji o stopniu badawczym oznaczonej do gatunku lub niżej"
   x_sounds:
     one: "%{count} dźwięk"
     few: "%{count} dźwięki"
@@ -234,16 +234,15 @@ pl:
     many: "%{count} taksonów pasujących do bieżących filtrów"
     other: "%{count} taksonu pasującego do bieżących filtrów"
   x_taxon_changes_added_html:
-    one: "<span class='count'>%{count}</span> dodana zmiana w taksonie"
-    few: "<span class='count'>%{count}</span> dodane zmiany w taksonie"
-    many: "<span class='count'>%{count}</span> dodanych zmian w taksonie"
-    other: "<span class='count'>%{count}</span> dodanej zmiany w taksonie"
+    one: "<span class='count'>%{count}</span> dodana zmiana taksonu"
+    few: "<span class='count'>%{count}</span> dodane zmiany taksonów"
+    many: "<span class='count'>%{count}</span> dodanych zmian taksonów"
+    other: "<span class='count'>%{count}</span> dodanej zmiany taksonu"
   _100_day_trends: Studniowe trendy
   _percent_ID_d: "% oznaczonych"
   a_community_for_naturalist: Społeczność dla przyrodników
   a_default_taxon_name_will_automatically_created: |
-    Domyślna nazwa taksonu zostanie automatycznie utworzona z nazwy naukowej tego taksonu.
-    Gdy zapiszesz ten nowy takson, będziesz mógł dodawać tutaj inne nazwy (nazwy zwyczajowe, przestarzałe nazwy naukowe, itp.).
+    Domyślna nazwa taksonu zostanie automatycznie utworzona z nazwy naukowej tego taksonu. Gdy zapiszesz ten nowy takson, będziesz mógł dodawać tutaj inne nazwy (nazwy zwyczajowe, przestarzałe nazwy naukowe itp.).
   a_flag_for_x: "zgłoszenie dla %{x}"
   a_member_of_taxon_html: "należy do %{taxon}"
   #Ascending alphabetical sort option. Could be alternatively be translated as
@@ -271,14 +270,14 @@ pl:
   activity_snipped_resource_with_indefinite_article: "%{resource}"
   about: Informacje
   about_charts: O wykresach
-  about_community_taxa: O taksonach społeczności
+  about_community_taxa: O taksonach wybranych przez społeczność
   about_complete_taxa: O kompletnych taksonach
   about_conservation_status: O statusie ochronnym
   about_editing_observation_fields: O edytowaniu pól obserwacji
   #Header for a section explaining Establishment Means. See the
   #about_establishment_desc key or
   #https://dwc.tdwg.org/terms/#establishmentMeans for more detail
-  about_establishment_means: O Sposobach Ulokowania
+  about_establishment_means: O statusie pochodzenia
   about_license_options: O opcjach licencji
   about_licenses: O licencjach
   #Header for a section describing taxon names
@@ -286,11 +285,10 @@ pl:
   #Title for a section providing a text description of a place, @vow_or_con
   #should work here
   about_place: "O %{place}"
-  about_places: O lokalizacjach
+  about_places: O miejscach
   about_taxon_ranges: O zasięgach taksonów
   about_taxon_ranges_desc: |
-    Zasięgi taksonów wyrażają globalne rozmieszczenie taksonu. Zasięgi taksonów
-    zazwyczaj pochodzą z Czerwonej Listy IUCN.
+    Zasięgi taksonów pokazują globalne rozmieszczenie taksonu. Zazwyczaj pochodzą z Czerwonej księgi IUCN.
   about_the_network: O sieci
   about_this_bioblitz: O tym bioblitzu
   about_this_map: O tej mapie
@@ -342,7 +340,7 @@ pl:
   accuracy: Dokładność
   accuracy_meters: Dokładność (w metrach)
   accuracy_of_the_coordinates: |
-    Dokładność współrzędnych w metrach. Możesz to edytować klikając na powyższy link "edytuj" lub klikając na znacznik na mapie i przeciągając uchwyty. Postaraj się, aby koło było na tyle duże, abyś miał pewność, że znajdowałeś się gdzieś w jego obrębie.
+    Dokładność współrzędnych w metrach. Możesz to edytować, klikając powyższy link „edytuj” lub klikając znacznik na mapie i przeciągając uchwyty. Postaraj się, aby koło było na tyle duże, abyś miał pewność, że znajdowałeś się gdzieś w jego obrębie.
   #Noun, as in "Ken-ichi's action was not acceptable"
   action: Akcja
   actions: Akcje
@@ -417,11 +415,11 @@ pl:
   add_muted_users: Dodaj wyciszonego użytkownika
   add_new_lexicon: Dodaj nowy leksykon
   add_new_photos_by_their_ids: Dodaj nowe zdjęcia używając ich Flickr ID (zdjęcia muszą być objęte licencją Creative Commons!)
-  add_new_place: Dodaj nową lokalizację
+  add_new_place: Dodaj nowe miejsce
   add_new_rule: Dodaj nową regułę
   add_new_source: "Dodaj nowe źródło..."
-  add_new_taxon_name: Dodaj nazwę nowego taksonu
-  add_notes_about_this_taxon: Dodaj informacje o tym taksonie w tej lokalizacji, np. gdzie i kiedy występuje.
+  add_new_taxon_name: Dodaj nową nazwę taksonu
+  add_notes_about_this_taxon: Dodaj informacje o tym taksonie w tym miejscu, np. gdzie i kiedy występuje.
   add_obs_from_a_link: "Dodaj obserwacje z listy: %{link}"
   add_obs_from_a_list: Dodaj obserwacje z listy
   add_observation_fields: Dodaj pola obserwacji
@@ -436,7 +434,7 @@ pl:
   #Prompt to add add a default photo to a taxon when one doesn't exist, so here
   #"one" refers to a photo
   add_one_now: Dodaj jakieś teraz
-  add_place: Dodaj lokalizację
+  add_place: Dodaj miejsce
   add_alive_or_dead_alive_annotation: 'Dodaj adnotację "Żywy czy martwy: Żywy"'
   add_alive_or_dead_cannot_be_determined_annotation: 'Dodaj adnotację "Żywy czy martwy: Nie można określić"'
   add_alive_or_dead_dead_annotation: 'Dodaj adnotację "Żywy czy martwy: Martwy"'
@@ -471,13 +469,13 @@ pl:
   add_evidence_of_presence_leafmine_annotation: 'Dodaj adnotację „Ślad obecności: miny na liściach”'
   add_evidence_of_presence_hair_annotation: 'Dodaj adnotację „Ślad obecności: sierść”'
   add_evidence_of_presence_egg_annotation: 'Dodaj adnotację „Ślad obecności: jajo”'
-  add_evidence_of_presence_construction_annotation: 'Dodaj adnotację "Dowód obecności: konstrukcja"'
+  add_evidence_of_presence_construction_annotation: 'Dodaj adnotację „Ślad obecności: trop”'
   add_established_not_established: 'Dodaj adnotację "Ustalono: nie ustalono"'
   #As in a Taxon Framework Relationship
   add_relationship: 'Dodaj powiązanie'
   #As in a Guide Section
   add_section: Dodaj sekcję
-  add_several_observations_at_once: Dodaj kilka obserwacji na raz.
+  add_several_observations_at_once: Dodaj kilka obserwacji naraz.
   add_sex_female_annotation: 'Dodaj adnotację "Płeć: Samica"'
   add_sex_male_annotation: 'Dodaj adnotację "Płeć: Samiec"'
   add_sex_cannot_be_determined_annotation: 'Dodaj adnotację "Płeć: Nie można określić"'
@@ -488,7 +486,7 @@ pl:
   add_taxa: Dodaj taksony
   add_taxon_batch_to: "Dodaj serię taksonów do %{list}"
   add_taxon_range: Dodaj zasięg taksonu
-  add_taxonomic_tags_to: "Dodaj tagi taksonu do wybranych zdjęć z Flickr &raquo;"
+  add_taxonomic_tags_to: "Dodaj tagi taksonomiczne do wybranych zdjęć z Flickra &raquo;"
   add_to_a_scheme: Dodaj do schematu
   add_to_a_project: Dodaj do projektu
   add_to_calendar: Dodaj do kalendarza
@@ -548,7 +546,7 @@ pl:
   all_names: Wszystkie nazwy
   all_observations: Wszystkie obserwacje
   all_photos: Wszystkie zdjęcia
-  all_places: "Wszystkie lokalizacje"
+  all_places: "Wszystkie miejsca"
   all_projects: Wszystkie projekty
   all_rank_added_to_the_database:
     phylum: Wszystkie typy dodane do bazy
@@ -569,13 +567,13 @@ pl:
     tribe: Wszystkie plemiona dodane do bazy
     subtribe: Wszystkie podplemiona dodane do bazy
     genus: Wszystkie rodzaje dodane do bazy
-    genushybrid: Wszystkie hybrydy międzyrodzajowe dodane do bazy
+    genushybrid: Wszystkie mieszańce międzyrodzajowe dodane do bazy
     subgenus: Wszystkie podrodzaje dodane do bazy
     section: Wszystkie sekcje dodane do bazy
     subsection: Wszystkie podsekcje dodane do bazy
     complex: Wszystkie kompleksy dodane do bazy
     species: Wszystkie gatunki dodane do bazy
-    hybrid: Wszystkie hybrydy dodane do bazy
+    hybrid: Wszystkie mieszańce dodane do bazy
     subspecies: Wszystkie podgatunki dodane do bazy
     variety: Wszystkie odmiany dodane do bazy
     form: Wszystkie formy dodane do bazy
@@ -603,7 +601,7 @@ pl:
       many: "%{count} roślin"
       other: "%{count} rośliny"
     x_animalia:
-      one: "%{count}1 zwierzę"
+      one: "%{count} zwierzę"
       few: "%{count} zwierzęta"
       many: "%{count} zwierząt"
       other: "%{count} zwierzęcia"
@@ -672,8 +670,8 @@ pl:
   all_taxonomic_groups: "&laquo; Wszystkie grupy taksonomiczne"
   all_updates: Wszystkie aktualizacje
   allow_curator_access: Zezwalaj na dostęp kuratorom
-  allow_project_curators_to_view_your_private_coordinates: Zezwalaj opiekunom projektu na dostęp do ukrytych współrzędnych
-  allowed_establish_means_values: Dozwolone ustalanie pochodzenia
+  allow_project_curators_to_view_your_private_coordinates: Zezwalaj kuratorom projektu na wgląd w Twoje ukryte współrzędne
+  allowed_establish_means_values: Dozwolone wartości statusu pochodzenia
   allowed_html: Dozwolony HTML
   allowed_occurrence_status_values: Dozwolone wartości dla statusu występowania
   allowed_values: Dozwolone wartości
@@ -687,7 +685,7 @@ pl:
   #as disagreements with existing IDs of the thinned descendant.
   analyze_clashes: Analizuj nierozstrzygnięte spory
   analyze_ids: Analizuj oznaczenia
-  ancestor_taxon: Takson przodek
+  ancestor_taxon: Takson nadrzędny
   and_other_taxa: "&amp; Inne taksony"
   android: Android
   animals: Zwierzęta
@@ -761,13 +759,13 @@ pl:
   #curator
   apply_curator: Aplikuj
   apply_to_be_an_app_owner: Aplikuj, by stać się Właścicielem Aplikacji
-  apply_to_create_applications_title: Zastosuj, by stworzyć aplikację
+  apply_to_create_applications_title: Złóż wniosek o możliwość tworzenia aplikacji
   apply_to_selected: Zastosuj do wybranych
-  apply_captive_cultivated: "Zastosuj żyje w niewoli / jest hodowany"
+  apply_captive_cultivated: "Zastosuj „hodowany/uprawiany”"
   apply_fields: Zastosuj pola
-  apply_geoprivacy: Zatwierdź prywatność lokalizacji
+  apply_geoprivacy: Zastosuj geoprywatność
   apply_darr: "Zastosuj &darr;"
-  apply_establishment_means_to_descendant_places: "Zastosuj środki ustanawiające dla miejsc potomnych"
+  apply_establishment_means_to_descendant_places: "Zastosuj status pochodzenia do miejsc podrzędnych"
   apply_these_settings_to_all: Zastosuj te ustawienia do wszystkich poniższych obserwacji.
   appropriate?: Odpowiednie?
   arachnids: pajęczaki
@@ -777,13 +775,13 @@ pl:
   are_you_sure_no_undo: Czy jesteś pewien? Tej czynności nie można cofnąć.
   are_you_sure_delete_conservation_status: |
     Czy jesteś pewien, że chcesz usunąć ten status ochronny? Może to zmienić ukrycie obserwacji tego taksonu oraz taksonów w jego obrębie.
-  are_you_sure_delete_post: Czy na pewno chcesz usunąć ten post?
-  are_you_sure_delete_taxon_move_associates: "Czy jesteś pewien, że chcesz usunąć takson %{taxonname} (%{taxonid}) i przenieść wszystkie elementy z nim powiązane?"
-  are_you_sure_delete_this_place: Czy na pewno chcesz usunąć tę lokalizację?
+  are_you_sure_delete_post: Czy na pewno chcesz usunąć ten wpis?
+  are_you_sure_delete_taxon_move_associates: "Czy na pewno chcesz usunąć takson %{taxonname} (%{taxonid}) i przenieść wszystkie elementy z nim powiązane?"
+  are_you_sure_delete_this_place: Czy na pewno chcesz usunąć to miejsce?
   are_you_sure_leave_this_project: Czy na pewno chcesz opuścić ten projekt?
-  are_you_sure_merge_these_places: Czy na pewno chcesz scalić te lokalizacje? Nie można tego cofnąć.
+  are_you_sure_merge_these_places: Czy na pewno chcesz scalić te miejsca? Nie można tego cofnąć.
   are_you_sure_remove_photo: "Czy na pewno chcesz usunąć to zdjęcie?"
-  are_you_sure_remove_relationship: Czy na pewno chcesz usunąć tę znajomość? Nie będziesz dłużej obserwował tej osoby oraz cofniesz dostęp do ukrytych współrzędnych (jeśli je udostępniłeś).
+  are_you_sure_remove_relationship: Czy na pewno chcesz usunąć to powiązanie? Przestaniesz obserwować tę osobę i cofniesz jej dostęp do swoich ukrytych współrzędnych, jeśli go przyznałeś.
   are_you_sure_remove_taxon_from_list: "Czy na pewno chcesz usunąć ten takson z listy?"
   are_you_sure_this_will_reload_the_page_and_you_may_lose_changes: |
     Czy jesteś pewien? Strona zostanie załadowana ponownie i możesz utracić niektóre zmiany.
@@ -820,25 +818,24 @@ pl:
     Czy jesteś pewien, że chcesz usunąć ten takson? Posiada on taksony znajdujące się na liście i obserwacje.
   are_you_sure_want_delete_taxon_observations: |
     Czy jesteś pewien, że chcesz usunąć ten takson? Posiada on obserwacje.
-  are_you_sure_want_delete_taxon_link: Czy jesteś pewien, że chcesz usunąć ten link do taksonu?
+  are_you_sure_want_delete_taxon_link: Czy na pewno chcesz usunąć ten link do taksonu?
   are_you_sure_want_delete_this_name: Czy na pewno chcesz usunąć tę nazwę?
   are_you_sure_want_delete_this_range: Czy na pewno chcesz usunąć ten zasięg?
-  are_you_sure_you_want_to_commit_this_change: Czy na pewno chcesz zapisać te zmiany? Nie można tego cofnąć.
+  are_you_sure_you_want_to_commit_this_change: Czy na pewno chcesz zatwierdzić tę zmianę? Tego nie można cofnąć.
   are_you_sure_you_want_to_delete_this: Czy na pewno chcesz to usunąć?
   are_you_sure_you_want_to_delete_this_assessment?: Czy na pewno chcesz usunąć ocenę?
   are_you_sure_you_want_to_delete_this_photo?: Czy na pewno chcesz usunąć to zdjęcie?
-  are_you_sure_you_want_to_delete_this_post: Czy na pewno chcesz usunąć ten post?
+  are_you_sure_you_want_to_delete_this_post: Czy na pewno chcesz usunąć ten wpis?
   #A confirmation message after a user initially presses the delete button for a sound to ensure they want to proceed with deletion.
   are_you_sure_you_want_to_delete_this_sound?: Czy na pewno chcesz usunąć ten dźwięk?
-  are_you_sure_you_want_to_delete_this_taxon_change: Czy na pewno chcesz usunąć zmianę w taksonie?
+  are_you_sure_you_want_to_delete_this_taxon_change: Czy na pewno chcesz usunąć tę zmianę taksonu?
   are_you_sure_you_want_to_remove_all_tags: Czy na pewno chcesz usunąć wszystkie tagi?
-  are_you_sure_you_want_to_remove_curator: Czy jesteś pewien, że chcesz usunąć %{user} jako kuratora?
+  are_you_sure_you_want_to_remove_curator: Czy na pewno chcesz usunąć %{user} jako kuratora?
   are_you_sure_you_want_to_remove_from_project: Czy na pewno chcesz usunąć %{user} z tego projektu?
-  are_you_sure_you_want_to_remove_manager: Czy jesteś pewien, że chcesz usunąć %{user} jako menedżera?
+  are_you_sure_you_want_to_remove_manager: Czy na pewno chcesz usunąć %{user} jako menedżera?
   are_you_sure_you_want_to_remove_spammer: |
-    Czy na pewno uważasz tego użytkownika za godnego?
-    Wszelkie flagi spamu na jego treści zostaną rozwiązane.
-  are_you_sure_you_want_to_remove_these_x_taxa?: "Czy jesteś pewien, że chcesz usunąć te %{x} taksonów?"
+    Czy na pewno uważasz, że ten użytkownik jest uczciwy? Wszystkie zgłoszenia spamu dotyczące jego treści zostaną rozwiązane.
+  are_you_sure_you_want_to_remove_these_x_taxa?: "Czy na pewno chcesz usunąć te taksony (%{x})?"
   are_you_sure_you_want_to_remove_this_observation_from_project: |
     Czy na pewno chcesz usunąć tę obserwację z projektu %{project}?
   are_you_sure_you_want_to_remove_this_taxon_from_checklist: "Czy na pewno chcesz usunąć ten takson z checklisty %{place}?"
@@ -856,8 +853,8 @@ pl:
   assessment_has_benn_completed: Ocena została zakończona
   assessment_sections: Sekcje oceny
   assessment_was_deleted: Ocena została usunięta.
-  assessment_was_successfully_created: Ocena została pomyślne utworzona.
-  assessment_was_successfully_updated: Ocena została pomyślne zaktualizowana.
+  assessment_was_successfully_created: Ocena została pomyślnie utworzona.
+  assessment_was_successfully_updated: Ocena została pomyślnie zaktualizowana.
   assessment_x: "Ocena %{assessment}"
   assessments: oceny
   associations: Powiązania
@@ -884,7 +881,7 @@ pl:
   #place
   atlas_alteration_action_unexploded: Niewybuch
   authority_list:
-    iucn_red_list: Czerwona księga gatunków zagrożonych
+    iucn_red_list: Czerwona księga IUCN
     natureserve: NatureServe
     cites: Konwencja waszyngtońska (CITES)
   authorize: Autoryzuj
@@ -902,7 +899,7 @@ pl:
   authorize_permissions_from_provider: "Autoryzuj uprawnienia od %{provider}"
   automatic_short: Automatyczny
   automatically_add_observations_to_this_project: Automatycznie dodawaj obserwacje do tego projektu
-  automatically_update_my_content_for_taxon_changes: Automatycznie aktualizuj moje obserwacje wraz ze zmianami taksonomicznymi
+  automatically_update_my_content_for_taxon_changes: Automatycznie aktualizuj moje treści przy zmianach taksonów
   #Abbreviation of "average," i.e. the sum of all values divided by the numer
   #of values, and not a synonym of "typical" or "normal"
   avg: Śr.
@@ -915,13 +912,13 @@ pl:
   back_to_observation: Wróć do obserwacji
   back_to_observation_fields: Wróć do pól obserwacji
   back_to_people: Wróć do użytkowników
-  back_to_places: Wróć do lokalizacji
+  back_to_places: Wróć do miejsc
   back_to_possessive_user_profile: "Wróć do profilu %{possuser}"
-  back_to_post: '&laquo; Wróć do posta'
+  back_to_post: '&laquo; Wróć do wpisu'
   back_to_projects: Wróć do projektów
   back_to_suggestions: Wróć do sugestii
   back_to_taxon: "Wróć do %{defaulttaxon}"
-  back_to_taxon_changes: "Wróć do zmian w taksonie"
+  back_to_taxon_changes: "Wróć do zmian taksonów"
   back_to_taxon_framework_for_x: "Powrót do ramy taksonu dla %{taxon_name}"
   back_to_users_calendar: "Wróć do kalendarza użytkownika %{user}"
   back_to_users_lists: "Wróć do list użytkownika %{user}"
@@ -975,6 +972,8 @@ pl:
   blocking_description: Blokowanie uniemożliwia jakąkolwiek komunikację między Tobą a innym użytkownikiem. Dotyczy to sytuacji, w których inny użytkownik może zagrozić Twojemu bezpieczeństwu, takich jak prześladowanie lub inne obraźliwe zachowanie.
   block_removed: Blokada została zdjęta
   blocked_users: Zablokowani użytkownicy
+  #Site header menu link to the site's blog
+  blog: Blog
   blog_widget: Widżet bloga
   blue_butterfly_etc: "modraszek, motyl, itp."
   body: Treść
@@ -1002,7 +1001,7 @@ pl:
   by_user: "Użytkownika %{user}"
   by_you: Przez Ciebie
   calendar: Kalendarz
-  calendars_only_show_x_observations_at_time: Kalendarze pokazują tylko %{x} obserwacji na raz
+  calendars_only_show_x_observations_at_time: Kalendarze pokazują tylko %{x} obserwacji naraz
   callback_url: Adres URL wywołania zwrotnego
   cancel: Anuluj
   cant_edit_or_delete_hidden_content: Nie możesz edytować ani usuwać treści ukrytych przez kuratorów strony
@@ -1014,22 +1013,22 @@ pl:
   card: Karta
   casual: nieformalny
   casual_: Nieformalny
-  casual_tooltip_html: 'Obserwacje "Poziomu Nieformalnego" nie zawierają multimediów, lokalizacji lub daty, albo nie spełniają wymagań kategorii "Poziomu Badawczego" lub "Potrzebuje Identyfikacji" z innych powodów. <a href="https://www.inaturalist.org/pages/help#quality">Dowiedz się więcej o kategoriach jakości</a>'
+  casual_tooltip_html: 'Obserwacje „nieformalne” nie mają multimediów, lokalizacji lub daty albo z innych powodów nie spełniają wymagań stopnia badawczego lub „Potrzebuje oznaczenia”. <a href="https://www.inaturalist.org/pages/help#quality">Dowiedz się więcej o stopniach jakości</a>'
   categories: Kategorie
   cc_0_description: "Ta licencja pozwala na opublikowanie twojej pracy w domenie publicznej. Dzięki temu inni mogą kopiować, modyfikować, dystrybuować i odtwarzać twoje dzieło, nawet w celach komercyjnych, bez pytania cię o zgodę oraz bez uznania twojego autorstwa. Jest to najbardziej otwarta forma licencjonowania, polecana do szerokiego rozprzestrzeniania licencjonowanych materiałów."
   cc_0_name: Brak praw autorskich (CC0)
   cc_attribution_license: Licencja Creative Commons "Uznanie autorstwa"
-  cc_by_description: "Ta licencja pozwala innym na dystrybuowanie, remiksowanie, ulepszanie i nadbudowywanie twojej pracy, nawet komercyjnie, o ile uznają twoje autorstwo."
+  cc_by_description: "Ta licencja pozwala innym na dystrybuowanie, remiksowanie, ulepszanie i nadbudowywanie Twojej pracy, nawet komercyjnie, o ile uznają Twoje autorstwo."
   cc_by_name: Uznanie autorstwa
-  cc_by_nc_description: "Ta licencja pozwala innym na niekomercyjne remiksowanie, ulepszanie i nadbudowywanie twojej pracy. O ile nowe dzieła muszą uznawać twoje autorstwo i być niekomercyjne, o tyle autorzy nie muszą licencjonować utworów zależnych na tych samych zasadach."
+  cc_by_nc_description: "Ta licencja pozwala innym na niekomercyjne remiksowanie, ulepszanie i nadbudowywanie Twojej pracy. O ile nowe dzieła muszą uznawać Twoje autorstwo i być niekomercyjne, o tyle autorzy nie muszą licencjonować utworów zależnych na tych samych zasadach."
   cc_by_nc_name: Uznanie autorstwa - Użycie niekomercyjne
   cc_by_nc_nd_description: "Ta licencja jest najbardziej restrykcyjną spośród sześciu głównych licencji. Pozwala jedynie na pobieranie i dzielenie się twoimi dziełami, bez możliwości zmian i użycia komercyjnego, o ile uznają twoje autorstwo."
   cc_by_nc_nd_name: Uznanie autorstwa - Użycie niekomercyjne - Bez utworów zależnych
-  cc_by_nc_sa_description: "Ta licencja pozwala innym na remiksowanie, ulepszanie i nadbudowywanie twojej pracy niekomercyjnie, o ile uznają twoje autorstwo i licencjonują nowe dzieła pod identycznymi zasadami."
+  cc_by_nc_sa_description: "Ta licencja pozwala innym na remiksowanie, ulepszanie i nadbudowywanie Twojej pracy niekomercyjnie, o ile uznają Twoje autorstwo i licencjonują nowe dzieła pod identycznymi zasadami."
   cc_by_nc_sa_name: Uznanie autorstwa – Użycie niekomercyjne – Na tych samych warunkach
-  cc_by_nd_description: "Ta licencja pozwala na komercyjną i niekomercyjną redystrybucję, o ile utwór jest przekazywany dalej w całości i niezmieniony oraz z uznaniem twojego autorstwa."
+  cc_by_nd_description: "Ta licencja pozwala na komercyjną i niekomercyjną redystrybucję, o ile utwór jest przekazywany dalej w całości i niezmieniony oraz z uznaniem Twojego autorstwa."
   cc_by_nd_name: Uznanie autorstwa – Bez utworów zależnych
-  cc_by_sa_description: "Ta licencja pozwala innym na remiksowanie, ulepszanie i nadbudowywanie twojej pracy, nawet w celach komercyjnych, o ile uznają twoje autorstwo i licencjonują nowe dzieła pod identycznymi zasadami. Wszystkie nowe utwory bazujące na twoich pracach będą miały taką samą licencję, więc jakiekolwiek utwory zależne również będą mogły zostać użyte komercyjnie."
+  cc_by_sa_description: "Ta licencja pozwala innym na remiksowanie, ulepszanie i nadbudowywanie Twojej pracy, nawet w celach komercyjnych, o ile uznają Twoje autorstwo i licencjonują nowe dzieła pod identycznymi zasadami. Wszystkie nowe utwory bazujące na Twoich pracach będą miały taką samą licencję, więc jakiekolwiek utwory zależne również będą mogły zostać użyte komercyjnie."
   cc_by_sa_name: Uznanie autorstwa - Na tych samych warunkach
   cc_used_under_a: "Creative Commons, wykorzystane na licencji "
   change_admin: Zmień administratora
@@ -1037,16 +1036,16 @@ pl:
   change_cover: Zmień okładkę
   change_descriptions:
     split: Stary takson został podzielony na kilka nowych taksonów
-    merge: Niektóre stare taksony zostały połączone w jeden nowy takson
+    merge: Kilka starych taksonów połączono w jeden nowy takson
     swap: Zastąp takson wejściowy taksonem wyjściowym
     drop: Koncepcja taksonu całkowicie nieważna, utrzymywana w celach historycznych lub kompatybilności z partnerami
     stage: Przygotuj nieaktywną koncepcję do wydania jako część grupy zmian
-  change_geoprivacy: 'Zmień geo-prywatność'
+  change_geoprivacy: 'Zmień geoprywatność'
   change_group: Grupa zmian
   change_icon: Zmień ikonę
   change_password: Zmień hasło
   #Message shown after you change your email address
-  change_to_email_requested_html: Zażądano zmiany <strong>%{email}</strong>. Sprawdź skrzynkę pod tym adresem e-mail, aby potwierdzić zmianę.
+  change_to_email_requested_html: Zażądano zmiany adresu na <strong>%{email}</strong>. Sprawdź tę skrzynkę, aby potwierdzić zmianę.
   change_types:
     activated_soon: aktywowany wkrótce
     change_types: Rodzaje zmian
@@ -1056,19 +1055,19 @@ pl:
     stage: Przygotowanie
     drop: Dezaktywacja
     #Used on https://www.inaturalist.org/taxon_changes between two complex representations of the taxa this change affected
-    split_from: podziel z
+    split_from: wydzielony z
     #Used on https://www.inaturalist.org/taxon_changes between two complex representations of the taxa this change affected
-    split_into: podziel na
+    split_into: podzielony na
     #Used on https://www.inaturalist.org/taxon_changes between two complex representations of the taxa this change affected
     merged_into: scalone w
     #Used on https://www.inaturalist.org/taxon_changes between two complex representations of the taxa this change affected
     replaced_with: zastąpiony przez
-    dropped: odrzucone
-    staged: etapy
+    dropped: dezaktywowany
+    staged: przygotowany
     input_taxon_was_split_into_output_taxa_html: "takson %{input_taxon} został podzielony na taksony %{output_taxa}"
-    input_taxon_will_be_split_into_output_taxa_html: "Takson %{input_taxon} zostanie podzielony na taksony %{output_taxa}"
-    input_taxon_was_dropped_html: "takson %{input_taxon} został odrzucony"
-    input_taxon_will_be_dropped_html: "takson %{input_taxon} zostanie odrzucony"
+    input_taxon_will_be_split_into_output_taxa_html: "takson %{input_taxon} zostanie podzielony na taksony %{output_taxa}"
+    input_taxon_was_dropped_html: "takson %{input_taxon} został dezaktywowany"
+    input_taxon_will_be_dropped_html: "takson %{input_taxon} zostanie dezaktywowany"
     input_taxon_will_be_activated_soon_html: "takson %{input_taxon} zostanie niedługo aktywowany"
     input_taxon_was_replaced_by_output_taxon_html: "takson %{input_taxon} został zastąpiony przez takson %{output_taxon}"
     input_taxon_will_be_replaced_by_output_taxon_html: "takson %{input_taxon} zostanie zastąpiony przez takson %{output_taxon}"
@@ -1079,13 +1078,13 @@ pl:
   changes: Zmiany
   #disagreements are identifications that disagree with other identifications on the same observation
   changing_the_ancestry_to_that_parent: Zmiana pochodzenia na tego rodzica może spowodować niezamierzone niezgodności. Najpierw je przeanalizuj, co może chwilę potrwać.
-  changing_the_geoprivacy: 'Zmiana geo-prywatności zmienia to jak inni widzą lokalizację Twojej obserwacji.'
+  changing_the_geoprivacy: 'Zmiana geoprywatności wpływa na to, jak inni widzą lokalizację Twojej obserwacji.'
   check_above_for_errors: Sprawdź powyżej pod kątem błędów
   check_back_soon: Sprawdź ponownie wkrótce!
   check_here_to_autoload_description: Zaznacz tutaj, aby pobrać automatycznie opis z Wikipedii. Nie zaznaczaj, jeśli nazwa naukowa taksonu jest jednocześnie zwykłym słowem lub częstym błędem (np. "Lodówka").
   check_here_to_autoload_photos: Zaznacz tutaj, aby pobrać automatycznie zdjęcia z Flickra. Nie zaznaczaj, jeśli nazwa naukowa taksonu jest jednocześnie zwykłym słowem lub częstym błędem (np. "Lodówka").
   check_list: Checklista
-  check_list_description: Wybierz takson wyższego rzędu, który chciałbyś ująć w liście (np. "Aves" dla ptaków, "Amphibia" dla płazów etc.). W wyniku takiego ustawienia na liście nie znajdą się taksony, które nie spełniają kryteriów - na przykład jeśli utworzysz listę ptaków, to nie będziesz mógł do niej dodać żadnych żab.
+  check_list_description: Wybierz takson wyższego rzędu, który chciałbyś pokazać na tej liście, np. „Aves” dla ptaków lub „Amphibia” dla płazów. Gdy go ustawisz, na liście nie będzie można umieścić taksonów spoza niego. Jeśli na przykład utworzysz listę ptaków, nie będziesz mógł dodać do niej żadnych żab.
   check_list_for_individual_taxa_that: 'Checklisty dla pojedynczych taksonów, które tu występują, np. "%{place} - lista ptaków".'
   check_list_for_taxon_html: "Checklista dla %{taxon}"
   check_lists_must_belong_to_a_place: |
@@ -1094,15 +1093,13 @@ pl:
   check_list_updated: Checklista uaktualniona!
   check_lists_for: "Inne checklisty dla %{place}"
   check_out_the_inat_store: Sprawdź sklep iNaturalist
-  check_out_what_the_observation: Sprawdź jak wygląda obserwacja, którą próbujesz oznaczyć.
+  check_out_what_the_observation: Sprawdź, jak wygląda obserwacja, którą próbujesz oznaczyć.
   check_this_box_if_html: |
-    Zaznacz tutaj, jeśli chcesz dodać licencję <a
-    href='http://creativecommons.org/licenses/by-nc/4.0/'
-    target='_blank'>Creative Commons Uznanie autorstwa - Użytek niekomercyjny</a> do przesłanej zawartości. Oznacza to, że każdy może skopiować i użyć ponownie twoich zdjęć i/lub obserwacji bez pytania cię o pozwolenie, o ile uznają twoje autorstwo i nie wykorzystają utworów w sposób komercyjny. Możesz wybrać inną licencję lub usunąć licencję później, jednak miej na uwadze, że to najlepszy rodzaj licencji do dzielenia się z naukowcami.
+    Zaznacz to pole, jeśli chcesz udostępnić przesyłane treści na <a href='http://creativecommons.org/licenses/by-nc/4.0/' target='_blank'>licencji Creative Commons Uznanie autorstwa – Użycie niekomercyjne</a>. Oznacza to, że każdy może kopiować i wykorzystywać Twoje zdjęcia i obserwacje bez pytania o zgodę, jeśli poda Twoje autorstwo i nie użyje ich komercyjnie. Możesz później wybrać inną licencję lub usunąć licencję, ale ta najlepiej nadaje się do udostępniania danych naukowcom.
   checklist: Checklista
   choose_a_field: Wybierz pole
   choose_a_list_above: Wybierz listę powyżej.
-  choose_a_place: Wybierz lokalizację
+  choose_a_place: Wybierz miejsce
   choose_a_taxon: Wybierz takson (opcjonalne)
   choose_columns: Wybierz kolumny
   choose_file: Wybierz plik
@@ -1115,8 +1112,8 @@ pl:
   choose_tags: Wybierz tagi
   choose_taxon: Wybierz takson
   choose_what_kind_of_change_youre_creating: "Wybierz rodzaj wprowadzanej zmiany."
-  cid_d_to_genus: Oznaczone przez społeczność co do gatunku
-  citation: Przypis
+  cid_d_to_genus: Oznaczone przez społeczność do rodzaju
+  citation: Cytowanie
   #thinned refers to a branch of the taxonomy that has lost descendants because they are moved elsewhere
   clashes_occur_for_moves_html: |
     Niezamierzone niezgodności występują, gdy takson nadrzędny <strong>(B)</strong> jest
@@ -1130,7 +1127,7 @@ pl:
   classification: Klasyfikacja
   clear: wyczyść
   clear_filters: Wyczyść filtry
-  clear_search: Wyczyść wyszukiwania
+  clear_search: Wyczyść wyszukiwanie
   click_the_map: "<strong>Kliknij mapę</strong>, aby dodać lokalizację."
   close: Zamknij
   code: Kod
@@ -1142,7 +1139,7 @@ pl:
   comma_separated_list_of_tracking_codes: |
     Lista kodów śledzenia oddzielonych przecinkami. Dodaj je, jeśli chcesz dodać kod śledzenia podczas wysyłania osób do nowego formularza obserwacji, np. %{root_url}observations/new?project_id=%{project_id}&tracking_code=yourcode123.
     Możesz tego użyć do śledzenia uczestnictwa z różnych źródeł. Możesz uzyskać dostęp do tych kodów podczas pobierania obserwacji projektu jako pliku CSV.
-  comma_separated_please: Oddziel przecinkami, proszę
+  comma_separated_please: Oddziel przecinkami
   #Noun, used to label a comment or a comment field in a form
   comment: komentarz
   #Verb, generally a label on a button that allows the user to add a comment
@@ -1156,7 +1153,7 @@ pl:
   comments_by_me: Moje komentarze
   comments_have_been_disabled: Komentarze zostały wyłączone
   comments_on_my_observations: Komentarze do moich obserwacji
-  commercial_solicitation: Nachalny marketing, linki donikąd, itp.
+  commercial_solicitation: Nachalny marketing, linki donikąd itp.
   #Second person verb to commit a taxon change, i.e. the change has been executed
   commit: Przychodzące
   #Adjective describing a taxon change that has been committed
@@ -1194,19 +1191,18 @@ pl:
   completed_at: Ukończono o
   #As in whether or not a check list is comprehensive, i.e. it contains all the
   #species in the taxon and place it purports to
-  comprehensive?: Kompleksowy?
+  comprehensive?: Kompletna?
   comprehensive_check_list_for_taxon_html: |
     <span class="comprehensive_notice" data-tip="%{tip}">Wszechstronna</span>
     lista kontrolna dla %{taxon}
-  comprehensive_list: Kompleksowa lista
+  comprehensive_list: Kompletna lista
   #Name for the statistical model used to determine visual similarity between
   #photos and taxa
-  computer_vision_model: Model przetwarzania obrazów
+  computer_vision_model: Model rozpoznawania obrazów
   #Status of a taxon that the Computer Vision Model can recognize
-  computer_vision_model_included: Zawarty
+  computer_vision_model_included: Uwzględniony
   computer_vision_model_included_desc: |
-    Obecny model przetwarzania obrazów zna ten takson, więc może być
-    zawarty w automatycznych sugestiach z etykietą "Wizualnie podobne".
+    Obecny model rozpoznawania obrazów zna ten takson, więc może się on pojawić w automatycznych sugestiach z etykietą „Wizualnie podobny”.
   #Status of a taxon that the Computer Vision Model cannot yet recognize
   computer_vision_model_pending: Oczekujący
   computer_vision_model_pending_desc2: |
@@ -1214,9 +1210,9 @@ pl:
   concept_status: Status konceptu
   confidential: Poufne
   configure: Konfiguruj
-  configure_a_widget_to_show: Skonfiguruj widget, aby pokazać obserwacje z %{site_name} na swojej stronie lub blogu. Być może będziesz musiał uwzględnić CSS w <code>&lt;nagłówku</code> HTMLa. Jeśli potrzebujesz, możesz dostosować CSS do własnych potrzeb.
+  configure_a_widget_to_show: Skonfiguruj widżet, aby pokazać obserwacje z %{site_name} na swojej stronie lub blogu. Być może będziesz musiał umieścić osadzony CSS w sekcji <code>&lt;head&gt;</code> swojego kodu HTML. Możesz dowolnie zmieniać CSS.
   confirm: Potwierdź
-  confirm_membership: Potwierdź członkowstwo
+  confirm_membership: Potwierdź członkostwo
   confirm_new_password: Potwierdź nowe hasło
   confirm_now: Potwierdź teraz
   confirm_your_info: Potwierdź swoje dane
@@ -1233,22 +1229,20 @@ pl:
   connect_to_provider: "Połącz z %{provider}"
   connected_accounts_description: Połączone konta to Twoje konta z innych aplikacji lub witryn internetowych, którym zezwoliłeś iNaturalist na dostęp w swoim imieniu w celu obsługi logowania, importowania zdjęć lub innych funkcji.
   connected_accounts_titlecase: Połączone konta
-  connecting_flickr: "Łączenie z Flickr..."
+  connecting_flickr: "Łączenie z Flickrem..."
   connect_to_flickr_again_to_authorize_write_permissions: Połącz się ponownie z Flickr, aby autoryzować uprawnienia do zapisu
-  connecting_your_inat_account_to_accounts_other_sites: "Połączenie konta %{site_name} z kontami na innych stronach pozwoli ci na logowanie do %{site_name}, używając danych logowania z tych stron."
+  connecting_your_inat_account_to_accounts_other_sites: "Połączenie konta %{site_name} z kontami na innych stronach pozwoli Ci na logowanie do %{site_name}, używając danych logowania z tych stron."
   cannot_be_changed_during_a_content_freeze: Nie można zmienić podczas zamrożenia zawartości
   conservation_status: Status ochronny
-  conservation_status_created: Status ochrony utworzony
-  conservation_status_deleted: Status ochrony usunięty
-  conservation_status_updated: Status ochrony zaktualizowany
+  conservation_status_created: Status ochronny utworzony
+  conservation_status_deleted: Status ochronny usunięty
+  conservation_status_updated: Status ochronny zaktualizowany
   conservation_status_descriptions:
-    status: Kategorie statusu. Jeśli podany krótki kod statusu (np. EN lub CR) istnieje, to go użyj. Jeśli nie, to użyj pełnego kodu statusu (np. zagrożony lub krytycznie zagrożony).
+    status: Kod statusu, ranga itp. Jeśli istnieje krótki kod, np. E lub CR, użyj go, a jeśli nie, wpisz pełny status, np. zagrożony lub krytycznie zagrożony.
     description: Zwięzły opis wyjaśniający dlaczego zostało to ujęte na liście.
     authority: |
-      Organizacja, która zadeklarowała ten status. Proszę użyć autouzupełniania, aby
-      wybrać istniejący organ przed dodaniem nowego. Możesz to pominąć, jeśli
-      *ty * chcesz być wymieniony jako autorytet.
-    place: Miejsce, do którego odnosi się podatny status.
+      Organizacja, która nadała ten status. Zanim dodasz nową, użyj autouzupełniania, aby wybrać istniejącą. Możesz to pominąć, jeśli *Ty* chcesz być wymieniony jako źródło statusu.
+    place: Miejsce, do którego ogranicza się ten status.
     url: URL do strony opisującej ten status.
     geoprivacy: |
       Domyślna geoprywatność dla obserwacji tego taksonu. Zauważ, że
@@ -1262,7 +1256,7 @@ pl:
       Obawa" lub poniżej, więc jeśli chcesz zaciemnić obserwacje tego
       takson, ustaw to na "Near Threatened" lub wyżej.
   conservation_status_geoprivacy_desc: |
-    Domyślne ustawienia geoprywatności dla wszystkich obserwacji tego taksonu w tej lokalizacji
+    Domyślne ustawienia geoprywatności dla wszystkich obserwacji tego taksonu w tym miejscu
   contact_support: Skontaktuj się z pomocą
   contain_all_descendants?: Czy ta checklista zawiera wszystkie taksony o niższej randze, które występują na tym terenie?
   #Noun, e.g. a header in a table showing flags for a column containing the content that was flagged.
@@ -1367,7 +1361,7 @@ pl:
   controlled_term_definitions:
     alive: Organizm żyje i nie wykazuje żadnych oznak zbliżającej się śmierci
     bone: |
-      Głównie szczątki endoszkieletowe; częściowo odkryte kości w prawie nienaruszonym organizmie powinny zostać oznaczone jako "organizm"
+      Głównie szczątki szkieletu wewnętrznego; częściowo odsłonięte kości w organizmie poza tym nienaruszonym należy oznaczyć jako „organizm”
     cannot_be_determined: Nie można ustalić na podstawie przedstawionych dowodów
     dead: Organizm jest martwy lub wykazuje oznaki zbliżającej się śmierci
     feather: Jedno lub więcej piór nieprzymocowanych do organizmu
@@ -1398,7 +1392,7 @@ pl:
     track: Odcisk na ziemi lub śniegu pozostawiony przez organizm
   controls: Kontrolki
   convert: Konwertuj
-  coordinate_systems: System współrzędnych
+  coordinate_systems: Układy współrzędnych
   coordinates: Współrzędne
   #A filter option that only shows observations for which the viewer has
   #permission to see the "true" or "hidden" coordinates for observations in a
@@ -1408,7 +1402,7 @@ pl:
   coords_viewable_for_proj_desc: |
     Pokazuj tylko obserwacje w tym projekcie, gdzie można zobaczyć "prawdziwe" współrzędne, łącznie z nieukrytymi obserwacjami, ukrytymi obserwacjami użytkowników, którzy ci ufają, ukrytymi obserwacjami użytkowników, którzy ufają projektowi, oraz ukryte obserwacje zagrożonych taksonów użytkowników, którzy ufają projektowi z wyświetlaniem obserwacji, które zostały ukryte jako zagrożone taksony.
   copy: Kopiuj
-  copy_and_paste_the_following_code_to: Kopiuj i wklej ten kod, aby zagnieździć to oszacowanie na innej stronie.
+  copy_and_paste_the_following_code_to: Skopiuj i wklej ten kod, aby osadzić tę ocenę na innej stronie.
   copy_and_paste_this_into_your_own_html: Kopiuj i wklej to do swojego HTMLa.
   copy_guide_taxon_to: Kopiuj przewodnik po taksonie do...
   copy_to_clipboard: Skopiuj do schowka
@@ -1442,10 +1436,10 @@ pl:
   couldnt_change_your_password: "Nie udało się zmienić hasła: %{e}"
   couldnt_find_a_user_matching_x_param: "Nie udało się znaleźć użytkownika %{id}"
   couldnt_find_that_taxon: Nie udało się znaleźć podanego taksonu.
-  create: Utworzenie
+  create: Utwórz
   create_a_guide: Stwórz przewodnik
-  create_a_new_field: Stwórz nową notatkę
-  create_a_new_place: Utwórz nową lokalizację
+  create_a_new_field: Utwórz nowe pole
+  create_a_new_place: Utwórz nowe miejsce
   create_a_new_taxon: Utwórz nowy takson
   create_a_query: Stwórz zapytanie
   create_an_account: Utwórz konto
@@ -1463,7 +1457,7 @@ pl:
   css_description: Zostanie ujęte po wszystkich pozostałych stylach CSS na stronie.
   csv: CSV
   csv_file: Plik CSV
-  csv_should_not_contain_a_header_row: CSV nie powinien zawierać nagłówka wersu
+  csv_should_not_contain_a_header_row: Plik CSV nie powinien zawierać wiersza nagłówka
   cumulative_ids: "Skumulowane oznaczenia: %{count} z %{total}"
   curate_observations: Napraw obserwacje
   curate_taxa: Napraw taksony
@@ -1531,12 +1525,12 @@ pl:
   curator_application_what_curators_can_do_edit_taxonomy_html: 'Edytować taksonomię iNaturalist zgodnie z zasadami określonymi w <a href="/pages/curator+guide#policies" target="_blank">Sekcji "Zasady" w Przewodniku dla Kuratorów</a>. Oznacza to, że mogą dodawać, dzielić, zamieniać, łączyć, dezaktywować i usuwać taksony w iNaturalist. Mogą również edytować statusy ochrony i geoprywatność taksonów, a także edytować i zarządzać nazwami zwyczajowymi dodanymi przez dowolnego użytkownika.'
   curator_application_what_curators_can_do_hide_comments_html: |
     Ukrywać komentarze i zawieszać użytkowników za naruszanie <a
-    href="/pages/community+guidelines" target="_blank">Wytycznych społeczności</a>.
+    href="/pages/community+guidelines" target="_blank">Wytycznych dla społeczności</a>.
   #Description of a curator's ability to resolve flags; part of a list of
   #things curators can do, so you might imagine it is preceded with "Curators
   #can..."
   curator_application_what_curators_can_do_resolve_flags_html: |
-    Rozwiązywać <a href="/flags" target="_blank">flagi</a> na taksonach i treściach użytkowników.
+    Rozwiązywać <a href="/flags" target="_blank">zgłoszenia</a> dotyczące taksonów i treści użytkowników.
   #Description of a curator's ability to edit wiki pages; part of a list of
   #things curators can do, so you might imagine it is preceded with "Curators
   #can..."
@@ -1555,13 +1549,12 @@ pl:
   #curators can do, so you might imagine it is preceded with "Curators
   #cannot..."
   curator_application_what_curators_cannot_do_change_observations_html: |
-    Wpływać na taksony sugerowane przez społeczność lub jakość danych obserwacji bardziej niż przeciętny użytkownik.
+    Wpływać na takson wybrany przez społeczność ani na jakość danych obserwacji bardziej niż każdy inny użytkownik.
   #Description of the fact that a curator cannot commit taxon changes for
   #complete taxa; part of a list of things curators can do, so you might
   #imagine it is preceded with "Curators cannot..."
   curator_application_what_curators_cannot_do_commit_complete_html: |
-    Wprowadzać zmian taksonomicznych dla <a href="/pages/curator+guide#completetaxa"
-    target="_blank">kompletnych taksonów</a>.
+    Zatwierdzać zmian taksonów dla <a href="/pages/curator+guide#completetaxa" target="_blank">kompletnych taksonów</a>.
   #Description of the fact that a curator cannot delete content; part of a list
   #of things curators can do, so you might imagine it is preceded with
   #"Curators cannot..."
@@ -1578,8 +1571,7 @@ pl:
   curator_application_you_should_apply_if: |
     Powinieneś ubiegać się o stanowisko kuratora tylko wtedy, gdy:
   curator_application_you_should_apply_if_you_are_a_regular_user: |
-    Od kilku miesięcy dodajesz identyfikacje i/lub obserwacje
-    i zamierzasz kontynuować.
+    Od kilku miesięcy dodajesz oznaczenia i/lub obserwacje i zamierzasz to kontynuować.
   curator_application_you_should_apply_if_you_have_added_flags: |
     Wykazałeś, że rozumiesz proces korekty, dodając kilka zgłoszeń.
   #A requirement for becoming a curator; part of a list, so you might imagine
@@ -1709,7 +1701,7 @@ pl:
       october: Październik
       november: Listopad
       december: Grudzień
-  date_is_accurate: Data jest precyzyjna
+  date_is_accurate: Data jest dokładna
   date_joined: Data dołączenia
   date_obscured_notice: Data ukryta w celu ochrony prywatności własnej lub organizmu
   date_observed: Data obserwacji
@@ -1745,7 +1737,7 @@ pl:
   default_search_place: Domyślna lokalizacja wyszukiwania
   default_search_place_description: |
     Będzie to domyślne miejsce dla wszystkich wyszukiwań w sekcjach Odkrywaj i Identyfikuj.
-  default_sound_license: Domyślna licencja dla dźwięków
+  default_sound_license: Domyślna licencja nagrań dźwiękowych
   default_time_zone_desc: |
     To jest domyślna strefa czasowa. Ostateczna strefa czasowa zostanie przypisana na podstawie
     lokalizacji obserwacji, gdy zostanie zapisana.
@@ -1789,7 +1781,7 @@ pl:
   description_tags_more: "Opis, Tagi, &amp; Więcej"
   desription: Opis
   destination: Miejsce docelowe
-  destroy: Usunięcie
+  destroy: Usuń
   details: Szczegóły
   deviation: Odchylenie
   devise:
@@ -1800,7 +1792,7 @@ pl:
       #Message a user sees when they try to manually trigger email
       #confirmation. This is a feature we'd like to use in the future.
       send_paranoid_instructions: |
-        Jeśli Twój adres email istnieje w naszej bazie danych, w ciągu kilku minut otrzymasz wiadomość z instrukcją, jak go potwierdzić.
+        Jeśli Twój adres e-mail istnieje w naszej bazie danych, w ciągu kilku minut otrzymasz wiadomość z instrukcją, jak go potwierdzić.
     failure:
       already_authenticated: 'Jesteś już zalogowany.'
       unauthenticated: 'Zanim przejdziesz dalej, musisz się zalogować lub zarejestrować.'
@@ -1871,8 +1863,8 @@ pl:
   #e.g. "With iNaturalist, you can discover nature nearby"
   discover: Odkryj
   discoveries: Odkrycia
-  did_you_mean: 'Czy chodziło ci o'
-  did_you_photos_flickr?: Czy dodałeś zdjęcia na Flickr?
+  did_you_mean: 'Czy chodziło Ci o'
+  did_you_photos_flickr?: Czy dodałeś jakieś zdjęcia na Flickra?
   disable: Wyłącz
   disable_comments: Wyłącz komentarze
   disable_comments_desc: Zablokuj użytkownikom możliwość dodawania komentarzy
@@ -1881,14 +1873,14 @@ pl:
   #identifications or not
   disagreements: Nieporozumień
   #Title / tooltip for the disagreements checkbox
-  disagreements_show_observations_that: Pokaż obserwacje, które mają rozbieżne identyfikacje
+  disagreements_show_observations_that: Pokaż obserwacje z rozbieżnymi oznaczeniami
   #Label for a button to disconnect your iNat account from another account,
   #e.g. disconnecting your Flickr account
   disconnect: Rozłącz
   disconnect_caps: ROZŁĄCZ
   disconnect_provider: "Rozłącz %{provider}"
   #Label for a button that dismisses an alert or popup
-  dismiss: Odrzuć
+  dismiss: Zamknij
   display: Wyświetlanie
   display_link_to_checklist: Wyświetlaj link do listy projektów ze strony projektu
   display_monthly_supporter_badge: Wyświetl Miesięczną Odznakę Wsparcia na profilu
@@ -1896,7 +1888,7 @@ pl:
   display_name_description: Jest to nazwa, która będzie wyświetlana na Twoim profilu, a także w celu przypisania praw autorskich
   distance_traveled_value: "Przebyta odległość: %{distance}m"
   distance_traveled: "Przebyta odległość (m)"
-  documentation_for_developers_html: Dokumentacja dla <a href="/pages/developers">twórców</a>
+  documentation_for_developers_html: Dokumentacja dla <a href="/pages/developers">programistów</a>
   do_not_show_this_message_again: Nie pokazuj ponownie tego komunikatu
   do_you_study_nematodes_worlds_foremost_expert_barnacle: |
     Badasz nicienie? Jesteś światowej sławy ekspertem w zakresie systematyki wąsonogów? A może lubisz po prostu oglądać ładne kwiaty? Napisz coś o sobie, aby zwiększyć wiarygodność swojego profilu (oraz żeby użytkownicy mogli cię lepiej poznać!).
@@ -1944,9 +1936,9 @@ pl:
   drafts: Szkice
   drag_and_drop_some_photos_or_sounds: Przeciągnij i upuść zdjęcia lub dźwięki
   #Button label for drawing a circular boundary for an observation search
-  draw_circular_boundary: Rysowanie okrągłej granicy
+  draw_circular_boundary: Narysuj okrągłą granicę
   #Button label for drawing a rectangular boundary for an observation search
-  draw_rectangular_boundary: Rysowanie prostokątnej granicy
+  draw_rectangular_boundary: Narysuj prostokątną granicę
   drawings: Rysunki
   duplicate_verb: Duplikuj
   duration_value: "Czas trwania: %{duration} minut"
@@ -2061,14 +2053,12 @@ pl:
   establishment_means_describes_how: |
     Wprowadzenie oznacza sposób, w jaki takson został wprowadzony na dany obszar. Wejdź na DarwinCore po <a href="http://rs.tdwg.org/dwc/terms/history/index.htm#establishmentMeans-2009-04-24">więcej informacji o terminologii</a>.
   establishment_means_descriptions:
-    native: wyewoluował w tym regionie lub przybywał nieantropogenicznymi sposobami
+    native: wyewoluował w tym regionie lub dotarł do niego bez udziału człowieka
     endemic: rodzimy i nie występuje nigdzie indziej
     introduced: przybył do regionu przy pomocy środków antropogenicznych
   #Description of the "Estimate IDs" tool for taxon changes. "Estimate" is a verb.
   estimate_which_input2: |
-    Oszacowanie, które oznaczenia taksonu wejściowego zostaną zastąpione przez
-    identyfikacje taksonów wyjściowych i które zostaną zgrubione do
-    wspólnego przodka po dokonaniu podziału. Obliczenia mogą chwilę potrwać. Linki do obserwacji są obcinane do podzbiorów liczących 200.
+    Oszacuj, które oznaczenia taksonu wejściowego zostaną po zatwierdzeniu podziału zastąpione oznaczeniami taksonów wyjściowych, a które oznaczeniami wspólnego taksonu nadrzędnego. Obliczenia mogą chwilę potrwać. Linki do obserwacji są ograniczone do podzbiorów po 200.
   event_in_progress: Wydarzenie w toku
   event_stats: Statystyki wydarzenia
   event_url: URL wydarzenia
@@ -2142,6 +2132,8 @@ pl:
     pojawi się po odświeżeniu strony.
   favorite_taxa: Ulubione taksony
   favorites: "Ulubione"
+  #Option in the Targets menu on the admin feature flags page; one install of the mobile app on a device
+  feature_flags_targeting_installation: Instalacja aplikacji
   feature_this_project_: "Ujmij w tym projekcie"
   featured: Wyróżnione
   #Title for a button or section describing the "featured" status of a project
@@ -2227,7 +2219,7 @@ pl:
     Zgłoszenie dla obserwacji: %{title}
   flag_for_photo_id_html: Zgłoszenie dla <a href="%{url}">Zdjęcia %{id}</a>
   flag_for_place_title_html: |
-    Oflaguj miejsce: %{title}
+    Zgłoszenie dla miejsca: %{title}
   flag_for_post_title_html: |
     Zgłoszenie dla posta: %{title}
   flag_for_project_title_html: |
@@ -2248,7 +2240,7 @@ pl:
   flag_saved_thanks_html: Zgłoszenie zapisane. Dziękujemy! <a href="%{url}" class="readmore">Zobacz zgłoszenie</a>
   flag_this_observation: Zgłoś obserwację
   flag_this_photo: Zgłoś zdjęcie
-  flag_this_place: Oflaguj to miejsce
+  flag_this_place: Zgłoś to miejsce
   flag_this_sound: Zgłoś nagranie
   flagged_: Zgłoszono
   flagged_for_curation: Zgłoszone do naprawy
@@ -2742,19 +2734,19 @@ pl:
     Pamiętaj żeby <a href="%{url}">zmienić hasło</a> dla nowej wersji.
   let_us_walk_you_through: Poprowadzimy Cię przez główne funkcje strony.
   lexicon: Leksykon
-  lexicon_cannot_contain_words: "nie można zawierać następujących słów: %{words}"
+  lexicon_cannot_contain_words: "nie może zawierać następujących słów: %{words}"
   lexicons:
     afrikaans: Afrikaans
     alabama: Alabama
     albanian: Albański
-    arabic: arabski
-    armenian: ormiański
+    arabic: Arabski
+    armenian: Ormiański
     asturian: Asturyjski
     basque: Baskijski
     belarusian: Białoruski
     bengali: Bengalski
     bikol: Bikolski
-    bulgarian: bułgarski
+    bulgarian: Bułgarski
     carolinian: Karoliński
     catalan: Kataloński
     cebuano: Cebuano
@@ -2763,7 +2755,7 @@ pl:
     chuvash: Czuwaski
     creole_french: Kreolski (francuski)
     creole_portuguese: Kreolski (portugalski)
-    croatian: chorwacki
+    croatian: Chorwacki
     czech: Czeski
     danish: Duński
     davawenyo: Davawenyo
@@ -2771,11 +2763,11 @@ pl:
     english: Angielski
     esperanto: Esperanto
     estonian: Estoński
-    faroese: farerski
+    faroese: Farerski
     fijian: Fidżyjski
     finnish: Fiński
     french: Francuski
-    galician: galicyjski
+    galician: Galicyjski
     gela: Gela
     georgian: Gruziński
     german: Niemiecki
@@ -2788,10 +2780,11 @@ pl:
     hungarian: Węgierski
     icelandic: Islandzki
     ilokano: Iloko
-    indonesian: indonezyjski
+    indonesian: Indonezyjski
     irish: Irlandzki
     italian: Włoski
     japanese: Japoński
+    kannada: Kannada
     kazakh: kazachski
     korean: Koreański
     kweyol: Kwéyòl
@@ -2800,40 +2793,42 @@ pl:
     lozi: Lozi
     luxembourgish: Luksemburski
     malagasy: Malgaski
-    malay: malajski
-    malayalam: malajalam
+    malay: Malajski
+    malayalam: Malajalam
     maltese: Maltański
     maori: Maoryjski
-    maya: maya
+    marathi: Marathi
+    maya: Maya
     misima_paneati: Misima-Paneati
-    mongolian: mongolski
-    nahuatl: nahuatl
+    mongolian: Mongolski
+    nahuatl: Nahuatl
     navajo: Nawaho
     norwegian: Norweski
     occitan: Oksytański
-    ojibwe: odżibwe
-    palauan: palau
+    ojibwe: Odżibwe
+    palauan: Palau
     pangasinan: Pangasinan
-    persian: perski
-    polish: polski
+    persian: Perski
+    polish: Polski
     portuguese: Portugalski
     romanian: Rumuński
     russian: Rosyjski
     scientific_names: Nazwy naukowe
-    serbian: serbski
-    sinhala: syngaleski
-    slovak: słowacki
+    serbian: Serbski
+    sinhala: Syngaleski
+    slovak: Słowacki
+    slovenian: Słoweński
     spanish: Hiszpański
-    swahili: suahili
+    swahili: Suahili
     swedish: Szwedzki
     tagalog: Tagalski
     tahitian: Tahitański
     thai: Tajski
     tokelauan: Tokelau
     turkish: Turecki
-    ukrainian: ukraiński
+    ukrainian: Ukraiński
     vietnamese: Wietnamski
-    visayan: bisajski
+    visayan: Bisajski
     waray_waray: Warajski
     xhosa: Xhosa
     zapoteco: Zapotecki
@@ -2904,7 +2899,7 @@ pl:
     de: Niemiecki
     el: Grecki
     en: Angielski
-    en-GB: angielski (Wielka Brytania)
+    en-GB: Angielski (Wielka Brytania)
     eo: Esperanto
     es: Hiszpański
     es-AR: Hiszpański (Argentyna)
@@ -2918,18 +2913,19 @@ pl:
     fr-CA: Francuski (Kanada)
     gl: Galicyjski
     he: Hebrajski
-    hr: chorwacki
+    hr: Chorwacki
     hu: Węgierski
     id: Indonezyjski
     it: Włoski
     ja: Japoński
     ka: Gruziński
     kk: kazachski
+    kn: Kannada
     ko: Koreański
     lb: Luksemburski
     lt: Litewski
     lv: Łotewski
-    mi: maoryjski
+    mi: Maoryjski
     mk: Macedoński
     mr: Marathi
     nb: Norweski Bokmål
@@ -2940,8 +2936,9 @@ pl:
     pt-BR: Portugalski (Brazylia)
     ru: Rosyjski
     sk: Słowacki
+    sl: Słoweński
     sq: Albański
-    sr: serbski
+    sr: Serbski
     sv: Szwedzki
     th: Tajski
     tr: Turecki
@@ -3059,6 +3056,8 @@ pl:
   moderation_history_for_user_html: Historia moderacji dla %{user}
   #Action a moderator can take to hide content; verb
   moderator_actions_hide: Ukryj
+  moderator_note_desc: |
+    Notatki moderatora to zapisy działań moderacyjnych lub uzasadnionych dowodami wątpliwości co do użytkownika, np. że może to być fałszywe konto. Nie wpisuj osobistych opinii ani plotek o użytkowniku.
   #Person who executed a moderator action or flagged something
   moderator_or_flagger: Moderator / Zgłaszający
   mollusks: mięczaki
@@ -3120,6 +3119,7 @@ pl:
   #Button to show more translators, as in people who added translations
   more__context_translators_caps: WIĘCEJ
   more_caps: WIĘCEJ
+  more_about_sharing: Więcej o udostępnianiu
   more_fields: Więcej notatek
   more_filters: Więcej filtrów
   more_from_x: Więcej od %{x}
@@ -3151,6 +3151,10 @@ pl:
   must_be_observed_after: musi być zaobserwowany po %{operand}
   must_be_observed_before: musi być zaobserwowany przed %{operand}
   must_be_less_than_x_MB: "Musi mieć mniej niż %{x} MB"
+  must_have_photos: musi mieć zdjęcia
+  #Grades is a comma separated list of quality grades
+  must_have_quality_grades: "musi mieć stopień jakości: %{grades}"
+  must_have_sounds: musi mieć nagrania dźwiękowe
   must_have_x: "musi mieć %{x}"
   #Imperative verb, label for a button that lets you mute another user
   mute: Wycisz
@@ -3180,6 +3184,7 @@ pl:
   needs_id: potrzebuje oznaczenia
   needs_id_: Potrzebuje oznaczenia
   needs_id_expandable_html: "<span class='full'>Potrzebuje </span>oznaczenia"
+  needs_id_tooltip_html: 'Obserwacje „Potrzebuje oznaczenia” mają multimedia, lokalizację i datę, ale społeczność musi jeszcze uzgodnić dokładne oznaczenie. <a href="https://www.inaturalist.org/pages/help#quality">Dowiedz się więcej o stopniach jakości</a>'
   #Column header in a table listing iNaturalist Network members
   network_member: Członek sieci
   new: Nowi
@@ -3286,6 +3291,7 @@ pl:
   no_project_to_admin_current_user: "Nie administrujesz żadnym projektem"
   no_project_to_admin_login: "%{login} nie administruje żadnym projektem"
   no_projects_yet: Póki co brak projektów
+  no_attached_range: Brak dołączonego zasięgu
   no_range_data_available: Brak dostępnych danych zasięgu.
   no_recent_activity: Brak niedawnej aktywności
   no_relevant_annotations: Brak pasujących adnotacji
@@ -3316,6 +3322,7 @@ pl:
   none: Brak
   none_found: Nie znaleziono
   normal: normalne
+  not_atlased: Bez atlasu
   not_findig_what_you_want: Nie znalazłeś tego, czego chciałeś?
   not_finding_place_you_want?: Nie znalazłeś lokalizacji, której szukałeś?
   not_found: Nie znaleziono
@@ -3343,10 +3350,35 @@ pl:
   observe: Obserwuj
   observation: Obserwacja
   observation_: obserwacja
+  observation_accuracy_experiment_correct: "Poprawne"
+  observation_accuracy_experiment_uncertain: "Niepewne"
+  observation_accuracy_experiment_incorrect2: "Niepoprawne"
+  observation_accuracy_experiment_step_4: "Krok 4: Obliczenie dokładności i precyzji"
+  observation_accuracy_experiment_accuracy: "Dokładność"
+  observation_accuracy_experiment_precision: "Precyzja"
+  observation_accuracy_experiment_read_more_html: |
+    Więcej o tym, jak przeprowadzono ten eksperyment, przeczytasz we <a href="%{url}">wpisie na blogu</a>.
+  observation_accuracy_validator_email_subject2: "Czy pomożesz nam w eksperymencie %{version}, w którym szacujemy dokładność obserwacji z iNaturalist?"
+  observation_accuracy_validator_email_will_you_help_us2_html: |
+    Czy pomożesz nam w <a href="%{url}">eksperymencie (wersja %{version})</a>, w którym szacujemy dokładność obserwacji z iNaturalist?
+  observation_accuracy_validator_email_we_will_calculate: |
+    Dokładność obliczymy, porównując Twoje oznaczenie z taksonem obserwacji. Możesz pominąć obserwacje, które mają już Twoje oznaczenie, jeśli jest nadal aktualne. O tym, jak policzymy zgodności i niezgodności, przeczytasz poniżej.
+  observation_accuracy_validator_email_ids_equal_to: |
+    Oznaczenia równe taksonowi obserwacji (A) lub dokładniejsze od niego (B) będą liczone jako zgodności.
+  observation_accuracy_validator_email_ids_coarser_than: |
+    Oznaczenia ogólniejsze od taksonu obserwacji, przy których w oknie „Potencjalna niezgodność” wybierzesz „Nie wiem, ale…” (E), będą liczone jako niepewne.
+  observation_accuracy_validator_email_we_are_so_grateful2_html: |
+    Bardzo dziękujemy za Twoją pomoc w oznaczaniu na iNaturalist i za udział w tym badaniu. Aby dowiedzieć się więcej o tym, jak zaplanowano eksperyment, przeczytaj <a href="%{url}">opis metod</a>.
+  observation_accuracy_validator_email_with_gratitude: Z podziękowaniami,
+  observation_accuracy_validator_email_the_inaturalist_team: Zespół iNaturalist
+  observation_accuracy_validator_email_please_do_not_reply_html: |
+    <b>Nie odpowiadaj na tę wiadomość. Jeśli masz pytania lub uwagi, skomentuj <a href="%{url}">ten wpis na blogu</a> lub napisz na adres <a href="mailto:help+accuracy_experiment@inaturalist.org">help@inaturalist.org</a></b>
+  observation_accuracy_validator_email_please_do_not_reply_no_post_html: |
+    <b>Nie odpowiadaj na tę wiadomość. Jeśli masz pytania lub uwagi, napisz na adres <a href="mailto:help+accuracy_experiment@inaturalist.org">help@inaturalist.org</a></b>
   observation_added_to_the_project: "Obserwacja dodana do projektu \"%{project}\""
   #Attributes an observation to a user. %{user} can be a username or a full
   #name. @vow_or_con will work here and use the first letter of the name used
-  observation_attribution: Obserwacje użytkownika %{user}
+  observation_attribution: Obserwacja użytkownika %{user}
   #Attributes an observation to a user and specifies that copyright is retained
   #(though a license may be applied). %{user} can be a username or a full name.
   #@vow_or_con will work here and use the first letter of the name used. &copy;
@@ -3366,21 +3398,29 @@ pl:
   observation_brief_something_from_place: "Coś z %{place}"
   observation_brief_something_from_place_by_user: "Coś z %{place} przez %{user}"
   observation_brief_something_from_place_on_day: "Coś z %{place} dnia %{day}"
-  observation_brief_something_from_place_on_day_by_user: "Coś z %{place} dnia %{day} przez %{user}"
+  observation_brief_something_from_place_on_day_by_user: "Coś z %{place} dnia %{day} przez użytkownika %{user}"
   observation_brief_something_from_place_on_day_at_time: "Coś z %{place} dnia %{day} o %{time}"
   observation_brief_something_from_place_on_day_at_time_by_user: "Coś z %{place} dnia %{day} o %{time} przez użytkownika %{user}"
   #%{month} will be filled in the name of the month
-  observation_brief_something_from_place_in_month_year: "Coś z %{place} w %{month} %{year}"
+  observation_brief_something_from_place_in_month_year: "Coś z miejsca %{place}, %{month} %{year}"
   #%{month} will be filled in the name of the month
-  observation_brief_something_from_place_in_month_year_by_user: "Coś z %{place} w %{month} %{year} przez użytkownika %{user}"
+  observation_brief_something_from_place_in_month_year_by_user: "Coś z miejsca %{place}, %{month} %{year}, obserwator: %{user}"
   observation_brief_taxon_on_day: "%{taxon} dnia %{day}"
   observation_brief_taxon_on_day_at_time: "%{taxon} dnia %{day} o %{time}"
   observation_brief_taxon_on_day_at_time_by_user: "%{taxon} dnia %{day} o %{time} przez użytkownika %{user}"
   observation_brief_taxon_on_day_by_user: "%{taxon} dnia %{day} przez użytkownika %{user}"
+  #%{month} will be filled in the name of the month
+  observation_brief_taxon_in_month_year: "%{taxon}, %{month} %{year}"
+  #%{month} will be filled in the name of the month
+  observation_brief_taxon_in_month_year_by_user: "%{taxon}, %{month} %{year}, obserwator: %{user}"
   observation_brief_taxon_from_place_on_day: "%{taxon} z %{place} dnia %{day}"
   observation_brief_taxon_from_place_on_day_by_user: "%{taxon} z %{place} dnia %{day} przez użytkownika %{user}"
   observation_brief_taxon_from_place_on_day_at_time: "%{taxon} z %{place} dnia %{day} o %{time}"
   observation_brief_taxon_from_place_on_day_at_time_by_user: "%{taxon} z %{place} dnia %{day} o %{time} przez %{user}"
+  #%{month} will be filled in the name of the month
+  observation_brief_taxon_from_place_in_month_year: "%{taxon} z miejsca %{place}, %{month} %{year}"
+  #%{month} will be filled in the name of the month
+  observation_brief_taxon_from_place_in_month_year_by_user: "%{taxon} z miejsca %{place}, %{month} %{year}, obserwator: %{user}"
   observations_by_category: "Obserwacje po kategorii"
   observations_by_app: Obserwacje dodane za pomocą aplikacji
   observations_by_rank: Obserwacje według kategorii
@@ -3415,6 +3455,9 @@ pl:
     np. 2019-10-29 13:12:21
   observation_removed_from_the_project: "Obserwacja usunięta z projektu \"%{project}\""
   observation_requirements: Wymagania obserwacji
+  #Label for a field showing the date when the observation requirements for a
+  #project were last updated
+  observation_requirements_updated_at: Data aktualizacji wymagań dotyczących obserwacji
   observation_rules: Zasady obserwacji
   observation_rules_description: |
     Możesz wybrać reguły określające, które obserwacje mają być dodawane do projektu (np. ograniczenie co do konkretnego miejsca lub taksonu). Jeśli chcesz wybrać więcej reguł z określonego typu, to obserwacje zostaną dodane, jeśli choć jedna z reguł będzie spełniona. Na przykład gdy ustanowisz zasadę "musi być Płazem" i "musi być Gadem", to do projektu zakwalifikują się obserwacje płazów LUB gadów.
@@ -3474,6 +3517,10 @@ pl:
   off_caps: "WYŁ."
   official_blog: Oficjalny blog
   offline_access_enabled: Dostęp offline włączony
+  #Header label for hiding or unhiding the time shifter in the Uploader
+  offset_time: "Przesunięcie czasowe"
+  #Button label to offset the date/time of observations by a set number of hours
+  offset_time_verb: Przesuń
   old_observation_form: Stary formularz obserwacji (przestarzały)
   ok: "OK"
   on_caps: "WŁ."
@@ -3492,6 +3539,7 @@ pl:
   only_receive_updates_about_this_taxon: Otrzymuj tylko aktualizacje o tym taksonie
   only_show_active_taxa: Pokaż tylko aktywne taksony
   only_the_project_admin_can_delete_this_project: Tylko administrator projektu może usunąć ten projekt.
+  only_view_nearby_suggestions: Pokaż tylko sugestie z okolicy
   only_you: Tylko Ty
   #Geoprivacy status in which no privacy has been applied
   open: otwarta
@@ -3510,7 +3558,7 @@ pl:
   organism_is_wild: Organizm jest dziki
   organisms: Organizmy
   original: Oryginalny
-  originally_flagged_by: Pierwotnie zgłoszone przez
+  originally_flagged_by: Pierwotnie przesłane przez
   original_url_for_this_map: Oryginalny adres URL dla tej mapy
   other: Inne
   other_animals: inne zwierzęta
@@ -3602,6 +3650,8 @@ pl:
   place: Lokalizacja
   placeholder: Tekst zastępczy
   place_autocomplete_placeholder: Park Narodowy Zion, Miami, itp.
+  place_create_quota_exceeded: |
+    Przekroczyłeś liczbę miejsc, które możesz utworzyć w ciągu 24 godzin (%{quota})
   place_deleted: Lokalizacja usunięta.
   place_geo:
     geo_planet_place_types:
@@ -3951,6 +4001,8 @@ pl:
     zambia: Zambia
     zimbabwe: Zimbabwe
   places_of_interest: Ciekawe miejsca
+  places_warning_quota: |
+    Możesz utworzyć tylko trzy miejsca dziennie.
   #user-facing guidance that new places cannot be too large
   places_warning_area: |
     Miejsca nie mogą być większe niż 700 000 kilometrów kwadratowych.
@@ -3966,6 +4018,9 @@ pl:
   places_warning_observation_count_during_content_freeze: |
     Miejsca nie mogą zawierać więcej niż 10 000 obserwacji.
   plants: rośliny
+  play_first_sound: Odtwórz pierwsze nagranie dźwiękowe
+  #Title to a section warning a user to exercise caution
+  please_be_careful!: Bądź ostrożny!
   popular: Obs. popularne
   position: Pozycja
   post_published: Post opublikowany!
@@ -4009,6 +4064,8 @@ pl:
     few: Administratorów projektu
     many: Administratorów projektu
     other: Administratora projektu
+  project_coordinate_access_disabled_until_datetime: |
+    Nie będziesz mógł uzyskać dostępu do ukrytych współrzędnych do %{datetime}
   project_cover: Okładka projektu
   project_created_on: stworzył ten projekt dnia %{date}
   project_curator_id: ID kuratora projektu
@@ -4164,6 +4221,8 @@ pl:
   ranks_lowercase_suborder: podrząd
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the infraorder X"
   ranks_lowercase_infraorder: infrarząd
+  #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the parvorder X"
+  ranks_lowercase_parvorder: parvordo
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the zoosection X"
   ranks_lowercase_zoosection: zoosekcja
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the zoosubsection X"
@@ -4185,7 +4244,7 @@ pl:
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the genus X"
   ranks_lowercase_genus: rodzaj
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the genushybrid X"
-  ranks_lowercase_genushybrid: hybryda międzyrodzajowa
+  ranks_lowercase_genushybrid: mieszaniec międzyrodzajowy
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the subgenus X"
   ranks_lowercase_subgenus: podrodzaj
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the section X"
@@ -4204,6 +4263,8 @@ pl:
   ranks_lowercase_variety: odmiana
   #Singular lowercase version of rank used in the middle of a sentence, e.g. "We're pretty sure it's in the form X"
   ranks_lowercase_form: forma
+  #Text to link to a taxon range as a KML file
+  range_file: Plik zasięgu
   ray_finned_fishes: promieniopłetwe
   re_order_photos: "Zmień kolejność zdjęć &raquo;"
   read_more: Czytaj więcej
@@ -4220,6 +4281,8 @@ pl:
   recently_created: Ostatnio utworzone
   recently_finished: Ostatnio zakończone
   recently_resolved: Ostatnio rozstrzygnięte
+  #Record as a noun, as in "According to our records, you love whales"
+  record_noun: Rekord
   refresh: Odśwież
   refreshing: odświeżanie
   reject?: Odrzucić?
@@ -4262,6 +4325,7 @@ pl:
   research_: Badawczy
   research_grade: Stopień badawczy
   research_grade_short_html: "S<span class='full'>topień </span>b<span class='full'>adawczy</span>"
+  research_grade_tooltip_html: 'Obserwacje o „stopniu badawczym” mają multimedia, lokalizację, datę i uzgodnione przez społeczność dokładne oznaczenie (zwykle na poziomie gatunku). <a href="https://www.inaturalist.org/pages/help#quality">Dowiedz się więcej o stopniach jakości</a>'
   research_grade_qualification: Kwalifikacja do Stopnia badawczego
   #Label for a button that re-sends the account confirmation email and signs
   #you out until you do
@@ -4290,8 +4354,21 @@ pl:
   rotate_left: Obrót w lewo
   rotate_right: Obróć w prawo
   row_singular_or_plural: Wiersz(e)
+  #Message displayed when you have joined a test of right-to-left layouts,
+  #e.g. for languages like Arabic and Hebrew. Could also be translated
+  #as "You have joined..."
+  rtl_test_joined_status: Bierzesz udział w teście układu od prawej do lewej
   rules_and_formatting: "Zasady i formatowanie"
   rules_for_adding_observations: Zasady dodawania obserwacji
+  rules_types:
+    must_be_georeferenced: musi mieć współrzędne
+    must_be_identified: musi mieć oznaczenie
+    must_be_on_list: musi być na liście
+    must_be_observed_in_place: musi pochodzić z miejsca
+    must_be_in: musi należeć do taksonu
+    must_be_verifiable: musi być weryfikowalna
+    must_be_wild: organizm musi być dziki
+  running_total: Suma narastająca
   satellite: satelita
   save: Zapisz
   save_all: Zapisz wszystko
@@ -4306,6 +4383,8 @@ pl:
   save_identification: Zapisz oznaczenie
   save_observation: Zapisz obserwację
   save_photos: Zapisz zdjęcia
+  save_place: Zapisz miejsce
+  save_trip: Zapisz wycieczkę
   saved: Zapisano
   saved_at_time: Zapisano o %{time}
   saving: "Zapisywanie..."
@@ -4322,13 +4401,25 @@ pl:
   search_all_fields: przeszukaj wszystkie pola
   search_by_name_or_email: Szukaj po nazwie lub adresie e-mail
   search_by_taxon_name_or_observation_id: Szukaj po nazwie taksonu lub ID obserwacji
+  search_by_taxon_name_or_flickr_photo_id: Szukaj według nazwy taksonu lub identyfikatora zdjęcia z Flickra
+  search_catalogue_of_life: 'Szukaj w <a href="http://www.catalogueoflife.org">Catalogue of Life</a>'
+  search_catalogue_of_life_raquo: "Szukaj w Catalogue of Life &raquo;"
+  search_external_name_providers: Szukaj u zewnętrznych dostawców nazw
+  search_for_a_location: Szukaj lokalizacji
   search_for_species: Szukaj gatunków
+  search_list: Szukaj na liście
+  search_observations: "Szukaj obserwacji"
   search_projects: Szukaj Projektów
   #Second person imperative, e.g. placeholder in a search field for searching reasons something was flagged
   search_reasons: Wyszukaj przyczyny
+  search_results_for: Wyniki wyszukiwania dla
+  search_results_for_query: 'Wyniki wyszukiwania dla „%{query}”'
+  search_remote: Szukaj w zewnętrznych bazach
   search_species: Szukaj gatunków
   search_species_: Szukaj gatunków...
+  search_the_map: Szukaj na mapie
   search_this_taxon: szukaj tego taksonu
+  search_ubio_raquo: "Szukaj w uBio &raquo;"
   search_your_photos: Przeszukaj swoje zdjęcia
   searching: "Szukanie..."
   seasonality: Sezonowość
@@ -4343,6 +4434,7 @@ pl:
   seen_nearby: Widziany w pobliżu
   select: Wybierz
   select_all: Zaznacz wszystkie
+  select_at_least_one: Wybierz co najmniej jeden
   #select_one_or_more_photos: Select One Or More Photos
   select_none: Odznacz wszystkie
   select_observations_to_edit: Wybierz obserwacje do edycji...
@@ -4350,9 +4442,12 @@ pl:
   select_one_of_your_albums: Wybierz jeden ze swoich albumów
   select_one_or_more_photos: 'Wybierz jedno lub więcej zdjęć'
   select_options: Wybierz opcje
+  select_photos_from_your_photo_stream: |
+    Wybierz zdjęcia z zewnętrznych serwisów do udostępniania zdjęć, aby zamienić je w obserwacje w serwisie %{site_name}. Datę, godzinę i lokalizację uzupełnimy na podstawie metadanych zdjęcia, a nazwy gatunków spróbujemy znaleźć na podstawie tagów.
   selected_photos: Wybrane zdjęcia
   selected_taxon: Wybrany takson
   select_this_taxon: Wybierz ten takson
+  send: wyślij
   #Label for a button that re-sends the account confirmation email and signs
   #you out until you do
   send_and_sign_out: Wyślij i wyloguj
@@ -4367,8 +4462,12 @@ pl:
   share: Udostępnij
   share_caps: UDOSTĘPNIJ
   share_colon: "Udostępnij:"
+  #Form field label for setting a common name as the default common name in a language for a taxon
+  should_this_common_name_be_shown_by_default: Czy ta nazwa zwyczajowa ma być domyślnie wyświetlana dla tego taksonu?
   show: Pokaż
   show_active_and_inactive_taxa: Pokaż aktywne i nieaktywne taksony
+  show_hidden_content: Pokaż ukrytą zawartość
+  show_history_by_this_user: Pokaż historię tego użytkownika
   show_keyboard_shortcuts: Pokaż skróty klawiszowe
   show_less: Pokaż mniej
   show_more: Pokaż więcej
@@ -4376,7 +4475,16 @@ pl:
   show_more_login_options: Pokaż więcej opcji logowania
   show_off_your_recent_observations: Pokaż swoje ostatnie obserwacje na swoim blogu lub stronie internetowej!
   show_only: Pokaż tylko
+  #Label for a button that shows map data from OpenStreetMap
+  show_openstreetmap: Pokaż OpenStreetMap
+  #Label for a button to show the running total of an accumulation chart
+  show_running_total: Pokaż sumę narastającą
+  show_taxa_from_both: (pokaż taksony z obu list)
+  show_taxa_from_everywhere: "Pokaż taksony z całego świata"
+  show_taxa_from_place: "Pokaż taksony z miejsca: %{place}"
   sign_in: Zaloguj się
+  #Button to sign in to iNat with your Apple account
+  sign_in_with_apple: Zaloguj się przez Apple
   sign_in_with_provider: "Zaloguj się za pomocą %{provider}"
   sign_in_with_google: Zaloguj się z Google
   sign_out: Wyloguj się
@@ -4391,14 +4499,32 @@ pl:
   site_year_in_review: "Przegląd roku %{year} %{site}"
   sizes: Rozmiary
   skip_to_next_page: "Przejdź do następnej strony"
+  small: mały
   site_admin_tools: Narzędzia administratora strony
   #People who administrate a particular iNaturalist Network partner
   site_admins: Administratorzy strony
+  site_name_place: "miejsce w serwisie %{site_name}"
+  site_observations_export_from_date: "eksport obserwacji z serwisu %{site_name} z dnia %{date}"
+  site_site_admin: "Administrator strony %{site_name}"
+  site_staff: "Zespół %{site_name}"
   site_stats: Statystyki strony
+  site_taxon_page: "strona taksonu w serwisie %{site_name}"
+  sites_affiliation_about_desc_html: |
+    Jeśli Twoja organizacja chce dołączyć do Sieci iNaturalist, więcej informacji znajdziesz %{start_tag_join}tutaj%{end_tag_join}.
+  sites_affiliation_more_automatically_hidden_coordinates: |
+    Współrzędne ukryte automatycznie (ukryte lub prywatne ze względu na „geoprywatność taksonu”)
+  sites_affiliation_more_user_hidden_coordinates: |
+    Współrzędne ukryte przez użytkownika (ukryte lub prywatne ze względu na ustawienie „geoprywatność”)
+  sites_affiliation_overview_the_inaturalist_network_offers_a_localized_html: |
+    %{start_tag_network}Sieć iNaturalist%{end_tag_network} oferuje lokalną wersję serwisu w ramach %{start_tag_global}światowej społeczności iNaturalist%{end_tag_global}.
+  sites_network_consists_of: "Sieć iNaturalist składa się z kilku organizacji:"
   some_agree: niektórzy się zgadzają
   some_observations_failed_to_be_added: Nie udało się dodać niektórych Obserwacji do projektów
+  some_observations_failed_to_save: Nie udało się zapisać niektórych obserwacji
   some_of_those_photos_couldnt_be_saved: "Niektóre z tych zdjęć nie mogły zostać zapisane: %{error}"
   some_other_reason: Inny powód, który możesz wyjaśnić poniżej.
+  duplicate_observation_flag_warning: |
+    Jeśli obserwacja jest duplikatem, poproś obserwatora o rozwiązanie problemu zamiast dodawać zgłoszenie, ponieważ kuratorzy strony nie mogą usuwać obserwacji.
   some_rights_reserved: niektóre prawa zastrzeżone
   something: Coś
   something_: coś
@@ -4408,13 +4534,24 @@ pl:
   somewhere: (Gdzieś...)
   sorry_flickr_isnt_responding_at_the_moment: "Przykro nam, Flickr nie odpowiada w danej chwili."
   sorry_how_about_we_try_repeat: "Przykro nam! A może spróbujemy powtórzyć wyszukiwanie w innych bazach danych nazw gatunków? Jeśli coś znajdziemy, to zapiszemy to, abyś mógł znaleźć to następnym razem."
+  sorry_one_of_those_flickr_photos_either_doesnt_exist_or: "Przepraszamy, jedno z tych zdjęć z Flickra nie istnieje albo nie masz uprawnień, by je zobaczyć."
+  sorry_that_photo_provider_isnt_responding: "Przepraszamy, ten dostawca zdjęć w tej chwili nie odpowiada. Spróbuj ponownie później."
+  sorry_that_service_is_not_responding: "Przepraszamy, ta usługa nie odpowiada. Spróbuj ponownie później."
+  sorry_there_were_problems_with_your_request: "Przepraszamy, wystąpiły problemy z Twoim żądaniem: %{project_user}"
+  sorry_we_didnt_find_that_photo: "Przepraszamy, nie znaleźliśmy tego zdjęcia."
+  sorry_we_dont_have_any_metadata_for_that_photo: "Przepraszamy, nie mamy metadanych tego zdjęcia, których moglibyśmy użyć do uzupełnienia obserwacji."
+  sorry_x_is_not_responding: "Przepraszamy, %{x} nie odpowiada. Spróbuj ponownie później."
+  sorry_you_can_only_add_1000_at_a_time: "Przepraszamy, jednorazowo można dodać najwyżej 1000."
   sort: Sortuj
   sort_by: Sortuj według
   sorting_by: Sortowanie według
+  soundcloud_needs_to_confirm: "SoundCloud potrzebuje potwierdzenia, że chcesz połączyć swoje konto z serwisem %{site_name}."
   sounds:
     add_media: Dodaj media
     add_sounds: Dodaj dźwięki
+    before_importing_sounds: przed zaimportowaniem nagrań dźwiękowych
     import_from_soundcloud_description: "Wybierz nagrania dźwiękowe ze swojego konta SoundCloud, aby przekonwertować je do obserwacji iNaturalist. Uzupełnimy datę i czas z metadanych pliku i spróbujemy wyszukać nazwy gatunków z tagów."
+    import_from_sounds: Importuj z nagrań dźwiękowych
     import_sounds: Importuj nagrania dźwiękowe
     listen: Słuchaj
     no_photos_sounds: Brak zdjęć lub nagrań dźwiękowych
@@ -4427,10 +4564,13 @@ pl:
     sound_by_id_attribution: Dźwięk %{id}, %{attribution}
     #Message that notifies a user that their sound was successfully deleted
     sound_deleted: Dźwięk usunięty
+    sound_has_been_flagged: To nagranie dźwiękowe zostało zgłoszone.
     #Notifies an admin/curator that they successfully censored a sound from the website
     sound_hidden: Ukryty dźwięk
     #Notifies an admin/curator that they successfully UNcensored a sound -- the sound can now be listened to by everyone
     sound_unhidden: Dźwięk bez ukrycia
+    soundcloud_replied_with_an_error: SoundCloud zwrócił błąd. Spróbuj ponownie później.
+    sounds: Nagrania dźwiękowe
     your_soundcloud_account: Twoje konto SoundCloud
   source: Źródło
   source_: 'Źródło:'
@@ -4441,22 +4581,37 @@ pl:
     catalogue_of_life: Catalogue of Life
     inaturalist: iNaturalist
     new_zeland_organisms_register: New Zealand Organisms Register
+    nzbrn_birds: NZBRN – ptaki
+    nzbrn_fungi: NZBRN – grzyby
+    nzbrn_herpetofauna: NZBRN – płazy i gady
+    nzbrn_invertebrates: NZBRN – bezkręgowce
+    nzbrn_mammals: NZBRN – ssaki
+    nzbrn_plants: NZBRN – rośliny
+    nzbrn_other: NZBRN – inne
+    catalogue_of_life_2012_annual_checklist: 'Catalogue of Life: checklista roczna 2012'
+    catalogue_of_life_2013_annual_checklist: 'Catalogue of Life: checklista roczna 2013'
   source_eg:
+    title: 'np. Snakes: The Evolution of Mystery in Nature'
+    in_text: 'np. Greene, 2000'
     url: np. 'http://www.ucpress.edu/book.php?isbn=9780520224872'
     citation: 'np. Greene, Harry W. Snakes: The Evolution of Mystery in Nature. 1st ed. University of California Press, 1997. Print.'
   source_url: Źródłowy adres URL
   sources: Źródła
+  sources_youve_added: Dodane przez Ciebie źródła
+  sources_and_credits: Źródła i autorstwo
   spam: Spam
   spammer: Spamer
   #Plural
   species: Gatunki
   species_by_category: gatunki według kategorii
   species_from_around_the_world: Gatunki z całego świata
+  species_guess: przypuszczalny gatunek
   species_name_cap: Nazwa gatunku
   species_names: nazwy gatunków
   species_search: Szukanie gatunków
   species_taxon_name: Nazwa gatunku / taksonu
   species_unknown: Gatunek nieznany
+  specify_the_reason_youre_flagging: Podaj powód zgłoszenia
   #Abbreviation for "source"
   src: Źródło
   start: Początek
@@ -4470,6 +4625,10 @@ pl:
   stats: Statystyki
   stats_for_this_year_have_not_been_generated: Statystyki dla tego roku nie zostały wygenerowane.
   status: Status
+  #Displayed on the taxon detail page when a conservation status is being
+  #applied from a taxon that contains the current taxon
+  status_applied_from_higher_level_taxon_html: |
+    <strong>Status przejęty z taksonu wyższego rzędu:</strong> %{taxon}
   still_needs_id?: Społeczność może potwierdzić/ulepszyć oznaczenie?
   stop_editing: Przestań edytować
   stop_following_user: "Przestań obserwować %{user}"
@@ -4482,6 +4641,7 @@ pl:
   stuff_just_added: "Rzeczy, które właśnie dodałeś..."
   subject_resolved_noun_html: "%{subject} rozstrzygnął %{noun}"
   submission_model_description: Kto może dodawać obserwacje do Twojego projektu?
+  submit: Prześlij
   submit_observations:
     one: Prześlij 1 obserwację
     few: Prześlij %{count} obserwacje
@@ -4515,13 +4675,31 @@ pl:
     #reason displayed to users who have been suspended for posting sexually explicit content
     #REPLACED with posting_sexually_explicit_human_content below
     sexually_explicit_content: Treści o charakterze seksualnym
+    #reason displayed to users who have been suspended for posting sexually explicit content of humans
+    posting_sexually_explicit_human_content: Publikowanie treści o charakterze seksualnym z udziałem ludzi
+    #reason displayed to users who are creating false accounts to circumvent suspensions or confirm their own identifications
+    misusing_a_second_account: Nadużywanie drugiego konta, np. do potwierdzania własnych oznaczeń
+    #reason displayed to users who have been suspended for intentionally adding false data
+    intentionally_adding_false_data: Celowe dodawanie fałszywych danych, np. obserwacji, oznaczeń lub głosów w ocenie jakości danych
+    #reason displayed to users who have been suspended for posting machine generated content
+    adding_machine_generated_content: Dodawanie treści wygenerowanych maszynowo
+    #reason displayed to users who have continued to post media to the platform without the media owner's permission after being warned not to
+    continued_posting_media_without_owners_permission_after_warning: Dalsze publikowanie multimediów bez zgody ich właściciela (po ostrzeżeniu)
+    #reason displayed to users who have continued to reduce data quality on the platform after being warned not to
+    continued_reduction_of_data_quality_such_as_incorrect_ids_after_warning: Dalsze obniżanie jakości danych, np. przez dodawanie błędnych oznaczeń (po ostrzeżeniu)
   suspend_user: Zawieś użytkownika
+  suspend_user_html: Zawieś użytkownika %{user}
+  suspend_user_reason_instructions_html: |
+    Wyjaśnij, dlaczego zawieszasz to konto, i wskaż naruszenia %{link_start_tag}Wytycznych dla społeczności%{link_end_tag}. Nie dodawaj osobistych opinii.
   sync: Zsynchronizować?
   synonyms: Synonimy
+  tabulate_presence_absence_data_from_trips: Zestaw dane o obecności i nieobecności z wycieczek
   tagging: 'Tagowanie...'
   tags: Tagi
   take_me_flickr!: Tak, zabierz mnie do Flickr!
   taxa: Taksony
+  taxa_show_obs_photo_search_tip: |
+    Wskazówka: aby wybrać zdjęcia z konkretnej obserwacji, wpisz jej identyfikator w polu wyszukiwania.
   taxa_info: Informacje o Taksonach
   taxon: Takson
   taxon_autocomplete_placeholder: Ptaki, monarcha, itp.
@@ -4590,7 +4768,16 @@ pl:
   taxon_is_threatened_coordinates_hidden_desc: |
     Jeden z taksonów zasugerowanych w oznaczeniach lub jeden z taksonów zawierających którykolwiek z tych taksonów jest znany jako rzadki i/lub zagrożony, dlatego miejsce tej obserwacji zostało ukryte.
   taxonomy: Taksonomia
+  taxon_change_commit_may_still_be_processing: |
+    Zatwierdzona zmiana taksonu może być jeszcze przetwarzana, więc niektóre rekordy mogą nie być zaktualizowane
+  taxon_change_title_taxon_drop: Dezaktywacja taksonu %{id}
+  taxon_change_title_taxon_merge: Scalenie taksonów %{id}
+  taxon_change_title_taxon_split: Podział taksonu %{id}
+  taxon_change_title_taxon_stage: Przygotowanie taksonu %{id}
+  taxon_change_title_taxon_swap: Zamiana taksonu %{id}
   taxon_deleted: Takson usunięty.
+  #Notification about a taxon drop, @vow_or_con operates on %{taxon}
+  taxon_drop_affecting_taxon: Dezaktywacja taksonu dotycząca %{taxon}
   taxon_id: Identyfikator taksonu
   taxon_ids: Identyfikatory taksonów
   taxon_map:
@@ -4602,6 +4789,9 @@ pl:
   taxon_framework_deviations_with_count_html: "Odchylenia: %{count}"
   taxon_history_notice: Historia została wprowadzona w lutym 2022 r., więc żadna historia nie jest dostępna przed tą datą.
   taxon_merge: scalenie taksonów
+  #Notification about a taxon merge, @vow_or_con operates on %{taxa}, which
+  #is a comma-separated list of taxon names
+  taxon_merge_affecting_taxa: Scalenie taksonów dotyczące %{taxa}
   taxon_name: Nazwa taksonu
   taxon_name_must_match_an_existing_taxon_in_our_database: Nazwa taksonu musi pasować do istniejącego taksonu w naszej bazie danych
   taxon_observed_by_html: |
@@ -4610,12 +4800,23 @@ pl:
   taxon_photos_updated: Zdjęcia taksonu zaktualizowane!
   taxon_range: Zasięg taksonu
   taxon_range_for_taxon_html: Zasięg taksonu dla %{taxon}
+  taxon_range_guidelines_taxon_is_not_in_the_iucn_red_list: Tego taksonu nie ma w Czerwonej księdze IUCN
+  taxon_range_guidelines_please_provide_details: |
+    W opisie wyjaśnij, jak powstała ta mapa, i podaj linki do zgłoszeń, podziałów taksonomicznych lub innych dyskusji o tym, dlaczego opublikowany zasięg z Czerwonej księgi IUCN wymagał zmiany.
   taxon_range_guidelines_learn_more_about_taxon_ranges: Dowiedz się więcej o zasięgach taksonów
   #Taxonomic ranks, e.g. "genus," "subfamily", "kingdom", etc.
   taxon_ranks: Kategorie taksonomiczne
   taxon_removed_from_list: Takson usunięty z listy.
   taxon_search: Wyszukiwanie taksonów
   taxon_split: podział taksonu
+  #Notification about a taxon split, @vow_or_con operates on %{taxa}, which
+  #is a comma-separated list of taxon names
+  taxon_split_affecting_taxa: Podział taksonu dotyczący %{taxa}
+  #Notification about a taxon stage, @vow_or_con operates on %{taxon}
+  taxon_stage_affecting_taxon: Przygotowanie taksonu dotyczące %{taxon}
+  #Notification about a taxon swap, @vow_or_con operates on %{taxa}, which is
+  #a comma-separated list of taxon names
+  taxon_swap_affecting_taxa: Zamiana taksonu dotycząca %{taxa}
   taxon_name_was_deleted: Nazwa taksonu została usunięta.
   taxon_name_was_successfully_updated: Nazwa taksonu została pomyślnie zaktualizowana.
   taxon_was_successfully_created: Takson został pomyślnie utworzony.
@@ -4631,6 +4832,8 @@ pl:
   teachers_guide: Przewodnik nauczyciela
   tell_the_world_a_little_about_yourself: Powiedz nam coś o sobie
   tell_us_why: Powiedz nam dlaczego...
+  #As in a list of distinct words
+  terminology: Terminologia
   terms_service: Warunki użytkowania
   terrain: teren
   text: Tekst
@@ -4688,6 +4891,8 @@ pl:
   this_photo_is_already_associated: To zdjęcie jest już powiązane z jedną z Twoich obserwacji.
   this_place_has_no_check_list: "Ta lokalizacja nie ma checklisty."
   this_taxon_concept_is_inactive: ten takson jest nieaktywny
+  this_taxon_has_more_than_1000_alt: |
+    Ten takson jest powiązany z ponad 1000 obserwacji, więc przetworzenie zmian może chwilę potrwać. Czy na pewno są konieczne?
   this_taxon_has_no_default_photo: Ten takson nie ma domyślnego zdjęcia!
   this_taxon_is_inactive_this_means: |
     Ten takson jest <strong>nieaktywny</strong>. Oznacza to, że kuratorzy %{site_name} zamienili
@@ -4703,15 +4908,63 @@ pl:
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_africa_algiers: Czas środkowoeuropejski
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_africa_johannesburg: Czas południowoafrykański
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_africa_nairobi: Czas wschodnioafrykański
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_america_argentina_buenos_aires: Czas w Argentynie
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_america_bogota: Czas w Kolumbii
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_chicago: Czas centralny (USA i Kanada)
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_chihuahua: Czas pacyficzny (Meksyk)
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_denver: Czas górski (USA i Kanada)
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_america_guatemala: Czas w Gwatemali
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_halifax: Czas atlantycki standardowy (Kanada)
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_america_la_paz: Czas w Boliwii
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_america_lima: Czas w Peru
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_los_angeles: Czas pacyficzny (USA i Kanada)
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_mexico_city: Czas centralny (Meksyk)
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_new_york: Czas wschodni (USA i Kanada)
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_phoenix: Czas w Arizonie
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_santiago: Czas w Chile kontynentalnym
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_america_tijuana: Czas pacyficzny (Meksyk)
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_baghdad: Czas arabski standardowy
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_bangkok: Czas indochiński
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_hong_kong: Czas w Hongkongu
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_jakarta: Czas zachodnioindonezyjski
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_jerusalem: Czas izraelski standardowy
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_kolkata: Czas indyjski standardowy
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_novosibirsk: Czas w Krasnojarsku
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_shanghai: Czas chiński standardowy
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_singapore: Czas singapurski standardowy
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_taipei: Czas na Tajwanie
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_tokyo: Czas japoński standardowy
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_asia_yekaterinburg: Czas w Jekaterynburgu
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_australia_adelaide: Czas w Adelaide
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
@@ -4737,6 +4990,8 @@ pl:
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_europe_helsinki: Czas wschodnioeuropejski
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_europe_istanbul: Czas w Turcji
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_europe_kiev: Czas wschodnioeuropejski
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_europe_lisbon: Czas zachodnioeuropejski
@@ -4744,6 +4999,8 @@ pl:
   time_zone_europe_london: Czas zachodnioeuropejski
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_europe_madrid: Czas środkowoeuropejski
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_europe_moscow: Czas w Moskwie
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_europe_paris: Czas środkowoeuropejski
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
@@ -4758,6 +5015,12 @@ pl:
   time_zone_europe_warsaw: Czas środkowoeuropejski
   #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   time_zone_europe_zagreb: Czas środkowoeuropejski
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_pacific_apia: Czas na Samoa
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_pacific_auckland: Czas w Nowej Zelandii
+  #TZ / IANA time zone name. See https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  time_zone_pacific_honolulu: Czas hawajsko-aleucki
   #As in the title of a book or a blog post
   title: tytuł
   title_and_description: "Tytuł i opis"
@@ -4776,6 +5039,8 @@ pl:
   total: Razem
   total_members: Członków łącznie
   total_observations: Obserwacji łącznie
+  total_observations_caps: OBSERWACJI ŁĄCZNIE
+  total_species_observed_caps: ZAOBSERWOWANYCH GATUNKÓW ŁĄCZNIE
   total_unique_observers: Całkowita liczba unikalnych obserwatorów
   #e.g. "With iNaturalist, you can track species you've seen worldwide"
   track: Trop
@@ -4789,6 +5054,7 @@ pl:
   type: Typ
   type_source_name: Wpisz nazwę źródła
   type_taxon_name: "Wpisz nazwę taksonu"
+  unable_to_save_comment: Niestety nie udało się zapisać komentarza.
   #Label for a menu item linking to a help page describing how iNaturalist Projects work
   understanding_projects: Zrozumienie projektów
   unique_identifier_of_this_taxon: Unikatowy identyfikator tego taksonu w źródłowej bazie danych.
@@ -4809,6 +5075,9 @@ pl:
   unresolve: Cofnij rozwiązanie
   unsubscribe: Anuluj subskrypcję
   unsuspend_user: Cofnij zawieszenie użytkownika
+  unsuspend_user_html: Cofnij zawieszenie użytkownika %{user}
+  unsuspend_user_reason_instructions: |
+    Wyjaśnij, dlaczego cofasz zawieszenie tego użytkownika.
   update: Aktualizacja
   update_existing_observations_with_new_license: Zaktualizuj istniejące obserwacje z nowymi ustawieniami licencji
   update_existing_observations_with_new_license_desc: |
@@ -4866,6 +5135,7 @@ pl:
     few: Przesyłanie %{num} z %{count} zdjęć...
     many: Przesyłanie %{num} z %{count} zdjęć...
     other: Przesyłanie %{num} z %{count} zdjęcia...
+  url_for_your_app_outside_of_inaturalist: Adres URL Twojej aplikacji poza iNaturalist
   url_of_this_taxon_on_the_source_website: Adres URL tego taksonu na stronie źródłowej
   usage_stats: Statystyki użycia
   user: Użytkownik
@@ -4892,15 +5162,33 @@ pl:
   user_added_an_x_to_noun_by_html: "Użytkownik %{user} dodał %{x} do %{noun} użytkownika %{by}"
   #@gender operates on %{x}
   user_added_an_x_to_noun_html: "%{user} dodał %{x} do %{noun}"
+  user_added_x_observations2_html:
+    one: "Użytkownik %{user} dodał %{count} obserwację"
+    few: "Użytkownik %{user} dodał %{count} obserwacje"
+    many: "Użytkownik %{user} dodał %{count} obserwacji"
+    other: "Użytkownik %{user} dodał %{count} obserwacji"
   user_already_authenticated: Użytkownik jest już uwierzytelniony
+  user_already_app_owner: Użytkownik jest już właścicielem aplikacji
   user_autocomplete_placeholder: kueda, simon123, itp.
   user_blocked: Użytkownik zablokowany
   user_commented: "%{user} skomentował"
+  #Notification about a taxon change. @vow_or_con works on %{taxon}
+  user_committed_taxon_drop_affecting_taxon: "Użytkownik %{user} zatwierdził dezaktywację taksonu %{taxon}"
+  #Notification about a taxon change. @vow_or_con works on %{taxa}, which is a comma-separated list of taxon names
+  user_committed_taxon_merge_affecting_taxa2: "Użytkownik %{user} zatwierdził scalenie taksonów dotyczące %{taxa}"
+  #Notification about a taxon change. @vow_or_con works on %{taxa}, which is a comma-separated list of taxon names
+  user_committed_taxon_split_affecting_taxa2: "Użytkownik %{user} zatwierdził podział taksonu dotyczący %{taxa}"
+  #Notification about a taxon change. @vow_or_con works on %{taxon}
+  user_committed_taxon_stage_affecting_taxon2: "Użytkownik %{user} zatwierdził przygotowanie taksonu %{taxon}"
+  #Notification about a taxon change. @vow_or_con works on %{taxa}, which is a comma-separated list of taxon names
+  user_committed_taxon_swap_affecting_taxa2: "Użytkownik %{user} zatwierdził zamianę taksonu dotyczącą %{taxa}"
   user_disagrees_this_is_taxon: "%{user} nie zgadza się, że jest to %{taxon}"
   user_disagrees_with_previous_finer_identifications: "%{user} nie zgadza się z poprzednimi dokładniejszymi oznaczeniami"
   user_faved_an_observation_by_you: "Użytkownik %{user} dodał Twoją obserwację do ulubionych"
   user_faved_this_observation: "%{user} dodał tę obserwację do ulubionych"
   user_flagged_as_a_spammer_html: "%{user} zgłoszony jako spamer"
+  user_has_been_removed_from_site: |
+    Użytkownik %{username} został usunięty z serwisu %{site_name} (całkowite usunięcie wszystkich powiązanych treści może potrwać do godziny)
   user_hasnt_joined_any_projects: "%{user} nie dołączył do żadnego projektu"
   user_helped_x_people_with_y_ids_html: "%{user} pomógł <strong>%{x} osobom</strong> z <strong>%{y} oznaczeniami</strong>"
   user_invited_you_to_join_project: "%{user} zaprosił Cię do dołączenia do %{project}"
@@ -4913,8 +5201,16 @@ pl:
     <strong>%{user}</strong> jest teraz kuratorem projektu %{project}
   user_muted: Użytkownik wyciszony
   user_suggested_an_id: "%{user} zasugerował oznaczenie"
+  user_trusts_this_project_for_none: Użytkownik nie udostępnia temu projektowi ukrytych współrzędnych.
+  user_trusts_this_project_for_any: |
+    Użytkownik udostępnia temu projektowi współrzędne ukryte z dowolnego powodu.
+  user_trusts_this_project_for_taxon: |
+    Użytkownik udostępnia temu projektowi tylko współrzędne ukryte ze względu na zagrożone taksony.
   user_trusts_this_project_when_added_by_none: |
     Użytkownik nie ufa kuratorom projektu z ukrytymi współrzędnymi.
+  user_updated_an_observation_field_html: 'Użytkownik %{user} zaktualizował wartość pola „%{field_name}” w obserwacji użytkownika %{owner}'
+  #An email subject line for an email informing a user that their account has been suspended.
+  user_suspended_email_subject: "%{prefix} Twoje konto zostało zawieszone"
   user_wrote_html: <a href="%{url}" target="_blank">%{user}</a> napisał,
   username: Nazwa użytkownika
   username_or_email: Nazwa użytkownika lub adres e-mail
@@ -4941,6 +5237,12 @@ pl:
   view_all_fields: Zobacz wszystkie pola
   view_all_flags: Zobacz wszystkie zgłoszenia
   view_all_members: Zobacz wszystkich użytkowników
+  #As in "View all 5" to view all 5 observations, comments, or other
+  view_all_number:
+    one: "Zobacz wszystkie %{count}"
+    few: "Zobacz wszystkie %{count}"
+    many: "Zobacz wszystkie %{count}"
+    other: "Zobacz wszystkie %{count}"
   view_all_observations: Zobacz wszystkie obserwacje
   view_all_photocount_photos: "Zobacz wszystkie %{photo_count} zdjęcia"
   view_assessment: Zobacz ocenę
@@ -5026,6 +5328,9 @@ pl:
   where: Gdzie
   where_were_you?: Gdzie byłeś?
   which_projects_can_add_your_observations?: Które tradycyjne projekty mogą dodawać Twoje obserwacje?
+  #Prompt to explain why a user is changing a record, e.g. changing a taxon name or updating a taxon
+  why_are_you_making_this_change_optional: Dlaczego wprowadzasz tę zmianę? (opcjonalnie)
+  why_are_you_making_this_change_cite_source_required: Dlaczego wprowadzasz tę zmianę? Wyjaśnij i w miarę możliwości podaj źródło. (Wymagane)
   #e.g. "Who observed it?"
   who: Kto
   who_can_add_observations_to_this_project?: Kto może dodawać obserwacje do tego projektu?
@@ -5044,6 +5349,8 @@ pl:
   wikipedia_attribution_cc_by_sa_3: |
     Źródło: Wikipedia, "%{title}", %{url}, CC BY-SA 3.0
   with: z
+  #Filter for observations not in a particular taxon
+  without_taxon: Spoza taksonu
   #Label for a button to withdraw an identification, i.e. to deactivate it
   #without deleting it
   withdraw: Wycofaj
@@ -5073,15 +5380,43 @@ pl:
   year: Rok
   year_in_review: "Rok w przeglądzie %{year}"
   year_in_review2: "Przegląd roku %{year}"
+  year_in_review_caps: "PRZEGLĄD ROKU %{year}"
   year_month: rok/miesiąc
   year_on_site: "Rok na %{site} %{year}"
   'yes': "Tak"
   yes_find_them!: "Tak, znajdź je!"
   yes_i_want_to_join: Tak, chcę dołączyć
   yesterday: Wczoraj
+  yir_code_contributors_desc_html: |
+    Nasze <a href="%{url}">oprogramowanie</a> jest prawie w całości open source, więc każdy, kto potrafi, może je współtworzyć. Oto osoby, które w tym roku podzieliły się kodem jako wolontariusze. Dziękujemy!
   yir_donate_banner_inaturalist_in_year: "INATURALIST W %{year}:"
+  #"You" is singular
+  yir_donate_banner_all_thanks: Wszystko dzięki takim osobom jak Ty!
   #"Your" is singular
   yir_donate_inaturalist_needs_your_support: iNaturalist potrzebuje Twojego wsparcia
+  yir_email_log_in_to_generate: |
+    Zaloguj się i wygeneruj swój przegląd roku, aby się dowiedzieć!
+  #Feel free to adjust this if %{year} or "Your" don't translate well
+  yir_email_subject: |
+    Twój przegląd roku %{year} w iNaturalist – świętuj swój rok z bioróżnorodnością
+  #This is used in the signature of an email, e.g. "With thanks, The iNaturalist Team"
+  yir_email_the_inaturalist_team: Zespół iNaturalist
+  yir_email_the_year_isnt_over: |
+    Rok jeszcze się nie skończył, a na dodanie starszych obserwacji nigdy nie jest za późno. Po dodaniu kolejnych obserwacji wybierz „Wygeneruj statystyki ponownie” na dole przeglądu roku, aby zobaczyć zmiany.
+  yir_email_what_else_will_you_observe_caps: CO JESZCZE ZAOBSERWUJESZ?
+  yir_email_what_new_to_you: |
+    Jakie nowe dla Ciebie gatunki udało Ci się w tym roku zaobserwować? Ile osób pomogło Ci w oznaczaniu (i ilu osobom udało Ci się pomóc)?
+  yir_email_with_gratitude: Z podziękowaniami,
+  yir_email_year_on_inaturalist_globally_caps: "ROK %{year} W INATURALIST NA ŚWIECIE"
+  yir_email_you_are_part_of_something: |
+    Jesteś częścią czegoś wielkiego! Każda osoba, która dodaje obserwacje i oznaczenia oraz opowiada innym o iNaturalist, robi coś ważnego dla bioróżnorodności. Wspólnymi siłami udostępniamy dane i wiedzę o bioróżnorodności na niespotykaną skalę. Dziękujemy, że należysz do społeczności iNaturalist!
+  yir_email_you_make_a_difference: |
+    Dzięki iNaturalist robisz coś ważnego dla bioróżnorodności. Dziękujemy za wszystko!
+  #@vow_or_con works on %{site_name}
+  your_account_is_affiliated_html: |
+    Twoje konto jest powiązane z <a href="%{site_url}">%{site_name}</a>.
+  yir_monthly_supporters_random_selection: |
+    Oto kilka losowo wybranych niezwykłych osób ze społeczności iNat, które przekazują darowizny co miesiąc.
   you: ty
   you_: Ty
   you_appear_offline_try_again: |
@@ -5109,6 +5444,8 @@ pl:
   you_cant_rotate_photos_hostde_outside: "Nie możesz obracać zdjęć hostowanych poza %{site_name}."
   you_didnt_select_any_observations: Nie wybrałeś żadnych obserwacji.
   you_didnt_select_any_photos_to_tag: Nie wybrałeś żadnych zdjęć do otagowania!
+  #Error message shown when a site admin tries to edit an announcement that is not targeted to their site
+  you_dont_have_permission_to_edit_that_announcement: Nie masz uprawnień do edycji tego ogłoszenia.
   you_faved_this: Dodałeś to do ulubionych!
   you_have_left_x_project: "Opuściłeś %{project}"
   you_have_not_confirmed_your_email_address: Nie potwierdziłeś swojego adresu e-mail!
@@ -5126,6 +5463,8 @@ pl:
   you_need_to_select_some_observations_first: Musisz najpierw wybrać jakieś obserwacje.
   you_retain_full_copyright: "Zachowujesz pełne prawa autorskie do swoich treści poza prawami przyznanymi %{site_name} w naszych Warunkach użytkowania."
   you_retain_full_copyright_over_your_content: "Zachowujesz pełne prawa autorskie do swoich treści poza prawami przyznanymi %{site_name} w naszych Warunkach użytkowania."
+  you_should_delete_this_taxon_change: |
+    Prawdopodobnie powinieneś usunąć tę zmianę taksonu albo przynajmniej wypracować jakieś rozwiązanie z osobą lub osobami, które dokonały pozostałych zmian.
   you_sure_delete_check_list: "Czy na pewno chcesz usunąć tę listę? Ktoś mógł włożyć dużo pracy w stworzenie jej..."
   you_sure_delete_comment?: Czy jesteś pewien, że chcesz usunąć ten komentarz?
   you_sure_delete_custom_field?: Czy jesteś pewien, że chcesz usunąć te pola niestandardowe?
@@ -5136,6 +5475,8 @@ pl:
   youve_joined_the_x_project: "Dołączyłeś do projektu %{project_invitation} i Twoja obserwacja została dodana"
   your_account_has_been_activated: Twoje konto zostało aktywowane!
   your_account_has_been_verified: "Twoje konto %{site_name} zostało zweryfikowane! Zaloguj się, aby kontynuować."
+  #Title for a list of 3rd party applications you control
+  your_applications: Twoje aplikacje
   your_browser_does_not_support_the_audio_element: Twoja przeglądarka nie obsługuje elementu audio.
   your_comment_was_saved: Twoja zawartość została zapisana
   your_content: Twoja zawartość
@@ -5224,6 +5565,8 @@ pl:
         become_a_monthly_supporter_of_inaturalist_caps: ZOSTAŃ COMIESIĘCZNYM OFIARODAWCĄ INATURALIST
         thank_you_for_being_a_monthly_supporter: Dziękujemy za bycie comiesięcznym ofiarodawcą!
         thank_you_for_being_a_monthly_supporter_caps: DZIĘKUJEMY ZA BYCIE COMIESIĘCZNYM OFIARODAWCĄ!
+      temporarily_unavailable: |
+        Dziękujemy za chęć wsparcia iNaturalist! Przekazywanie darowizn jest chwilowo niedostępne, ponieważ aktualizujemy nasz system. Zajrzyj tu wkrótce.
     email_confirmation:
       click_here_to_resend_a_confirmation_email: Kliknij tutaj, aby ponownie wysłać wiadomość e-mail z potwierdzeniem
       #message displayed after users trigger sending a email to confirm their email address
@@ -5249,27 +5592,118 @@ pl:
       tips_check_email_filters: Sprawdź, czy nie ma wprowadzonych filtrów, które mogą usunąć nasze e-maile z Twojej skrzynki odbiorczej #tip for users who do not receive confirmation emails to check their email spam folder
       tips_check_your_spam_folder: Sprawdź folder ze spamem
       your_site_account_has_no_email: Twój %{site_name} Z kontem nie jest powiązany żaden adres e-mail.
+    flags:
+      show:
+        #Heading for display of content that has been flagged. This could
+        #also be translated as "Flagged Content" since the existence of a
+        #flag implies that the content was flagged.
+        flaggable_content: Zgłoszona treść
     geo_model:
       explain:
         nearby_map:
           expected_nearby_map: Mapa organizmów spodziewanych w pobliżu
+          for_example: |
+            Na przykład przy obserwacji jaszczurki ze środkowej części Stanów Zjednoczonych etykietę „Spodziewane w pobliżu” może otrzymać sugestia <i>Sceloporus consobrinus</i>, ale nie <i>Sceloporus occidentalis</i>, co wynika z map organizmów spodziewanych w pobliżu dla obu gatunków.
+          you_can_think: |
+            Mapa organizmów spodziewanych w pobliżu to oszacowanie, czy gatunek występuje gdziekolwiek w danym polu siatki, czy zupełnie go tam nie ma.
+          figure_alt_text: Geomodel dodaje etykietę „Spodziewane w pobliżu”
+          #text for a link to a GeoJSON-formatted representation of the taxon's
+          #Expected Nearby range that the user can download
+          download_expected_nearby_map_as_geojson: Pobierz mapę organizmów spodziewanych w pobliżu jako GeoJSON
+        unthresholded_map:
+          unthresholded_map: Mapa bez progu
+          figure_alt_text: Geomodel nadaje wagę wynikom rozpoznawania obrazów
         range_comparison:
+          expected_nearby_vs_taxon_range: Spodziewane w pobliżu a zasięg taksonu
+          this_map_shows: |
+            Ta mapa pokazuje zasięg taksonu nałożony na mapę organizmów spodziewanych w pobliżu, na podstawie której oceniamy Geomodel.
+          by_combining: |
+            Łącząc mapę organizmów spodziewanych w pobliżu z zasięgiem taksonu, obliczamy statystyki, które pozwalają oszacować, jak dobrze działa Geomodel.
+          figure_alt_text: Porównanie mapy organizmów spodziewanych w pobliżu z zasięgiem taksonu
+          combining_these_maps_produces: |
+            Połączenie tych map daje 3 rodzaje pól:
+          #Areas where both the Expected Nearby Map and Taxon Range predict that the taxon exists
+          true_presences_colon: |
+            Prawdziwe wystąpienia:
+          true_presences_definition2: Obszary, na których występowanie taksonu przewiduje zarówno mapa organizmów spodziewanych w pobliżu, jak i zasięg taksonu
+          #Areas where only the Expected Nearby Map predicts the taxon exists
+          false_presences_colon: |
+            Fałszywe wystąpienia:
+          false_presences_definition: Obszary, na których występowanie taksonu przewiduje tylko mapa organizmów spodziewanych w pobliżu
+          #Areas where only the Taxon Range is present
+          false_absences_colon: |
+            Fałszywe nieobecności:
           #The fraction of the Expected Nearby Map that are True Presences
           precision_colon: |
             Dokładność:
+          precision_description: Jaką część mapy organizmów spodziewanych w pobliżu stanowią prawdziwe wystąpienia
+          #Equation showing how we calculate precision of the Expected Nearby Map
+          #True Presences: areas where both the Expected Nearby Map and the Taxon Range predict that the taxon exists
+          #False Presences: areas where only the Expected Nearby Map predicts the taxon exists
+          precision_equation: |
+            prawdziwe wystąpienia / (prawdziwe wystąpienia + fałszywe wystąpienia) = %{precision}
+          #The fraction of the Taxon Range that are True Presences
+          recall_colon: |
+            Czułość:
+          #Equation showing how we calculate recall of the Expected Nearby Map
+          #True Presences: areas where both the Expected Nearby Map and the Taxon Range predict that the taxon exists
+          #False Absences: areas where only the Taxon Range is present
+          recall_equation: |
+            prawdziwe wystąpienia / (prawdziwe wystąpienia + fałszywe nieobecności) = %{recall}
+          #The average (harmonic mean) of Precision (fraction of the Expected
+          #Nearby Map that are True Presences) and Recall (fraction of the
+          #Taxon Range that are True Presences)
+          f1_colon: |
+            F1:
+          f1_description: Średnia (harmoniczna) precyzji i czułości
+          #Equation showing how we calculate the F1 statstitic of the Expected Nearby Map
+          #True Presences: areas where both the Expected Nearby Map and the Taxon Range predict that the taxon exists
+          #False Presences: areas where only the Expected Nearby Map predicts the taxon exists
+          #False Absences: areas where only the Taxon Range is present
+          f1_equation: |
+            2 × prawdziwe wystąpienia / (2 × prawdziwe wystąpienia + fałszywe wystąpienia + fałszywe nieobecności) = %{f1}
+          perfect_overlap: |
+            Przy idealnym pokryciu precyzja, czułość i F1 wynoszą 1. Przy braku pokrycia precyzja, czułość i F1 wynoszą 0.
     guides:
       index:
         funding2_html: |
           Finansowanie na opracowanie Przewodników zapewniły
           <a href="http://eol.org"><img alt="Encyclopedia of Life" src="%{image_url}"></a>
+      edit:
+        paste_note_html: |
+          Wklej do 500 nazw gatunków, po jednej w wierszu. %{site_name} postara się dopasować nazwy zwyczajowe do gatunków, ale aby uniknąć niejednoznaczności, lepiej używać nazw naukowych. Jeśli chcesz podać obie, oddziel nazwę naukową od zwyczajowej przecinkiem, np. <code>Homo sapiens,Człowiek</code>.
+        places_note: |
+          Uwaga: nie wszystkie miejsca mają checklisty z taksonami. Jeśli trudno Ci znaleźć miejsce z taksonami, wybierz większy obszar o granicach administracyjnych, np. państwo, stan, województwo lub powiat.
+        replace_existing_eol_desc: Usuń istniejące treści przed importem z EOL
+        place_choose_taxon_note: |
+          Aby zawęzić wyszukiwanie, wybierz takson, według którego chcesz filtrować, np. „rośliny”
+      eolupdate_notice: |
+        Prosimy o cierpliwość, import treści z EOL może potrwać minutę lub dwie.
       show:
         draft_desc: |
           Ten przewodnik, do czasu publikacji, będzie widoczny tylko dla osób, które mogą go edytować.
+      generating_mobile_archive_tip_html: |
+        Może to chwilę potrwać, więc odśwież tę stronę za kilka minut.
+      mobile_downloads_tip_html: |
+        Ten przewodnik można pobrać do aplikacji mobilnej i używać go bez połączenia z internetem.
       pdf_layouts:
+        grid: siatka
+        book: książka
         journal: dziennik
+      pdf_layout_notes:
+        grid: |
+          Siatka pojedynczych zdjęć, bez opisów
+        book: |
+          Kompletny przewodnik ze wszystkimi zdjęciami i opisami, na wielu stronach.
+      pdf_generation_notice: |
+        Prosimy o cierpliwość, generowanie dużych plików PDF może potrwać minutę lub dwie.
       sorts:
         alphaname: Alfabetycznie według nazwy naukowej
         alphadisplay: Alfabetycznie według nazwy wyświetlanej
+    guide_taxa:
+      edit:
+        eol_explanation: "Dodaj nazwę zwyczajową, do 5 zdjęć, 1 sekcję opisu i 1 mapę z EOL."
+        site_explanation: "Dodaj nazwę zwyczajową, do 5 zdjęć na licencji i podsumowanie z Wikipedii z %{site_name}."
     lifelists:
       list_view: Widok listy
       tree_view: Widok drzewa
@@ -5302,10 +5736,12 @@ pl:
       to: Do
       subject_body: Temat / Treść
       index:
+        show_messages_from_user: Pokaż wiadomości od użytkownika %{user}
+        show_messages_to_user: Pokaż wiadomości do użytkownika %{user}
         #Users cannot create messages if they lack the criteria for
         #earning speech privilege
         speech_privilege_notice: |
-          Będziesz mógł wysyłać nowe wiadomości po dodaniu trzech weryfikowalnych obserwacji lub trzech oznaczeń. Póki co możesz odbierać i odpowiadać na wiadomości, które ktoś ci wysłał.
+          Będziesz mógł wysyłać nowe wiadomości po dodaniu trzech weryfikowalnych obserwacji lub trzech oznaczeń u innych osób. Na razie możesz czytać wiadomości od innych i na nie odpowiadać.
         #Users cannot create messages if they lack the criteria for
         #earning interaction privilege
         interaction_privilege_notice: |
@@ -5317,49 +5753,259 @@ pl:
           Będziesz mógł wysyłać nowe wiadomości po potwierdzeniu adresu e-mail
           adres, a następnie dodał trzy możliwe do zweryfikowania spostrzeżenia lub trzy dane identyfikacyjne
           dla innych. Na razie możesz czytać i odpowiadać na wiadomości, które wysyłają do Ciebie inne osoby.
+    nls_demo:
+      try_one_of_these_example_searches_colon: "Wypróbuj jedno z tych przykładowych wyszukiwań:"
+      to_help_us_improve: Aby pomóc nam ulepszyć ten model, wskaż, które zdjęcia na tej stronie pasują do wyszukiwania &quot;%{searched_term}&quot;. Oznacz zdjęcie jako trafne %{thumbs_up_icon}, jeśli pasuje, lub jako nietrafne %{thumbs_down_icon}, jeśli nie pasuje. Na koniec kliknij „Prześlij”. #text for a button where a user can mark images as relevant to their search term
+      #text for a button where a user can mark images as relevant to their search term
+      mark_remaining_as_relevant: Oznacz pozostałe jako trafne
+      #text for a button where a user can mark images as not relevant to their search term
+      mark_remaining_as_not_relevant: Oznacz pozostałe jako nietrafne
+      #view the observations in the iNaturalist Identify tool
+      view_these_observations_in_identify: Zobacz te obserwacje w zakładce Oznaczaj
+      this_demo_tool3: To narzędzie demonstracyjne pozwala wpisać wyszukiwaną frazę (np. „<a href="%{url}">%{query_in_english}</a>”) i porównać ją z 10 milionami zdjęć z iNaturalist. Wyniki są ułożone od najtrafniejszych do najmniej trafnych. To nowy sposób na znajdowanie ciekawych obserwacji, które można opisać adnotacjami lub dodać do projektu.
     oauth:
       authorizations:
         new:
+          #Application is an app or service the user is about to
+          #authorize to access their iNat account
+          authorize_application_to_use_your_account?: Czy pozwolić aplikacji %{application} korzystać z Twojego konta?
+          #Application is an app or service the user has authorized to
+          #access their iNat account
+          this_application_will_be_able_to_colon: "Ta aplikacja będzie mogła:"
           #Application is an app or service the user has authorized to
           #access their iNat account
           more_about_application: Więcej o %{application}
     observations:
       community_id:
-        score: Ocena
+        agreement: Zgodność
+        algorithm_summary: Podsumowanie algorytmu
+        ancestor_disagreements: Niezgodności w taksonach nadrzędnych
+        below_cutoff: Poniżej progu
+        cumulative_count: Liczba skumulowana
+        disagreement: Niezgodność
+        disagreement_count: Liczba niezgodności
+        identification_count: Liczba oznaczeń
+        score: Wynik
+        explanation: |
+          <p> Jeśli użytkownik z jakiegoś powodu nie zgadza się z taksonem wybranym przez społeczność, może go odrzucić. Wtedy do łączenia z innymi obserwacjami, aktualizacji list życiowych itd. używane jest jego własne oznaczenie. Oznacza to też, że jego obserwacja uzyska stopień badawczy tylko wtedy, gdy społeczność się z nim zgodzi. </p> <p> Oznaczenie społeczności jest jednak nadal widoczne, więc wszyscy mogą zobaczyć różne zaproponowane oznaczenia. </p>
+        you_have_opted_out: Zrezygnowałeś z oznaczeń społeczności
+        opt_in_for_this_observation: Włącz dla tej obserwacji
+        your_id_does_not_match: |
+          Twoje oznaczenie (<span class="bold">%{taxon_name}</span>) nie zgadza się z oznaczeniem społeczności
+      copy_tip: "Dodaj nową obserwację, kopiując datę, miejsce, zdjęcia i pola tej obserwacji."
       compare:
         about_missing_taxa: O brakujących taksonach
+        #Date field to use when grouping by date, e.g. date created or date added
+        date_field: Pole daty
       export:
         choose_columns_desc: Wybierz kolumny, które chcesz wyeksportować
+        ident_by_user_desc_html: |
+          Kolumny z bieżącym oznaczeniem użytkownika %{user}
+        query_placeholder: "Wybierz parametry zapytania poniżej lub wklej URL obserwacji"
+        taxon_extras_help_html: "Uwaga: te kolumny spowolnią generowanie eksportu"
+        geo_help_html: |
+          Pola z miejscowością, hrabstwem, stanem i krajem na podstawie współrzędnych. Dla obserwacji z miejsc, w których takich jednostek nie ma, użyte zostaną ich odpowiedniki administracyjne. Pola private_* pojawią się tylko wtedy, gdy filtrujesz według użytkownika i jesteś tym użytkownikiem, albo gdy filtrujesz według projektu, którego jesteś kuratorem.
+        be_patient: |
+          Prosimy o cierpliwość, może to potrwać kilka minut. Jeśli trwa to zbyt długo, możesz
+        check_back: |
+          Jeśli odświeżysz tę stronę za kilka minut, Twój eksport powinien pojawić się na liście na dole.
+        receive_an_email_with_your_data: Otrzymaj e-mail z danymi
+        receive_an_email_with_your_data_help: Otrzymasz e-mail z eksportem jako załącznikiem.
+        well_email_you: "Ok, wyślemy Ci e-mail, gdy będzie gotowy."
         date_range_help: "Minimalna i maksymalna data obserwacji w formacie RRRR-MM-DD, np. 2015-01-17"
-        created_on_help: "Data utworzenia obserwacji, nie samej obserwacji, np. 2015-01-17, 2015-01, 2015"
+        created_on_help: "Data dodania obserwacji, a nie data jej dokonania, np. 2015-01-17, 2015-01, 2015"
       field_descriptions:
+        iconic_taxon_name: Kategoria taksonomiczna wyższego rzędu, do której należy zaobserwowany takson
+        id_please: Czy obserwator poprosił o pomoc w oznaczeniu
+        observed_on_string: Data/godzina wprowadzona przez obserwatora
         observed_on: Znormalizowana data obserwacji
         time_observed_at: Znormalizowany czas obserwacji
         time_zone: Strefa czasowa obserwacji
+        place_guess: Opis lokalizacji wprowadzony przez obserwatora
+        private_latitude: "Prywatna szerokość geograficzna, podana, jeśli obserwacja jest prywatna lub ukryta"
+        private_longitude: "Prywatna długość geograficzna, podana, jeśli obserwacja jest prywatna lub ukryta"
+        geoprivacy: "Czy obserwator postanowił ukryć współrzędne lub ustawić je jako prywatne. Zobacz https://help.inaturalist.org/support/solutions/articles/151000169938"
+        taxon_geoprivacy: "Najbardziej restrykcyjna geoprywatność wynikająca ze statusów ochronnych taksonów w bieżącym oznaczeniu."
+        coordinates_obscured: "Czy współrzędne zostały ukryte ze względu na geoprywatność lub zagrożony takson"
+        out_of_range: Czy obserwacja leży poza znanym zasięgiem taksonu
+        user_login: Nazwa użytkownika obserwatora, czyli krótki, unikalny identyfikator z liter i cyfr
+        created_at: Data i godzina utworzenia obserwacji
+        updated_at: Data i godzina ostatniej aktualizacji obserwacji
         url: Adres URL obserwacji
         tag_list: Lista tagów oddzielonych przecinkami
+        place_admin1_name: Nazwa jednostki administracyjnej o jeden poziom niższej niż kraj
+        place_admin2_name: Nazwa jednostki administracyjnej o dwa poziomy niższej niż kraj
+        positioning_method: Jak określono współrzędne
         positioning_device: Urządzenie użyte do określenia współrzędnych
+        place_state_name: |
+          Nazwa jednostki administracyjnej drugiego poziomu, w której leżą współrzędne obserwacji (np. stan w większości Stanów Zjednoczonych)
+        place_town_name: |
+          Nazwa miejscowości, w której leżą współrzędne obserwacji, jeśli jest znana
+        private_place_guess: |
+          Lokalizacja wpisana przez obserwatora, jeśli lokalizacja obserwacji jest ukryta
+        public_positional_accuracy: Maksymalna pozioma niepewność położenia w metrach, łącznie z niepewnością wynikającą z ukrycia współrzędnych
+        taxon_class_name: |
+          Nazwa gromady, do której należy zaobserwowany takson
+        taxon_family_name: |
+          Nazwa rodziny, do której należy zaobserwowany takson
+        taxon_form_name: |
+          Nazwa formy, do której należy zaobserwowany takson
+        taxon_genus_name: |
+          Nazwa rodzaju, do którego należy zaobserwowany takson
+        taxon_kingdom_name: |
+          Nazwa królestwa, do którego należy zaobserwowany takson
+        taxon_order_name: |
+          Nazwa rzędu, do którego należy zaobserwowany takson
+        taxon_phylum_name: |
+          Nazwa typu, do którego należy zaobserwowany takson
+        taxon_species_name: |
+          Nazwa gatunku, do którego należy zaobserwowany takson
+        taxon_subclass_name: |
+          Nazwa podgromady, do której należy zaobserwowany takson
+        taxon_subfamily_name: |
+          Nazwa podrodziny, do której należy zaobserwowany takson
+        taxon_suborder_name: |
+          Nazwa podrzędu, do którego należy zaobserwowany takson
+        taxon_subphylum_name: |
+          Nazwa podtypu, do którego należy zaobserwowany takson
+        taxon_subspecies_name: |
+          Nazwa podgatunku, do którego należy zaobserwowany takson
+        taxon_subtribe_name: |
+          Nazwa podplemienia, do którego należy zaobserwowany takson
+        taxon_superclass_name: |
+          Nazwa nadgromady, do której należy zaobserwowany takson
+        taxon_superfamily_name: |
+          Nazwa nadrodziny, do której należy zaobserwowany takson
+        taxon_superorder_name: |
+          Nazwa nadrzędu, do którego należy zaobserwowany takson
       identify:
         review_all_tooltip: "Oznacz wszystkie obserwacje na stronie jako przejrzane"
+        you_reviewed_message: "Przejrzałeś %{reviewed} z %{pageTotal} obserwacji na tej stronie spośród %{total} pasujących obserwacji."
         unreview_all_tooltip: "Usuń status przejrzanych dla wszystkich obserwacji na stronie"
       import:
         date_column_format: RRRR-MM-DD GG:MM
+        decimal_degrees_format: dd.dddd
+        geoprivacy_must_be_in_english: |
+          Kolumna geoprywatności musi być pusta lub mieć wprowadzoną po
+          angielsku wartość "obscured" lub "private"
+        project_csv_template_notice_html: |
+          Istnieje plik szablonu dla tego projektu, który może pomóc przy strukturze pliku CSV.
+          <a href="%{url}">Pobierz szablon</a>
+        soundcloud_notice_html: |
+          W 2018 roku SoundCloud zmienił swoje API i nie możemy już tworzyć nowych połączeń z Twoim kontem SoundCloud. Jeśli przywróci tę funkcję, wznowimy łączenie kont. Na razie możesz przesyłać pliki dźwiękowe bezpośrednio za pomocą <a href="/observations/upload">narzędzia do przesyłania</a>.
       show:
+        allow_curator_coordinate_access_desc_html: |
+          Pozwól kuratorom projektu na wgląd w ukryte współrzędne tej obserwacji.
+        ancestor_disagreements_desc2: |
+          Liczba oznaczonych taksonów, które są nadrzędne względem tego taksonu, ale mu przeczą (np. „Myślę, że to ten rodzaj, ale nie zgadzam się, że to ten gatunek”)
+        disagreement_count_desc: "Liczba oznaczonych taksonów, które nie są taksonami nadrzędnymi danego taksonu"
+        #Leads a list of requirements for an observation to be Needs ID
+        dqa_help_needs_id_lead_html: |
+          Ocena jakości danych podsumowuje dokładność obserwacji. Wszystkie obserwacje zaczynają od stopnia <strong>„nieformalny”</strong>, a stopień <strong>„potrzebuje oznaczenia”</strong> otrzymują, gdy
         #One of a list of requirements an observation must meet to be in the Research Grade category
         dqa_help_research_grade_community_observation_html: |
           ten <strong>Zgodność taksonu wspólnotowego i taksonu obserwacyjnego</strong>
           (w tych rzadkich przypadkach, gdy takson obserwacyjny może być
           specyficzne niż takson wspólnotowy)
+        #Leads a list of ways an observation to revert to Casual status
+        dqa_help_casual_lead_html: |
+          Obserwacja wraca do stopnia <strong>„nieformalny”</strong>, jeśli powyższe warunki nie są spełnione lub społeczność uzna, że
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_day_year_not_accurate2_html: |
+          <strong>dzień, miesiąc lub rok wyglądają na niepoprawne</strong> (np. na zdjęciu widać śnieg, a data przypada latem; pory dnia nie bierz pod uwagę)
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_location_not_accurate_html: |
+          <strong>lokalizacja wygląda na niedokładną</strong> (np. małpy na środku oceanu, hipopotamy w biurowcach itp.)
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_not_recent_html: |
+          obserwacja <strong>nie przedstawia niedawnego (ok. 100 lat) dowodu na obecność organizmu</strong> (np. skamieniałości; tropy, odchody i martwe liście są w porządku)
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_not_one_subject_html: |
+          obserwacja <strong>nie dotyczy jednego obiektu</strong> (np. zawiera cztery zdjęcia niezwiązanych ze sobą organizmów; zdjęcie siedliska obserwowanego organizmu jest w porządku)
         #One of a list of reasons for an observation to revert to Casual
         dqa_help_casual_not_accurate_evidence_html: |
           Z obserwacji wynika, że <strong>nie przedstawia dokładnych dowodów na istnienie organizmu lub
           scena</strong> (np. sztuczna inteligencja została wykorzystana do dodawania, usuwania lub zastępowania
           elementów obrazu lub dźwięku. Odszumianie, ustawianie ostrości lub tworzenie
           drobne poprawki, takie jak usuwanie kurzu z czujnika, są zwykle w porządku).
+        #One of a list of reasons for an observation to revert to Casual
+        dqa_help_casual_voted_out_html: |
+          obserwacja nie potrzebuje już oznaczenia, <em>a</em> takson wybrany przez społeczność jest na poziomie rodziny lub wyższym
+        #Leads a list of ways that iNat itself can vote in the DQA
+        dqa_help_system_lead: |
+          A jeśli to nie było dość skomplikowane, w niektórych sytuacjach głosuje też system:
+        identification_count_desc: 'Liczba oznaczeń danego taksonu'
+        flagged_photos_desc_html: |
+          Niektóre z tych zdjęć zostały zgłoszone z powodu nieodpowiednich treści lub naruszenia praw autorskich. Szczegóły: %{links}
+        join_project_desc_html: |
+          Dołączenie do projektu daje jego kuratorom dostęp do ukrytych współrzędnych tej i każdej innej Twojej obserwacji w projekcie oraz oznacza zgodę na <a href="%{url}" target="_blank">regulamin</a> projektu.
+        score_desc: "wynik = liczba skumulowana / (liczba skumulowana + liczba niezgodności + niezgodności w taksonach nadrzędnych)"
+        observation_flagged_notice_html: |
+          Ta obserwacja została zgłoszona jako spam i nie jest już publicznie widoczna. Widzisz ją, ponieważ jesteś jej autorem lub kuratorem strony. Jeśli uważasz, że to pomyłka, <a href="mailto:%{help_email}" class="contact">skontaktuj się z nami</a>. <a href="/observations/%{observation_id}/flags">Zarządzaj zgłoszeniami</a>
         observer_does_not_allow_observation_fields: Obserwator nie zezwala na dodatkowe pola obserwacji
+      user_stats:
+        user_stats_desc: |
+          Statystyki użytkowników obejmują najwyżej 500 osób z największą liczbą obserwacji lub gatunków, więc łącznie jest ich zwykle trochę ponad 500, bo te dwie listy raczej nie zawierają tych samych osób. Wartość z „*” oznacza, że w danej statystyce osoba nie znalazła się w pierwszej pięćsetce.
+    observation_fields:
+      dna_help: |
+        Aby włączyć dopasowywanie kodów kreskowych DNA z bazy BOLD, nazwa pola musi zawierać „COI”, „COX1”, „ITS” lub „matK”, odpowiednio do genu, którego dotyczy.
     emailer:
+      observations_export_notification:
+        your_observations_export_is_ready_html: |
+          Eksport Twoich obserwacji jest gotowy. Kopię znajdziesz w załączniku do tego e-maila, możesz też <a href="%{url}">pobrać eksport</a>.
+        your_observations_export_failed_html: |
+          Eksport Twoich obserwacji się nie powiódł. Listę swoich eksportów znajdziesz na <a href="%{url}">stronie eksportu obserwacji</a>.
       photos_missing:
         subject: Niektóre zdjęcia wymagają naprawy
+        we_have_been_housekeeping: |
+          Podczas porządków znaleźliśmy przypisane do Twoich obserwacji zdjęcia, które nie są już dostępne w pierwotnym źródle. Zdjęcia te są przechowywane przez %{providers}.
+        we_would_like_to_remove: |
+          W najbliższym czasie chcemy usunąć wszystkie odwołania do niedziałających zdjęć, ale nie chcemy stracić niczego, co da się uratować. Możliwe, że niektóre z tych zdjęć wciąż istnieją w zewnętrznych serwisach i można je naprawić. Część mogła zostać przesłana przez połączenie <a href='%{account_url}'>konta %{site_name}</a> z kontem w innym serwisie ze zdjęciami, a to połączenie wygasło i trzeba je odświeżyć.
+      user_unsuspended:
+        #A line in an email telling a user their account suspension is being lifted lifted.
+        message_2: Twoje konto w serwisie %{site_name} zostało przywrócone i możesz się znów zalogować.
+        #A message included in account unsuspension emails requesting that users abide by guidelines and warning of
+        #longer future suspensions.
+        please_abide_html: 'Przestrzegaj <a href="%{community_guidelines_url}">Wytycznych dla społeczności iNaturalist</a> i <a href="%{terms_of_use_url}">Warunków użytkowania</a>. Kolejne naruszenia mogą skutkować dłuższym zawieszeniem.'
+        #A message in account reinstatement emails telling users how to contact support, with a link.
+        contact_us_html: 'Jeśli masz pytania lub wątpliwości, <a href="%{contact_us_url}">skontaktuj się z nami</a>.'
+      user_suspended:
+        #A message in a suspension notification email for timed suspensions, with the reason and relative time until the suspension is lifted.
+        message_timed: "Twoje konto iNaturalist zostało zawieszone z następującego powodu: %{reason}. Zawieszenie zakończy się za %{duration}."
+        #A message in a suspension notification email for indefinite suspensions, with the reason.
+        message_indefinite: "Twoje konto iNaturalist zostało zawieszone na czas nieokreślony z następującego powodu: %{reason}."
+        #A paragraph in a suspension notification email telling users how to appeal and warning about sockpuppet accounts, with a link to support.
+        appeal_html: 'Jeśli uważasz, że to zawieszenie jest pomyłką, lub chcesz się odwołać, <a href="%{contact_us_url}">skontaktuj się z pomocą iNaturalist</a>. Pamiętaj, że jeśli użyjesz innych kont, aby obejść zawieszenie, one też zostaną zawieszone, a ich publiczne treści usunięte.'
+        #A paragraph in a suspension notification email asking users to follow community guidelines and terms of use, with links.
+        abide_html: 'Prosimy wszystkich członków społeczności iNaturalist o przestrzeganie <a href="%{community_guidelines_url}">Wytycznych dla społeczności</a> i <a href="%{terms_of_use_url}">Warunków użytkowania</a>.'
+    posts:
+      blog_archive:
+        #Title of the blog page that lists a year's posts by month
+        title: Archiwum bloga
+        #Browser tab title of the blog archive page for one year, e.g. "Blog archive 2024"
+        title_year: Archiwum bloga %{year}
+      blog_category:
+        #Title of the blog page that lists posts from every category
+        all_posts: Wszystkie wpisy
+      blog_list:
+        #Shown when a blog search finds nothing; %{query} is the searched word or tag
+        no_posts_match: Żaden wpis nie pasuje do „%{query}”. Spróbuj innego słowa.
+        #Label for the blog search input
+        search_label_2: Szukaj wpisów według słowa kluczowego
+      blog_search:
+        #Heading above links to each blog category, shown on the blog search page before searching
+        browse_by_category: Przeglądaj według kategorii
+        #Title of the blog search page
+        title: Wyszukaj na blogu
+      show_blog:
+        #Label above the comment box under a blog post
+        add_a_comment: Dodaj komentarz
+        #Button that collapses the open list of comments under a blog post
+        hide_comments: Ukryj komentarze
+        #Heading above cards linking to the newest other blog posts, under a blog post
+        other_posts: Inne posty
+        #Submit button for the comment form under a blog post
+        post_comment: Dodaj komentarz
     projects:
       project_type: Typ projektu
       collection: Kolekcja
@@ -5397,6 +6043,7 @@ pl:
         project_name: Nazwa projektu
         project_summary: Streszczenie projektu
         show_projects_as_flags: Pokazuj projekty jako flagi na mapie
+        welcome_to_projects: Witaj w projektach!
         errors:
           name_is_required: Nazwa projektu jest wymagana
           name_less_than_100_characters: Nazwa projektu musi zawierać mniej niż 40 znaków
@@ -5406,6 +6053,13 @@ pl:
         observer: Tak, ale tylko jeśli sam dodam obserwację do projektu.
         any: Tak, bez względu na to, kto dodaje obserwację do projektu.
         none: Nie.
+    search:
+      index:
+        no_taxa_options: "Masz kilka opcji:"
+        no_taxa_add_a_flag: Dodaj zgłoszenie do taksonu wyższego rzędu
+        no_taxa_forum: Napisz na forum
+        no_taxa_forum_desc_html: |
+          Wielu kuratorów-wolontariuszy śledzi wiadomości na %{link_start_tag}forum%{link_end_tag}.
     shared:
       blocked:
         youve_been_blocked: Zostałeś zablokowany
@@ -5486,6 +6140,7 @@ pl:
         #Adjective, as in a donor who gives on a recurring basis, e.g. every month
         recurring: Powtarzające się
         species_per_year: Gatunki / rok
+        stats_generation_schedule: Statystyki będą generowane w każdą niedzielę w grudniu i 1 stycznia
         translators_title: Tłumacze
     taxa:
       edit:
@@ -5684,6 +6339,7 @@ pl:
           Chcemy powitać nowych użytkowników, ale chcemy również walczyć ze spamerami. Mamy nadzieję, że to narzędzie pomoże w obu przypadkach. Automatycznie oznaczamy wielu użytkowników jako spamerów używając <a href="https://akismet.com/">Akismet</a>, ale Akismet nie jest idealny, więc jeśli chcesz poświęcić kilka minut na oznaczanie nowych kont jako spamerów lub nie spamerów, to by nam to pomogło.
           </p>
       show:
+        take_a_moment_to_review_html: 'Poświęć chwilę, aby przejrzeć <a href="%{link}">nasze wytyczne</a>.'
         this_user_was_banned: Ten użytkownik został zawieszony
     user_parents:
       new:
@@ -6183,6 +6839,10 @@ pl:
       #immediate consequences in functionality, e.g. hiding an offensive
       #comment without deleting it
       ModeratorAction: Działanie moderatora
+      #Text note left by a moderator about another user recording a response to
+      #a concern, like messaging someone about plagiarism, or documenting
+      #violations of the Community Guidelines for future reference
+      ModeratorNote: Notatka moderatora
       #Software application that operates iNat on a user's behalf, e.g. the
       #iNaturalist Android app or an app made by a third party
       OauthApplication: Aplikacja
@@ -6194,6 +6854,9 @@ pl:
         #Whether or not the announcement can be dismissed by people who see it
         dismissible: Podlegający odrzuceniu
         updated_at: Zaktualizowano
+        #Numerical IDs of the iNaturalist Network partner sites the
+        #announcement should be shown on
+        site_ids: Identyfikatory stron
         excludes_non_site: Ukryj inne ogłoszenia w tym miejscu docelowym, które nie mają identyfikatora witryny
         #iNat client applications that the user must not have made an observation
         #with to see the announcement
@@ -6293,6 +6956,7 @@ pl:
         source_identifier: Identyfikator źródła
         source_url: Źródłowy adres URL
       taxon_name:
+        is_valid: Poprawna?
         lexicon: Leksykon
         name: Nazwa
         name_provider: Dostawca nazw
@@ -6310,7 +6974,10 @@ pl:
         #Taxon this link is associated with
         taxon: Takson
         #Place this link is associated with
-        place: Lokalizacja
+        place: Miejsce
+        #Controls whether the taxon link is visible for descendants of this
+        #taxon
+        show_for_descendent_taxa: Pokaż dla taksonów podrzędnych
       user:
         email: Adres e-mail
         faved_project_ids: Ulubione projekty
@@ -6416,6 +7083,8 @@ pl:
             observed_on:
               cannot_be_greater_than_date_created: |
                 nie może być późniejsza niż data dodania obserwacji
+              #Error message for an invalid date, e.g. "Date observed must be within the last 130 years"
+              must_be_within_130_years: musi przypadać w ostatnich 130 latach
               #Error message when user attempts to enter an observation date
               #like "2020 or "2020-05"
               must_be_a_single_day: musi być pojedynczym dniem, a nie zakresem
@@ -6430,14 +7099,16 @@ pl:
         place:
           attributes:
             place_geometry:
+              cannot_be_blank: nie może być puste
               #Error message when a user uploads a KML that has a polygon
               #where all the points are the same.
               polygon_with_no_area: ma wielokąt bez pola (wszystkie punkty są takie same)
         place_geometry:
           attributes:
             geom:
+              cannot_be_blank: nie może być pusta
               invalid_point: posiada nieprawidłowy punkt, np. długość większą niż 180 lub szerokość mniejszą niż -90
-              must_have_more_than_three_points: musi zawierać co najmniej 3 punkty
+              must_have_more_than_three_points: musi mieć więcej niż 3 punkty
         post:
           attributes:
             parent:
@@ -6530,6 +7201,10 @@ pl:
             taxon:
               too_many_photos: |
                 nie może posiadać więcej niż %{max} zdjęć
+        taxon_range:
+          attributes:
+            taxon_id:
+              already_has_a_range: ma już zasięg
         user:
           attributes:
             faved_project_ids:
@@ -6736,6 +7411,7 @@ pl:
       filters:
         language_label: "Język"
       summary_feedback:
+        loading: "Ładowanie opinii..."
         sign_in_tooltip: "Zaloguj się, aby zagłosować na to podsumowanie"
         submitting_tooltip: "Przesyłanie opinii..."
       summary_item:
